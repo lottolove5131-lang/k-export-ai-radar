@@ -1,6 +1,6 @@
 import test from 'node:test';
 import assert from 'node:assert/strict';
-import { detectKorean } from '../scripts/lib/origin.mjs';
+import { detectKorean, koreanBrands, inheritBrand } from '../scripts/lib/origin.mjs';
 
 test('한국 출신 설명을 찾아낸다', () => {
   assert.equal(detectKorean('A widely popular instant noodle brand from South Korea, known for its spicy broth.').korean, true);
@@ -27,4 +27,22 @@ test('수동 판정이 설명보다 앞선다', () => {
 test('근거 문장을 돌려준다', () => {
   const r = detectKorean('Founded decades ago, this is a beauty brand from South Korea that sells sheet masks worldwide.');
   assert.match(r.evidence, /from South Korea/);
+});
+
+test('한국 식품을 파는 미국 회사는 한국 브랜드가 아니다', () => {
+  assert.equal(detectKorean('American food company based in Oregon, specializing in authentic Korean fermented foods like kimchi since 1985.').korean, false);
+  assert.equal(detectKorean('U.S. food brand specializing in Korean products, including kimchi.').korean, false);
+  assert.equal(detectKorean('A Korean hydrogel sheet mask by BIODANCE.').korean, true);
+});
+
+test('한국 브랜드 이름으로 시작하는 제품은 그 브랜드 출신을 물려받는다', () => {
+  const brands = koreanBrands({
+    samsung: { name: 'Samsung', korean: true, evidence: 'South Korean multinational' },
+    sam: { name: 'Samsung T7', korean: true, inherited: true, evidence: 'x' },
+    apple: { name: 'Apple', korean: false },
+  });
+  assert.deepEqual(brands.map((b) => b.name), ['Samsung']);
+  assert.equal(inheritBrand('Samsung T9', brands).korean, true);
+  assert.equal(inheritBrand('Samsonite Freeform', brands), null);
+  assert.equal(inheritBrand('Samsung', brands), null);
 });
