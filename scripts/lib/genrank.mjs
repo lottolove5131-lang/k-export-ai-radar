@@ -29,9 +29,9 @@ export class GenRankClient {
       else if (v !== undefined && v !== null) url.searchParams.set(k, String(v));
     }
     for (let attempt = 0; attempt < 4; attempt++) {
-      const wait = this.last + this.minGapMs - Date.now();
-      if (wait > 0) await sleep(wait);
-      this.last = Date.now();
+      const slot = Math.max(Date.now(), this.last + this.minGapMs);
+      this.last = slot;
+      if (slot > Date.now()) await sleep(slot - Date.now());
       this.used++;
       const res = await fetch(url, { headers: { Authorization: `Bearer ${this.key}` } });
       if (res.ok) return res.json();
