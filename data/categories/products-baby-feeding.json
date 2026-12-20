@@ -16,8 +16,8 @@
     "previous_rank": null,
     "name": "Spectra S1 Plus",
     "slug": "spectra-s1-plus",
-    "korean": false,
-    "evidence": null,
+    "korean": true,
+    "evidence": "수동 확인: 스펙트라(Spectra)는 한국 유진메디케어의 유축기 브랜드",
     "description": "A popular hospital-grade electric breast pump known for its quiet motor, customizable settings, and rechargeable battery."
    },
    {
@@ -147,7 +147,7 @@
     "description": "A silicone placemat and plate in one, designed by ezpz, featuring suction to prevent spills and promote self-feeding for babies."
    }
   ],
-  "signal": "blank",
+  "signal": "open",
   "surfaces": [
    {
     "model_id": "serpapi/google-ai-overview",
@@ -195,46 +195,88 @@
     "model_id": "serpapi/google-ai-overview",
     "name": "Google AI Overviews",
     "weight": 28,
-    "mentions": 0,
-    "trials": 0
+    "mentions": 2,
+    "trials": 10
    },
    {
     "model_id": "openai/gpt-6-luna",
     "name": "GPT-6 Luna",
     "weight": 20,
-    "mentions": 0,
-    "trials": 0
+    "mentions": 2,
+    "trials": 10
    },
    {
     "model_id": "anthropic/claude-haiku-5.5",
     "name": "Claude Haiku 5.5",
     "weight": 17,
-    "mentions": 0,
-    "trials": 0
+    "mentions": 2,
+    "trials": 10
    },
    {
     "model_id": "google/gemini-3.5-flash-lite",
     "name": "Gemini 3.5 Flash-Lite",
     "weight": 16,
-    "mentions": 0,
-    "trials": 0
+    "mentions": 2,
+    "trials": 10
    },
    {
     "model_id": "serpapi/google-ai-mode",
     "name": "Google AI Mode",
     "weight": 11,
-    "mentions": 0,
-    "trials": 0
+    "mentions": 1,
+    "trials": 10
    },
    {
     "model_id": "serpapi/bing-copilot",
     "name": "Microsoft Copilot",
     "weight": 8,
-    "mentions": 0,
-    "trials": 0
+    "mentions": 1,
+    "trials": 10
    }
   ],
-  "korean_rows": [],
+  "korean_rows": [
+   {
+    "name": "Spectra S1 Plus",
+    "slug": "spectra-s1-plus",
+    "rank": 1,
+    "cells": [
+     {
+      "model_id": "serpapi/google-ai-overview",
+      "trials": 10,
+      "mentions": 2
+     },
+     {
+      "model_id": "openai/gpt-6-luna",
+      "trials": 10,
+      "mentions": 2
+     },
+     {
+      "model_id": "anthropic/claude-haiku-5.5",
+      "trials": 10,
+      "mentions": 2
+     },
+     {
+      "model_id": "google/gemini-3.5-flash-lite",
+      "trials": 10,
+      "mentions": 2
+     },
+     {
+      "model_id": "serpapi/google-ai-mode",
+      "trials": 10,
+      "mentions": 1
+     },
+     {
+      "model_id": "serpapi/bing-copilot",
+      "trials": 10,
+      "mentions": 1
+     }
+    ],
+    "total": {
+     "trials": 60,
+     "mentions": 10
+    }
+   }
+  ],
   "leader_row": {
    "name": "Spectra S1 Plus",
    "slug": "spectra-s1-plus",
@@ -440,7 +482,7 @@
   "focus": {
    "slug": "spectra-s1-plus",
    "name": "Spectra S1 Plus",
-   "korean": false,
+   "korean": true,
    "window": {
     "to_week": "2026-11-29",
     "weeks": 4
@@ -670,5 +712,5 @@
    ]
   }
  },
- "fetched_at": "2026-12-20T21:59:25.629Z"
+ "fetched_at": "2026-12-20T22:15:32.532Z"
 }

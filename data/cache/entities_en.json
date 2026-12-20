@@ -703,8 +703,8 @@
   "name": "VT Cosmetics Cica Daily Soothing Mask",
   "type": "sheet mask",
   "description": "VT Cosmetics daily-use sheet mask featuring cica, a common name for centella asiatica in skincare.",
-  "korean": false,
-  "evidence": null
+  "korean": true,
+  "evidence": "수동 확인: VT코스메틱(VT Cosmetics)은 한국 화장품 브랜드"
  },
  "elta-md-uv-clear": {
   "name": "Elta MD UV Clear",
@@ -3340,8 +3340,8 @@
   "name": "Spectra S1 Plus",
   "type": "breast pump",
   "description": "A popular hospital-grade electric breast pump known for its quiet motor, customizable settings, and rechargeable battery.",
-  "korean": false,
-  "evidence": null
+  "korean": true,
+  "evidence": "수동 확인: 스펙트라(Spectra)는 한국 유진메디케어의 유축기 브랜드"
  },
  "le-creuset-signature-5-5-quart-round-dutch-oven": {
   "name": "Le Creuset Signature 5.5-Quart Round Dutch Oven",

@@ -209,21 +209,21 @@
     "model_id": "anthropic/claude-haiku-5.5",
     "name": "Claude Haiku 5.5",
     "weight": 17,
-    "mentions": 4,
+    "mentions": 5,
     "trials": 4
    },
    {
     "model_id": "google/gemini-3.5-flash-lite",
     "name": "Gemini 3.5 Flash-Lite",
     "weight": 16,
-    "mentions": 4,
+    "mentions": 5,
     "trials": 4
    },
    {
     "model_id": "serpapi/google-ai-mode",
     "name": "Google AI Mode",
     "weight": 11,
-    "mentions": 3,
+    "mentions": 4,
     "trials": 4
    },
    {
@@ -438,6 +438,47 @@
     "total": {
      "trials": 24,
      "mentions": 2
+    }
+   },
+   {
+    "name": "Laneige Cream Skin Toner & Moisturizer",
+    "slug": "laneige-cream-skin-toner-moisturizer",
+    "rank": 15,
+    "cells": [
+     {
+      "model_id": "serpapi/google-ai-overview",
+      "trials": 4,
+      "mentions": 0
+     },
+     {
+      "model_id": "openai/gpt-6-luna",
+      "trials": 4,
+      "mentions": 0
+     },
+     {
+      "model_id": "anthropic/claude-haiku-5.5",
+      "trials": 4,
+      "mentions": 1
+     },
+     {
+      "model_id": "google/gemini-3.5-flash-lite",
+      "trials": 4,
+      "mentions": 1
+     },
+     {
+      "model_id": "serpapi/google-ai-mode",
+      "trials": 4,
+      "mentions": 1
+     },
+     {
+      "model_id": "serpapi/bing-copilot",
+      "trials": 4,
+      "mentions": 0
+     }
+    ],
+    "total": {
+     "trials": 24,
+     "mentions": 3
     }
    }
   ],
@@ -869,5 +910,5 @@
    ]
   }
  },
- "fetched_at": "2026-12-20T21:54:44.015Z"
+ "fetched_at": "2026-12-20T22:15:41.342Z"
 }

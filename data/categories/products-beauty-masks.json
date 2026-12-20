@@ -142,8 +142,8 @@
     "previous_rank": null,
     "name": "VT Cosmetics Cica Daily Soothing Mask",
     "slug": "vt-cosmetics-cica-daily-soothing-mask",
-    "korean": false,
-    "evidence": null,
+    "korean": true,
+    "evidence": "수동 확인: VT코스메틱(VT Cosmetics)은 한국 화장품 브랜드",
     "description": "VT Cosmetics daily-use sheet mask featuring cica, a common name for centella asiatica in skincare."
    }
   ],
@@ -195,7 +195,7 @@
     "model_id": "serpapi/google-ai-overview",
     "name": "Google AI Overviews",
     "weight": 28,
-    "mentions": 3,
+    "mentions": 4,
     "trials": 4
    },
    {
@@ -209,7 +209,7 @@
     "model_id": "anthropic/claude-haiku-5.5",
     "name": "Claude Haiku 5.5",
     "weight": 17,
-    "mentions": 7,
+    "mentions": 8,
     "trials": 4
    },
    {
@@ -413,6 +413,47 @@
       "model_id": "openai/gpt-6-luna",
       "trials": 4,
       "mentions": 1
+     },
+     {
+      "model_id": "anthropic/claude-haiku-5.5",
+      "trials": 4,
+      "mentions": 1
+     },
+     {
+      "model_id": "google/gemini-3.5-flash-lite",
+      "trials": 4,
+      "mentions": 0
+     },
+     {
+      "model_id": "serpapi/google-ai-mode",
+      "trials": 4,
+      "mentions": 0
+     },
+     {
+      "model_id": "serpapi/bing-copilot",
+      "trials": 4,
+      "mentions": 0
+     }
+    ],
+    "total": {
+     "trials": 24,
+     "mentions": 2
+    }
+   },
+   {
+    "name": "VT Cosmetics Cica Daily Soothing Mask",
+    "slug": "vt-cosmetics-cica-daily-soothing-mask",
+    "rank": 15,
+    "cells": [
+     {
+      "model_id": "serpapi/google-ai-overview",
+      "trials": 4,
+      "mentions": 1
+     },
+     {
+      "model_id": "openai/gpt-6-luna",
+      "trials": 4,
+      "mentions": 0
      },
      {
       "model_id": "anthropic/claude-haiku-5.5",
@@ -869,5 +910,5 @@
    ]
   }
  },
- "fetched_at": "2026-12-20T21:55:17.093Z"
+ "fetched_at": "2026-12-20T22:15:43.492Z"
 }
