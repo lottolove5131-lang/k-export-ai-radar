@@ -3,7 +3,7 @@ import { existsSync } from 'node:fs';
 import path from 'node:path';
 import { fileURLToPath } from 'node:url';
 import { GenRankClient } from './lib/genrank.mjs';
-import { detectKorean } from './lib/origin.mjs';
+import { detectKorean, koreanBrands, inheritBrand } from './lib/origin.mjs';
 import { signalOf, surfaceShare, typeShares } from './lib/signal.mjs';
 import { buildIndex } from './lib/index-builder.mjs';
 
@@ -16,6 +16,7 @@ const OVERRIDES_FILE = path.join(ROOT, 'config', 'origin_overrides.json');
 const NA_TOP = 15;
 const KR_TOP = 10;
 const FORCE = process.argv.includes('--force');
+const FORCE_NA = FORCE || process.argv.includes('--force-na');
 
 const readJson = async (file, fallback) =>
   existsSync(file) ? JSON.parse(await readFile(file, 'utf8')) : fallback;
@@ -36,14 +37,18 @@ async function latestCompleted(client, language) {
 }
 
 async function originOf(client, cache, overrides, slug) {
-  if (cache[slug] && !Object.prototype.hasOwnProperty.call(overrides, slug)) return cache[slug];
   if (!cache[slug]) {
     const detail = await client.get(`/entities/${encodeURIComponent(slug)}`, { language: 'en' });
     cache[slug] = { name: detail.entity.name, type: detail.entity.type || null, description: detail.entity.description || '' };
   }
-  const found = detectKorean(cache[slug].description, overrides, slug);
-  Object.assign(cache[slug], found);
-  return cache[slug];
+  const entry = cache[slug];
+  delete entry.inherited;
+  Object.assign(entry, detectKorean(entry.description, overrides, slug));
+  if (!entry.korean && !Object.prototype.hasOwnProperty.call(overrides, slug)) {
+    const inherited = inheritBrand(entry.name, koreanBrands(cache));
+    if (inherited) Object.assign(entry, inherited);
+  }
+  return entry;
 }
 
 async function fetchNorthAmerica(client, key, cache, overrides) {
@@ -158,7 +163,7 @@ async function main() {
       const { key, group } = queue.shift();
       const file = path.join(CAT_DIR, `${key}.json`);
       const prev = await readJson(file, null);
-      const needNa = FORCE || !prev || prev.na?.edition?.week_start !== naWeek;
+      const needNa = FORCE_NA || !prev || prev.na?.edition?.week_start !== naWeek;
       const needKr = FORCE || !prev || prev.kr?.edition?.week_start !== krWeek;
       if (!needNa && !needKr) {
         done++;
