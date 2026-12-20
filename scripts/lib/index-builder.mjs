@@ -25,6 +25,8 @@ export async function buildIndex(root, config, run) {
         best_korean: korean[0] ? { name: korean[0].name, rank: korean[0].rank } : null,
         na_leader: c.na.top[0]?.name || null,
         kr_leader: c.kr.top[0]?.name || null,
+        brands_na: c.na.top.map((t) => t.name),
+        brands_kr: c.kr.top.map((t) => t.name),
         na_week: c.na.edition.week_start,
         kr_week: c.kr.edition.week_start,
       });

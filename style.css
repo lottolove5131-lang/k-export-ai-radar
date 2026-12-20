@@ -130,9 +130,8 @@ h1 .stamp { font-size: 1rem; margin-left: 6px; }
 .mv-up { color: var(--open); }
 .mv-down { color: #b91c1c; }
 .mv-same, .mv-new { color: var(--blank); }
-.why { flex-basis: 100%; font-size: 0.8rem; font-weight: 400; margin-left: 4.6em; }
-.why summary { cursor: pointer; color: var(--ink-2); }
-.why q { display: block; color: var(--ink-2); word-break: normal; }
+.why { flex-basis: 100%; font-size: 0.78rem; font-weight: 400; color: var(--ink-2); margin-left: 4.6em; }
+.why q { word-break: normal; }
 mark { background: var(--korean); padding: 0 3px; }
 
 .bars { list-style: none; padding: 0; margin: 8px 0; }
@@ -173,3 +172,4 @@ mark { background: var(--korean); padding: 0 3px; }
   .why { margin-left: 0; }
 }
 .kbadge { font-size: 0.7rem; font-weight: 800; color: #7a4b00; border: 1px solid #d9a400; border-radius: 4px; padding: 0 5px; background: #fff; }
+.hit { font-size: 0.78rem; color: var(--accent); font-weight: 700; }

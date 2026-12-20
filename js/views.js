@@ -1,6 +1,7 @@
 import {
   SIGNAL, SIGNAL_ORDER, SOURCE_TYPE, surfaceName, genrankCategory, genrankEntity, formatWeek, formatMonthEdition,
 } from './labels.js';
+import { typeRows, topSurfaces, leaderPhrase, matchesQuery, matchedBrand } from './calc.js';
 
 export const esc = (v) =>
   String(v ?? '').replace(/[&<>"']/g, (c) => ({ '&': '&amp;', '<': '&lt;', '>': '&gt;', '"': '&quot;', "'": '&#39;' })[c]);
@@ -16,12 +17,7 @@ function move(rank, previous) {
 }
 
 export function resultsView(index, { query, group }) {
-  const q = query.trim().toLowerCase();
-  const list = index.categories.filter(
-    (c) => (group === 'all' || c.group === group) &&
-      (!q || c.name_ko.toLowerCase().includes(q) || (c.name_en || '').toLowerCase().includes(q) ||
-        (c.best_korean?.name || '').toLowerCase().includes(q)),
-  );
+  const list = index.categories.filter((c) => (group === 'all' || c.group === group) && matchesQuery(c, query));
   if (!list.length) {
     return `<p class="empty">「${esc(query)}」에 맞는 카테고리가 없습니다. 다른 말로 찾아보거나 <button type="button" class="link" data-clear>검색을 지우세요</button>.</p>`;
   }
@@ -30,7 +26,7 @@ export function resultsView(index, { query, group }) {
     if (!items.length) return '';
     return `<section class="band" aria-label="${esc(SIGNAL[s].label)}">
       <h3>${stamp(s)} <span>${esc(SIGNAL[s].short)} · ${items.length}개</span></h3>
-      <ul class="cards">${items.map(cardView).join('')}</ul>
+      <ul class="cards">${items.map((c) => cardView(c, query)).join('')}</ul>
     </section>`;
   }).join('');
 }
@@ -62,7 +58,7 @@ export function homeView(index, { query, group, watch, fresh }) {
   <section class="pick">
     <h2>1. 우리 회사 카테고리를 고르세요</h2>
     <label class="search"><span class="sr">카테고리 또는 브랜드 검색</span>
-      <input id="q" type="search" placeholder="예: 라면, 선케어, Laneige" value="${esc(query)}" autocomplete="off"></label>
+      <input id="q" type="search" placeholder="예: 라면, 선케어, Laneige, 스펙트라" value="${esc(query)}" autocomplete="off"></label>
     <div class="chips" role="group" aria-label="분야">
       ${[{ id: 'all', name: '전체' }, ...index.groups].map((g) =>
         `<button type="button" class="chip${g.id === group ? ' on' : ''}" data-group="${esc(g.id)}" aria-pressed="${g.id === group}">${esc(g.name)}</button>`).join('')}
@@ -71,13 +67,14 @@ export function homeView(index, { query, group, watch, fresh }) {
   </section>`;
 }
 
-function cardView(c) {
+function cardView(c, query = '') {
+  const hit = matchedBrand(c, query);
   const best = c.best_korean
     ? `<span class="best">한국 브랜드 ${c.korean_count}개 · 최고 ${c.best_korean.rank}위 <b>${esc(c.best_korean.name)}</b></span>`
     : `<span class="best none">북미 1위 ${esc(c.na_leader || '-')}</span>`;
   return `<li><a class="card card-${esc(c.signal)}" href="#c/${esc(c.key)}">
     <span class="cname">${esc(c.name_ko)}</span>${best}
-    <span class="kr">한국 AI 1위 ${esc(c.kr_leader || '-')}</span></a></li>`;
+    <span class="kr">한국 AI 1위 ${esc(c.kr_leader || '-')}</span>${hit ? `<span class="hit">찾은 브랜드: ${esc(hit)}</span>` : ''}</a></li>`;
 }
 
 export function detailView(c, { watching }) {
@@ -104,7 +101,7 @@ export function detailView(c, { watching }) {
 
   <section class="block">
     <h2>2. 같은 질문, 다른 답 — 북미 AI vs 한국 AI</h2>
-    <p class="hint">같은 카테고리에서 각 나라 AI가 추천한 순서입니다. <mark>노란 줄</mark>이 한국 브랜드입니다. 화살표는 이전 측정 대비 변화입니다${na.edition.previous_week ? '' : '(북미는 첫 보관 판이라 다음 달 판부터 표시)'}.</p>
+    <p class="hint">같은 카테고리에서 각 나라 AI가 추천한 순서입니다. <mark>노란 줄</mark>이 한국 브랜드입니다. 화살표는 이전 측정 대비 변화입니다${na.edition.previous_week ? '' : '(북미는 첫 보관 판이라 다음 달 판부터 표시)'}. 순위와 카테고리 범위는 GenRank 원자료의 분류 그대로라 인접 제품이 섞일 수 있습니다. 판정은 한국 브랜드가 있는지만 봅니다.</p>
     <div class="twin">
       ${rankTable('북미 AI 추천', na.top, 'en', c.key, true)}
       ${rankTable('한국 AI 추천', c.kr.top, 'ko', c.key, false)}
@@ -123,7 +120,7 @@ function rankTable(title, rows, lang, key, showOrigin) {
       <li class="${r.korean ? 'kor' : ''}">
         <span class="rk">${r.rank}</span>${move(r.rank, r.previous_rank)}
         <a href="${genrankEntity(lang, r.slug)}" target="_blank" rel="noopener">${esc(r.name)}</a>${showOrigin && r.korean ? '<span class="kbadge">한국</span>' : ''}
-        ${showOrigin && r.korean ? `<details class="why"><summary>한국 브랜드 근거</summary><q lang="en">${esc(r.evidence)}</q></details>` : ''}
+        ${showOrigin && r.korean ? `<span class="why">한국 브랜드로 본 근거: <q>${esc(r.evidence)}</q></span>` : ''}
       </li>`).join('')}
     </ol></div>`;
 }
@@ -137,11 +134,12 @@ function surfaceBlock(na, korean) {
   if (!base.length) return '';
   const max = Math.max(1, ...base.map((b) => b.mentions));
   const answers = Math.max(0, ...base.map((b) => b.trials));
-  const best = [...base].sort((a, b) => b.mentions - a.mentions)[0];
+  const top = topSurfaces(base);
+  const leaders = leaderPhrase(top.leaders.map((l) => surfaceName(l)), top.max);
   const zero = base.filter((b) => b.trials > 0 && b.mentions === 0).map((b) => surfaceName(b));
   const who = rows ? '한국 브랜드' : `1위 ${esc(na.leader_row.name)}`;
   const summary = rows
-    ? `한국 브랜드를 가장 자주 꺼낸 AI는 <b>${esc(surfaceName(best))}</b>입니다(답 ${best.trials}개에서 ${best.mentions}회 언급).${zero.length ? ` ${esc(zero.join('·'))}는 한 번도 꺼내지 않았습니다.` : ''}`
+    ? (top.max ? `한국 브랜드를 가장 자주 꺼낸 AI: <b>${esc(leaders)}</b>.${zero.length ? ` ${esc(zero.join('·'))}는 한 번도 꺼내지 않았습니다.` : ''}` : '이번 측정 표에서는 어느 AI도 이 한국 브랜드들을 답에 꺼내지 않았습니다.')
     : `한국 브랜드가 없어 대신 1위 브랜드가 AI별로 얼마나 나왔는지 보여 드립니다.`;
   return `<section class="block">
     <h2>3. 어느 AI가 한국 브랜드를 말하나</h2>
@@ -152,7 +150,7 @@ function surfaceBlock(na, korean) {
         <span class="bar"><i style="width:${Math.min(100, (b.mentions / max) * 100)}%"></i></span>
         <span class="num">${b.trials ? `답 ${b.trials}개에서 ${b.mentions}회` : '이번 측정 없음'}</span></li>`).join('')}
     </ul>
-    ${rows && na.korean_rows.length > 1 ? `<details class="more"><summary>브랜드별로 나눠 보기</summary>
+    ${rows && na.korean_rows.length > 1 ? `<details class="more"><summary>한국 브랜드 ${na.korean_rows.length}개 브랜드별로 나눠 보기</summary>
       <div class="scroll"><table class="grid"><thead><tr><th>브랜드</th>${na.surfaces.map((s) => `<th>${esc(surfaceName(s))}</th>`).join('')}</tr></thead>
       <tbody>${na.korean_rows.map((r) => `<tr><th>${esc(r.name)}</th>${r.cells.map((c) => `<td>${c.mentions}/${c.trials}</td>`).join('')}</tr>`).join('')}</tbody></table></div></details>` : ''}
     <p class="hint">GenRank가 북미 ${esc(formatMonthEdition(na.window?.to_week))} 측정에서 AI마다 이 카테고리에서 받은 답 ${answers}개를 센 결과입니다. 답 하나에 한국 브랜드가 여럿 나오면 브랜드마다 1회씩 셉니다. 표본이 작으니 「경향」으로 읽으세요.</p>
@@ -160,11 +158,11 @@ function surfaceBlock(na, korean) {
 }
 
 function typeBars(types, label) {
-  const total = types.reduce((a, t) => a + t.responses, 0) || 1;
-  return `<div class="col"><h3>${esc(label)}</h3><ul class="bars thin">${types.slice(0, 5).map((t) => `<li>
-    <span class="sname">${esc(SOURCE_TYPE[t.type] || t.type)}</span>
-    <span class="bar"><i style="width:${Math.round((t.responses / total) * 100)}%"></i></span>
-    <span class="num">${Math.round((t.responses / total) * 100)}%</span></li>`).join('')}</ul></div>`;
+  const rows = typeRows(types);
+  return `<div class="col"><h3>${esc(label)}</h3><ul class="bars thin">${rows.map((t) => `<li>
+    <span class="sname">${t.type === 'rest' ? `그 밖 ${t.count}종` : esc(SOURCE_TYPE[t.type] || t.type)}</span>
+    <span class="bar"><i style="width:${t.pct}%"></i></span>
+    <span class="num">${t.pct}%</span></li>`).join('')}</ul></div>`;
 }
 
 function sourceBlock(c, korean) {
@@ -192,7 +190,7 @@ function sourceBlock(c, korean) {
       ${na.citations.types.length ? typeBars(na.citations.types, '북미 AI가 인용한 사이트 종류') : ''}
       ${c.kr.citations.types.length ? typeBars(c.kr.citations.types, '한국 AI가 인용한 사이트 종류') : ''}
     </div>
-    <p class="hint">출처 측정 주: 북미 ${esc(formatWeek(na.citations.week_start))} · 한국 ${esc(formatWeek(c.kr.citations.week_start))}. 출처: GenRank.com</p>
+    <p class="hint">사이트 종류 비율은 종류별 인용을 모두 더한 것을 100%로 놓고 반올림을 맞춘 값입니다. 출처 측정 주: 북미 ${esc(formatWeek(na.citations.week_start))} · 한국 ${esc(formatWeek(c.kr.citations.week_start))}. 출처: GenRank.com</p>
   </section>`;
 }
 
@@ -208,8 +206,8 @@ export function memoText(c) {
     `북미 1~3위: ${na.top.slice(0, 3).map((t) => t.name).join(', ')} / 한국 1~3위: ${c.kr.top.slice(0, 3).map((t) => t.name).join(', ')}`,
   ];
   if (korean.length) {
-    const best = [...na.korean_by_surface].sort((a, b) => b.mentions - a.mentions)[0];
-    lines.push(`한국 브랜드를 가장 자주 말한 AI: ${surfaceName(best)} (답 ${best.trials}개에서 ${best.mentions}회 언급)`);
+    const top = topSurfaces(na.korean_by_surface);
+    if (top.max) lines.push(`한국 브랜드를 가장 자주 말한 AI: ${leaderPhrase(top.leaders.map((l) => surfaceName(l)), top.max)}`);
   }
   if (na.citations.domains.length) {
     lines.push(`북미 AI가 근거로 쓴 사이트: ${na.citations.domains.slice(0, 5).map((d) => d.domain).join(', ')}`);
