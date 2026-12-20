@@ -104,7 +104,7 @@ export function detailView(c, { watching }) {
 
   <section class="block">
     <h2>2. 같은 질문, 다른 답 — 북미 AI vs 한국 AI</h2>
-    <p class="hint">같은 카테고리에서 각 나라 AI가 추천한 순서입니다. <mark>노란 줄</mark>이 한국 브랜드입니다. 화살표는 이전 측정 대비 변화입니다(북미는 다음 달 판부터 표시).</p>
+    <p class="hint">같은 카테고리에서 각 나라 AI가 추천한 순서입니다. <mark>노란 줄</mark>이 한국 브랜드입니다. 화살표는 이전 측정 대비 변화입니다${na.edition.previous_week ? '' : '(북미는 첫 보관 판이라 다음 달 판부터 표시)'}.</p>
     <div class="twin">
       ${rankTable('북미 AI 추천', na.top, 'en', c.key, true)}
       ${rankTable('한국 AI 추천', c.kr.top, 'ko', c.key, false)}
@@ -122,7 +122,7 @@ function rankTable(title, rows, lang, key, showOrigin) {
     <ol class="ranks">${rows.map((r) => `
       <li class="${r.korean ? 'kor' : ''}">
         <span class="rk">${r.rank}</span>${move(r.rank, r.previous_rank)}
-        <a href="${genrankEntity(lang, r.slug)}" target="_blank" rel="noopener">${esc(r.name)}</a>
+        <a href="${genrankEntity(lang, r.slug)}" target="_blank" rel="noopener">${esc(r.name)}</a>${showOrigin && r.korean ? '<span class="kbadge">한국</span>' : ''}
         ${showOrigin && r.korean ? `<details class="why"><summary>한국 브랜드 근거</summary><q lang="en">${esc(r.evidence)}</q></details>` : ''}
       </li>`).join('')}
     </ol></div>`;

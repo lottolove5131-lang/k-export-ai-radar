@@ -172,3 +172,4 @@ mark { background: var(--korean); padding: 0 3px; }
   .bars li { grid-template-columns: 6.6em 1fr 5.4em; }
   .why { margin-left: 0; }
 }
+.kbadge { font-size: 0.7rem; font-weight: 800; color: #7a4b00; border: 1px solid #d9a400; border-radius: 4px; padding: 0 5px; background: #fff; }
