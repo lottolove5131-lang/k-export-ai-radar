@@ -5,6 +5,7 @@ import { fileURLToPath } from 'node:url';
 import { GenRankClient } from './lib/genrank.mjs';
 import { detectKorean } from './lib/origin.mjs';
 import { signalOf, surfaceShare, typeShares } from './lib/signal.mjs';
+import { buildIndex } from './lib/index-builder.mjs';
 
 const ROOT = path.resolve(path.dirname(fileURLToPath(import.meta.url)), '..');
 const DATA = path.join(ROOT, 'data');
@@ -185,41 +186,8 @@ async function main() {
     }
   }
   await writeJson(CACHE_FILE, cache);
-  await buildIndex(config, { naWeek, krWeek, calls: client.used, complete: !stoppedEarly });
+  await buildIndex(ROOT, config, { naWeek, krWeek, calls: client.used, complete: !stoppedEarly });
   console.log(`끝: 이번 실행 API 호출 ${client.used}건`);
-}
-
-export async function buildIndex(config, run) {
-  const categories = [];
-  for (const g of config.groups) {
-    for (const key of g.keys) {
-      const c = await readJson(path.join(CAT_DIR, `${key}.json`), null);
-      if (!c) continue;
-      const korean = c.na.top.filter((t) => t.korean);
-      categories.push({
-        key,
-        group: g.id,
-        name_ko: c.name_ko,
-        name_en: c.name_en,
-        signal: c.na.signal,
-        korean_count: korean.length,
-        best_korean: korean[0] ? { name: korean[0].name, rank: korean[0].rank } : null,
-        na_leader: c.na.top[0]?.name || null,
-        kr_leader: c.kr.top[0]?.name || null,
-        na_week: c.na.edition.week_start,
-        kr_week: c.kr.edition.week_start,
-      });
-    }
-  }
-  await writeJson(path.join(DATA, 'index.json'), {
-    generated_at: new Date().toISOString(),
-    na_week: run.naWeek,
-    kr_week: run.krWeek,
-    complete: run.complete,
-    calls_last_run: run.calls,
-    groups: config.groups.map((g) => ({ id: g.id, name: g.name })),
-    categories,
-  });
 }
 
 main().catch((e) => {
