@@ -46,3 +46,11 @@ test('한국 브랜드 이름으로 시작하는 제품은 그 브랜드 출신�
   assert.equal(inheritBrand('Samsonite Freeform', brands), null);
   assert.equal(inheritBrand('Samsung', brands), null);
 });
+
+test('설명에 출신이 없는 한국 브랜드는 수동 판정 이유를 근거로 남긴다', () => {
+  const overrides = { 'spectra-s1-plus': '스펙트라(Spectra)는 한국 유진메디케어의 유축기 브랜드' };
+  const r = detectKorean('A popular hospital-grade electric breast pump known for its quiet motor.', overrides, 'spectra-s1-plus');
+  assert.equal(r.korean, true);
+  assert.match(r.evidence, /유진메디케어/);
+  assert.equal(detectKorean('A popular hospital-grade electric breast pump.', {}, 'spectra-s1-plus').korean, false);
+});

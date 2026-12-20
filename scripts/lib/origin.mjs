@@ -10,7 +10,8 @@ const FOREIGN_MAKER = /\b(?:American|U\.S\.|US-based|Canadian|Japanese|Chinese|B
 
 export function detectKorean(text, overrides = {}, slug = '') {
   if (slug && Object.prototype.hasOwnProperty.call(overrides, slug)) {
-    return { korean: Boolean(overrides[slug]), evidence: '수동 확인' };
+    const v = overrides[slug];
+    return { korean: Boolean(v), evidence: v ? (typeof v === 'string' ? `수동 확인: ${v}` : '수동 확인') : null };
   }
   if (!text) return { korean: false, evidence: null };
   if (FOREIGN_MAKER.test(text) && !/\bSouth\s+Korea/i.test(text)) return { korean: false, evidence: null };
