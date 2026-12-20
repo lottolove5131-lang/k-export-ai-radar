@@ -30,14 +30,19 @@ export async function buildIndex(root, config, run) {
       });
     }
   }
-  await writeFile(path.join(DATA, 'index.json'), JSON.stringify({
-    generated_at: new Date().toISOString(),
+  const file = path.join(DATA, 'index.json');
+  const before = await readJson(file);
+  const next = {
     na_week: run.naWeek || latest(categories, 'na_week'),
     kr_week: run.krWeek || latest(categories, 'kr_week'),
     complete: run.complete,
     calls_last_run: run.calls,
     groups: config.groups.map((g) => ({ id: g.id, name: g.name })),
     categories,
-  }, null, 1) + '\n');
+  };
+  const comparable = (o) => JSON.stringify({ ...o, generated_at: null, calls_last_run: null });
+  if (before && comparable(before) === comparable({ generated_at: null, ...next })) return false;
+  await writeFile(file, JSON.stringify({ generated_at: new Date().toISOString(), ...next }, null, 1) + '\n');
+  return true;
 }
 
