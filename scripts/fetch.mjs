@@ -67,9 +67,16 @@ async function fetchNorthAmerica(client, key, cache, overrides) {
     });
   }
   const korean = top.filter((t) => t.korean);
-  const pins = korean.slice(0, 5).map((t) => t.slug);
-  const matrix = await client.get(`/categories/${key}/matrix`, { language: 'en', limit: 1, pin: pins });
-  const koreanRows = matrix.rows.filter((r) => pins.includes(r.slug));
+  const pins = korean.map((t) => t.slug);
+  const chunks = [];
+  for (let i = 0; i < Math.max(1, pins.length); i += 5) chunks.push(pins.slice(i, i + 5));
+  const matrices = [];
+  for (const chunk of chunks) {
+    matrices.push(await client.get(`/categories/${key}/matrix`, { language: 'en', limit: 1, pin: chunk }));
+  }
+  const matrix = matrices[0];
+  const allRows = matrices.flatMap((m) => m.rows);
+  const koreanRows = pins.map((slug) => allRows.find((r) => r.slug === slug)).filter(Boolean);
   const leaderRow = matrix.rows.find((r) => r.rank === 1) || null;
   const citations = await client.get(`/categories/${key}/citations`, { language: 'en', limit: 8, urls: 1 });
   const focus = korean[0] || top[0];
