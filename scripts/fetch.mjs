@@ -148,44 +148,52 @@ async function main() {
   const keys = config.groups
     .flatMap((g) => g.keys.map((k) => ({ key: k, group: g.id })))
     .filter((k) => !only || only.includes(k.key));
+  let saving = Promise.resolve();
+  const saveCache = () => (saving = saving.then(() => writeJson(CACHE_FILE, cache)));
   let done = 0;
   let stoppedEarly = false;
-  for (const { key, group } of keys) {
-    const file = path.join(CAT_DIR, `${key}.json`);
-    const prev = await readJson(file, null);
-    const needNa = FORCE || !prev || prev.na?.edition?.week_start !== naWeek;
-    const needKr = FORCE || !prev || prev.kr?.edition?.week_start !== krWeek;
-    done++;
-    if (!needNa && !needKr) {
-      console.log(`tick ${done}/${keys.length} ${key}: 최신이라 건너뜀`);
-      continue;
-    }
-    try {
-      const na = needNa ? await fetchNorthAmerica(client, key, cache, overrides) : prev.na;
-      const kr = needKr ? await fetchKorea(client, key) : prev.kr;
-      const { category, ...naRest } = na;
-      const out = {
-        key,
-        group,
-        name_ko: category?.name_ko || prev?.name_ko,
-        name_en: category?.name_en || prev?.name_en,
-        na: naRest,
-        kr,
-        fetched_at: new Date().toISOString(),
-      };
-      await writeJson(file, out);
-      await writeJson(CACHE_FILE, cache);
-      console.log(`tick ${done}/${keys.length} ${key}: 북미 ${na.signal} 한국브랜드 ${na.top.filter((t) => t.korean).length}개 · 누적 호출 ${client.used}`);
-    } catch (e) {
-      if (e.code === 'BUDGET' || e.code === 'QUOTA_EXCEEDED') {
-        console.log(`호출 한도에 닿아 여기서 멈춥니다(${key}). 다음 실행이 이어서 합니다.`);
-        stoppedEarly = true;
-        break;
+  const queue = [...keys];
+  const worker = async () => {
+    while (queue.length && !stoppedEarly) {
+      const { key, group } = queue.shift();
+      const file = path.join(CAT_DIR, `${key}.json`);
+      const prev = await readJson(file, null);
+      const needNa = FORCE || !prev || prev.na?.edition?.week_start !== naWeek;
+      const needKr = FORCE || !prev || prev.kr?.edition?.week_start !== krWeek;
+      if (!needNa && !needKr) {
+        done++;
+        console.log(`tick ${done}/${keys.length} ${key}: 최신이라 건너뜀`);
+        continue;
       }
-      console.log(`  ${key} 실패: ${e.message}`);
+      try {
+        const na = needNa ? await fetchNorthAmerica(client, key, cache, overrides) : prev.na;
+        const kr = needKr ? await fetchKorea(client, key) : prev.kr;
+        const { category, ...naRest } = na;
+        await writeJson(file, {
+          key,
+          group,
+          name_ko: category?.name_ko || prev?.name_ko,
+          name_en: category?.name_en || prev?.name_en,
+          na: naRest,
+          kr,
+          fetched_at: new Date().toISOString(),
+        });
+        await saveCache();
+        done++;
+        console.log(`tick ${done}/${keys.length} ${key}: 북미 ${na.signal} 한국브랜드 ${na.top.filter((t) => t.korean).length}개 · 누적 호출 ${client.used}`);
+      } catch (e) {
+        if (e.code === 'BUDGET' || e.code === 'QUOTA_EXCEEDED') {
+          console.log(`호출 한도에 닿아 멈춥니다(${key}). 다음 실행이 이어서 합니다.`);
+          stoppedEarly = true;
+          return;
+        }
+        done++;
+        console.log(`  ${key} 실패: ${e.message}`);
+      }
     }
-  }
-  await writeJson(CACHE_FILE, cache);
+  };
+  await Promise.all(Array.from({ length: Number(process.env.CONCURRENCY || 4) }, worker));
+  await saveCache();
   await buildIndex(ROOT, config, { naWeek, krWeek, calls: client.used, complete: !stoppedEarly });
   console.log(`끝: 이번 실행 API 호출 ${client.used}건`);
 }
