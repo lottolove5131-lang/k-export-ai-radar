@@ -1,0 +1,105 @@
+# 수출 AI 레이더 — 미국 AI는 우리 카테고리에서 한국 브랜드를 추천할까?
+
+**한국 화장품·식품·가전 회사의 해외영업·수출 마케팅 담당자가 북미 진출 카테고리를 고르거나 바이어 미팅·진출 보고서를 준비할 때, 「미국 소비자가 AI에게 추천을 물으면 한국 브랜드가 나오는지, 어느 AI가 어떤 사이트를 근거로 말하는지」를 확인하는 화면입니다.**
+
+- **지금은**: 담당자가 ChatGPT에 영어로 몇 번 물어보고 답을 캡처하거나 아마존 리뷰를 훑습니다. AI 하나, 한 번의 답이라 물을 때마다 달라지고, 다른 AI는 어떤지·왜 그렇게 답하는지 근거가 남지 않습니다.
+- **이 서비스로**: GenRank.com이 북미 AI 6곳(구글 AI 개요·ChatGPT·Claude·Gemini·구글 AI 모드·MS Copilot)에 같은 질문을 반복해서 물은 결과에서 **한국 브랜드만 골라** 카테고리마다 판정합니다. AI 여러 곳에 직접 묻고 정리하던 일이 화면 하나로 줄고, 「한국 AI 1위와 북미 AI 1위가 어떻게 다른지」「어느 AI가 한국 브랜드를 말하는지」「북미 AI가 근거로 삼는 사이트가 어디인지(= 어디에 리뷰·기사가 실려야 하는지)」를 혼자서는 못 모으는 데이터로 한 번에 봅니다.
+
+**배포 주소**: https://lottolove5131-lang.github.io/k-export-ai-radar/
+
+## 쓰는 순서 (설명 없이 이대로 누르면 됩니다)
+
+1. 첫 화면에서 36개 소비재 카테고리가 **진출 신호**로 나뉘어 보입니다.
+   - **열린 문**: 북미 AI 추천 10위 안에 한국 브랜드가 있음 (예: 라면 — 3위 Shin Ramyun)
+   - **틈새**: 한국 브랜드가 11~15위
+   - **빈 땅**: 15위 안에 한국 브랜드 없음
+2. 우리 회사 카테고리를 누르거나 검색합니다(「라면」, 「선케어」, 「Laneige」처럼 브랜드로도 찾습니다).
+3. 상세 화면에서 네 가지를 봅니다.
+   - 판정과 담당자가 할 일
+   - **북미 AI vs 한국 AI** 추천 순서 나란히(한국 브랜드는 노란 줄, 한국 브랜드라고 본 근거 문장 포함, 이전 측정 대비 ▲▼)
+   - **어느 AI가 한국 브랜드를 말하나**(AI 서비스별 「10번 중 n회」)
+   - **어디에 실려야 북미 AI가 말해 주나**(북미 AI가 인용한 사이트·대표 기사, 한국 AI 인용 사이트와 종류 비교)
+4. 「바이어 미팅용 요약 복사」로 판정·근거·출처가 담긴 메모를 붙여 넣습니다. 「이 카테고리 지켜보기」를 누르면 첫 화면 맨 위에 모아 보여 주고, 새 측정이 들어오면 첫 화면에 알려 줍니다(북미는 매달, 한국은 매주 갱신).
+
+로그인은 필요 없습니다.
+
+## GenRank.com 데이터를 어떻게 쓰나
+
+화면의 숫자·순위는 모두 아래 API 응답을 저장한 `data/*.json`에서 나옵니다. 브라우저는 API 키 없이 이 JSON만 읽습니다.
+
+| 화면 | API (v2) | 쓰는 갈래 |
+|---|---|---|
+| 북미·한국 추천 순서, ▲▼ | `GET /categories/{key}/rankings?language=en` / `language=ko` (`previous_rank`) | 지역, 순위 변화 |
+| 한국 브랜드 판별과 근거 문장 | `GET /entities/{slug}?language=en` (`description`) | — |
+| 어느 AI가 한국 브랜드를 말하나 | `GET /categories/{key}/matrix?language=en&pin=…` (서비스별 mentions/trials) | AI 서비스별 차이 |
+| 북미 AI가 근거로 쓴 사이트·기사 | `GET /categories/{key}/citations?language=en` | 출처 |
+| 한국 브랜드를 말한 답이 인용한 곳·함께 나온 경쟁 브랜드 | `GET /entities/{slug}/graph?language=en` | 출처 |
+| 한국 AI 인용 사이트 비교 | `GET /categories/{key}/citations?language=ko` | 출처, 지역 |
+| 측정 주 확인 | `GET /runs?language=en` / `language=ko` | — |
+
+- 측정 주는 화면 위쪽과 각 단락 아래에 적혀 있고, 모든 화면에 **「출처: GenRank.com」**과 해당 GenRank 카테고리·브랜드 페이지 링크가 있습니다.
+- GenRank 북미 지수는 매달, 한국 지수는 매주 측정합니다. 북미의 ▲▼는 다음 달 판(2027년 1월)부터 표시됩니다.
+- API에는 일본 지수가 없어(`language`는 ko·en만 받음) 한국과 북미를 비교합니다.
+- **지수를 그대로 옮기지 않습니다**: 카테고리마다 북미 상위 15개·한국 상위 10개와 그 판정에 필요한 값만 저장하고, 화면의 중심은 순위표가 아니라 「한국 브랜드가 있나·누가 말하나·어디에 실려야 하나」라는 판정입니다.
+
+### 읽을 때 주의
+- AI가 추천한 순서는 **판매량이나 품질 순위가 아닙니다.**
+- 북미 측정은 AI마다 카테고리 질문을 약 10번 묻습니다. 표본이 작으니 「경향」으로 읽으세요(화면에 「10번 중 n회」로 그대로 적습니다).
+- 한국 브랜드 여부는 GenRank 브랜드 설명 문장(예: "from South Korea")으로 판별합니다. 잘못 판별된 브랜드는 `config/origin_overrides.json`에 `"slug": true/false`로 정정합니다.
+
+## 직접 실행하기
+
+필요한 것: Node.js 20 이상.
+
+```bash
+git clone https://github.com/lottolove5131-lang/k-export-ai-radar.git
+cd k-export-ai-radar
+npm test                 # 판별·판정 단위 시험
+npm start                # http://localhost:8080 에서 화면 열기 (저장된 data/ 사용, 키 필요 없음)
+```
+
+`npm start` 대신 아무 정적 서버(`python -m http.server` 등)로 저장소 폴더를 열어도 됩니다.
+
+데이터를 새로 받으려면 GenRank API 키를 **환경변수로만** 넣습니다(코드·저장소에 키를 넣지 않습니다).
+
+```bash
+export GENRANK_API_KEY=grk_...    # https://www.genrank.com/api-key 에서 발급
+npm run fetch                     # 최신 측정이 아닌 카테고리만 받음
+```
+
+- 요청 사이 간격 2.2초(분당 30건 한도 안), `429`면 `Retry-After`만큼 기다림, 한 번 실행에 `BUDGET`(기본 900건)을 넘지 않음, 일요일(KST 주간 측정일)에는 받지 않음.
+- 이미 최신 측정인 카테고리는 건너뛰고, 브랜드 출신은 `data/cache/entities_en.json`에 저장해 같은 브랜드를 다시 묻지 않습니다. 북미 판이 그대로인 주의 갱신은 약 80건입니다.
+
+## 자동 갱신 (GitHub Actions)
+
+`.github/workflows/refresh.yml`이 매주 월요일 12:00(KST)과 매달 3일(북미 월간 판이 나온 뒤)에 실행되어 `data/`를 갱신하고 커밋합니다. 키는 저장소 **Settings → Secrets → `GENRANK_API_KEY`**에만 있습니다. GitHub Pages는 저장소 루트를 그대로 보여 줍니다.
+
+## 폴더
+
+```
+index.html  style.css  js/        화면 (프레임워크 없음)
+  js/app.js       주소(#c/카테고리)에 따라 화면 전환, 버튼 동작
+  js/views.js     화면 조각과 요약 메모
+  js/data.js      JSON 불러오기·오류 문구, 새 측정 알림, 지켜보기 저장
+  js/labels.js    진출 신호·AI 이름·출처 종류 한글 라벨, GenRank 링크
+scripts/fetch.mjs             GenRank API → data/categories/*.json
+scripts/lib/genrank.mjs       API 클라이언트(간격·재시도·호출 예산)
+scripts/lib/origin.mjs        한국 브랜드 판별
+scripts/lib/signal.mjs        진출 신호·AI별·출처 종류 집계
+scripts/lib/index-builder.mjs 첫 화면용 data/index.json
+config/categories.json        살펴볼 36개 카테고리
+test/                         node --test 단위 시험
+```
+
+## AI 도구를 쓴 곳
+
+- **Claude (Anthropic)**: 기획 정리, 코드 작성 보조(수집 스크립트·화면), README 초안, 휴대폰 화면 점검 스크립트 작성에 썼습니다. 데이터 판정 규칙과 화면 문구는 실제 API 응답을 보며 검토했습니다.
+- 외부 코드·그림·글꼴은 쓰지 않았습니다(시스템 글꼴 사용).
+
+## 출처
+
+데이터 출처: **GenRank.com** (https://www.genrank.com) — 이용약관 3조에 따라 출처를 밝히고 해당 페이지로 링크합니다.
+
+## 라이선스
+
+코드: MIT. 데이터(`data/`)의 권리는 GenRank.com에 있으며 GenRank.com 이용약관을 따릅니다.
