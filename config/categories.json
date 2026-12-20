@@ -1,0 +1,10 @@
+{
+  "note": "수출 담당자가 자주 보는 소비재 카테고리. 키는 GenRank 카테고리 키이며 한국·북미가 같은 키를 씁니다.",
+  "groups": [
+    { "id": "beauty", "name": "화장품", "keys": ["products-beauty-skincare", "products-beauty-cleansing", "products-beauty-toner", "products-beauty-serum", "products-beauty-moisturizer", "products-beauty-masks", "products-beauty-suncare", "products-beauty-base-makeup", "products-beauty-lip", "products-beauty-haircare", "products-beauty-scalp", "products-beauty-bath"] },
+    { "id": "food", "name": "식품·음료", "keys": ["products-food-instant", "products-food-snacks", "products-food-kimchi", "products-food-condiments", "products-food-tea", "products-food-softdrinks", "products-food-energy-drinks", "products-food-chocolate", "products-food-frozen", "products-food-spirits"] },
+    { "id": "electronics", "name": "전자기기", "keys": ["products-electronics-tvs", "products-electronics-phones", "products-electronics-audio", "products-electronics-wearables", "products-electronics-storage", "products-electronics-phone-accessories"] },
+    { "id": "home", "name": "가전·리빙", "keys": ["products-home-appliances-major", "products-home-appliances-small", "products-home-vacuums", "products-home-air", "products-home-water-purifiers", "products-home-cookware"] },
+    { "id": "baby", "name": "유아용품", "keys": ["products-baby-feeding", "products-baby-care"] }
+  ]
+}
