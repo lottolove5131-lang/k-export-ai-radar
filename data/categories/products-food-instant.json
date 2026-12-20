@@ -1,0 +1,796 @@
+{
+ "key": "products-food-instant",
+ "group": "food",
+ "name_ko": "라면 및 간편식",
+ "name_en": "Instant Noodles & Ready Meals",
+ "na": {
+  "edition": {
+   "week_start": "2026-11-29",
+   "previous_week": null,
+   "methodology_version": "5.1",
+   "total": 358
+  },
+  "top": [
+   {
+    "rank": 1,
+    "previous_rank": null,
+    "name": "Factor",
+    "slug": "factor",
+    "korean": false,
+    "evidence": null,
+    "description": "An American prepared meal delivery service, acquired by HelloFresh in 2020, offering chef-prepared, ready-to-eat meals."
+   },
+   {
+    "rank": 2,
+    "previous_rank": null,
+    "name": "Huel Ready‑to‑Drink",
+    "slug": "huel-ready-to-drink",
+    "korean": false,
+    "evidence": null,
+    "description": "A pre-mixed, nutritionally complete liquid meal replacement beverage offered by the UK company Huel."
+   },
+   {
+    "rank": 3,
+    "previous_rank": null,
+    "name": "Shin Ramyun",
+    "slug": "shin-ramyun",
+    "korean": true,
+    "evidence": "…popular instant noodle brand from South Korea, known for its spicy and savo…",
+    "description": "A widely popular instant noodle brand from South Korea, known for its spicy and savory beef-flavored broth."
+   },
+   {
+    "rank": 4,
+    "previous_rank": null,
+    "name": "CookUnity",
+    "slug": "cookunity",
+    "korean": false,
+    "evidence": null,
+    "description": "Subscription-based meal delivery service offering chef-prepared, ready-to-eat meals, founded in 2015."
+   },
+   {
+    "rank": 5,
+    "previous_rank": null,
+    "name": "Nongshim",
+    "slug": "nongshim",
+    "korean": true,
+    "evidence": "A South Korean food and beverage company fou…",
+    "description": "A South Korean food and beverage company founded in 1965, specializing in instant noodles and snacks, including Shin Ramyun."
+   },
+   {
+    "rank": 6,
+    "previous_rank": null,
+    "name": "Sapporo Ichiban",
+    "slug": "sapporo-ichiban",
+    "korean": false,
+    "evidence": null,
+    "description": "A well-known Japanese brand of instant ramen noodles, producing various flavors including original and Miso."
+   },
+   {
+    "rank": 7,
+    "previous_rank": null,
+    "name": "Trader Joe's Chicken Tikka Masala",
+    "slug": "trader-joe-s-chicken-tikka-masala",
+    "korean": false,
+    "evidence": null,
+    "description": "Widely recognized Indian-inspired frozen meal, consisting of marinated chicken in a spiced tomato sauce."
+   },
+   {
+    "rank": 8,
+    "previous_rank": null,
+    "name": "Indomie Mi Goreng",
+    "slug": "indomie-mi-goreng",
+    "korean": false,
+    "evidence": null,
+    "description": "A highly popular Indonesian instant fried noodle product, famous for its distinct sweet and savory flavor profile."
+   },
+   {
+    "rank": 9,
+    "previous_rank": null,
+    "name": "Huel Black Edition",
+    "slug": "huel-black-edition",
+    "korean": false,
+    "evidence": null,
+    "description": "A nutritionally complete meal replacement powder from Huel, offering a high-protein, low-carb plant-based formula."
+   },
+   {
+    "rank": 10,
+    "previous_rank": null,
+    "name": "Maruchan",
+    "slug": "maruchan",
+    "korean": false,
+    "evidence": null,
+    "description": "Japanese brand of instant ramen noodles and other food products, founded in 1953."
+   },
+   {
+    "rank": 11,
+    "previous_rank": null,
+    "name": "Samyang Buldak Series",
+    "slug": "samyang-buldak-series",
+    "korean": true,
+    "evidence": "A popular South Korean instant noodle product line b…",
+    "description": "A popular South Korean instant noodle product line by Samyang, famous for its intensely spicy chicken-flavored varieties."
+   },
+   {
+    "rank": 12,
+    "previous_rank": null,
+    "name": "Progresso Traditional Chicken Noodle",
+    "slug": "progresso-traditional-chicken-noodle",
+    "korean": false,
+    "evidence": null,
+    "description": "Chicken noodle soup from Progresso Traditional, a range of ready-to-serve soups."
+   },
+   {
+    "rank": 13,
+    "previous_rank": null,
+    "name": "Screamin' Sicilian",
+    "slug": "screamin-sicilian",
+    "korean": false,
+    "evidence": null,
+    "description": "American frozen pizza brand known for generously topped pizzas and playful packaging."
+   },
+   {
+    "rank": 14,
+    "previous_rank": null,
+    "name": "Ka'Chava",
+    "slug": "ka-chava",
+    "korean": false,
+    "evidence": null,
+    "description": "US-based company offering a plant-based, all-in-one nutritional meal replacement shake with superfoods."
+   },
+   {
+    "rank": 15,
+    "previous_rank": null,
+    "name": "Goodles",
+    "slug": "goodles",
+    "korean": false,
+    "evidence": null,
+    "description": "An American brand offering 'gooder' macaroni and cheese, emphasizing nutrient-packed pasta and clean ingredients, founded in 2021."
+   }
+  ],
+  "signal": "open",
+  "surfaces": [
+   {
+    "model_id": "serpapi/google-ai-overview",
+    "name": "Google AI Overviews",
+    "role": "scored",
+    "weight": 28
+   },
+   {
+    "model_id": "openai/gpt-6-luna",
+    "name": "GPT-6 Luna",
+    "role": "scored",
+    "weight": 20
+   },
+   {
+    "model_id": "anthropic/claude-haiku-5.5",
+    "name": "Claude Haiku 5.5",
+    "role": "scored",
+    "weight": 17
+   },
+   {
+    "model_id": "google/gemini-3.5-flash-lite",
+    "name": "Gemini 3.5 Flash-Lite",
+    "role": "scored",
+    "weight": 16
+   },
+   {
+    "model_id": "serpapi/google-ai-mode",
+    "name": "Google AI Mode",
+    "role": "scored",
+    "weight": 11
+   },
+   {
+    "model_id": "serpapi/bing-copilot",
+    "name": "Microsoft Copilot",
+    "role": "scored",
+    "weight": 8
+   }
+  ],
+  "window": {
+   "from_week": "2026-11-29",
+   "to_week": "2026-11-29"
+  },
+  "korean_by_surface": [
+   {
+    "model_id": "serpapi/google-ai-overview",
+    "name": "Google AI Overviews",
+    "weight": 28,
+    "mentions": 3,
+    "trials": 10
+   },
+   {
+    "model_id": "openai/gpt-6-luna",
+    "name": "GPT-6 Luna",
+    "weight": 20,
+    "mentions": 2,
+    "trials": 10
+   },
+   {
+    "model_id": "anthropic/claude-haiku-5.5",
+    "name": "Claude Haiku 5.5",
+    "weight": 17,
+    "mentions": 4,
+    "trials": 10
+   },
+   {
+    "model_id": "google/gemini-3.5-flash-lite",
+    "name": "Gemini 3.5 Flash-Lite",
+    "weight": 16,
+    "mentions": 5,
+    "trials": 10
+   },
+   {
+    "model_id": "serpapi/google-ai-mode",
+    "name": "Google AI Mode",
+    "weight": 11,
+    "mentions": 2,
+    "trials": 10
+   },
+   {
+    "model_id": "serpapi/bing-copilot",
+    "name": "Microsoft Copilot",
+    "weight": 8,
+    "mentions": 1,
+    "trials": 10
+   }
+  ],
+  "korean_rows": [
+   {
+    "name": "Shin Ramyun",
+    "slug": "shin-ramyun",
+    "rank": 3,
+    "cells": [
+     {
+      "model_id": "serpapi/google-ai-overview",
+      "trials": 10,
+      "mentions": 1
+     },
+     {
+      "model_id": "openai/gpt-6-luna",
+      "trials": 10,
+      "mentions": 1
+     },
+     {
+      "model_id": "anthropic/claude-haiku-5.5",
+      "trials": 10,
+      "mentions": 2
+     },
+     {
+      "model_id": "google/gemini-3.5-flash-lite",
+      "trials": 10,
+      "mentions": 2
+     },
+     {
+      "model_id": "serpapi/google-ai-mode",
+      "trials": 10,
+      "mentions": 1
+     },
+     {
+      "model_id": "serpapi/bing-copilot",
+      "trials": 10,
+      "mentions": 0
+     }
+    ],
+    "total": {
+     "trials": 60,
+     "mentions": 7
+    }
+   },
+   {
+    "name": "Nongshim",
+    "slug": "nongshim",
+    "rank": 5,
+    "cells": [
+     {
+      "model_id": "serpapi/google-ai-overview",
+      "trials": 10,
+      "mentions": 1
+     },
+     {
+      "model_id": "openai/gpt-6-luna",
+      "trials": 10,
+      "mentions": 0
+     },
+     {
+      "model_id": "anthropic/claude-haiku-5.5",
+      "trials": 10,
+      "mentions": 0
+     },
+     {
+      "model_id": "google/gemini-3.5-flash-lite",
+      "trials": 10,
+      "mentions": 2
+     },
+     {
+      "model_id": "serpapi/google-ai-mode",
+      "trials": 10,
+      "mentions": 1
+     },
+     {
+      "model_id": "serpapi/bing-copilot",
+      "trials": 10,
+      "mentions": 1
+     }
+    ],
+    "total": {
+     "trials": 60,
+     "mentions": 5
+    }
+   },
+   {
+    "name": "Samyang Buldak Series",
+    "slug": "samyang-buldak-series",
+    "rank": 11,
+    "cells": [
+     {
+      "model_id": "serpapi/google-ai-overview",
+      "trials": 10,
+      "mentions": 1
+     },
+     {
+      "model_id": "openai/gpt-6-luna",
+      "trials": 10,
+      "mentions": 1
+     },
+     {
+      "model_id": "anthropic/claude-haiku-5.5",
+      "trials": 10,
+      "mentions": 2
+     },
+     {
+      "model_id": "google/gemini-3.5-flash-lite",
+      "trials": 10,
+      "mentions": 1
+     },
+     {
+      "model_id": "serpapi/google-ai-mode",
+      "trials": 10,
+      "mentions": 0
+     },
+     {
+      "model_id": "serpapi/bing-copilot",
+      "trials": 10,
+      "mentions": 0
+     }
+    ],
+    "total": {
+     "trials": 60,
+     "mentions": 5
+    }
+   }
+  ],
+  "leader_row": {
+   "name": "Factor",
+   "slug": "factor",
+   "cells": [
+    {
+     "model_id": "serpapi/google-ai-overview",
+     "trials": 10,
+     "mentions": 1
+    },
+    {
+     "model_id": "openai/gpt-6-luna",
+     "trials": 10,
+     "mentions": 1
+    },
+    {
+     "model_id": "anthropic/claude-haiku-5.5",
+     "trials": 10,
+     "mentions": 2
+    },
+    {
+     "model_id": "google/gemini-3.5-flash-lite",
+     "trials": 10,
+     "mentions": 2
+    },
+    {
+     "model_id": "serpapi/google-ai-mode",
+     "trials": 10,
+     "mentions": 2
+    },
+    {
+     "model_id": "serpapi/bing-copilot",
+     "trials": 10,
+     "mentions": 2
+    }
+   ],
+   "total": {
+    "trials": 60,
+    "mentions": 10
+   }
+  },
+  "citations": {
+   "week_start": "2026-11-29",
+   "answers": [
+    {
+     "model_id": "serpapi/google-ai-overview",
+     "asked": 10,
+     "answers": 10,
+     "cited_answers": 10
+    },
+    {
+     "model_id": "openai/gpt-6-luna",
+     "asked": 10,
+     "answers": 10,
+     "cited_answers": 10
+    },
+    {
+     "model_id": "anthropic/claude-haiku-5.5",
+     "asked": 10,
+     "answers": 10,
+     "cited_answers": 10
+    },
+    {
+     "model_id": "google/gemini-3.5-flash-lite",
+     "asked": 10,
+     "answers": 10,
+     "cited_answers": 10
+    },
+    {
+     "model_id": "serpapi/google-ai-mode",
+     "asked": 10,
+     "answers": 10,
+     "cited_answers": 10
+    },
+    {
+     "model_id": "serpapi/bing-copilot",
+     "asked": 10,
+     "answers": 10,
+     "cited_answers": 10
+    }
+   ],
+   "types": [
+    {
+     "type": "other",
+     "responses": 57,
+     "answers": 60
+    },
+    {
+     "type": "shopping",
+     "responses": 18,
+     "answers": 60
+    },
+    {
+     "type": "portal",
+     "responses": 14,
+     "answers": 60
+    },
+    {
+     "type": "social",
+     "responses": 12,
+     "answers": 60
+    },
+    {
+     "type": "media",
+     "responses": 11,
+     "answers": 60
+    },
+    {
+     "type": "community",
+     "responses": 10,
+     "answers": 60
+    },
+    {
+     "type": "reference",
+     "responses": 3,
+     "answers": 60
+    },
+    {
+     "type": "public",
+     "responses": 1,
+     "answers": 60
+    }
+   ],
+   "domains": [
+    {
+     "domain": "sporked.com",
+     "type": "other",
+     "responses": 22,
+     "models": 6,
+     "top_url": {
+      "url": "https://sporked.com/article/best-frozen-meals/",
+      "title": "We Found the 20 Best Frozen Meals After Taste Testing a Bunch"
+     }
+    },
+    {
+     "domain": "thekitchn.com",
+     "type": "other",
+     "responses": 19,
+     "models": 5,
+     "top_url": {
+      "url": "https://www.thekitchn.com/best-boxed-mac-and-cheese-grocery-store-256970",
+      "title": "The Best Boxed Mac and Cheese of 2025 (We Blind-Tasted 8) - Kitchn"
+     }
+    },
+    {
+     "domain": "shopping.google.com",
+     "type": "shopping",
+     "responses": 13,
+     "models": 2,
+     "top_url": {
+      "url": "https://www.google.com/search?ibp=oshop&prds=pvt%3Ahg%2Cpvo%3A29%2Cproductid%3A10094334613670820883%2Ccatalogid%3A15508520590310144614%2Cgpcid%3A10537388557667467536%2Cmid%3A576462853667343100&q=product",
+      "title": "Red Baron Brick Oven Pepperoni Pizza"
+     }
+    },
+    {
+     "domain": "youtube.com",
+     "type": "social",
+     "responses": 11,
+     "models": 3,
+     "top_url": {
+      "url": "https://www.youtube.com/watch?v=UB-Agkoakw0",
+      "title": null
+     }
+    },
+    {
+     "domain": "reddit.com",
+     "type": "community",
+     "responses": 10,
+     "models": 3,
+     "top_url": {
+      "url": "https://www.reddit.com/r/InstantRamen/comments/1og7e25/looking_for_recommendations_on_good_cheap_instant/",
+      "title": "Looking for recommendations on good *cheap* instant ramen - Reddit"
+     }
+    },
+    {
+     "domain": "tastingtable.com",
+     "type": "other",
+     "responses": 9,
+     "models": 4,
+     "top_url": {
+      "url": "https://www.tastingtable.com/1979815/boxed-mac-and-cheese-ranked/",
+      "title": "Boxed Macaroni And Cheese, Ranked From Worst To Best"
+     }
+    },
+    {
+     "domain": "eatthis.com",
+     "type": "other",
+     "responses": 7,
+     "models": 1,
+     "top_url": {
+      "url": "https://www.eatthis.com/best-canned-soups-chefs/",
+      "title": "7 Best Canned Soups, According to Chefs - Eat This Not That"
+     }
+    },
+    {
+     "domain": "foodnetwork.com",
+     "type": "other",
+     "responses": 7,
+     "models": 5,
+     "top_url": {
+      "url": "https://www.foodnetwork.com/how-to/packages/shopping/best-canned-soups",
+      "title": "The Best Canned Soups, According to Food Network Staffers"
+     }
+    }
+   ]
+  },
+  "focus": {
+   "slug": "shin-ramyun",
+   "name": "Shin Ramyun",
+   "korean": true,
+   "window": {
+    "to_week": "2026-11-29",
+    "weeks": 4
+   },
+   "sources": [
+    {
+     "domain": "thekitchn.com",
+     "type": "other",
+     "answers": 6,
+     "questions": 2,
+     "surfaces": 4
+    },
+    {
+     "domain": "reddit.com",
+     "type": "community",
+     "answers": 4,
+     "questions": 2,
+     "surfaces": 3
+    },
+    {
+     "domain": "sporked.com",
+     "type": "other",
+     "answers": 4,
+     "questions": 1,
+     "surfaces": 3
+    },
+    {
+     "domain": "eater.com",
+     "type": "other",
+     "answers": 3,
+     "questions": 1,
+     "surfaces": 2
+    },
+    {
+     "domain": "shopping.google.com",
+     "type": "shopping",
+     "answers": 3,
+     "questions": 2,
+     "surfaces": 2
+    },
+    {
+     "domain": "consumerreports.org",
+     "type": "other",
+     "answers": 2,
+     "questions": 2,
+     "surfaces": 2
+    }
+   ],
+   "co_mentions": [
+    {
+     "name": "Indomie Mi Goreng",
+     "slug": "indomie-mi-goreng",
+     "answers": 10
+    },
+    {
+     "name": "Nongshim Shin Black",
+     "slug": "nongshim-shin-black",
+     "answers": 6
+    },
+    {
+     "name": "Samyang Buldak Series",
+     "slug": "samyang-buldak-series",
+     "answers": 6
+    },
+    {
+     "name": "Prima Taste Singapore Laksa La Mian",
+     "slug": "prima-taste-singapore-laksa-la-mian",
+     "answers": 5
+    },
+    {
+     "name": "Buldak Carbonara Spicy Ramen",
+     "slug": "buldak-carbonara-spicy-ramen",
+     "answers": 3
+    },
+    {
+     "name": "Factor",
+     "slug": "factor",
+     "answers": 3
+    }
+   ]
+  }
+ },
+ "kr": {
+  "edition": {
+   "week_start": "2026-12-20",
+   "previous_week": "2026-12-13",
+   "methodology_version": "7.2",
+   "total": 441
+  },
+  "top": [
+   {
+    "rank": 1,
+    "previous_rank": 2,
+    "name": "농심 신라면",
+    "slug": "농심-신라면"
+   },
+   {
+    "rank": 2,
+    "previous_rank": 1,
+    "name": "불닭볶음면",
+    "slug": "불닭볶음면"
+   },
+   {
+    "rank": 3,
+    "previous_rank": 3,
+    "name": "노브랜드",
+    "slug": "노브랜드"
+   },
+   {
+    "rank": 4,
+    "previous_rank": 5,
+    "name": "햇반",
+    "slug": "햇반"
+   },
+   {
+    "rank": 5,
+    "previous_rank": 4,
+    "name": "오뚜기밥",
+    "slug": "오뚜기밥"
+   },
+   {
+    "rank": 6,
+    "previous_rank": 7,
+    "name": "CJ제일제당",
+    "slug": "cj제일제당"
+   },
+   {
+    "rank": 7,
+    "previous_rank": 9,
+    "name": "GS25",
+    "slug": "gs25"
+   },
+   {
+    "rank": 8,
+    "previous_rank": 6,
+    "name": "팔도 틈새라면 빨계떡",
+    "slug": "팔도-틈새라면-빨계떡"
+   },
+   {
+    "rank": 9,
+    "previous_rank": 8,
+    "name": "신라면 더 레드",
+    "slug": "신라면-더-레드"
+   },
+   {
+    "rank": 10,
+    "previous_rank": 14,
+    "name": "짜파게티",
+    "slug": "짜파게티"
+   }
+  ],
+  "citations": {
+   "week_start": "2026-12-20",
+   "types": [
+    {
+     "type": "other",
+     "responses": 26,
+     "answers": 48
+    },
+    {
+     "type": "portal",
+     "responses": 19,
+     "answers": 48
+    },
+    {
+     "type": "media",
+     "responses": 13,
+     "answers": 48
+    },
+    {
+     "type": "shopping",
+     "responses": 12,
+     "answers": 48
+    },
+    {
+     "type": "social",
+     "responses": 10,
+     "answers": 48
+    },
+    {
+     "type": "community",
+     "responses": 6,
+     "answers": 48
+    },
+    {
+     "type": "public",
+     "responses": 1,
+     "answers": 48
+    }
+   ],
+   "domains": [
+    {
+     "domain": "blog.naver.com",
+     "type": "portal",
+     "responses": 14
+    },
+    {
+     "domain": "youtube.com",
+     "type": "social",
+     "responses": 8
+    },
+    {
+     "domain": "product.shopping.naver.com",
+     "type": "shopping",
+     "responses": 7
+    },
+    {
+     "domain": "news.jkn.co.kr",
+     "type": "media",
+     "responses": 6
+    },
+    {
+     "domain": "ddolmang.com",
+     "type": "other",
+     "responses": 4
+    },
+    {
+     "domain": "v.daum.net",
+     "type": "portal",
+     "responses": 3
+    }
+   ]
+  }
+ },
+ "fetched_at": "2026-12-20T21:56:25.224Z"
+}

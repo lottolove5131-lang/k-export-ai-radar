@@ -1,0 +1,671 @@
+{
+ "key": "products-beauty-haircare",
+ "group": "beauty",
+ "name_ko": "헤어케어",
+ "name_en": "Hair Care",
+ "na": {
+  "edition": {
+   "week_start": "2026-11-29",
+   "previous_week": null,
+   "methodology_version": "5.1",
+   "total": 422
+  },
+  "top": [
+   {
+    "rank": 1,
+    "previous_rank": null,
+    "name": "K18 Leave-In Molecular Hair Mask",
+    "slug": "k18-leave-in-molecular-hair-mask-2",
+    "korean": false,
+    "evidence": null,
+    "description": "A leave-in hair mask that uses patented K18Peptide™ technology to repair hair damage."
+   },
+   {
+    "rank": 2,
+    "previous_rank": null,
+    "name": "Pureology Hydrate Shampoo",
+    "slug": "pureology-hydrate-shampoo",
+    "korean": false,
+    "evidence": null,
+    "description": "A Pureology shampoo from the Hydrate line, formulated to gently cleanse and deeply moisturize dry, color-treated hair."
+   },
+   {
+    "rank": 3,
+    "previous_rank": null,
+    "name": "Redken Acidic Color Gloss",
+    "slug": "redken-acidic-color-gloss",
+    "korean": false,
+    "evidence": null,
+    "description": "Sulfate-free shampoo from Redken, formulated to cleanse color-treated hair and help maintain color shine."
+   },
+   {
+    "rank": 4,
+    "previous_rank": null,
+    "name": "Olaplex No.7 Bonding Oil",
+    "slug": "olaplex-no-7-bonding-oil",
+    "korean": false,
+    "evidence": null,
+    "description": "A highly concentrated, weightless styling oil from Olaplex, designed to increase shine, softness, and color vibrancy."
+   },
+   {
+    "rank": 5,
+    "previous_rank": null,
+    "name": "Living Proof Perfect Hair Day Dry Shampoo",
+    "slug": "living-proof-perfect-hair-day-dry-shampoo",
+    "korean": false,
+    "evidence": null,
+    "description": "A popular dry shampoo from the US-based Living Proof, a hair care brand founded by scientists and stylists."
+   },
+   {
+    "rank": 6,
+    "previous_rank": null,
+    "name": "L’Oréal Paris EverPure Sulfate-Free Moisture Shampoo",
+    "slug": "l-oréal-paris-everpure-sulfate-free-moisture-shampoo",
+    "korean": false,
+    "evidence": null,
+    "description": "A sulfate-free moisturizing shampoo from L’Oréal Paris, a French cosmetics company founded in 1909, a global leader in beauty products."
+   },
+   {
+    "rank": 7,
+    "previous_rank": null,
+    "name": "Kérastase",
+    "slug": "kérastase",
+    "korean": false,
+    "evidence": null,
+    "description": "A luxury hair care brand founded in 1964 in France, known for its professional hair care products and treatments."
+   },
+   {
+    "rank": 8,
+    "previous_rank": null,
+    "name": "Olaplex No. 4 Shampoo",
+    "slug": "olaplex-no-4-shampoo",
+    "korean": false,
+    "evidence": null,
+    "description": "A shampoo from Olaplex that repairs and protects hair from daily stresses, containing Olaplex's bond-building chemistry."
+   },
+   {
+    "rank": 9,
+    "previous_rank": null,
+    "name": "Olaplex",
+    "slug": "olaplex",
+    "korean": false,
+    "evidence": null,
+    "description": "An American haircare brand known for its patented bond-building technology that repairs and strengthens hair."
+   },
+   {
+    "rank": 10,
+    "previous_rank": null,
+    "name": "OLAPLEX Nº.3PLUS Complete Repair Treatment",
+    "slug": "olaplex-nº-3plus-complete-repair-treatment",
+    "korean": false,
+    "evidence": null,
+    "description": "A hair treatment designed to repair and strengthen damaged hair, part of the Olaplex bond-building system."
+   },
+   {
+    "rank": 11,
+    "previous_rank": null,
+    "name": "Madison Reed Radiant Hair Color Kit",
+    "slug": "madison-reed-radiant-hair-color-kit",
+    "korean": false,
+    "evidence": null,
+    "description": "A permanent, ammonia-free hair color kit by Madison Reed, known for its salon-quality results and nourishing ingredients."
+   },
+   {
+    "rank": 12,
+    "previous_rank": null,
+    "name": "Olaplex No. 5 Conditioner",
+    "slug": "olaplex-no-5-conditioner",
+    "korean": false,
+    "evidence": null,
+    "description": "A conditioner from Olaplex, designed to hydrate and repair hair as part of their bond-building system."
+   },
+   {
+    "rank": 13,
+    "previous_rank": null,
+    "name": "Batiste Original Dry Shampoo",
+    "slug": "batiste-original-dry-shampoo",
+    "korean": false,
+    "evidence": null,
+    "description": "A widely recognized and affordable dry shampoo from the UK-based brand Batiste, a global leader in dry shampoo."
+   },
+   {
+    "rank": 14,
+    "previous_rank": null,
+    "name": "Redken",
+    "slug": "redken-2",
+    "korean": false,
+    "evidence": null,
+    "description": "American professional hair care brand, founded in 1960 and acquired by L'Oréal Groupe in 1993."
+   },
+   {
+    "rank": 15,
+    "previous_rank": null,
+    "name": "Moroccanoil Treatment",
+    "slug": "moroccanoil-treatment",
+    "korean": false,
+    "evidence": null,
+    "description": "A versatile, argan oil-infused hair treatment from Moroccanoil, known for its conditioning, styling, and finishing benefits."
+   }
+  ],
+  "signal": "blank",
+  "surfaces": [
+   {
+    "model_id": "serpapi/google-ai-overview",
+    "name": "Google AI Overviews",
+    "role": "scored",
+    "weight": 28
+   },
+   {
+    "model_id": "openai/gpt-6-luna",
+    "name": "GPT-6 Luna",
+    "role": "scored",
+    "weight": 20
+   },
+   {
+    "model_id": "anthropic/claude-haiku-5.5",
+    "name": "Claude Haiku 5.5",
+    "role": "scored",
+    "weight": 17
+   },
+   {
+    "model_id": "google/gemini-3.5-flash-lite",
+    "name": "Gemini 3.5 Flash-Lite",
+    "role": "scored",
+    "weight": 16
+   },
+   {
+    "model_id": "serpapi/google-ai-mode",
+    "name": "Google AI Mode",
+    "role": "scored",
+    "weight": 11
+   },
+   {
+    "model_id": "serpapi/bing-copilot",
+    "name": "Microsoft Copilot",
+    "role": "scored",
+    "weight": 8
+   }
+  ],
+  "window": {
+   "from_week": "2026-11-29",
+   "to_week": "2026-11-29"
+  },
+  "korean_by_surface": [
+   {
+    "model_id": "serpapi/google-ai-overview",
+    "name": "Google AI Overviews",
+    "weight": 28,
+    "mentions": 0,
+    "trials": 0
+   },
+   {
+    "model_id": "openai/gpt-6-luna",
+    "name": "GPT-6 Luna",
+    "weight": 20,
+    "mentions": 0,
+    "trials": 0
+   },
+   {
+    "model_id": "anthropic/claude-haiku-5.5",
+    "name": "Claude Haiku 5.5",
+    "weight": 17,
+    "mentions": 0,
+    "trials": 0
+   },
+   {
+    "model_id": "google/gemini-3.5-flash-lite",
+    "name": "Gemini 3.5 Flash-Lite",
+    "weight": 16,
+    "mentions": 0,
+    "trials": 0
+   },
+   {
+    "model_id": "serpapi/google-ai-mode",
+    "name": "Google AI Mode",
+    "weight": 11,
+    "mentions": 0,
+    "trials": 0
+   },
+   {
+    "model_id": "serpapi/bing-copilot",
+    "name": "Microsoft Copilot",
+    "weight": 8,
+    "mentions": 0,
+    "trials": 0
+   }
+  ],
+  "korean_rows": [],
+  "leader_row": {
+   "name": "K18 Leave-In Molecular Hair Mask",
+   "slug": "k18-leave-in-molecular-hair-mask-2",
+   "cells": [
+    {
+     "model_id": "serpapi/google-ai-overview",
+     "trials": 10,
+     "mentions": 1
+    },
+    {
+     "model_id": "openai/gpt-6-luna",
+     "trials": 10,
+     "mentions": 1
+    },
+    {
+     "model_id": "anthropic/claude-haiku-5.5",
+     "trials": 10,
+     "mentions": 1
+    },
+    {
+     "model_id": "google/gemini-3.5-flash-lite",
+     "trials": 10,
+     "mentions": 1
+    },
+    {
+     "model_id": "serpapi/google-ai-mode",
+     "trials": 10,
+     "mentions": 1
+    },
+    {
+     "model_id": "serpapi/bing-copilot",
+     "trials": 10,
+     "mentions": 0
+    }
+   ],
+   "total": {
+    "trials": 60,
+    "mentions": 5
+   }
+  },
+  "citations": {
+   "week_start": "2026-11-29",
+   "answers": [
+    {
+     "model_id": "serpapi/google-ai-overview",
+     "asked": 10,
+     "answers": 10,
+     "cited_answers": 10
+    },
+    {
+     "model_id": "openai/gpt-6-luna",
+     "asked": 10,
+     "answers": 10,
+     "cited_answers": 10
+    },
+    {
+     "model_id": "anthropic/claude-haiku-5.5",
+     "asked": 10,
+     "answers": 10,
+     "cited_answers": 10
+    },
+    {
+     "model_id": "google/gemini-3.5-flash-lite",
+     "asked": 10,
+     "answers": 10,
+     "cited_answers": 10
+    },
+    {
+     "model_id": "serpapi/google-ai-mode",
+     "asked": 10,
+     "answers": 10,
+     "cited_answers": 10
+    },
+    {
+     "model_id": "serpapi/bing-copilot",
+     "asked": 10,
+     "answers": 10,
+     "cited_answers": 10
+    }
+   ],
+   "types": [
+    {
+     "type": "other",
+     "responses": 60,
+     "answers": 60
+    },
+    {
+     "type": "shopping",
+     "responses": 18,
+     "answers": 60
+    },
+    {
+     "type": "media",
+     "responses": 11,
+     "answers": 60
+    },
+    {
+     "type": "social",
+     "responses": 10,
+     "answers": 60
+    },
+    {
+     "type": "community",
+     "responses": 7,
+     "answers": 60
+    },
+    {
+     "type": "portal",
+     "responses": 5,
+     "answers": 60
+    },
+    {
+     "type": "reference",
+     "responses": 1,
+     "answers": 60
+    },
+    {
+     "type": "public",
+     "responses": 1,
+     "answers": 60
+    }
+   ],
+   "domains": [
+    {
+     "domain": "allure.com",
+     "type": "other",
+     "responses": 18,
+     "models": 3,
+     "top_url": {
+      "url": "https://www.allure.com/gallery/best-shampoo-conditioner-for-color-treated-hair",
+      "title": "7 Best Shampoos and Conditioners for Color-Treated Hair to ..."
+     }
+    },
+    {
+     "domain": "shopping.google.com",
+     "type": "shopping",
+     "responses": 18,
+     "models": 2,
+     "top_url": {
+      "url": "https://www.google.com/search?ibp=oshop&prds=pvt%3Ahg%2Cpvo%3A29%2Cproductid%3A13630617004775749634%2Ccatalogid%3A6253741014867838437%2Cgpcid%3A10988662744331824042%2Cmid%3A576462807942259943&q=product",
+      "title": "Olaplex No.5 Bond Maintenance Strengthening Conditioner"
+     }
+    },
+    {
+     "domain": "ulta.com",
+     "type": "other",
+     "responses": 11,
+     "models": 5,
+     "top_url": {
+      "url": "https://www.ulta.com/discover/hair/best-affordable-hair-products",
+      "title": "Best Affordable Hair Care & Shampoo 2026 | Ulta Beauty"
+     }
+    },
+    {
+     "domain": "youtube.com",
+     "type": "social",
+     "responses": 10,
+     "models": 2,
+     "top_url": null
+    },
+    {
+     "domain": "byrdie.com",
+     "type": "other",
+     "responses": 8,
+     "models": 3,
+     "top_url": {
+      "url": "https://www.byrdie.com/best-hair-oils-4690816",
+      "title": "The 12 Best Hair Oils of 2026, Tested and Reviewed - Byrdie"
+     }
+    },
+    {
+     "domain": "reddit.com",
+     "type": "community",
+     "responses": 7,
+     "models": 2,
+     "top_url": {
+      "url": "https://www.reddit.com/r/AskReddit/comments/a3iy0s/hairdressers_of_reddit_whats_the_best_affordable/",
+      "title": "Hairdressers of Reddit, Whats the best affordable shampoo ..."
+     }
+    },
+    {
+     "domain": "independent.co.uk",
+     "type": "other",
+     "responses": 6,
+     "models": 2,
+     "top_url": {
+      "url": "https://www.independent.co.uk/extras/indybest/fashion-beauty/hair/best-dry-shampoo-b2147920.html",
+      "title": "Best dry shampoos 2026, tested on greasy hair | The Independent"
+     }
+    },
+    {
+     "domain": "hairdesignandcolorstudio.com",
+     "type": "other",
+     "responses": 5,
+     "models": 2,
+     "top_url": null
+    }
+   ]
+  },
+  "focus": {
+   "slug": "k18-leave-in-molecular-hair-mask-2",
+   "name": "K18 Leave-In Molecular Hair Mask",
+   "korean": false,
+   "window": {
+    "to_week": "2026-11-29",
+    "weeks": 4
+   },
+   "sources": [
+    {
+     "domain": "allure.com",
+     "type": "other",
+     "answers": 2,
+     "questions": 1,
+     "surfaces": 2
+    },
+    {
+     "domain": "olaplex.com",
+     "type": "other",
+     "answers": 2,
+     "questions": 1,
+     "surfaces": 1
+    },
+    {
+     "domain": "shopping.google.com",
+     "type": "shopping",
+     "answers": 2,
+     "questions": 1,
+     "surfaces": 2
+    },
+    {
+     "domain": "ulta.com",
+     "type": "other",
+     "answers": 2,
+     "questions": 2,
+     "surfaces": 2
+    },
+    {
+     "domain": "aad.org",
+     "type": "other",
+     "answers": 1,
+     "questions": 1,
+     "surfaces": 1
+    },
+    {
+     "domain": "astrophotographyhq.com",
+     "type": "other",
+     "answers": 1,
+     "questions": 1,
+     "surfaces": 1
+    }
+   ],
+   "co_mentions": [
+    {
+     "name": "OLAPLEX Nº.3PLUS Complete Repair Treatment",
+     "slug": "olaplex-nº-3plus-complete-repair-treatment",
+     "answers": 4
+    },
+    {
+     "name": "Redken Acidic Bonding Concentrate (ABC) Leave-In Treatment",
+     "slug": "redken-acidic-bonding-concentrate-abc-leave-in-treatment",
+     "answers": 4
+    },
+    {
+     "name": "Olaplex No. 3 Hair Perfector",
+     "slug": "olaplex-no-3-hair-perfector",
+     "answers": 3
+    },
+    {
+     "name": "Briogeo Don’t Despair, Repair! Deep Conditioning Mask",
+     "slug": "briogeo-don-t-despair-repair-deep-conditioning-mask",
+     "answers": 2
+    },
+    {
+     "name": "Amika Superfruit Star Lightweight Styling Oil",
+     "slug": "amika-superfruit-star-lightweight-styling-oil",
+     "answers": 1
+    },
+    {
+     "name": "Amika The Kure",
+     "slug": "amika-the-kure",
+     "answers": 1
+    }
+   ]
+  }
+ },
+ "kr": {
+  "edition": {
+   "week_start": "2026-12-20",
+   "previous_week": "2026-12-13",
+   "methodology_version": "7.2",
+   "total": 538
+  },
+  "top": [
+   {
+    "rank": 1,
+    "previous_rank": 2,
+    "name": "모로칸오일 트리트먼트 오리지널",
+    "slug": "모로칸오일-트리트먼트-오리지널"
+   },
+   {
+    "rank": 2,
+    "previous_rank": 1,
+    "name": "다슈 포맨 오리지널 슈퍼 매트 헤어왁스",
+    "slug": "다슈-포맨-오리지널-슈퍼-매트-헤어왁스"
+   },
+   {
+    "rank": 3,
+    "previous_rank": 5,
+    "name": "헤어플러스 단백질 본드 앰플 에센스",
+    "slug": "헤어플러스-단백질-본드-앰플-에센스"
+   },
+   {
+    "rank": 4,
+    "previous_rank": 3,
+    "name": "피노 프리미엄 터치 헤어 오일 (윤기코팅 프리즘오일)",
+    "slug": "피노-프리미엄-터치-헤어-오일-윤기코팅-프리즘오일"
+   },
+   {
+    "rank": 5,
+    "previous_rank": 8,
+    "name": "미쟝센 퍼펙트 오리지널 세럼",
+    "slug": "미쟝센-퍼펙트-오리지널-세럼"
+   },
+   {
+    "rank": 6,
+    "previous_rank": 11,
+    "name": "어노브 히팅 가드 노워시 열보호 헤어 트리트먼트 더블세트",
+    "slug": "어노브-히팅-가드-노워시-열보호-헤어-트리트먼트-더블세트"
+   },
+   {
+    "rank": 7,
+    "previous_rank": 6,
+    "name": "어노브 딥 데미지 트리트먼트 Ex",
+    "slug": "어노브-딥-데미지-트리트먼트-ex"
+   },
+   {
+    "rank": 8,
+    "previous_rank": 13,
+    "name": "케라스타즈 레지스턴스 시몽 테르미크",
+    "slug": "케라스타즈-레지스턴스-시몽-테르미크"
+   },
+   {
+    "rank": 9,
+    "previous_rank": 7,
+    "name": "케라시스 러블리 앤 로맨틱 퍼퓸샴푸",
+    "slug": "케라시스-러블리-앤-로맨틱-퍼퓸샴푸"
+   },
+   {
+    "rank": 10,
+    "previous_rank": 9,
+    "name": "츠바키 프리미엄 트리트먼트 워터",
+    "slug": "츠바키-프리미엄-트리트먼트-워터"
+   }
+  ],
+  "citations": {
+   "week_start": "2026-12-20",
+   "types": [
+    {
+     "type": "shopping",
+     "responses": 23,
+     "answers": 48
+    },
+    {
+     "type": "other",
+     "responses": 22,
+     "answers": 48
+    },
+    {
+     "type": "portal",
+     "responses": 21,
+     "answers": 48
+    },
+    {
+     "type": "directory",
+     "responses": 13,
+     "answers": 48
+    },
+    {
+     "type": "social",
+     "responses": 9,
+     "answers": 48
+    },
+    {
+     "type": "media",
+     "responses": 7,
+     "answers": 48
+    },
+    {
+     "type": "community",
+     "responses": 6,
+     "answers": 48
+    },
+    {
+     "type": "public",
+     "responses": 2,
+     "answers": 48
+    }
+   ],
+   "domains": [
+    {
+     "domain": "blog.naver.com",
+     "type": "portal",
+     "responses": 15
+    },
+    {
+     "domain": "glowpick.com",
+     "type": "directory",
+     "responses": 10
+    },
+    {
+     "domain": "youtube.com",
+     "type": "social",
+     "responses": 9
+    },
+    {
+     "domain": "oliveyoung.co.kr",
+     "type": "shopping",
+     "responses": 9
+    },
+    {
+     "domain": "product.shopping.naver.com",
+     "type": "shopping",
+     "responses": 8
+    },
+    {
+     "domain": "hwahae.co.kr",
+     "type": "directory",
+     "responses": 6
+    }
+   ]
+  }
+ },
+ "fetched_at": "2026-12-20T21:55:52.234Z"
+}

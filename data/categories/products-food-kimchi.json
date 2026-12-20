@@ -1,0 +1,863 @@
+{
+ "key": "products-food-kimchi",
+ "group": "food",
+ "name_ko": "김치",
+ "name_en": "Kimchi",
+ "na": {
+  "edition": {
+   "week_start": "2026-11-29",
+   "previous_week": null,
+   "methodology_version": "5.1",
+   "total": 20
+  },
+  "top": [
+   {
+    "rank": 1,
+    "previous_rank": null,
+    "name": "Jongga",
+    "slug": "jongga",
+    "korean": true,
+    "evidence": "A leading South Korean kimchi brand, widely recogniz…",
+    "description": "A leading South Korean kimchi brand, widely recognized for its traditional and diverse kimchi products. It is a major global exporter."
+   },
+   {
+    "rank": 2,
+    "previous_rank": null,
+    "name": "Bibigo",
+    "slug": "bibigo-2",
+    "korean": true,
+    "evidence": "South Korean food brand by CJ CheilJedang,…",
+    "description": "South Korean food brand by CJ CheilJedang, specializing in frozen dumplings and other Korean cuisine."
+   },
+   {
+    "rank": 3,
+    "previous_rank": null,
+    "name": "Mother-in-Law’s",
+    "slug": "mother-in-law-s",
+    "korean": false,
+    "evidence": null,
+    "description": "American kimchi brand founded by Lauryn Chun, offering artisanal, small-batch kimchi. It is known for its traditional Korean recipes."
+   },
+   {
+    "rank": 4,
+    "previous_rank": null,
+    "name": "Cosmos Kimchi",
+    "slug": "cosmos-kimchi",
+    "korean": false,
+    "evidence": null,
+    "description": "American kimchi brand from Cosmos Food Co., a producer of Korean-style fermented foods."
+   },
+   {
+    "rank": 5,
+    "previous_rank": null,
+    "name": "Tobagi",
+    "slug": "tobagi",
+    "korean": true,
+    "evidence": "South Korean kimchi brand, known for tradi…",
+    "description": "South Korean kimchi brand, known for traditional fermented cabbage kimchi. It is a popular choice in Korea and internationally."
+   },
+   {
+    "rank": 6,
+    "previous_rank": null,
+    "name": "Cleveland Kitchen Classic Kimchi",
+    "slug": "cleveland-kitchen-classic-kimchi",
+    "korean": false,
+    "evidence": null,
+    "description": "American food company known for its fermented foods, including a classic kimchi. It focuses on probiotic-rich, unpasteurized products."
+   },
+   {
+    "rank": 7,
+    "previous_rank": null,
+    "name": "Sunja’s",
+    "slug": "sunja-s",
+    "korean": false,
+    "evidence": null,
+    "description": "U.S. kimchi brand known for making Korean-style fermented vegetables, including cabbage kimchi."
+   },
+   {
+    "rank": 8,
+    "previous_rank": null,
+    "name": "Lucky Foods Seoul Kimchi",
+    "slug": "lucky-foods-seoul-kimchi",
+    "korean": false,
+    "evidence": null,
+    "description": "American food company based in Oregon, specializing in authentic Korean fermented foods like kimchi since 1985."
+   },
+   {
+    "rank": 9,
+    "previous_rank": null,
+    "name": "Twins Kimchi",
+    "slug": "twins-kimchi",
+    "korean": false,
+    "evidence": null,
+    "description": "US-based kimchi brand offering various types of kimchi, including vegan options. Founded by twin sisters, it emphasizes fresh ingredients."
+   },
+   {
+    "rank": 10,
+    "previous_rank": null,
+    "name": "Wildbrine",
+    "slug": "wildbrine",
+    "korean": false,
+    "evidence": null,
+    "description": "California-based company specializing in fermented foods, including organic kimchi. It emphasizes raw, probiotic-rich products."
+   },
+   {
+    "rank": 11,
+    "previous_rank": null,
+    "name": "Sinto Gourmet",
+    "slug": "sinto-gourmet",
+    "korean": false,
+    "evidence": null,
+    "description": "U.S. food brand specializing in Korean products, including kimchi and other traditional prepared foods."
+   },
+   {
+    "rank": 12,
+    "previous_rank": null,
+    "name": "Choi’s",
+    "slug": "choi-s",
+    "korean": false,
+    "evidence": null,
+    "description": "Kimchi brand producing Korean-style fermented cabbage and other varieties of kimchi."
+   },
+   {
+    "rank": 13,
+    "previous_rank": null,
+    "name": "오천년",
+    "slug": "오천년",
+    "korean": true,
+    "evidence": "South Korean kimchi brand, often translate…",
+    "description": "South Korean kimchi brand, often translated as 'Ochunnyeon' or '5000 Years', known for traditional kimchi products."
+   },
+   {
+    "rank": 14,
+    "previous_rank": null,
+    "name": "Pulmuone",
+    "slug": "pulmuone",
+    "korean": true,
+    "evidence": "South Korean food company founded in 1981,…",
+    "description": "South Korean food company founded in 1981, known for its natural and healthy food products, including kimchi."
+   },
+   {
+    "rank": 15,
+    "previous_rank": null,
+    "name": "Nasoya",
+    "slug": "nasoya",
+    "korean": false,
+    "evidence": null,
+    "description": "U.S. plant-based food brand known for tofu and offering products such as kimchi."
+   }
+  ],
+  "signal": "open",
+  "surfaces": [
+   {
+    "model_id": "serpapi/google-ai-overview",
+    "name": "Google AI Overviews",
+    "role": "scored",
+    "weight": 28
+   },
+   {
+    "model_id": "openai/gpt-6-luna",
+    "name": "GPT-6 Luna",
+    "role": "scored",
+    "weight": 20
+   },
+   {
+    "model_id": "anthropic/claude-haiku-5.5",
+    "name": "Claude Haiku 5.5",
+    "role": "scored",
+    "weight": 17
+   },
+   {
+    "model_id": "google/gemini-3.5-flash-lite",
+    "name": "Gemini 3.5 Flash-Lite",
+    "role": "scored",
+    "weight": 16
+   },
+   {
+    "model_id": "serpapi/google-ai-mode",
+    "name": "Google AI Mode",
+    "role": "scored",
+    "weight": 11
+   },
+   {
+    "model_id": "serpapi/bing-copilot",
+    "name": "Microsoft Copilot",
+    "role": "scored",
+    "weight": 8
+   }
+  ],
+  "window": {
+   "from_week": "2026-11-29",
+   "to_week": "2026-11-29"
+  },
+  "korean_by_surface": [
+   {
+    "model_id": "serpapi/google-ai-overview",
+    "name": "Google AI Overviews",
+    "weight": 28,
+    "mentions": 2,
+    "trials": 2
+   },
+   {
+    "model_id": "openai/gpt-6-luna",
+    "name": "GPT-6 Luna",
+    "weight": 20,
+    "mentions": 3,
+    "trials": 2
+   },
+   {
+    "model_id": "anthropic/claude-haiku-5.5",
+    "name": "Claude Haiku 5.5",
+    "weight": 17,
+    "mentions": 4,
+    "trials": 2
+   },
+   {
+    "model_id": "google/gemini-3.5-flash-lite",
+    "name": "Gemini 3.5 Flash-Lite",
+    "weight": 16,
+    "mentions": 5,
+    "trials": 2
+   },
+   {
+    "model_id": "serpapi/google-ai-mode",
+    "name": "Google AI Mode",
+    "weight": 11,
+    "mentions": 6,
+    "trials": 2
+   },
+   {
+    "model_id": "serpapi/bing-copilot",
+    "name": "Microsoft Copilot",
+    "weight": 8,
+    "mentions": 2,
+    "trials": 2
+   }
+  ],
+  "korean_rows": [
+   {
+    "name": "Jongga",
+    "slug": "jongga",
+    "rank": 1,
+    "cells": [
+     {
+      "model_id": "serpapi/google-ai-overview",
+      "trials": 2,
+      "mentions": 2
+     },
+     {
+      "model_id": "openai/gpt-6-luna",
+      "trials": 2,
+      "mentions": 2
+     },
+     {
+      "model_id": "anthropic/claude-haiku-5.5",
+      "trials": 2,
+      "mentions": 2
+     },
+     {
+      "model_id": "google/gemini-3.5-flash-lite",
+      "trials": 2,
+      "mentions": 2
+     },
+     {
+      "model_id": "serpapi/google-ai-mode",
+      "trials": 2,
+      "mentions": 2
+     },
+     {
+      "model_id": "serpapi/bing-copilot",
+      "trials": 2,
+      "mentions": 2
+     }
+    ],
+    "total": {
+     "trials": 12,
+     "mentions": 12
+    }
+   },
+   {
+    "name": "Bibigo",
+    "slug": "bibigo-2",
+    "rank": 2,
+    "cells": [
+     {
+      "model_id": "serpapi/google-ai-overview",
+      "trials": 2,
+      "mentions": 0
+     },
+     {
+      "model_id": "openai/gpt-6-luna",
+      "trials": 2,
+      "mentions": 0
+     },
+     {
+      "model_id": "anthropic/claude-haiku-5.5",
+      "trials": 2,
+      "mentions": 1
+     },
+     {
+      "model_id": "google/gemini-3.5-flash-lite",
+      "trials": 2,
+      "mentions": 2
+     },
+     {
+      "model_id": "serpapi/google-ai-mode",
+      "trials": 2,
+      "mentions": 2
+     },
+     {
+      "model_id": "serpapi/bing-copilot",
+      "trials": 2,
+      "mentions": 0
+     }
+    ],
+    "total": {
+     "trials": 12,
+     "mentions": 5
+    }
+   },
+   {
+    "name": "Tobagi",
+    "slug": "tobagi",
+    "rank": 5,
+    "cells": [
+     {
+      "model_id": "serpapi/google-ai-overview",
+      "trials": 2,
+      "mentions": 0
+     },
+     {
+      "model_id": "openai/gpt-6-luna",
+      "trials": 2,
+      "mentions": 1
+     },
+     {
+      "model_id": "anthropic/claude-haiku-5.5",
+      "trials": 2,
+      "mentions": 1
+     },
+     {
+      "model_id": "google/gemini-3.5-flash-lite",
+      "trials": 2,
+      "mentions": 0
+     },
+     {
+      "model_id": "serpapi/google-ai-mode",
+      "trials": 2,
+      "mentions": 1
+     },
+     {
+      "model_id": "serpapi/bing-copilot",
+      "trials": 2,
+      "mentions": 0
+     }
+    ],
+    "total": {
+     "trials": 12,
+     "mentions": 3
+    }
+   },
+   {
+    "name": "오천년",
+    "slug": "오천년",
+    "rank": 13,
+    "cells": [
+     {
+      "model_id": "serpapi/google-ai-overview",
+      "trials": 2,
+      "mentions": 0
+     },
+     {
+      "model_id": "openai/gpt-6-luna",
+      "trials": 2,
+      "mentions": 0
+     },
+     {
+      "model_id": "anthropic/claude-haiku-5.5",
+      "trials": 2,
+      "mentions": 0
+     },
+     {
+      "model_id": "google/gemini-3.5-flash-lite",
+      "trials": 2,
+      "mentions": 1
+     },
+     {
+      "model_id": "serpapi/google-ai-mode",
+      "trials": 2,
+      "mentions": 0
+     },
+     {
+      "model_id": "serpapi/bing-copilot",
+      "trials": 2,
+      "mentions": 0
+     }
+    ],
+    "total": {
+     "trials": 12,
+     "mentions": 1
+    }
+   },
+   {
+    "name": "Pulmuone",
+    "slug": "pulmuone",
+    "rank": 14,
+    "cells": [
+     {
+      "model_id": "serpapi/google-ai-overview",
+      "trials": 2,
+      "mentions": 0
+     },
+     {
+      "model_id": "openai/gpt-6-luna",
+      "trials": 2,
+      "mentions": 0
+     },
+     {
+      "model_id": "anthropic/claude-haiku-5.5",
+      "trials": 2,
+      "mentions": 0
+     },
+     {
+      "model_id": "google/gemini-3.5-flash-lite",
+      "trials": 2,
+      "mentions": 0
+     },
+     {
+      "model_id": "serpapi/google-ai-mode",
+      "trials": 2,
+      "mentions": 1
+     },
+     {
+      "model_id": "serpapi/bing-copilot",
+      "trials": 2,
+      "mentions": 0
+     }
+    ],
+    "total": {
+     "trials": 12,
+     "mentions": 1
+    }
+   }
+  ],
+  "leader_row": {
+   "name": "Jongga",
+   "slug": "jongga",
+   "cells": [
+    {
+     "model_id": "serpapi/google-ai-overview",
+     "trials": 2,
+     "mentions": 2
+    },
+    {
+     "model_id": "openai/gpt-6-luna",
+     "trials": 2,
+     "mentions": 2
+    },
+    {
+     "model_id": "anthropic/claude-haiku-5.5",
+     "trials": 2,
+     "mentions": 2
+    },
+    {
+     "model_id": "google/gemini-3.5-flash-lite",
+     "trials": 2,
+     "mentions": 2
+    },
+    {
+     "model_id": "serpapi/google-ai-mode",
+     "trials": 2,
+     "mentions": 2
+    },
+    {
+     "model_id": "serpapi/bing-copilot",
+     "trials": 2,
+     "mentions": 2
+    }
+   ],
+   "total": {
+    "trials": 12,
+    "mentions": 12
+   }
+  },
+  "citations": {
+   "week_start": "2026-11-29",
+   "answers": [
+    {
+     "model_id": "serpapi/google-ai-overview",
+     "asked": 2,
+     "answers": 2,
+     "cited_answers": 2
+    },
+    {
+     "model_id": "openai/gpt-6-luna",
+     "asked": 2,
+     "answers": 2,
+     "cited_answers": 2
+    },
+    {
+     "model_id": "anthropic/claude-haiku-5.5",
+     "asked": 2,
+     "answers": 2,
+     "cited_answers": 2
+    },
+    {
+     "model_id": "google/gemini-3.5-flash-lite",
+     "asked": 2,
+     "answers": 2,
+     "cited_answers": 2
+    },
+    {
+     "model_id": "serpapi/google-ai-mode",
+     "asked": 2,
+     "answers": 2,
+     "cited_answers": 2
+    },
+    {
+     "model_id": "serpapi/bing-copilot",
+     "asked": 2,
+     "answers": 2,
+     "cited_answers": 2
+    }
+   ],
+   "types": [
+    {
+     "type": "other",
+     "responses": 12,
+     "answers": 12
+    },
+    {
+     "type": "community",
+     "responses": 5,
+     "answers": 12
+    },
+    {
+     "type": "portal",
+     "responses": 3,
+     "answers": 12
+    },
+    {
+     "type": "shopping",
+     "responses": 3,
+     "answers": 12
+    },
+    {
+     "type": "social",
+     "responses": 2,
+     "answers": 12
+    },
+    {
+     "type": "media",
+     "responses": 1,
+     "answers": 12
+    }
+   ],
+   "domains": [
+    {
+     "domain": "kimchiguide.com",
+     "type": "other",
+     "responses": 8,
+     "models": 5,
+     "top_url": {
+      "url": "https://kimchiguide.com/best-store-bought-kimchi-brands/",
+      "title": "Best Kimchi Brand (2026): 19 Store-Bought Jars Tested & Ranked"
+     }
+    },
+    {
+     "domain": "tastingtable.com",
+     "type": "other",
+     "responses": 6,
+     "models": 4,
+     "top_url": {
+      "url": "https://www.tastingtable.com/890170/the-best-kimchi-brands-ranked/",
+      "title": "The Best Kimchi Brands Ranked - Tasting Table"
+     }
+    },
+    {
+     "domain": "koreanhomecook.com",
+     "type": "other",
+     "responses": 5,
+     "models": 3,
+     "top_url": {
+      "url": "https://koreanhomecook.com/blog/best-kimchi-to-buy",
+      "title": "The 8 Best Store-Bought Kimchi Brands, Compared (2026)"
+     }
+    },
+    {
+     "domain": "reddit.com",
+     "type": "community",
+     "responses": 5,
+     "models": 3,
+     "top_url": {
+      "url": "https://www.reddit.com/r/KoreanFood/comments/yj0ta3/which_store_bought_kimchi_brand_can_you_recommend/",
+      "title": "Which store bought Kimchi Brand can you recommend? - Reddit"
+     }
+    },
+    {
+     "domain": "eatthis.com",
+     "type": "other",
+     "responses": 4,
+     "models": 3,
+     "top_url": {
+      "url": "https://www.eatthis.com/best-kimchi/",
+      "title": "8 Popular Kimchi Brands, Tasted & Ranked For 2024"
+     }
+    },
+    {
+     "domain": "tasteofhome.com",
+     "type": "other",
+     "responses": 4,
+     "models": 2,
+     "top_url": {
+      "url": "https://www.tasteofhome.com/article/best-kimchi-brands/",
+      "title": "The Best Kimchi Brands - Taste of Home"
+     }
+    },
+    {
+     "domain": "koreatowncookbook.com",
+     "type": "other",
+     "responses": 3,
+     "models": 2,
+     "top_url": {
+      "url": "https://koreatowncookbook.com/best-store-bought-kimchi-brands/",
+      "title": "8 Best Store Bought Kimchi Brands (December 2026) Complete Guide"
+     }
+    },
+    {
+     "domain": "parade.com",
+     "type": "other",
+     "responses": 3,
+     "models": 2,
+     "top_url": {
+      "url": "https://parade.com/food/best-kimchi-brands-ranked",
+      "title": "I Tried 12 Kimchi Brands and Ranked Them Worst To Best - Parade"
+     }
+    }
+   ]
+  },
+  "focus": {
+   "slug": "jongga",
+   "name": "Jongga",
+   "korean": true,
+   "window": {
+    "to_week": "2026-11-29",
+    "weeks": 4
+   },
+   "sources": [
+    {
+     "domain": "kimchiguide.com",
+     "type": "other",
+     "answers": 13,
+     "questions": 2,
+     "surfaces": 6
+    },
+    {
+     "domain": "tastingtable.com",
+     "type": "other",
+     "answers": 10,
+     "questions": 2,
+     "surfaces": 5
+    },
+    {
+     "domain": "eatthis.com",
+     "type": "other",
+     "answers": 9,
+     "questions": 2,
+     "surfaces": 3
+    },
+    {
+     "domain": "koreanhomecook.com",
+     "type": "other",
+     "answers": 9,
+     "questions": 2,
+     "surfaces": 3
+    },
+    {
+     "domain": "koreatowncookbook.com",
+     "type": "other",
+     "answers": 7,
+     "questions": 2,
+     "surfaces": 2
+    },
+    {
+     "domain": "tasteofhome.com",
+     "type": "other",
+     "answers": 7,
+     "questions": 2,
+     "surfaces": 3
+    }
+   ],
+   "co_mentions": [
+    {
+     "name": "Tobagi",
+     "slug": "tobagi",
+     "answers": 11
+    },
+    {
+     "name": "Bibigo",
+     "slug": "bibigo-2",
+     "answers": 7
+    },
+    {
+     "name": "Mother-in-Law’s",
+     "slug": "mother-in-law-s",
+     "answers": 7
+    },
+    {
+     "name": "Cleveland Kitchen Classic Kimchi",
+     "slug": "cleveland-kitchen-classic-kimchi",
+     "answers": 6
+    },
+    {
+     "name": "Cosmos Kimchi",
+     "slug": "cosmos-kimchi",
+     "answers": 3
+    },
+    {
+     "name": "Lucky Foods Seoul Kimchi",
+     "slug": "lucky-foods-seoul-kimchi",
+     "answers": 3
+    }
+   ]
+  }
+ },
+ "kr": {
+  "edition": {
+   "week_start": "2026-12-20",
+   "previous_week": "2026-12-13",
+   "methodology_version": "7.2",
+   "total": 200
+  },
+  "top": [
+   {
+    "rank": 1,
+    "previous_rank": 1,
+    "name": "종가",
+    "slug": "종가"
+   },
+   {
+    "rank": 2,
+    "previous_rank": 2,
+    "name": "종가 총각김치",
+    "slug": "종가-총각김치"
+   },
+   {
+    "rank": 3,
+    "previous_rank": 3,
+    "name": "노브랜드 포기김치(별미 포기김치)",
+    "slug": "노브랜드-포기김치-별미-포기김치"
+   },
+   {
+    "rank": 4,
+    "previous_rank": 4,
+    "name": "비비고",
+    "slug": "비비고"
+   },
+   {
+    "rank": 5,
+    "previous_rank": 5,
+    "name": "비비고 - 우리아이 한입 백김치",
+    "slug": "비비고-우리아이-한입-백김치"
+   },
+   {
+    "rank": 6,
+    "previous_rank": 6,
+    "name": "비비고 총각김치",
+    "slug": "비비고-총각김치"
+   },
+   {
+    "rank": 7,
+    "previous_rank": 7,
+    "name": "종가 깍두기",
+    "slug": "종가-깍두기"
+   },
+   {
+    "rank": 8,
+    "previous_rank": 8,
+    "name": "종가 어린이 한입 백김치",
+    "slug": "종가-어린이-한입-백김치"
+   },
+   {
+    "rank": 9,
+    "previous_rank": 9,
+    "name": "노브랜드 총각김치",
+    "slug": "노브랜드-총각김치"
+   },
+   {
+    "rank": 10,
+    "previous_rank": 10,
+    "name": "조선호텔 김치",
+    "slug": "조선호텔-김치"
+   }
+  ],
+  "citations": {
+   "week_start": "2026-12-20",
+   "types": [
+    {
+     "type": "other",
+     "responses": 18,
+     "answers": 24
+    },
+    {
+     "type": "shopping",
+     "responses": 14,
+     "answers": 24
+    },
+    {
+     "type": "portal",
+     "responses": 12,
+     "answers": 24
+    },
+    {
+     "type": "social",
+     "responses": 8,
+     "answers": 24
+    },
+    {
+     "type": "community",
+     "responses": 2,
+     "answers": 24
+    },
+    {
+     "type": "media",
+     "responses": 2,
+     "answers": 24
+    }
+   ],
+   "domains": [
+    {
+     "domain": "blog.naver.com",
+     "type": "portal",
+     "responses": 7
+    },
+    {
+     "domain": "youtube.com",
+     "type": "social",
+     "responses": 6
+    },
+    {
+     "domain": "kurly.com",
+     "type": "shopping",
+     "responses": 6
+    },
+    {
+     "domain": "product.shopping.naver.com",
+     "type": "shopping",
+     "responses": 4
+    },
+    {
+     "domain": "newstap.co.kr",
+     "type": "other",
+     "responses": 4
+    },
+    {
+     "domain": "shop.pulmuone.co.kr",
+     "type": "other",
+     "responses": 3
+    }
+   ]
+  }
+ },
+ "fetched_at": "2026-12-20T21:56:29.619Z"
+}

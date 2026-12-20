@@ -1,0 +1,691 @@
+{
+ "key": "products-electronics-audio",
+ "group": "electronics",
+ "name_ko": "오디오 및 헤드폰",
+ "name_en": "Audio & Headphones",
+ "na": {
+  "edition": {
+   "week_start": "2026-11-29",
+   "previous_week": null,
+   "methodology_version": "5.1",
+   "total": 216
+  },
+  "top": [
+   {
+    "rank": 1,
+    "previous_rank": null,
+    "name": "Sony WF-1000XM6",
+    "slug": "sony-wf-1000xm6",
+    "korean": false,
+    "evidence": null,
+    "description": "Sony's premium wireless noise-cancelling earbuds, known for their advanced audio technology and sound quality."
+   },
+   {
+    "rank": 2,
+    "previous_rank": null,
+    "name": "Apple AirPods Pro 3",
+    "slug": "apple-airpods-pro-3",
+    "korean": false,
+    "evidence": null,
+    "description": "Apple's third-generation wireless noise-cancelling earbuds, known for seamless integration with Apple devices."
+   },
+   {
+    "rank": 3,
+    "previous_rank": null,
+    "name": "Sony WH-1000XM6",
+    "slug": "sony-wh-1000xm6",
+    "korean": false,
+    "evidence": null,
+    "description": "A popular series of wireless noise-cancelling over-ear headphones from Japanese electronics company Sony, known for advanced audio technology and comfort."
+   },
+   {
+    "rank": 4,
+    "previous_rank": null,
+    "name": "Beats Powerbeats Pro 2",
+    "slug": "beats-powerbeats-pro-2",
+    "korean": false,
+    "evidence": null,
+    "description": "True wireless noise-cancelling earbuds designed for fitness and active lifestyles."
+   },
+   {
+    "rank": 5,
+    "previous_rank": null,
+    "name": "Samsung Galaxy Buds 4 Pro",
+    "slug": "samsung-galaxy-buds-4-pro",
+    "korean": true,
+    "evidence": "Samsung 브랜드 제품 — South Korean multinational electronics cor…",
+    "description": "Samsung's flagship wireless earbuds, featuring advanced audio capabilities and integration with Galaxy devices."
+   },
+   {
+    "rank": 6,
+    "previous_rank": null,
+    "name": "Audeze Maxwell 2",
+    "slug": "audeze-maxwell-2",
+    "korean": false,
+    "evidence": null,
+    "description": "A high-fidelity wireless gaming headset from Audeze, featuring planar magnetic drivers and extensive battery life."
+   },
+   {
+    "rank": 7,
+    "previous_rank": null,
+    "name": "Bose QuietComfort Ultra Headphones (Gen 2)",
+    "slug": "bose-quietcomfort-ultra-headphones-gen-2",
+    "korean": false,
+    "evidence": null,
+    "description": "The second generation of Bose's premium noise-cancelling headphones, offering superior audio quality and active noise cancellation."
+   },
+   {
+    "rank": 8,
+    "previous_rank": null,
+    "name": "Sennheiser HD 800 S",
+    "slug": "sennheiser-hd-800-s",
+    "korean": false,
+    "evidence": null,
+    "description": "High-end open-back audiophile headphones from German audio company Sennheiser, known for exceptional soundstage and detail."
+   },
+   {
+    "rank": 9,
+    "previous_rank": null,
+    "name": "Anker Soundcore Space A40",
+    "slug": "anker-soundcore-space-a40",
+    "korean": false,
+    "evidence": null,
+    "description": "Wireless noise-cancelling earbuds from Anker's Soundcore brand, offering adaptive ANC and a compact design."
+   },
+   {
+    "rank": 10,
+    "previous_rank": null,
+    "name": "SteelSeries Arctis Nova Pro Omni",
+    "slug": "steelseries-arctis-nova-pro-omni",
+    "korean": false,
+    "evidence": null,
+    "description": "A premium gaming headset from SteelSeries, featuring high-fidelity audio, active noise cancellation, and multi-system compatibility."
+   },
+   {
+    "rank": 11,
+    "previous_rank": null,
+    "name": "Anker Soundcore Life Q30",
+    "slug": "anker-soundcore-life-q30",
+    "korean": false,
+    "evidence": null,
+    "description": "Over-ear Bluetooth headphones by Anker's Soundcore brand, known for active noise cancellation and long battery life."
+   },
+   {
+    "rank": 12,
+    "previous_rank": null,
+    "name": "Bose QuietComfort Ultra Earbuds (2nd Gen)",
+    "slug": "bose-quietcomfort-ultra-earbuds-2nd-gen",
+    "korean": false,
+    "evidence": null,
+    "description": "Bose's second-generation premium wireless noise-cancelling earbuds, featuring advanced acoustic and noise cancellation technology."
+   },
+   {
+    "rank": 13,
+    "previous_rank": null,
+    "name": "Bose Ultra Open Earbuds (2nd Gen)",
+    "slug": "bose-ultra-open-earbuds-2nd-gen",
+    "korean": false,
+    "evidence": null,
+    "description": "Open-ear true wireless earbuds from Bose, designed for comfort and situational awareness while listening to audio."
+   },
+   {
+    "rank": 14,
+    "previous_rank": null,
+    "name": "Anker Soundcore P31i",
+    "slug": "anker-soundcore-p31i",
+    "korean": false,
+    "evidence": null,
+    "description": "True wireless earbuds manufactured by Anker Innovations, known for their audio products."
+   },
+   {
+    "rank": 15,
+    "previous_rank": null,
+    "name": "Shokz OpenRun 2 Pro",
+    "slug": "shokz-openrun-2-pro",
+    "korean": false,
+    "evidence": null,
+    "description": "Advanced bone conduction sports headphones from Shokz, offering improved sound quality and comfort for athletes."
+   }
+  ],
+  "signal": "open",
+  "surfaces": [
+   {
+    "model_id": "serpapi/google-ai-overview",
+    "name": "Google AI Overviews",
+    "role": "scored",
+    "weight": 28
+   },
+   {
+    "model_id": "openai/gpt-6-luna",
+    "name": "GPT-6 Luna",
+    "role": "scored",
+    "weight": 20
+   },
+   {
+    "model_id": "anthropic/claude-haiku-5.5",
+    "name": "Claude Haiku 5.5",
+    "role": "scored",
+    "weight": 17
+   },
+   {
+    "model_id": "google/gemini-3.5-flash-lite",
+    "name": "Gemini 3.5 Flash-Lite",
+    "role": "scored",
+    "weight": 16
+   },
+   {
+    "model_id": "serpapi/google-ai-mode",
+    "name": "Google AI Mode",
+    "role": "scored",
+    "weight": 11
+   },
+   {
+    "model_id": "serpapi/bing-copilot",
+    "name": "Microsoft Copilot",
+    "role": "scored",
+    "weight": 8
+   }
+  ],
+  "window": {
+   "from_week": "2026-11-29",
+   "to_week": "2026-11-29"
+  },
+  "korean_by_surface": [
+   {
+    "model_id": "serpapi/google-ai-overview",
+    "name": "Google AI Overviews",
+    "weight": 28,
+    "mentions": 1,
+    "trials": 10
+   },
+   {
+    "model_id": "openai/gpt-6-luna",
+    "name": "GPT-6 Luna",
+    "weight": 20,
+    "mentions": 1,
+    "trials": 10
+   },
+   {
+    "model_id": "anthropic/claude-haiku-5.5",
+    "name": "Claude Haiku 5.5",
+    "weight": 17,
+    "mentions": 2,
+    "trials": 10
+   },
+   {
+    "model_id": "google/gemini-3.5-flash-lite",
+    "name": "Gemini 3.5 Flash-Lite",
+    "weight": 16,
+    "mentions": 2,
+    "trials": 10
+   },
+   {
+    "model_id": "serpapi/google-ai-mode",
+    "name": "Google AI Mode",
+    "weight": 11,
+    "mentions": 1,
+    "trials": 10
+   },
+   {
+    "model_id": "serpapi/bing-copilot",
+    "name": "Microsoft Copilot",
+    "weight": 8,
+    "mentions": 1,
+    "trials": 10
+   }
+  ],
+  "korean_rows": [
+   {
+    "name": "Samsung Galaxy Buds 4 Pro",
+    "slug": "samsung-galaxy-buds-4-pro",
+    "rank": 5,
+    "cells": [
+     {
+      "model_id": "serpapi/google-ai-overview",
+      "trials": 10,
+      "mentions": 1
+     },
+     {
+      "model_id": "openai/gpt-6-luna",
+      "trials": 10,
+      "mentions": 1
+     },
+     {
+      "model_id": "anthropic/claude-haiku-5.5",
+      "trials": 10,
+      "mentions": 2
+     },
+     {
+      "model_id": "google/gemini-3.5-flash-lite",
+      "trials": 10,
+      "mentions": 2
+     },
+     {
+      "model_id": "serpapi/google-ai-mode",
+      "trials": 10,
+      "mentions": 1
+     },
+     {
+      "model_id": "serpapi/bing-copilot",
+      "trials": 10,
+      "mentions": 1
+     }
+    ],
+    "total": {
+     "trials": 60,
+     "mentions": 8
+    }
+   }
+  ],
+  "leader_row": {
+   "name": "Sony WF-1000XM6",
+   "slug": "sony-wf-1000xm6",
+   "cells": [
+    {
+     "model_id": "serpapi/google-ai-overview",
+     "trials": 10,
+     "mentions": 1
+    },
+    {
+     "model_id": "openai/gpt-6-luna",
+     "trials": 10,
+     "mentions": 2
+    },
+    {
+     "model_id": "anthropic/claude-haiku-5.5",
+     "trials": 10,
+     "mentions": 2
+    },
+    {
+     "model_id": "google/gemini-3.5-flash-lite",
+     "trials": 10,
+     "mentions": 2
+    },
+    {
+     "model_id": "serpapi/google-ai-mode",
+     "trials": 10,
+     "mentions": 2
+    },
+    {
+     "model_id": "serpapi/bing-copilot",
+     "trials": 10,
+     "mentions": 3
+    }
+   ],
+   "total": {
+    "trials": 60,
+    "mentions": 12
+   }
+  },
+  "citations": {
+   "week_start": "2026-11-29",
+   "answers": [
+    {
+     "model_id": "serpapi/google-ai-overview",
+     "asked": 10,
+     "answers": 10,
+     "cited_answers": 10
+    },
+    {
+     "model_id": "openai/gpt-6-luna",
+     "asked": 10,
+     "answers": 10,
+     "cited_answers": 10
+    },
+    {
+     "model_id": "anthropic/claude-haiku-5.5",
+     "asked": 10,
+     "answers": 10,
+     "cited_answers": 10
+    },
+    {
+     "model_id": "google/gemini-3.5-flash-lite",
+     "asked": 10,
+     "answers": 10,
+     "cited_answers": 10
+    },
+    {
+     "model_id": "serpapi/google-ai-mode",
+     "asked": 10,
+     "answers": 10,
+     "cited_answers": 10
+    },
+    {
+     "model_id": "serpapi/bing-copilot",
+     "asked": 10,
+     "answers": 10,
+     "cited_answers": 10
+    }
+   ],
+   "types": [
+    {
+     "type": "other",
+     "responses": 60,
+     "answers": 60
+    },
+    {
+     "type": "media",
+     "responses": 34,
+     "answers": 60
+    },
+    {
+     "type": "shopping",
+     "responses": 21,
+     "answers": 60
+    },
+    {
+     "type": "social",
+     "responses": 11,
+     "answers": 60
+    },
+    {
+     "type": "community",
+     "responses": 9,
+     "answers": 60
+    },
+    {
+     "type": "portal",
+     "responses": 3,
+     "answers": 60
+    }
+   ],
+   "domains": [
+    {
+     "domain": "rtings.com",
+     "type": "other",
+     "responses": 40,
+     "models": 6,
+     "top_url": {
+      "url": "https://www.rtings.com/headphones/reviews/best/earbuds-phone-calls",
+      "title": "The 7 Best Earbuds For Phone Calls - Black Friday 2026"
+     }
+    },
+    {
+     "domain": "soundguys.com",
+     "type": "other",
+     "responses": 31,
+     "models": 6,
+     "top_url": {
+      "url": "https://www.soundguys.com/best-wireless-earbuds-2-14313/",
+      "title": "The best wireless earbuds 2026: 300+ pairs lab-tested by experts"
+     }
+    },
+    {
+     "domain": "shopping.google.com",
+     "type": "shopping",
+     "responses": 20,
+     "models": 2,
+     "top_url": {
+      "url": "https://www.google.com/search?ibp=oshop&prds=pvt:hg,pvo:29,imageDocid:9123011836626893234,gpcid:15563289989246929353,headlineOfferDocid:12726150694766413519,catalogid:6479113253212580719,productDocid:8992461332803675554,rds:PC_15312356069607813169%7CPROD_PC_15312356069607813169&q=product",
+      "title": "Sony WF-1000XM6"
+     }
+    },
+    {
+     "domain": "youtube.com",
+     "type": "social",
+     "responses": 11,
+     "models": 4,
+     "top_url": null
+    },
+    {
+     "domain": "reddit.com",
+     "type": "community",
+     "responses": 9,
+     "models": 3,
+     "top_url": {
+      "url": "https://www.reddit.com/r/Earbuds/comments/1hrzpul/best_for_calls/",
+      "title": "Best for Calls? : r/Earbuds - Reddit"
+     }
+    },
+    {
+     "domain": "recordingnow.com",
+     "type": "other",
+     "responses": 9,
+     "models": 5,
+     "top_url": {
+      "url": "https://recordingnow.com/blog/best-noise-cancelling-headphones/",
+      "title": "Best Noise Cancelling Headphones 2026 (50+ Tested!)"
+     }
+    },
+    {
+     "domain": "whathifi.com",
+     "type": "other",
+     "responses": 7,
+     "models": 4,
+     "top_url": {
+      "url": "https://www.whathifi.com/best-buys/headphones/best-noise-cancelling-headphones",
+      "title": "Best noise-cancelling headphones 2026"
+     }
+    },
+    {
+     "domain": "cnet.com",
+     "type": "media",
+     "responses": 6,
+     "models": 2,
+     "top_url": {
+      "url": "https://www.cnet.com/tech/mobile/best-noise-canceling-headphones/",
+      "title": "Best Noise Cancelling Headphones of 2026"
+     }
+    }
+   ]
+  },
+  "focus": {
+   "slug": "samsung-galaxy-buds-4-pro",
+   "name": "Samsung Galaxy Buds 4 Pro",
+   "korean": true,
+   "window": {
+    "to_week": "2026-11-29",
+    "weeks": 4
+   },
+   "sources": [
+    {
+     "domain": "soundguys.com",
+     "type": "other",
+     "answers": 8,
+     "questions": 2,
+     "surfaces": 6
+    },
+    {
+     "domain": "rtings.com",
+     "type": "other",
+     "answers": 7,
+     "questions": 2,
+     "surfaces": 5
+    },
+    {
+     "domain": "techgearlab.com",
+     "type": "other",
+     "answers": 5,
+     "questions": 2,
+     "surfaces": 4
+    },
+    {
+     "domain": "scarbir.com",
+     "type": "other",
+     "answers": 3,
+     "questions": 1,
+     "surfaces": 2
+    },
+    {
+     "domain": "audiophileon.com",
+     "type": "other",
+     "answers": 2,
+     "questions": 1,
+     "surfaces": 1
+    },
+    {
+     "domain": "cnet.com",
+     "type": "media",
+     "answers": 2,
+     "questions": 2,
+     "surfaces": 1
+    }
+   ],
+   "co_mentions": [
+    {
+     "name": "Apple AirPods Pro 3",
+     "slug": "apple-airpods-pro-3",
+     "answers": 10
+    },
+    {
+     "name": "Sony WF-1000XM6",
+     "slug": "sony-wf-1000xm6",
+     "answers": 10
+    },
+    {
+     "name": "Bose QuietComfort Ultra Earbuds (2nd Gen)",
+     "slug": "bose-quietcomfort-ultra-earbuds-2nd-gen",
+     "answers": 7
+    },
+    {
+     "name": "CMF Buds 2 Plus",
+     "slug": "cmf-buds-2-plus",
+     "answers": 3
+    },
+    {
+     "name": "Google Pixel Buds Pro 2",
+     "slug": "google-pixel-buds-pro-2-2",
+     "answers": 3
+    },
+    {
+     "name": "Soundcore Liberty 5 Pro",
+     "slug": "soundcore-liberty-5-pro-2",
+     "answers": 2
+    }
+   ]
+  }
+ },
+ "kr": {
+  "edition": {
+   "week_start": "2026-12-20",
+   "previous_week": "2026-12-13",
+   "methodology_version": "7.2",
+   "total": 298
+  },
+  "top": [
+   {
+    "rank": 1,
+    "previous_rank": 1,
+    "name": "Apple AirPods Pro 3",
+    "slug": "apple-airpods-pro-3-2"
+   },
+   {
+    "rank": 2,
+    "previous_rank": 2,
+    "name": "Samsung Galaxy Buds 4 Pro",
+    "slug": "samsung-galaxy-buds-4-pro-2"
+   },
+   {
+    "rank": 3,
+    "previous_rank": 4,
+    "name": "소니 WH-1000XM6",
+    "slug": "소니-wh-1000xm6"
+   },
+   {
+    "rank": 4,
+    "previous_rank": 3,
+    "name": "Sony WF-1000XM6",
+    "slug": "sony-wf-1000xm6-2"
+   },
+   {
+    "rank": 5,
+    "previous_rank": 5,
+    "name": "Bose QuietComfort Ultra Headphones (2nd Gen)",
+    "slug": "bose-quietcomfort-ultra-headphones-2nd-gen"
+   },
+   {
+    "rank": 6,
+    "previous_rank": 7,
+    "name": "샥즈 오픈런 프로 2",
+    "slug": "샥즈-오픈런-프로-2"
+   },
+   {
+    "rank": 7,
+    "previous_rank": 6,
+    "name": "Bose QuietComfort Ultra Earbuds (2nd Gen)",
+    "slug": "bose-quietcomfort-ultra-earbuds-2nd-gen-2"
+   },
+   {
+    "rank": 8,
+    "previous_rank": 8,
+    "name": "Sennheiser HD 800 S",
+    "slug": "sennheiser-hd-800-s-2"
+   },
+   {
+    "rank": 9,
+    "previous_rank": 11,
+    "name": "앤커 P31i",
+    "slug": "앤커-p31i"
+   },
+   {
+    "rank": 10,
+    "previous_rank": 10,
+    "name": "AirPods Max 2",
+    "slug": "airpods-max-2"
+   }
+  ],
+  "citations": {
+   "week_start": "2026-12-20",
+   "types": [
+    {
+     "type": "other",
+     "responses": 22,
+     "answers": 36
+    },
+    {
+     "type": "portal",
+     "responses": 16,
+     "answers": 36
+    },
+    {
+     "type": "shopping",
+     "responses": 9,
+     "answers": 36
+    },
+    {
+     "type": "media",
+     "responses": 7,
+     "answers": 36
+    },
+    {
+     "type": "social",
+     "responses": 6,
+     "answers": 36
+    }
+   ],
+   "domains": [
+    {
+     "domain": "blog.naver.com",
+     "type": "portal",
+     "responses": 9
+    },
+    {
+     "domain": "rtings.com",
+     "type": "other",
+     "responses": 7
+    },
+    {
+     "domain": "product.shopping.naver.com",
+     "type": "shopping",
+     "responses": 6
+    },
+    {
+     "domain": "youtube.com",
+     "type": "social",
+     "responses": 6
+    },
+    {
+     "domain": "note.com",
+     "type": "portal",
+     "responses": 6
+    },
+    {
+     "domain": "whathifi.com",
+     "type": "other",
+     "responses": 5
+    }
+   ]
+  }
+ },
+ "fetched_at": "2026-12-20T21:58:10.863Z"
+}

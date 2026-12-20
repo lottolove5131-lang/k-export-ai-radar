@@ -1,0 +1,706 @@
+{
+ "key": "products-beauty-serum",
+ "group": "beauty",
+ "name_ko": "세럼 및 앰플",
+ "name_en": "Serums & Ampoules",
+ "na": {
+  "edition": {
+   "week_start": "2026-11-29",
+   "previous_week": null,
+   "methodology_version": "5.1",
+   "total": 159
+  },
+  "top": [
+   {
+    "rank": 1,
+    "previous_rank": null,
+    "name": "La Roche-Posay Mela B3 Serum",
+    "slug": "la-roche-posay-mela-b3-serum",
+    "korean": false,
+    "evidence": null,
+    "description": "A serum by La Roche-Posay formulated with Melasyl and 10% Niacinamide to visibly reduce dark spots and prevent their reappearance."
+   },
+   {
+    "rank": 2,
+    "previous_rank": null,
+    "name": "SkinCeuticals C E Ferulic",
+    "slug": "skinceuticals-c-e-ferulic",
+    "korean": false,
+    "evidence": null,
+    "description": "A powerful antioxidant serum from SkinCeuticals, known for its combination of Vitamin C, E, and Ferulic Acid."
+   },
+   {
+    "rank": 3,
+    "previous_rank": null,
+    "name": "The Ordinary Niacinamide 10% + Zinc 1%",
+    "slug": "the-ordinary-niacinamide-10-zinc-1",
+    "korean": false,
+    "evidence": null,
+    "description": "A concentrated serum from a Canadian skincare brand, featuring niacinamide and zinc to address blemishes and pore size."
+   },
+   {
+    "rank": 4,
+    "previous_rank": null,
+    "name": "The Ordinary Hyaluronic Acid 2% + B5 (with Ceramides)",
+    "slug": "the-ordinary-hyaluronic-acid-2-b5-with-ceramides",
+    "korean": false,
+    "evidence": null,
+    "description": "A Canadian affordable skincare serum from The Ordinary, featuring 2% hyaluronic acid and vitamin B5 for surface and deeper hydration."
+   },
+   {
+    "rank": 5,
+    "previous_rank": null,
+    "name": "Medik8 Liquid Peptides",
+    "slug": "medik8-liquid-peptides",
+    "korean": false,
+    "evidence": null,
+    "description": "A multi-peptide serum from the UK-based skincare brand Medik8, known for its anti-aging benefits."
+   },
+   {
+    "rank": 6,
+    "previous_rank": null,
+    "name": "CeraVe Retinol Serum",
+    "slug": "cerave-retinol-serum",
+    "korean": false,
+    "evidence": null,
+    "description": "A skin care product by CeraVe formulated with retinol to address skin concerns."
+   },
+   {
+    "rank": 7,
+    "previous_rank": null,
+    "name": "CeraVe Hydrating Hyaluronic Acid Serum",
+    "slug": "cerave-hydrating-hyaluronic-acid-serum",
+    "korean": false,
+    "evidence": null,
+    "description": "A hydrating serum from CeraVe, formulated with hyaluronic acid to attract and retain moisture."
+   },
+   {
+    "rank": 8,
+    "previous_rank": null,
+    "name": "The Ordinary Multi-Peptide + HA Serum",
+    "slug": "the-ordinary-multi-peptide-ha-serum",
+    "korean": false,
+    "evidence": null,
+    "description": "A hydrating and anti-aging serum from a Canadian skincare brand, featuring multiple peptides and hyaluronic acid."
+   },
+   {
+    "rank": 9,
+    "previous_rank": null,
+    "name": "La Roche-Posay Hyalu B5",
+    "slug": "la-roche-posay-hyalu-b5",
+    "korean": false,
+    "evidence": null,
+    "description": "A product line from La Roche-Posay, focused on anti-aging and hydration with hyaluronic acid and Vitamin B5."
+   },
+   {
+    "rank": 10,
+    "previous_rank": null,
+    "name": "Paula’s Choice 10% Niacinamide Booster",
+    "slug": "paula-s-choice-10-niacinamide-booster",
+    "korean": false,
+    "evidence": null,
+    "description": "Niacinamide booster serum from American skincare brand Paula's Choice, formulated with 10% niacinamide."
+   },
+   {
+    "rank": 11,
+    "previous_rank": null,
+    "name": "The Ordinary Multi-Peptide + Copper Peptides 1% Serum",
+    "slug": "the-ordinary-multi-peptide-copper-peptides-1-serum",
+    "korean": false,
+    "evidence": null,
+    "description": "An affordable, water-based serum from The Ordinary featuring multiple peptides and copper peptides for anti-aging support."
+   },
+   {
+    "rank": 12,
+    "previous_rank": null,
+    "name": "SkinCeuticals Discoloration Defense",
+    "slug": "skinceuticals-discoloration-defense",
+    "korean": false,
+    "evidence": null,
+    "description": "A multi-phase serum by SkinCeuticals, formulated to target visible skin discoloration and improve skin brightness."
+   },
+   {
+    "rank": 13,
+    "previous_rank": null,
+    "name": "Sunday Riley C.E.O. 15% Vitamin C Brightening Serum",
+    "slug": "sunday-riley-c-e-o-15-vitamin-c-brightening-serum",
+    "korean": false,
+    "evidence": null,
+    "description": "A popular vitamin C serum by American brand Sunday Riley, featuring 15% THD Ascorbate, a potent and stable form of vitamin C, for brightening and antioxidant benefits."
+   },
+   {
+    "rank": 14,
+    "previous_rank": null,
+    "name": "Sunday Riley B3 Nice",
+    "slug": "sunday-riley-b3-nice",
+    "korean": false,
+    "evidence": null,
+    "description": "A 10% niacinamide facial serum from American skincare brand Sunday Riley."
+   },
+   {
+    "rank": 15,
+    "previous_rank": null,
+    "name": "Cosrx The Hyaluronic Acid 3 Serum",
+    "slug": "cosrx-the-hyaluronic-acid-3-serum",
+    "korean": true,
+    "evidence": "A South Korean skincare serum from Cosrx, fo…",
+    "description": "A South Korean skincare serum from Cosrx, formulated with 3% hyaluronic acid to provide intense hydration and moisture."
+   }
+  ],
+  "signal": "niche",
+  "surfaces": [
+   {
+    "model_id": "serpapi/google-ai-overview",
+    "name": "Google AI Overviews",
+    "role": "scored",
+    "weight": 28
+   },
+   {
+    "model_id": "openai/gpt-6-luna",
+    "name": "GPT-6 Luna",
+    "role": "scored",
+    "weight": 20
+   },
+   {
+    "model_id": "anthropic/claude-haiku-5.5",
+    "name": "Claude Haiku 5.5",
+    "role": "scored",
+    "weight": 17
+   },
+   {
+    "model_id": "google/gemini-3.5-flash-lite",
+    "name": "Gemini 3.5 Flash-Lite",
+    "role": "scored",
+    "weight": 16
+   },
+   {
+    "model_id": "serpapi/google-ai-mode",
+    "name": "Google AI Mode",
+    "role": "scored",
+    "weight": 11
+   },
+   {
+    "model_id": "serpapi/bing-copilot",
+    "name": "Microsoft Copilot",
+    "role": "scored",
+    "weight": 8
+   }
+  ],
+  "window": {
+   "from_week": "2026-11-29",
+   "to_week": "2026-11-29"
+  },
+  "korean_by_surface": [
+   {
+    "model_id": "serpapi/google-ai-overview",
+    "name": "Google AI Overviews",
+    "weight": 28,
+    "mentions": 0,
+    "trials": 6
+   },
+   {
+    "model_id": "openai/gpt-6-luna",
+    "name": "GPT-6 Luna",
+    "weight": 20,
+    "mentions": 0,
+    "trials": 6
+   },
+   {
+    "model_id": "anthropic/claude-haiku-5.5",
+    "name": "Claude Haiku 5.5",
+    "weight": 17,
+    "mentions": 1,
+    "trials": 6
+   },
+   {
+    "model_id": "google/gemini-3.5-flash-lite",
+    "name": "Gemini 3.5 Flash-Lite",
+    "weight": 16,
+    "mentions": 1,
+    "trials": 6
+   },
+   {
+    "model_id": "serpapi/google-ai-mode",
+    "name": "Google AI Mode",
+    "weight": 11,
+    "mentions": 1,
+    "trials": 6
+   },
+   {
+    "model_id": "serpapi/bing-copilot",
+    "name": "Microsoft Copilot",
+    "weight": 8,
+    "mentions": 1,
+    "trials": 6
+   }
+  ],
+  "korean_rows": [
+   {
+    "name": "Cosrx The Hyaluronic Acid 3 Serum",
+    "slug": "cosrx-the-hyaluronic-acid-3-serum",
+    "rank": 15,
+    "cells": [
+     {
+      "model_id": "serpapi/google-ai-overview",
+      "trials": 6,
+      "mentions": 0
+     },
+     {
+      "model_id": "openai/gpt-6-luna",
+      "trials": 6,
+      "mentions": 0
+     },
+     {
+      "model_id": "anthropic/claude-haiku-5.5",
+      "trials": 6,
+      "mentions": 1
+     },
+     {
+      "model_id": "google/gemini-3.5-flash-lite",
+      "trials": 6,
+      "mentions": 1
+     },
+     {
+      "model_id": "serpapi/google-ai-mode",
+      "trials": 6,
+      "mentions": 1
+     },
+     {
+      "model_id": "serpapi/bing-copilot",
+      "trials": 6,
+      "mentions": 1
+     }
+    ],
+    "total": {
+     "trials": 36,
+     "mentions": 4
+    }
+   }
+  ],
+  "leader_row": {
+   "name": "La Roche-Posay Mela B3 Serum",
+   "slug": "la-roche-posay-mela-b3-serum",
+   "cells": [
+    {
+     "model_id": "serpapi/google-ai-overview",
+     "trials": 6,
+     "mentions": 2
+    },
+    {
+     "model_id": "openai/gpt-6-luna",
+     "trials": 6,
+     "mentions": 0
+    },
+    {
+     "model_id": "anthropic/claude-haiku-5.5",
+     "trials": 6,
+     "mentions": 2
+    },
+    {
+     "model_id": "google/gemini-3.5-flash-lite",
+     "trials": 6,
+     "mentions": 2
+    },
+    {
+     "model_id": "serpapi/google-ai-mode",
+     "trials": 6,
+     "mentions": 2
+    },
+    {
+     "model_id": "serpapi/bing-copilot",
+     "trials": 6,
+     "mentions": 2
+    }
+   ],
+   "total": {
+    "trials": 36,
+    "mentions": 10
+   }
+  },
+  "citations": {
+   "week_start": "2026-11-29",
+   "answers": [
+    {
+     "model_id": "serpapi/google-ai-overview",
+     "asked": 6,
+     "answers": 6,
+     "cited_answers": 6
+    },
+    {
+     "model_id": "openai/gpt-6-luna",
+     "asked": 6,
+     "answers": 6,
+     "cited_answers": 6
+    },
+    {
+     "model_id": "anthropic/claude-haiku-5.5",
+     "asked": 6,
+     "answers": 6,
+     "cited_answers": 6
+    },
+    {
+     "model_id": "google/gemini-3.5-flash-lite",
+     "asked": 6,
+     "answers": 6,
+     "cited_answers": 6
+    },
+    {
+     "model_id": "serpapi/google-ai-mode",
+     "asked": 6,
+     "answers": 6,
+     "cited_answers": 6
+    },
+    {
+     "model_id": "serpapi/bing-copilot",
+     "asked": 6,
+     "answers": 6,
+     "cited_answers": 6
+    }
+   ],
+   "types": [
+    {
+     "type": "other",
+     "responses": 32,
+     "answers": 36
+    },
+    {
+     "type": "media",
+     "responses": 26,
+     "answers": 36
+    },
+    {
+     "type": "shopping",
+     "responses": 10,
+     "answers": 36
+    },
+    {
+     "type": "community",
+     "responses": 3,
+     "answers": 36
+    },
+    {
+     "type": "social",
+     "responses": 2,
+     "answers": 36
+    },
+    {
+     "type": "reference",
+     "responses": 2,
+     "answers": 36
+    },
+    {
+     "type": "portal",
+     "responses": 1,
+     "answers": 36
+    }
+   ],
+   "domains": [
+    {
+     "domain": "forbes.com",
+     "type": "media",
+     "responses": 24,
+     "models": 5,
+     "top_url": {
+      "url": "https://www.forbes.com/sites/forbes-personal-shopper/article/best-hyaluronic-acid-serum/",
+      "title": "Best Hyaluronic Acid Serums 2026 - Forbes Vetted"
+     }
+    },
+    {
+     "domain": "shopping.google.com",
+     "type": "shopping",
+     "responses": 9,
+     "models": 2,
+     "top_url": {
+      "url": "https://www.google.com/search?ibp=oshop&prds=pvt%3Ahg%2Cpvo%3A29%2Cproductid%3A12795783845484036254%2Ccatalogid%3A1929412563722176560%2Cgpcid%3A7074742083185340062%2Cmid%3A576462834500277153&q=product",
+      "title": "La Roche Posay Mela B3 Dark Serum"
+     }
+    },
+    {
+     "domain": "nytimes.com",
+     "type": "media",
+     "responses": 6,
+     "models": 2,
+     "top_url": {
+      "url": "https://www.nytimes.com/wirecutter/reviews/best-vitamin-c-serums/",
+      "title": "The 6 Best Vitamin C Serums of 2026 | Reviews by Wirecutter"
+     }
+    },
+    {
+     "domain": "consumerhealthdigest.com",
+     "type": "other",
+     "responses": 5,
+     "models": 1,
+     "top_url": {
+      "url": "https://www.consumerhealthdigest.com/skin-care/best-hyaluronic-acid-serums.html",
+      "title": "Best Hyaluronic Acid Serums Of 2026 : By Dermatologists"
+     }
+    },
+    {
+     "domain": "vogue.com",
+     "type": "other",
+     "responses": 5,
+     "models": 2,
+     "top_url": null
+    },
+    {
+     "domain": "fortune.com",
+     "type": "other",
+     "responses": 5,
+     "models": 4,
+     "top_url": {
+      "url": "https://fortune.com/article/best-hyaluronic-acid-serums/",
+      "title": "The 5 Best Hyaluronic Acid Serums (2026): Expert Approved | Fortune"
+     }
+    },
+    {
+     "domain": "allure.com",
+     "type": "other",
+     "responses": 4,
+     "models": 3,
+     "top_url": {
+      "url": "https://www.allure.com/gallery/best-peptide-skin-care-products",
+      "title": "7 Best Peptide Serums 2026 for Plumper, Bouncier Skin | Allure"
+     }
+    },
+    {
+     "domain": "glowstice.com",
+     "type": "other",
+     "responses": 3,
+     "models": 2,
+     "top_url": {
+      "url": "https://glowstice.com/blog/best-hyaluronic-acid-serums-ranked-2026",
+      "title": "Best Hyaluronic Acid Serums 2026: Multi-Molecular Weight Formulas That Actually Hydrate"
+     }
+    }
+   ]
+  },
+  "focus": {
+   "slug": "cosrx-the-hyaluronic-acid-3-serum",
+   "name": "Cosrx The Hyaluronic Acid 3 Serum",
+   "korean": true,
+   "window": {
+    "to_week": "2026-11-29",
+    "weeks": 4
+   },
+   "sources": [
+    {
+     "domain": "forbes.com",
+     "type": "media",
+     "answers": 7,
+     "questions": 1,
+     "surfaces": 5
+    },
+    {
+     "domain": "fortune.com",
+     "type": "other",
+     "answers": 3,
+     "questions": 1,
+     "surfaces": 3
+    },
+    {
+     "domain": "consumerhealthdigest.com",
+     "type": "other",
+     "answers": 2,
+     "questions": 1,
+     "surfaces": 1
+    },
+    {
+     "domain": "glowstice.com",
+     "type": "other",
+     "answers": 2,
+     "questions": 1,
+     "surfaces": 1
+    },
+    {
+     "domain": "gulfnews.com",
+     "type": "other",
+     "answers": 2,
+     "questions": 1,
+     "surfaces": 1
+    },
+    {
+     "domain": "health.com",
+     "type": "other",
+     "answers": 2,
+     "questions": 1,
+     "surfaces": 1
+    }
+   ],
+   "co_mentions": [
+    {
+     "name": "CeraVe Hydrating Hyaluronic Acid Serum",
+     "slug": "cerave-hydrating-hyaluronic-acid-serum",
+     "answers": 7
+    },
+    {
+     "name": "La Roche-Posay Hyalu B5",
+     "slug": "la-roche-posay-hyalu-b5",
+     "answers": 7
+    },
+    {
+     "name": "SkinCeuticals HA Intensifier Multi-Glycan",
+     "slug": "skinceuticals-ha-intensifier-multi-glycan",
+     "answers": 6
+    },
+    {
+     "name": "Alastin HA Immerse",
+     "slug": "alastin-ha-immerse",
+     "answers": 5
+    },
+    {
+     "name": "iS Clinical Hydra-Cool Serum",
+     "slug": "is-clinical-hydra-cool-serum",
+     "answers": 4
+    },
+    {
+     "name": "The Ordinary Hyaluronic Acid 2% + B5 (with Ceramides)",
+     "slug": "the-ordinary-hyaluronic-acid-2-b5-with-ceramides",
+     "answers": 4
+    }
+   ]
+  }
+ },
+ "kr": {
+  "edition": {
+   "week_start": "2026-12-20",
+   "previous_week": "2026-12-13",
+   "methodology_version": "7.2",
+   "total": 280
+  },
+  "top": [
+   {
+    "rank": 1,
+    "previous_rank": 1,
+    "name": "아이오페 레티놀 슈퍼 바운스 세럼",
+    "slug": "아이오페-레티놀-슈퍼-바운스-세럼"
+   },
+   {
+    "rank": 2,
+    "previous_rank": 2,
+    "name": "토리든 다이브인 저분자 히알루론산 세럼",
+    "slug": "토리든-다이브인-저분자-히알루론산-세럼"
+   },
+   {
+    "rank": 3,
+    "previous_rank": 3,
+    "name": "구달 청귤 비타C 잡티 세럼",
+    "slug": "구달-청귤-비타c-잡티-세럼"
+   },
+   {
+    "rank": 4,
+    "previous_rank": 4,
+    "name": "코스알엑스 어드밴스드 더 비타민C 23 세럼 / 잡티 미백세럼",
+    "slug": "코스알엑스-어드밴스드-더-비타민c-23-세럼-잡티-미백세럼"
+   },
+   {
+    "rank": 5,
+    "previous_rank": 7,
+    "name": "코스알엑스 더 비타민C 13 세럼",
+    "slug": "코스알엑스-더-비타민c-13-세럼"
+   },
+   {
+    "rank": 6,
+    "previous_rank": 5,
+    "name": "이니스프리 레티놀 시카 모공 흔적 앰플",
+    "slug": "이니스프리-레티놀-시카-모공-흔적-앰플"
+   },
+   {
+    "rank": 7,
+    "previous_rank": 8,
+    "name": "라운드랩 자작나무 수분 세럼",
+    "slug": "라운드랩-자작나무-수분-세럼"
+   },
+   {
+    "rank": 8,
+    "previous_rank": 9,
+    "name": "레이어랩 니오좀 판테놀 5% 세럼",
+    "slug": "레이어랩-니오좀-판테놀-5-세럼"
+   },
+   {
+    "rank": 9,
+    "previous_rank": 10,
+    "name": "이니스프리 비타민C 캡슐 세럼",
+    "slug": "이니스프리-비타민c-캡슐-세럼"
+   },
+   {
+    "rank": 10,
+    "previous_rank": 11,
+    "name": "넘버즈인 5번 글루타치온C 흔적 앰플",
+    "slug": "넘버즈인-5번-글루타치온c-흔적-앰플"
+   }
+  ],
+  "citations": {
+   "week_start": "2026-12-20",
+   "types": [
+    {
+     "type": "other",
+     "responses": 16,
+     "answers": 36
+    },
+    {
+     "type": "shopping",
+     "responses": 12,
+     "answers": 36
+    },
+    {
+     "type": "portal",
+     "responses": 10,
+     "answers": 36
+    },
+    {
+     "type": "directory",
+     "responses": 7,
+     "answers": 36
+    },
+    {
+     "type": "social",
+     "responses": 6,
+     "answers": 36
+    },
+    {
+     "type": "media",
+     "responses": 4,
+     "answers": 36
+    },
+    {
+     "type": "community",
+     "responses": 2,
+     "answers": 36
+    }
+   ],
+   "domains": [
+    {
+     "domain": "blog.naver.com",
+     "type": "portal",
+     "responses": 7
+    },
+    {
+     "domain": "product.shopping.naver.com",
+     "type": "shopping",
+     "responses": 6
+    },
+    {
+     "domain": "youtube.com",
+     "type": "social",
+     "responses": 6
+    },
+    {
+     "domain": "glowpick.com",
+     "type": "directory",
+     "responses": 6
+    },
+    {
+     "domain": "beauticslab.com",
+     "type": "other",
+     "responses": 5
+    },
+    {
+     "domain": "aad.org",
+     "type": "other",
+     "responses": 3
+    }
+   ]
+  }
+ },
+ "fetched_at": "2026-12-20T21:54:46.244Z"
+}

@@ -1,0 +1,793 @@
+{
+ "key": "products-home-appliances-major",
+ "group": "home",
+ "name_ko": "대형 가전",
+ "name_en": "Major Home Appliances",
+ "na": {
+  "edition": {
+   "week_start": "2026-11-29",
+   "previous_week": null,
+   "methodology_version": "5.1",
+   "total": 337
+  },
+  "top": [
+   {
+    "rank": 1,
+    "previous_rank": null,
+    "name": "LG",
+    "slug": "lg-2",
+    "korean": true,
+    "evidence": "South Korean multinational electronics com…",
+    "description": "South Korean multinational electronics company founded in 1958, producing a wide range of products including home appliances and HVAC systems."
+   },
+   {
+    "rank": 2,
+    "previous_rank": null,
+    "name": "Whirlpool",
+    "slug": "whirlpool",
+    "korean": false,
+    "evidence": null,
+    "description": "An American multinational manufacturer and marketer of home appliances, founded in 1911, known for laundry and kitchen products."
+   },
+   {
+    "rank": 3,
+    "previous_rank": null,
+    "name": "GE (appliance brand)",
+    "slug": "ge-appliance-brand",
+    "korean": false,
+    "evidence": null,
+    "description": "GE is an American appliance brand whose product range includes refrigerators, freezers, and other household appliances."
+   },
+   {
+    "rank": 4,
+    "previous_rank": null,
+    "name": "Bosch",
+    "slug": "bosch",
+    "korean": false,
+    "evidence": null,
+    "description": "A German multinational engineering and technology company, known for automotive components, power tools, and home appliances, founded in 1886."
+   },
+   {
+    "rank": 5,
+    "previous_rank": null,
+    "name": "Miele",
+    "slug": "miele",
+    "korean": false,
+    "evidence": null,
+    "description": "A German manufacturer of high-end domestic appliances and commercial equipment, founded in 1899."
+   },
+   {
+    "rank": 6,
+    "previous_rank": null,
+    "name": "Maytag",
+    "slug": "maytag",
+    "korean": false,
+    "evidence": null,
+    "description": "American home appliance brand founded in 1893, known for manufacturing washers, dryers, and refrigerators."
+   },
+   {
+    "rank": 7,
+    "previous_rank": null,
+    "name": "Electrolux 700 Series ELFW7738A",
+    "slug": "electrolux-700-series-elfw7738a",
+    "korean": false,
+    "evidence": null,
+    "description": "A front-load washing machine model by Electrolux, known for its laundry appliance technology."
+   },
+   {
+    "rank": 8,
+    "previous_rank": null,
+    "name": "Speed Queen",
+    "slug": "speed-queen",
+    "korean": false,
+    "evidence": null,
+    "description": "American appliance brand specializing in laundry equipment, founded in 1908, known for its durable, commercial-grade washers and dryers."
+   },
+   {
+    "rank": 9,
+    "previous_rank": null,
+    "name": "Samsung Bespoke NSI6DB990012AA",
+    "slug": "samsung-bespoke-nsi6db990012aa",
+    "korean": true,
+    "evidence": "Samsung 브랜드 제품 — South Korean multinational electronics cor…",
+    "description": "A Samsung Bespoke induction range, featuring modern design and advanced cooking technology."
+   },
+   {
+    "rank": 10,
+    "previous_rank": null,
+    "name": "Bosch 800 Series B36CT80SNS",
+    "slug": "bosch-800-series-b36ct80sns",
+    "korean": false,
+    "evidence": null,
+    "description": "A Bosch 800 Series counter-depth French door refrigerator model, known for its Home Connect features and sleek design."
+   },
+   {
+    "rank": 11,
+    "previous_rank": null,
+    "name": "Frigidaire Gallery GCFI3060BF",
+    "slug": "frigidaire-gallery-gcfi3060bf",
+    "korean": false,
+    "evidence": null,
+    "description": "A Frigidaire Gallery 30-inch 5.4 cu. ft. Stainless Steel Electric Smart Induction Range with Air Fry and True Convection."
+   },
+   {
+    "rank": 12,
+    "previous_rank": null,
+    "name": "Electrolux ELFE7637A",
+    "slug": "electrolux-elfe7637a",
+    "korean": false,
+    "evidence": null,
+    "description": "An Electrolux electric clothes dryer featuring Predictive Dry and LuxCare Lint Shield for thorough drying."
+   },
+   {
+    "rank": 13,
+    "previous_rank": null,
+    "name": "LG LSIL6336XE",
+    "slug": "lg-lsil6336xe",
+    "korean": true,
+    "evidence": "LG 브랜드 제품 — South Korean multinational electronics com…",
+    "description": "An LG 6.3 cu. ft. Smart Wi-Fi Enabled Induction Slide-in Range with ProBake Convection and EasyClean technology."
+   },
+   {
+    "rank": 14,
+    "previous_rank": null,
+    "name": "Midea U-Shaped Inverter",
+    "slug": "midea-u-shaped-inverter",
+    "korean": false,
+    "evidence": null,
+    "description": "An innovative U-shaped window air conditioner from Midea, designed for quiet operation and easy window closure."
+   },
+   {
+    "rank": 15,
+    "previous_rank": null,
+    "name": "KitchenAid",
+    "slug": "kitchenaid",
+    "korean": false,
+    "evidence": null,
+    "description": "American home appliance brand, founded in 1919 as a division of Whirlpool Corporation, famous for its stand mixers and other kitchen tools."
+   }
+  ],
+  "signal": "open",
+  "surfaces": [
+   {
+    "model_id": "serpapi/google-ai-overview",
+    "name": "Google AI Overviews",
+    "role": "scored",
+    "weight": 28
+   },
+   {
+    "model_id": "openai/gpt-6-luna",
+    "name": "GPT-6 Luna",
+    "role": "scored",
+    "weight": 20
+   },
+   {
+    "model_id": "anthropic/claude-haiku-5.5",
+    "name": "Claude Haiku 5.5",
+    "role": "scored",
+    "weight": 17
+   },
+   {
+    "model_id": "google/gemini-3.5-flash-lite",
+    "name": "Gemini 3.5 Flash-Lite",
+    "role": "scored",
+    "weight": 16
+   },
+   {
+    "model_id": "serpapi/google-ai-mode",
+    "name": "Google AI Mode",
+    "role": "scored",
+    "weight": 11
+   },
+   {
+    "model_id": "serpapi/bing-copilot",
+    "name": "Microsoft Copilot",
+    "role": "scored",
+    "weight": 8
+   }
+  ],
+  "window": {
+   "from_week": "2026-11-29",
+   "to_week": "2026-11-29"
+  },
+  "korean_by_surface": [
+   {
+    "model_id": "serpapi/google-ai-overview",
+    "name": "Google AI Overviews",
+    "weight": 28,
+    "mentions": 4,
+    "trials": 12
+   },
+   {
+    "model_id": "openai/gpt-6-luna",
+    "name": "GPT-6 Luna",
+    "weight": 20,
+    "mentions": 5,
+    "trials": 12
+   },
+   {
+    "model_id": "anthropic/claude-haiku-5.5",
+    "name": "Claude Haiku 5.5",
+    "weight": 17,
+    "mentions": 4,
+    "trials": 12
+   },
+   {
+    "model_id": "google/gemini-3.5-flash-lite",
+    "name": "Gemini 3.5 Flash-Lite",
+    "weight": 16,
+    "mentions": 7,
+    "trials": 12
+   },
+   {
+    "model_id": "serpapi/google-ai-mode",
+    "name": "Google AI Mode",
+    "weight": 11,
+    "mentions": 5,
+    "trials": 12
+   },
+   {
+    "model_id": "serpapi/bing-copilot",
+    "name": "Microsoft Copilot",
+    "weight": 8,
+    "mentions": 7,
+    "trials": 12
+   }
+  ],
+  "korean_rows": [
+   {
+    "name": "LG",
+    "slug": "lg-2",
+    "rank": 1,
+    "cells": [
+     {
+      "model_id": "serpapi/google-ai-overview",
+      "trials": 12,
+      "mentions": 2
+     },
+     {
+      "model_id": "openai/gpt-6-luna",
+      "trials": 12,
+      "mentions": 2
+     },
+     {
+      "model_id": "anthropic/claude-haiku-5.5",
+      "trials": 12,
+      "mentions": 3
+     },
+     {
+      "model_id": "google/gemini-3.5-flash-lite",
+      "trials": 12,
+      "mentions": 5
+     },
+     {
+      "model_id": "serpapi/google-ai-mode",
+      "trials": 12,
+      "mentions": 4
+     },
+     {
+      "model_id": "serpapi/bing-copilot",
+      "trials": 12,
+      "mentions": 5
+     }
+    ],
+    "total": {
+     "trials": 72,
+     "mentions": 21
+    }
+   },
+   {
+    "name": "Samsung Bespoke NSI6DB990012AA",
+    "slug": "samsung-bespoke-nsi6db990012aa",
+    "rank": 9,
+    "cells": [
+     {
+      "model_id": "serpapi/google-ai-overview",
+      "trials": 12,
+      "mentions": 1
+     },
+     {
+      "model_id": "openai/gpt-6-luna",
+      "trials": 12,
+      "mentions": 1
+     },
+     {
+      "model_id": "anthropic/claude-haiku-5.5",
+      "trials": 12,
+      "mentions": 1
+     },
+     {
+      "model_id": "google/gemini-3.5-flash-lite",
+      "trials": 12,
+      "mentions": 2
+     },
+     {
+      "model_id": "serpapi/google-ai-mode",
+      "trials": 12,
+      "mentions": 1
+     },
+     {
+      "model_id": "serpapi/bing-copilot",
+      "trials": 12,
+      "mentions": 2
+     }
+    ],
+    "total": {
+     "trials": 72,
+     "mentions": 8
+    }
+   },
+   {
+    "name": "LG LSIL6336XE",
+    "slug": "lg-lsil6336xe",
+    "rank": 13,
+    "cells": [
+     {
+      "model_id": "serpapi/google-ai-overview",
+      "trials": 12,
+      "mentions": 1
+     },
+     {
+      "model_id": "openai/gpt-6-luna",
+      "trials": 12,
+      "mentions": 2
+     },
+     {
+      "model_id": "anthropic/claude-haiku-5.5",
+      "trials": 12,
+      "mentions": 0
+     },
+     {
+      "model_id": "google/gemini-3.5-flash-lite",
+      "trials": 12,
+      "mentions": 0
+     },
+     {
+      "model_id": "serpapi/google-ai-mode",
+      "trials": 12,
+      "mentions": 0
+     },
+     {
+      "model_id": "serpapi/bing-copilot",
+      "trials": 12,
+      "mentions": 0
+     }
+    ],
+    "total": {
+     "trials": 72,
+     "mentions": 3
+    }
+   }
+  ],
+  "leader_row": {
+   "name": "LG",
+   "slug": "lg-2",
+   "cells": [
+    {
+     "model_id": "serpapi/google-ai-overview",
+     "trials": 12,
+     "mentions": 2
+    },
+    {
+     "model_id": "openai/gpt-6-luna",
+     "trials": 12,
+     "mentions": 2
+    },
+    {
+     "model_id": "anthropic/claude-haiku-5.5",
+     "trials": 12,
+     "mentions": 3
+    },
+    {
+     "model_id": "google/gemini-3.5-flash-lite",
+     "trials": 12,
+     "mentions": 5
+    },
+    {
+     "model_id": "serpapi/google-ai-mode",
+     "trials": 12,
+     "mentions": 4
+    },
+    {
+     "model_id": "serpapi/bing-copilot",
+     "trials": 12,
+     "mentions": 5
+    }
+   ],
+   "total": {
+    "trials": 72,
+    "mentions": 21
+   }
+  },
+  "citations": {
+   "week_start": "2026-11-29",
+   "answers": [
+    {
+     "model_id": "serpapi/google-ai-overview",
+     "asked": 12,
+     "answers": 12,
+     "cited_answers": 12
+    },
+    {
+     "model_id": "openai/gpt-6-luna",
+     "asked": 12,
+     "answers": 12,
+     "cited_answers": 12
+    },
+    {
+     "model_id": "anthropic/claude-haiku-5.5",
+     "asked": 12,
+     "answers": 12,
+     "cited_answers": 12
+    },
+    {
+     "model_id": "google/gemini-3.5-flash-lite",
+     "asked": 12,
+     "answers": 12,
+     "cited_answers": 12
+    },
+    {
+     "model_id": "serpapi/google-ai-mode",
+     "asked": 12,
+     "answers": 12,
+     "cited_answers": 12
+    },
+    {
+     "model_id": "serpapi/bing-copilot",
+     "asked": 12,
+     "answers": 12,
+     "cited_answers": 12
+    }
+   ],
+   "types": [
+    {
+     "type": "other",
+     "responses": 71,
+     "answers": 72
+    },
+    {
+     "type": "media",
+     "responses": 22,
+     "answers": 72
+    },
+    {
+     "type": "shopping",
+     "responses": 19,
+     "answers": 72
+    },
+    {
+     "type": "social",
+     "responses": 10,
+     "answers": 72
+    },
+    {
+     "type": "community",
+     "responses": 6,
+     "answers": 72
+    },
+    {
+     "type": "portal",
+     "responses": 4,
+     "answers": 72
+    },
+    {
+     "type": "public",
+     "responses": 1,
+     "answers": 72
+    }
+   ],
+   "domains": [
+    {
+     "domain": "reviewed.com",
+     "type": "other",
+     "responses": 34,
+     "models": 6,
+     "top_url": {
+      "url": "https://www.reviewed.com/ovens/best-right-now/best-induction-ranges",
+      "title": "The Best Induction Ranges of 2026"
+     }
+    },
+    {
+     "domain": "consumerreports.org",
+     "type": "other",
+     "responses": 22,
+     "models": 5,
+     "top_url": {
+      "url": "https://www.consumerreports.org/appliances/dishwashers/best-dishwashers-of-the-year-a6109623431/",
+      "title": "Best (and Worst) Dishwashers of 2026, Lab-Tested and Reviewed - Consumer Reports"
+     }
+    },
+    {
+     "domain": "shopping.google.com",
+     "type": "shopping",
+     "responses": 19,
+     "models": 2,
+     "top_url": {
+      "url": "https://www.google.com/search?ibp=oshop&prds=pvt%3Ahg%2Cpvo%3A29%2Cproductid%3A12122769161692378699%2Ccatalogid%3A5730453870407975034%2Cgpcid%3A8183271965091833458%2Cmid%3A576462912451242723&q=product",
+      "title": "Frigidaire 15 Cu. Ft. Garage Ready Convertible Chest Freezer"
+     }
+    },
+    {
+     "domain": "rtings.com",
+     "type": "other",
+     "responses": 11,
+     "models": 5,
+     "top_url": {
+      "url": "https://www.rtings.com/air-conditioner/reviews/best/window",
+      "title": "The 3 Best Window Air Conditioners of 2026 - RTINGS.com"
+     }
+    },
+    {
+     "domain": "nytimes.com",
+     "type": "media",
+     "responses": 10,
+     "models": 2,
+     "top_url": {
+      "url": "https://www.nytimes.com/wirecutter/reviews/best-air-conditioner/",
+      "title": "The Best Window AC Units | Reviews by Wirecutter"
+     }
+    },
+    {
+     "domain": "qz.com",
+     "type": "other",
+     "responses": 10,
+     "models": 4,
+     "top_url": {
+      "url": "https://qz.com/best-clothes-dryers-consumer-reports",
+      "title": "The 10 best clothes dryers of 2026: Consumer Reports - Quartz"
+     }
+    },
+    {
+     "domain": "thisoldhouse.com",
+     "type": "other",
+     "responses": 9,
+     "models": 2,
+     "top_url": {
+      "url": "https://www.thisoldhouse.com/kitchens/best-chest-freezer",
+      "title": "Best Chest Freezers (2026 Guide) - This Old House"
+     }
+    },
+    {
+     "domain": "youtube.com",
+     "type": "social",
+     "responses": 9,
+     "models": 3,
+     "top_url": null
+    }
+   ]
+  },
+  "focus": {
+   "slug": "lg-2",
+   "name": "LG",
+   "korean": true,
+   "window": {
+    "to_week": "2026-11-29",
+    "weeks": 4
+   },
+   "sources": [
+    {
+     "domain": "consumerreports.org",
+     "type": "other",
+     "answers": 32,
+     "questions": 13,
+     "surfaces": 5
+    },
+    {
+     "domain": "blog.yaleappliance.com",
+     "type": "other",
+     "answers": 20,
+     "questions": 5,
+     "surfaces": 7
+    },
+    {
+     "domain": "youtube.com",
+     "type": "social",
+     "answers": 19,
+     "questions": 10,
+     "surfaces": 3
+    },
+    {
+     "domain": "bozmanfix.com",
+     "type": "other",
+     "answers": 18,
+     "questions": 3,
+     "surfaces": 6
+    },
+    {
+     "domain": "reviewed.com",
+     "type": "other",
+     "answers": 17,
+     "questions": 9,
+     "surfaces": 7
+    },
+    {
+     "domain": "lg.com",
+     "type": "other",
+     "answers": 15,
+     "questions": 6,
+     "surfaces": 5
+    }
+   ],
+   "co_mentions": [
+    {
+     "name": "Samsung",
+     "slug": "samsung",
+     "answers": 44
+    },
+    {
+     "name": "Bosch",
+     "slug": "bosch",
+     "answers": 42
+    },
+    {
+     "name": "Whirlpool",
+     "slug": "whirlpool",
+     "answers": 42
+    },
+    {
+     "name": "GE (appliance brand)",
+     "slug": "ge-appliance-brand",
+     "answers": 39
+    },
+    {
+     "name": "Miele",
+     "slug": "miele",
+     "answers": 30
+    },
+    {
+     "name": "Speed Queen",
+     "slug": "speed-queen",
+     "answers": 30
+    }
+   ]
+  }
+ },
+ "kr": {
+  "edition": {
+   "week_start": "2026-12-20",
+   "previous_week": "2026-12-13",
+   "methodology_version": "7.2",
+   "total": 459
+  },
+  "top": [
+   {
+    "rank": 1,
+    "previous_rank": 1,
+    "name": "LG전자",
+    "slug": "lg전자"
+   },
+   {
+    "rank": 2,
+    "previous_rank": 2,
+    "name": "LG 스타일러",
+    "slug": "lg-스타일러"
+   },
+   {
+    "rank": 3,
+    "previous_rank": 3,
+    "name": "Samsung Electronics",
+    "slug": "samsung-electronics-2"
+   },
+   {
+    "rank": 4,
+    "previous_rank": 4,
+    "name": "삼성 비스포크 DW80F71Y1UEW",
+    "slug": "삼성-비스포크-dw80f71y1uew"
+   },
+   {
+    "rank": 5,
+    "previous_rank": 5,
+    "name": "삼성 에어드레서",
+    "slug": "삼성-에어드레서"
+   },
+   {
+    "rank": 6,
+    "previous_rank": 6,
+    "name": "Speed Queen",
+    "slug": "speed-queen-2"
+   },
+   {
+    "rank": 7,
+    "previous_rank": 13,
+    "name": "삼성 AI 세탁기 + 건조기 세트 (Bespoke AI 콤보)",
+    "slug": "삼성-ai-세탁기-건조기-세트-bespoke-ai-콤보"
+   },
+   {
+    "rank": 8,
+    "previous_rank": 7,
+    "name": "삼성 NZ63DG403CFK",
+    "slug": "삼성-nz63dg403cfk"
+   },
+   {
+    "rank": 9,
+    "previous_rank": 11,
+    "name": "Miele",
+    "slug": "miele-2"
+   },
+   {
+    "rank": 10,
+    "previous_rank": 9,
+    "name": "삼성 RT20FARL3S9",
+    "slug": "삼성-rt20farl3s9"
+   }
+  ],
+  "citations": {
+   "week_start": "2026-12-20",
+   "types": [
+    {
+     "type": "other",
+     "responses": 35,
+     "answers": 48
+    },
+    {
+     "type": "portal",
+     "responses": 17,
+     "answers": 48
+    },
+    {
+     "type": "shopping",
+     "responses": 16,
+     "answers": 48
+    },
+    {
+     "type": "social",
+     "responses": 11,
+     "answers": 48
+    },
+    {
+     "type": "media",
+     "responses": 9,
+     "answers": 48
+    },
+    {
+     "type": "community",
+     "responses": 4,
+     "answers": 48
+    },
+    {
+     "type": "reference",
+     "responses": 1,
+     "answers": 48
+    },
+    {
+     "type": "public",
+     "responses": 1,
+     "answers": 48
+    }
+   ],
+   "domains": [
+    {
+     "domain": "nosearch.com",
+     "type": "other",
+     "responses": 15
+    },
+    {
+     "domain": "blog.naver.com",
+     "type": "portal",
+     "responses": 13
+    },
+    {
+     "domain": "youtube.com",
+     "type": "social",
+     "responses": 11
+    },
+    {
+     "domain": "product.shopping.naver.com",
+     "type": "shopping",
+     "responses": 7
+    },
+    {
+     "domain": "lge.co.kr",
+     "type": "other",
+     "responses": 7
+    },
+    {
+     "domain": "samsung.com",
+     "type": "other",
+     "responses": 7
+    }
+   ]
+  }
+ },
+ "fetched_at": "2026-12-20T21:58:46.017Z"
+}

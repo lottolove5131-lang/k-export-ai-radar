@@ -1,0 +1,682 @@
+{
+ "key": "products-beauty-scalp",
+ "group": "beauty",
+ "name_ko": "두피 및 탈모 케어",
+ "name_en": "Scalp & Hair Loss Care",
+ "na": {
+  "edition": {
+   "week_start": "2026-11-29",
+   "previous_week": null,
+   "methodology_version": "5.1",
+   "total": 126
+  },
+  "top": [
+   {
+    "rank": 1,
+    "previous_rank": null,
+    "name": "Rogaine",
+    "slug": "rogaine",
+    "korean": false,
+    "evidence": null,
+    "description": "An American brand, owned by Johnson & Johnson, known for its minoxidil-based topical treatments for hair loss."
+   },
+   {
+    "rank": 2,
+    "previous_rank": null,
+    "name": "Nizoral Anti-Dandruff Shampoo",
+    "slug": "nizoral-anti-dandruff-shampoo",
+    "korean": false,
+    "evidence": null,
+    "description": "A medicated shampoo containing ketoconazole, used to treat and control dandruff and seborrheic dermatitis."
+   },
+   {
+    "rank": 3,
+    "previous_rank": null,
+    "name": "Neutrogena T/Sal Shampoo",
+    "slug": "neutrogena-t-sal-shampoo",
+    "korean": false,
+    "evidence": null,
+    "description": "A therapeutic shampoo from Neutrogena containing salicylic acid to treat scalp buildup and dandruff."
+   },
+   {
+    "rank": 4,
+    "previous_rank": null,
+    "name": "Nutrafol",
+    "slug": "nutrafol",
+    "korean": false,
+    "evidence": null,
+    "description": "An American brand specializing in hair growth supplements formulated with natural ingredients for men and women."
+   },
+   {
+    "rank": 5,
+    "previous_rank": null,
+    "name": "CeraVe Anti-Dandruff Hydrating Shampoo",
+    "slug": "cerave-anti-dandruff-hydrating-shampoo",
+    "korean": false,
+    "evidence": null,
+    "description": "U.S. anti-dandruff shampoo from CeraVe, formulated with 1% pyrithione zinc and skin-care ingredients including ceramides."
+   },
+   {
+    "rank": 6,
+    "previous_rank": null,
+    "name": "The Ordinary Multi-Peptide Serum for Hair Density",
+    "slug": "the-ordinary-multi-peptide-serum-for-hair-density",
+    "korean": false,
+    "evidence": null,
+    "description": "A water-based hair serum from The Ordinary, formulated with multiple peptide complexes to support hair density."
+   },
+   {
+    "rank": 7,
+    "previous_rank": null,
+    "name": "Head & Shoulders Classic Clean",
+    "slug": "head-shoulders-classic-clean",
+    "korean": false,
+    "evidence": null,
+    "description": "A widely recognized anti-dandruff shampoo from American brand Head & Shoulders, offering a clean scent and flake protection."
+   },
+   {
+    "rank": 8,
+    "previous_rank": null,
+    "name": "Vegamour Gro Revitalizing Shampoo",
+    "slug": "vegamour-gro-revitalizing-shampoo",
+    "korean": false,
+    "evidence": null,
+    "description": "A plant-based revitalizing shampoo from the American brand Vegamour, focused on promoting hair growth and reducing shedding."
+   },
+   {
+    "rank": 9,
+    "previous_rank": null,
+    "name": "Selsun Blue",
+    "slug": "selsun-blue",
+    "korean": false,
+    "evidence": null,
+    "description": "American brand of medicated shampoos, primarily known for its selenium sulfide-based formulations to treat dandruff and seborrheic dermatitis."
+   },
+   {
+    "rank": 10,
+    "previous_rank": null,
+    "name": "Vichy Dercos Selenium Sulfide Anti-Dandruff Shampoo",
+    "slug": "vichy-dercos-selenium-sulfide-anti-dandruff-shampoo",
+    "korean": false,
+    "evidence": null,
+    "description": "Anti-dandruff shampoo in Vichy’s Dercos hair-care range, formulated with selenium sulfide for dandruff-prone scalps."
+   },
+   {
+    "rank": 11,
+    "previous_rank": null,
+    "name": "Head & Shoulders Clinical Strength",
+    "slug": "head-shoulders-clinical-strength",
+    "korean": false,
+    "evidence": null,
+    "description": "A powerful anti-dandruff shampoo from American brand Head & Shoulders, offering prescription-strength relief for severe dandruff."
+   },
+   {
+    "rank": 12,
+    "previous_rank": null,
+    "name": "Living Proof Scalp Care Dry Scalp Treatment",
+    "slug": "living-proof-scalp-care-dry-scalp-treatment",
+    "korean": false,
+    "evidence": null,
+    "description": "A scalp treatment from Living Proof's Scalp Care line, specifically formulated to alleviate dry scalp symptoms."
+   },
+   {
+    "rank": 13,
+    "previous_rank": null,
+    "name": "Briogeo Scalp Revival Charcoal + Coconut Oil Exfoliating Shampoo",
+    "slug": "briogeo-scalp-revival-charcoal-coconut-oil-exfoliating-shampoo",
+    "korean": false,
+    "evidence": null,
+    "description": "An exfoliating shampoo from American clean haircare brand Briogeo, featuring charcoal and coconut oil to detoxify and soothe the scalp."
+   },
+   {
+    "rank": 14,
+    "previous_rank": null,
+    "name": "Hers Triple Threat Shampoo",
+    "slug": "hers-triple-threat-shampoo",
+    "korean": false,
+    "evidence": null,
+    "description": "A strengthening shampoo from the American women's wellness brand Hers, designed to promote healthier, fuller-looking hair."
+   },
+   {
+    "rank": 15,
+    "previous_rank": null,
+    "name": "Nioxin Hair Fall Defense Shampoo",
+    "slug": "nioxin-hair-fall-defense-shampoo",
+    "korean": false,
+    "evidence": null,
+    "description": "Nioxin shampoo formulated to cleanse the scalp and help reduce hair breakage associated with hair fall."
+   }
+  ],
+  "signal": "blank",
+  "surfaces": [
+   {
+    "model_id": "serpapi/google-ai-overview",
+    "name": "Google AI Overviews",
+    "role": "scored",
+    "weight": 28
+   },
+   {
+    "model_id": "openai/gpt-6-luna",
+    "name": "GPT-6 Luna",
+    "role": "scored",
+    "weight": 20
+   },
+   {
+    "model_id": "anthropic/claude-haiku-5.5",
+    "name": "Claude Haiku 5.5",
+    "role": "scored",
+    "weight": 17
+   },
+   {
+    "model_id": "google/gemini-3.5-flash-lite",
+    "name": "Gemini 3.5 Flash-Lite",
+    "role": "scored",
+    "weight": 16
+   },
+   {
+    "model_id": "serpapi/google-ai-mode",
+    "name": "Google AI Mode",
+    "role": "scored",
+    "weight": 11
+   },
+   {
+    "model_id": "serpapi/bing-copilot",
+    "name": "Microsoft Copilot",
+    "role": "scored",
+    "weight": 8
+   }
+  ],
+  "window": {
+   "from_week": "2026-11-29",
+   "to_week": "2026-11-29"
+  },
+  "korean_by_surface": [
+   {
+    "model_id": "serpapi/google-ai-overview",
+    "name": "Google AI Overviews",
+    "weight": 28,
+    "mentions": 0,
+    "trials": 0
+   },
+   {
+    "model_id": "openai/gpt-6-luna",
+    "name": "GPT-6 Luna",
+    "weight": 20,
+    "mentions": 0,
+    "trials": 0
+   },
+   {
+    "model_id": "anthropic/claude-haiku-5.5",
+    "name": "Claude Haiku 5.5",
+    "weight": 17,
+    "mentions": 0,
+    "trials": 0
+   },
+   {
+    "model_id": "google/gemini-3.5-flash-lite",
+    "name": "Gemini 3.5 Flash-Lite",
+    "weight": 16,
+    "mentions": 0,
+    "trials": 0
+   },
+   {
+    "model_id": "serpapi/google-ai-mode",
+    "name": "Google AI Mode",
+    "weight": 11,
+    "mentions": 0,
+    "trials": 0
+   },
+   {
+    "model_id": "serpapi/bing-copilot",
+    "name": "Microsoft Copilot",
+    "weight": 8,
+    "mentions": 0,
+    "trials": 0
+   }
+  ],
+  "korean_rows": [],
+  "leader_row": {
+   "name": "Rogaine",
+   "slug": "rogaine",
+   "cells": [
+    {
+     "model_id": "serpapi/google-ai-overview",
+     "trials": 6,
+     "mentions": 2
+    },
+    {
+     "model_id": "openai/gpt-6-luna",
+     "trials": 6,
+     "mentions": 1
+    },
+    {
+     "model_id": "anthropic/claude-haiku-5.5",
+     "trials": 6,
+     "mentions": 1
+    },
+    {
+     "model_id": "google/gemini-3.5-flash-lite",
+     "trials": 6,
+     "mentions": 3
+    },
+    {
+     "model_id": "serpapi/google-ai-mode",
+     "trials": 6,
+     "mentions": 1
+    },
+    {
+     "model_id": "serpapi/bing-copilot",
+     "trials": 6,
+     "mentions": 2
+    }
+   ],
+   "total": {
+    "trials": 36,
+    "mentions": 10
+   }
+  },
+  "citations": {
+   "week_start": "2026-11-29",
+   "answers": [
+    {
+     "model_id": "serpapi/google-ai-overview",
+     "asked": 6,
+     "answers": 6,
+     "cited_answers": 6
+    },
+    {
+     "model_id": "openai/gpt-6-luna",
+     "asked": 6,
+     "answers": 6,
+     "cited_answers": 6
+    },
+    {
+     "model_id": "anthropic/claude-haiku-5.5",
+     "asked": 6,
+     "answers": 6,
+     "cited_answers": 6
+    },
+    {
+     "model_id": "google/gemini-3.5-flash-lite",
+     "asked": 6,
+     "answers": 6,
+     "cited_answers": 6
+    },
+    {
+     "model_id": "serpapi/google-ai-mode",
+     "asked": 6,
+     "answers": 6,
+     "cited_answers": 6
+    },
+    {
+     "model_id": "serpapi/bing-copilot",
+     "asked": 6,
+     "answers": 6,
+     "cited_answers": 6
+    }
+   ],
+   "types": [
+    {
+     "type": "other",
+     "responses": 36,
+     "answers": 36
+    },
+    {
+     "type": "reference",
+     "responses": 16,
+     "answers": 36
+    },
+    {
+     "type": "shopping",
+     "responses": 12,
+     "answers": 36
+    },
+    {
+     "type": "media",
+     "responses": 7,
+     "answers": 36
+    },
+    {
+     "type": "portal",
+     "responses": 6,
+     "answers": 36
+    },
+    {
+     "type": "social",
+     "responses": 4,
+     "answers": 36
+    },
+    {
+     "type": "community",
+     "responses": 4,
+     "answers": 36
+    },
+    {
+     "type": "public",
+     "responses": 4,
+     "answers": 36
+    }
+   ],
+   "domains": [
+    {
+     "domain": "aad.org",
+     "type": "other",
+     "responses": 9,
+     "models": 4,
+     "top_url": {
+      "url": "https://www.aad.org/public/diseases/hair-loss/treatment/male-pattern-hair-loss-treatment",
+      "title": "What is male pattern hair loss, and can it be treated?"
+     }
+    },
+    {
+     "domain": "healthline.com",
+     "type": "reference",
+     "responses": 9,
+     "models": 3,
+     "top_url": {
+      "url": "https://www.healthline.com/health-news/best-hair-loss-treatments-2026-experts",
+      "title": "Hair Loss: These Are the Best Treatments, Medications In 2026"
+     }
+    },
+    {
+     "domain": "ncoa.org",
+     "type": "other",
+     "responses": 9,
+     "models": 4,
+     "top_url": {
+      "url": "https://www.ncoa.org/product-resources/hair-loss/best-hair-loss-treatments-for-women/",
+      "title": "Best Hair Loss Treatments for Women in 2026, Researched and Tested"
+     }
+    },
+    {
+     "domain": "shopping.google.com",
+     "type": "shopping",
+     "responses": 8,
+     "models": 2,
+     "top_url": {
+      "url": "https://www.google.com/search?ibp=oshop&prds=pvt%3Ahg%2Cpvo%3A29%2Cproductid%3A11507048241307270213%2Ccatalogid%3A13573210568872533535%2Cgpcid%3A5324234756522523553%2Cmid%3A576462859598231559&q=product",
+      "title": "Viviscal Hair Growth Supplement"
+     }
+    },
+    {
+     "domain": "amazon.com",
+     "type": "shopping",
+     "responses": 5,
+     "models": 1,
+     "top_url": {
+      "url": "https://www.amazon.com/Best-Sellers-Hair-Regrowth-Treatments/zgbs/beauty/11057581",
+      "title": "Amazon Best Sellers: Best Hair Regrowth Treatments"
+     }
+    },
+    {
+     "domain": "fortune.com",
+     "type": "other",
+     "responses": 5,
+     "models": 2,
+     "top_url": {
+      "url": "https://fortune.com/article/best-hair-growth-products/",
+      "title": "The Best Hair Growth Products (2026) Tested and Reviewed | Fortune"
+     }
+    },
+    {
+     "domain": "health.yahoo.com",
+     "type": "portal",
+     "responses": 5,
+     "models": 3,
+     "top_url": {
+      "url": "https://health.yahoo.com/your-body/hair-loss/articles/4-scalp-treatments-hair-growth-013009579.html",
+      "title": "4 Scalp Treatments for Hair Growth Derms Like for Thinning Hair ..."
+     }
+    },
+    {
+     "domain": "mayoclinic.org",
+     "type": "reference",
+     "responses": 5,
+     "models": 3,
+     "top_url": {
+      "url": "https://www.mayoclinic.org/diseases-conditions/hair-loss/diagnosis-treatment/drc-20372932",
+      "title": "Hair loss - Diagnosis and treatment - Mayo Clinic"
+     }
+    }
+   ]
+  },
+  "focus": {
+   "slug": "rogaine",
+   "name": "Rogaine",
+   "korean": false,
+   "window": {
+    "to_week": "2026-11-29",
+    "weeks": 4
+   },
+   "sources": [
+    {
+     "domain": "ncoa.org",
+     "type": "other",
+     "answers": 9,
+     "questions": 4,
+     "surfaces": 4
+    },
+    {
+     "domain": "goodrx.com",
+     "type": "other",
+     "answers": 8,
+     "questions": 2,
+     "surfaces": 5
+    },
+    {
+     "domain": "healthline.com",
+     "type": "reference",
+     "answers": 6,
+     "questions": 4,
+     "surfaces": 2
+    },
+    {
+     "domain": "aad.org",
+     "type": "other",
+     "answers": 4,
+     "questions": 2,
+     "surfaces": 3
+    },
+    {
+     "domain": "perfecthairhealth.com",
+     "type": "other",
+     "answers": 4,
+     "questions": 2,
+     "surfaces": 1
+    },
+    {
+     "domain": "vcuhealth.org",
+     "type": "other",
+     "answers": 4,
+     "questions": 2,
+     "surfaces": 2
+    }
+   ],
+   "co_mentions": [
+    {
+     "name": "Propecia",
+     "slug": "propecia",
+     "answers": 7
+    },
+    {
+     "name": "Nutrafol",
+     "slug": "nutrafol",
+     "answers": 6
+    },
+    {
+     "name": "Hims",
+     "slug": "hims",
+     "answers": 4
+    },
+    {
+     "name": "Nizoral Anti-Dandruff Shampoo",
+     "slug": "nizoral-anti-dandruff-shampoo",
+     "answers": 4
+    },
+    {
+     "name": "Finasteride",
+     "slug": "finasteride",
+     "answers": 4
+    },
+    {
+     "name": "The Ordinary Multi-Peptide Serum for Hair Density",
+     "slug": "the-ordinary-multi-peptide-serum-for-hair-density",
+     "answers": 4
+    }
+   ]
+  }
+ },
+ "kr": {
+  "edition": {
+   "week_start": "2026-12-20",
+   "previous_week": "2026-12-13",
+   "methodology_version": "7.2",
+   "total": 282
+  },
+  "top": [
+   {
+    "rank": 1,
+    "previous_rank": 1,
+    "name": "라보에이치 두피강화 샴푸",
+    "slug": "라보에이치-두피강화-샴푸"
+   },
+   {
+    "rank": 2,
+    "previous_rank": 2,
+    "name": "려 루트젠 맞춤 탈모증상전문케어 샴푸",
+    "slug": "려-루트젠-맞춤-탈모증상전문케어-샴푸"
+   },
+   {
+    "rank": 3,
+    "previous_rank": 3,
+    "name": "닥터포헤어",
+    "slug": "닥터포헤어"
+   },
+   {
+    "rank": 4,
+    "previous_rank": 4,
+    "name": "라운드랩 소나무 진정 시카 두피 토닉",
+    "slug": "라운드랩-소나무-진정-시카-두피-토닉"
+   },
+   {
+    "rank": 5,
+    "previous_rank": 7,
+    "name": "아로마티카 티트리 퓨리파잉 토닉",
+    "slug": "아로마티카-티트리-퓨리파잉-토닉"
+   },
+   {
+    "rank": 6,
+    "previous_rank": 5,
+    "name": "려",
+    "slug": "려"
+   },
+   {
+    "rank": 7,
+    "previous_rank": 8,
+    "name": "라보에이치",
+    "slug": "라보에이치"
+   },
+   {
+    "rank": 8,
+    "previous_rank": 6,
+    "name": "TS샴푸",
+    "slug": "ts샴푸"
+   },
+   {
+    "rank": 9,
+    "previous_rank": 11,
+    "name": "닥터포헤어 폴리젠 샴푸",
+    "slug": "닥터포헤어-폴리젠-샴푸"
+   },
+   {
+    "rank": 10,
+    "previous_rank": 14,
+    "name": "아로마티카 (Aromatica) - 로즈마리 스칼프 스케일링 샴푸",
+    "slug": "아로마티카-aromatica-로즈마리-스칼프-스케일링-샴푸"
+   }
+  ],
+  "citations": {
+   "week_start": "2026-12-20",
+   "types": [
+    {
+     "type": "other",
+     "responses": 26,
+     "answers": 36
+    },
+    {
+     "type": "directory",
+     "responses": 16,
+     "answers": 36
+    },
+    {
+     "type": "portal",
+     "responses": 13,
+     "answers": 36
+    },
+    {
+     "type": "shopping",
+     "responses": 13,
+     "answers": 36
+    },
+    {
+     "type": "social",
+     "responses": 8,
+     "answers": 36
+    },
+    {
+     "type": "media",
+     "responses": 4,
+     "answers": 36
+    },
+    {
+     "type": "public",
+     "responses": 4,
+     "answers": 36
+    },
+    {
+     "type": "reference",
+     "responses": 2,
+     "answers": 36
+    },
+    {
+     "type": "community",
+     "responses": 1,
+     "answers": 36
+    }
+   ],
+   "domains": [
+    {
+     "domain": "glowpick.com",
+     "type": "directory",
+     "responses": 15
+    },
+    {
+     "domain": "blog.naver.com",
+     "type": "portal",
+     "responses": 11
+    },
+    {
+     "domain": "hwahae.co.kr",
+     "type": "directory",
+     "responses": 9
+    },
+    {
+     "domain": "youtube.com",
+     "type": "social",
+     "responses": 8
+    },
+    {
+     "domain": "product.shopping.naver.com",
+     "type": "shopping",
+     "responses": 6
+    },
+    {
+     "domain": "genrank.com",
+     "type": "other",
+     "responses": 3
+    }
+   ]
+  }
+ },
+ "fetched_at": "2026-12-20T21:55:54.421Z"
+}

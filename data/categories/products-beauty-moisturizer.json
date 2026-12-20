@@ -1,0 +1,669 @@
+{
+ "key": "products-beauty-moisturizer",
+ "group": "beauty",
+ "name_ko": "크림 및 로션",
+ "name_en": "Creams & Moisturizers",
+ "na": {
+  "edition": {
+   "week_start": "2026-11-29",
+   "previous_week": null,
+   "methodology_version": "5.1",
+   "total": 188
+  },
+  "top": [
+   {
+    "rank": 1,
+    "previous_rank": null,
+    "name": "CeraVe Moisturizing Cream",
+    "slug": "cerave-moisturizing-cream",
+    "korean": false,
+    "evidence": null,
+    "description": "A popular, rich moisturizing cream from CeraVe, formulated for dry and very dry skin on the face and body."
+   },
+   {
+    "rank": 2,
+    "previous_rank": null,
+    "name": "CeraVe Oil Control Moisturizing Gel-Cream",
+    "slug": "cerave-oil-control-moisturizing-gel-cream",
+    "korean": false,
+    "evidence": null,
+    "description": "An American dermatologist-developed gel-cream moisturizer from CeraVe, designed to hydrate and control oil for oily skin."
+   },
+   {
+    "rank": 3,
+    "previous_rank": null,
+    "name": "CeraVe PM Facial Moisturizing Lotion",
+    "slug": "cerave-pm-facial-moisturizing-lotion",
+    "korean": false,
+    "evidence": null,
+    "description": "A lightweight, evening facial moisturizer developed by dermatologists, formulated with ceramides to restore the skin barrier."
+   },
+   {
+    "rank": 4,
+    "previous_rank": null,
+    "name": "La Roche-Posay Toleriane Double Repair SPF 30",
+    "slug": "la-roche-posay-toleriane-double-repair-spf-30",
+    "korean": false,
+    "evidence": null,
+    "description": "A facial moisturizer with SPF 30 from the French skincare brand La Roche-Posay, designed to repair the skin barrier and provide sun protection."
+   },
+   {
+    "rank": 5,
+    "previous_rank": null,
+    "name": "La Roche-Posay Toleriane Double Repair Matte Moisturizer",
+    "slug": "la-roche-posay-toleriane-double-repair-matte-moisturizer",
+    "korean": false,
+    "evidence": null,
+    "description": "A French dermatological moisturizer from La Roche-Posay, designed to hydrate and repair skin while providing a matte finish."
+   },
+   {
+    "rank": 6,
+    "previous_rank": null,
+    "name": "Neutrogena Hydro Boost Water Gel",
+    "slug": "neutrogena-hydro-boost-water-gel",
+    "korean": false,
+    "evidence": null,
+    "description": "A lightweight, oil-free moisturizer from an American skincare brand, formulated with hyaluronic acid for intense hydration."
+   },
+   {
+    "rank": 7,
+    "previous_rank": null,
+    "name": "La Roche-Posay Toleriane Double Repair Face Moisturizer",
+    "slug": "la-roche-posay-toleriane-double-repair-face-moisturizer",
+    "korean": false,
+    "evidence": null,
+    "description": "A hydrating and barrier-repairing face moisturizer from La Roche-Posay, suitable for all skin types."
+   },
+   {
+    "rank": 8,
+    "previous_rank": null,
+    "name": "CeraVe AM Facial Moisturizing Lotion SPF 30",
+    "slug": "cerave-am-facial-moisturizing-lotion-spf-30",
+    "korean": false,
+    "evidence": null,
+    "description": "A facial moisturizing lotion with broad-spectrum SPF 30, containing ceramides and hyaluronic acid."
+   },
+   {
+    "rank": 9,
+    "previous_rank": null,
+    "name": "Vanicream Daily Facial Moisturizer",
+    "slug": "vanicream-daily-facial-moisturizer",
+    "korean": false,
+    "evidence": null,
+    "description": "A lightweight, non-comedogenic daily facial moisturizer from Vanicream, designed for sensitive skin."
+   },
+   {
+    "rank": 10,
+    "previous_rank": null,
+    "name": "CeraVe Eye Repair Cream",
+    "slug": "cerave-eye-repair-cream",
+    "korean": false,
+    "evidence": null,
+    "description": "An eye cream from CeraVe, formulated to reduce dark circles and puffiness with ceramides and hyaluronic acid."
+   },
+   {
+    "rank": 11,
+    "previous_rank": null,
+    "name": "Kiehl's Creamy Eye Treatment with Avocado",
+    "slug": "kiehl-s-creamy-eye-treatment-with-avocado",
+    "korean": false,
+    "evidence": null,
+    "description": "Moisturizing eye cream from American skincare brand Kiehl's, made with avocado oil."
+   },
+   {
+    "rank": 12,
+    "previous_rank": null,
+    "name": "CeraVe Skin Renewing Night Cream",
+    "slug": "cerave-skin-renewing-night-cream",
+    "korean": false,
+    "evidence": null,
+    "description": "A hydrating night cream from the American skincare brand CeraVe, formulated with ceramides and peptides to support skin renewal."
+   },
+   {
+    "rank": 13,
+    "previous_rank": null,
+    "name": "RoC Retinol Correxion Eye Cream",
+    "slug": "roc-retinol-correxion-eye-cream",
+    "korean": false,
+    "evidence": null,
+    "description": "An anti-aging eye cream from RoC, formulated with retinol to target fine lines, wrinkles, and dark circles around the eyes."
+   },
+   {
+    "rank": 14,
+    "previous_rank": null,
+    "name": "SkinCeuticals Triple Lipid Restore 2:4:2",
+    "slug": "skinceuticals-triple-lipid-restore-2-4-2",
+    "korean": false,
+    "evidence": null,
+    "description": "An anti-aging cream from American professional skincare brand SkinCeuticals, formulated with essential lipids to restore skin barrier function."
+   },
+   {
+    "rank": 15,
+    "previous_rank": null,
+    "name": "CeraVe Ultra-Light Moisturizing Lotion SPF 30",
+    "slug": "cerave-ultra-light-moisturizing-lotion-spf-30-2",
+    "korean": false,
+    "evidence": null,
+    "description": "An ultra-lightweight facial moisturizing lotion with SPF 30 from CeraVe, providing hydration and sun protection."
+   }
+  ],
+  "signal": "blank",
+  "surfaces": [
+   {
+    "model_id": "serpapi/google-ai-overview",
+    "name": "Google AI Overviews",
+    "role": "scored",
+    "weight": 28
+   },
+   {
+    "model_id": "openai/gpt-6-luna",
+    "name": "GPT-6 Luna",
+    "role": "scored",
+    "weight": 20
+   },
+   {
+    "model_id": "anthropic/claude-haiku-5.5",
+    "name": "Claude Haiku 5.5",
+    "role": "scored",
+    "weight": 17
+   },
+   {
+    "model_id": "google/gemini-3.5-flash-lite",
+    "name": "Gemini 3.5 Flash-Lite",
+    "role": "scored",
+    "weight": 16
+   },
+   {
+    "model_id": "serpapi/google-ai-mode",
+    "name": "Google AI Mode",
+    "role": "scored",
+    "weight": 11
+   },
+   {
+    "model_id": "serpapi/bing-copilot",
+    "name": "Microsoft Copilot",
+    "role": "scored",
+    "weight": 8
+   }
+  ],
+  "window": {
+   "from_week": "2026-11-29",
+   "to_week": "2026-11-29"
+  },
+  "korean_by_surface": [
+   {
+    "model_id": "serpapi/google-ai-overview",
+    "name": "Google AI Overviews",
+    "weight": 28,
+    "mentions": 0,
+    "trials": 0
+   },
+   {
+    "model_id": "openai/gpt-6-luna",
+    "name": "GPT-6 Luna",
+    "weight": 20,
+    "mentions": 0,
+    "trials": 0
+   },
+   {
+    "model_id": "anthropic/claude-haiku-5.5",
+    "name": "Claude Haiku 5.5",
+    "weight": 17,
+    "mentions": 0,
+    "trials": 0
+   },
+   {
+    "model_id": "google/gemini-3.5-flash-lite",
+    "name": "Gemini 3.5 Flash-Lite",
+    "weight": 16,
+    "mentions": 0,
+    "trials": 0
+   },
+   {
+    "model_id": "serpapi/google-ai-mode",
+    "name": "Google AI Mode",
+    "weight": 11,
+    "mentions": 0,
+    "trials": 0
+   },
+   {
+    "model_id": "serpapi/bing-copilot",
+    "name": "Microsoft Copilot",
+    "weight": 8,
+    "mentions": 0,
+    "trials": 0
+   }
+  ],
+  "korean_rows": [],
+  "leader_row": {
+   "name": "CeraVe Moisturizing Cream",
+   "slug": "cerave-moisturizing-cream",
+   "cells": [
+    {
+     "model_id": "serpapi/google-ai-overview",
+     "trials": 6,
+     "mentions": 1
+    },
+    {
+     "model_id": "openai/gpt-6-luna",
+     "trials": 6,
+     "mentions": 2
+    },
+    {
+     "model_id": "anthropic/claude-haiku-5.5",
+     "trials": 6,
+     "mentions": 2
+    },
+    {
+     "model_id": "google/gemini-3.5-flash-lite",
+     "trials": 6,
+     "mentions": 2
+    },
+    {
+     "model_id": "serpapi/google-ai-mode",
+     "trials": 6,
+     "mentions": 2
+    },
+    {
+     "model_id": "serpapi/bing-copilot",
+     "trials": 6,
+     "mentions": 3
+    }
+   ],
+   "total": {
+    "trials": 36,
+    "mentions": 12
+   }
+  },
+  "citations": {
+   "week_start": "2026-11-29",
+   "answers": [
+    {
+     "model_id": "serpapi/google-ai-overview",
+     "asked": 6,
+     "answers": 6,
+     "cited_answers": 6
+    },
+    {
+     "model_id": "openai/gpt-6-luna",
+     "asked": 6,
+     "answers": 6,
+     "cited_answers": 6
+    },
+    {
+     "model_id": "anthropic/claude-haiku-5.5",
+     "asked": 6,
+     "answers": 6,
+     "cited_answers": 6
+    },
+    {
+     "model_id": "google/gemini-3.5-flash-lite",
+     "asked": 6,
+     "answers": 6,
+     "cited_answers": 6
+    },
+    {
+     "model_id": "serpapi/google-ai-mode",
+     "asked": 6,
+     "answers": 6,
+     "cited_answers": 6
+    },
+    {
+     "model_id": "serpapi/bing-copilot",
+     "asked": 6,
+     "answers": 6,
+     "cited_answers": 6
+    }
+   ],
+   "types": [
+    {
+     "type": "other",
+     "responses": 35,
+     "answers": 36
+    },
+    {
+     "type": "shopping",
+     "responses": 13,
+     "answers": 36
+    },
+    {
+     "type": "media",
+     "responses": 10,
+     "answers": 36
+    },
+    {
+     "type": "reference",
+     "responses": 6,
+     "answers": 36
+    },
+    {
+     "type": "social",
+     "responses": 5,
+     "answers": 36
+    },
+    {
+     "type": "portal",
+     "responses": 4,
+     "answers": 36
+    },
+    {
+     "type": "community",
+     "responses": 4,
+     "answers": 36
+    }
+   ],
+   "domains": [
+    {
+     "domain": "shopping.google.com",
+     "type": "shopping",
+     "responses": 12,
+     "models": 2,
+     "top_url": {
+      "url": "https://www.google.com/search?ibp=oshop&prds=pvt%3Ahg%2Cpvo%3A29%2Cproductid%3A1182406003262474799%2Ccatalogid%3A5690925243153584574%2Cgpcid%3A5735192056621927719%2Cmid%3A576462497819259045&q=product",
+      "title": "Neutrogena Hydro Boost Water Gel"
+     }
+    },
+    {
+     "domain": "byrdie.com",
+     "type": "other",
+     "responses": 9,
+     "models": 3,
+     "top_url": {
+      "url": "https://www.byrdie.com/best-eye-creams-4159364",
+      "title": "The 13 Best Eye Creams of 2026, Tested and Reviewed - Byrdie"
+     }
+    },
+    {
+     "domain": "nbcnews.com",
+     "type": "other",
+     "responses": 6,
+     "models": 3,
+     "top_url": {
+      "url": "https://www.nbcnews.com/select/shopping/100-best-face-moisturizers-rcna151958",
+      "title": "We Tested 100 Face Moisturizers: These Are the Best in 2026"
+     }
+    },
+    {
+     "domain": "whowhatwear.com",
+     "type": "other",
+     "responses": 6,
+     "models": 3,
+     "top_url": {
+      "url": "https://www.whowhatwear.com/beauty/skin/best-eye-creams-for-sensitive-eyes",
+      "title": "9 Best Eye Creams for Sensitive Eyes, Per Dermatologists | Who What Wear"
+     }
+    },
+    {
+     "domain": "fortune.com",
+     "type": "other",
+     "responses": 6,
+     "models": 3,
+     "top_url": {
+      "url": "https://fortune.com/article/best-face-moisturizers/",
+      "title": "The 7 Best Face Moisturizers (2026): Expert Approved | Fortune"
+     }
+    },
+    {
+     "domain": "aad.org",
+     "type": "other",
+     "responses": 5,
+     "models": 1,
+     "top_url": {
+      "url": "https://www.aad.org/public/everyday-care/skin-care-basics/dry/dermatologists-tips-relieve-dry-skin",
+      "title": "Dermatologists' top tips for relieving dry skin"
+     }
+    },
+    {
+     "domain": "cerave.com",
+     "type": "other",
+     "responses": 5,
+     "models": 1,
+     "top_url": {
+      "url": "https://www.cerave.com/en-us/skincare/moisturizers/pm-facial-moisturizing-lotion",
+      "title": "PM Facial Moisturizing Lotion | CeraVe"
+     }
+    },
+    {
+     "domain": "healthline.com",
+     "type": "reference",
+     "responses": 5,
+     "models": 1,
+     "top_url": null
+    }
+   ]
+  },
+  "focus": {
+   "slug": "cerave-moisturizing-cream",
+   "name": "CeraVe Moisturizing Cream",
+   "korean": false,
+   "window": {
+    "to_week": "2026-11-29",
+    "weeks": 4
+   },
+   "sources": [
+    {
+     "domain": "aad.org",
+     "type": "other",
+     "answers": 18,
+     "questions": 10,
+     "surfaces": 3
+    },
+    {
+     "domain": "nbcnews.com",
+     "type": "other",
+     "answers": 14,
+     "questions": 7,
+     "surfaces": 4
+    },
+    {
+     "domain": "shopping.google.com",
+     "type": "shopping",
+     "answers": 13,
+     "questions": 9,
+     "surfaces": 2
+    },
+    {
+     "domain": "cerave.com",
+     "type": "other",
+     "answers": 10,
+     "questions": 7,
+     "surfaces": 2
+    },
+    {
+     "domain": "ulta.com",
+     "type": "other",
+     "answers": 10,
+     "questions": 6,
+     "surfaces": 2
+    },
+    {
+     "domain": "cnn.com",
+     "type": "media",
+     "answers": 8,
+     "questions": 3,
+     "surfaces": 3
+    }
+   ],
+   "co_mentions": [
+    {
+     "name": "La Roche-Posay Toleriane Double Repair Face Moisturizer",
+     "slug": "la-roche-posay-toleriane-double-repair-face-moisturizer",
+     "answers": 25
+    },
+    {
+     "name": "CeraVe Hydrating Cleanser",
+     "slug": "cerave-hydrating-cleanser",
+     "answers": 20
+    },
+    {
+     "name": "Vanicream Daily Facial Moisturizer",
+     "slug": "vanicream-daily-facial-moisturizer",
+     "answers": 17
+    },
+    {
+     "name": "Vanicream Moisturizing Cream",
+     "slug": "vanicream-moisturizing-cream",
+     "answers": 17
+    },
+    {
+     "name": "First Aid Beauty Ultra Repair Cream",
+     "slug": "first-aid-beauty-ultra-repair-cream",
+     "answers": 16
+    },
+    {
+     "name": "Vanicream Gentle Facial Cleanser",
+     "slug": "vanicream-gentle-facial-cleanser",
+     "answers": 13
+    }
+   ]
+  }
+ },
+ "kr": {
+  "edition": {
+   "week_start": "2026-12-20",
+   "previous_week": "2026-12-13",
+   "methodology_version": "7.2",
+   "total": 281
+  },
+  "top": [
+   {
+    "rank": 1,
+    "previous_rank": 1,
+    "name": "Aestura Atobarrier 365 Cream",
+    "slug": "aestura-atobarrier-365-cream-2"
+   },
+   {
+    "rank": 2,
+    "previous_rank": 2,
+    "name": "일리윤 세라마이드 아토 집중 크림",
+    "slug": "일리윤-세라마이드-아토-집중-크림"
+   },
+   {
+    "rank": 3,
+    "previous_rank": 3,
+    "name": "에스네이처 아쿠아 오아시스 수분 젤크림",
+    "slug": "에스네이처-아쿠아-오아시스-수분-젤크림"
+   },
+   {
+    "rank": 4,
+    "previous_rank": 6,
+    "name": "토리든 다이브인 저분자 히알루론산 수딩 크림",
+    "slug": "토리든-다이브인-저분자-히알루론산-수딩-크림"
+   },
+   {
+    "rank": 5,
+    "previous_rank": 8,
+    "name": "라로슈포제 시카플라스트 밤 B5+",
+    "slug": "라로슈포제-시카플라스트-밤-b5"
+   },
+   {
+    "rank": 6,
+    "previous_rank": 5,
+    "name": "바이오힐 보 프로바이오덤 3D 리프팅 크림",
+    "slug": "바이오힐-보-프로바이오덤-3d-리프팅-크림"
+   },
+   {
+    "rank": 7,
+    "previous_rank": 9,
+    "name": "닥터지 레드 블레미쉬 클리어 수딩 크림",
+    "slug": "닥터지-레드-블레미쉬-클리어-수딩-크림"
+   },
+   {
+    "rank": 8,
+    "previous_rank": 7,
+    "name": "설화수 탄력크림 EX",
+    "slug": "설화수-탄력크림-ex"
+   },
+   {
+    "rank": 9,
+    "previous_rank": 4,
+    "name": "피지오겔 DMT 페이셜 크림",
+    "slug": "피지오겔-dmt-페이셜-크림"
+   },
+   {
+    "rank": 10,
+    "previous_rank": 10,
+    "name": "토니모리 원더 아쿠아 수분크림",
+    "slug": "토니모리-원더-아쿠아-수분크림"
+   }
+  ],
+  "citations": {
+   "week_start": "2026-12-20",
+   "types": [
+    {
+     "type": "other",
+     "responses": 24,
+     "answers": 36
+    },
+    {
+     "type": "directory",
+     "responses": 14,
+     "answers": 36
+    },
+    {
+     "type": "shopping",
+     "responses": 14,
+     "answers": 36
+    },
+    {
+     "type": "portal",
+     "responses": 13,
+     "answers": 36
+    },
+    {
+     "type": "social",
+     "responses": 6,
+     "answers": 36
+    },
+    {
+     "type": "community",
+     "responses": 5,
+     "answers": 36
+    },
+    {
+     "type": "media",
+     "responses": 3,
+     "answers": 36
+    },
+    {
+     "type": "public",
+     "responses": 1,
+     "answers": 36
+    }
+   ],
+   "domains": [
+    {
+     "domain": "glowpick.com",
+     "type": "directory",
+     "responses": 11
+    },
+    {
+     "domain": "blog.naver.com",
+     "type": "portal",
+     "responses": 9
+    },
+    {
+     "domain": "unpa.me",
+     "type": "other",
+     "responses": 7
+    },
+    {
+     "domain": "product.shopping.naver.com",
+     "type": "shopping",
+     "responses": 6
+    },
+    {
+     "domain": "youtube.com",
+     "type": "social",
+     "responses": 6
+    },
+    {
+     "domain": "hwahae.co.kr",
+     "type": "directory",
+     "responses": 5
+    }
+   ]
+  }
+ },
+ "fetched_at": "2026-12-20T21:55:14.807Z"
+}

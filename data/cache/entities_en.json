@@ -1,0 +1,3731 @@
+{
+ "factor": {
+  "name": "Factor",
+  "type": "prepared meal service",
+  "description": "An American prepared meal delivery service, acquired by HelloFresh in 2020, offering chef-prepared, ready-to-eat meals.",
+  "korean": false,
+  "evidence": null
+ },
+ "huel-ready-to-drink": {
+  "name": "Huel Ready‑to‑Drink",
+  "type": "meal replacement shake",
+  "description": "A pre-mixed, nutritionally complete liquid meal replacement beverage offered by the UK company Huel.",
+  "korean": false,
+  "evidence": null
+ },
+ "shin-ramyun": {
+  "name": "Shin Ramyun",
+  "type": "instant noodle",
+  "description": "A widely popular instant noodle brand from South Korea, known for its spicy and savory beef-flavored broth.",
+  "korean": true,
+  "evidence": "…popular instant noodle brand from South Korea, known for its spicy and savo…"
+ },
+ "cookunity": {
+  "name": "CookUnity",
+  "type": "meal delivery service",
+  "description": "Subscription-based meal delivery service offering chef-prepared, ready-to-eat meals, founded in 2015.",
+  "korean": false,
+  "evidence": null
+ },
+ "nongshim": {
+  "name": "Nongshim",
+  "type": "brand",
+  "description": "A South Korean food and beverage company founded in 1965, specializing in instant noodles and snacks, including Shin Ramyun.",
+  "korean": true,
+  "evidence": "A South Korean food and beverage company fou…"
+ },
+ "sapporo-ichiban": {
+  "name": "Sapporo Ichiban",
+  "type": "instant noodle",
+  "description": "A well-known Japanese brand of instant ramen noodles, producing various flavors including original and Miso.",
+  "korean": false,
+  "evidence": null
+ },
+ "trader-joe-s-chicken-tikka-masala": {
+  "name": "Trader Joe's Chicken Tikka Masala",
+  "type": "ready meal",
+  "description": "Widely recognized Indian-inspired frozen meal, consisting of marinated chicken in a spiced tomato sauce.",
+  "korean": false,
+  "evidence": null
+ },
+ "indomie-mi-goreng": {
+  "name": "Indomie Mi Goreng",
+  "type": "instant noodle",
+  "description": "A highly popular Indonesian instant fried noodle product, famous for its distinct sweet and savory flavor profile.",
+  "korean": false,
+  "evidence": null
+ },
+ "huel-black-edition": {
+  "name": "Huel Black Edition",
+  "type": "meal replacement",
+  "description": "A nutritionally complete meal replacement powder from Huel, offering a high-protein, low-carb plant-based formula.",
+  "korean": false,
+  "evidence": null
+ },
+ "maruchan": {
+  "name": "Maruchan",
+  "type": "brand",
+  "description": "Japanese brand of instant ramen noodles and other food products, founded in 1953.",
+  "korean": false,
+  "evidence": null
+ },
+ "samyang-buldak-series": {
+  "name": "Samyang Buldak Series",
+  "type": "instant noodle series",
+  "description": "A popular South Korean instant noodle product line by Samyang, famous for its intensely spicy chicken-flavored varieties.",
+  "korean": true,
+  "evidence": "A popular South Korean instant noodle product line b…"
+ },
+ "progresso-traditional-chicken-noodle": {
+  "name": "Progresso Traditional Chicken Noodle",
+  "type": "canned soup",
+  "description": "Chicken noodle soup from Progresso Traditional, a range of ready-to-serve soups.",
+  "korean": false,
+  "evidence": null
+ },
+ "screamin-sicilian": {
+  "name": "Screamin' Sicilian",
+  "type": "frozen pizza",
+  "description": "American frozen pizza brand known for generously topped pizzas and playful packaging.",
+  "korean": false,
+  "evidence": null
+ },
+ "ka-chava": {
+  "name": "Ka'Chava",
+  "type": "meal replacement shake",
+  "description": "US-based company offering a plant-based, all-in-one nutritional meal replacement shake with superfoods.",
+  "korean": false,
+  "evidence": null
+ },
+ "goodles": {
+  "name": "Goodles",
+  "type": "pasta brand",
+  "description": "An American brand offering 'gooder' macaroni and cheese, emphasizing nutrient-packed pasta and clean ingredients, founded in 2021.",
+  "korean": false,
+  "evidence": null
+ },
+ "cerave": {
+  "name": "CeraVe",
+  "type": "brand",
+  "description": "American skincare brand, founded in 2005, known for products containing ceramides and hyaluronic acid.",
+  "korean": false,
+  "evidence": null
+ },
+ "la-roche-posay": {
+  "name": "La Roche-Posay",
+  "type": "brand",
+  "description": "French dermo-cosmetic brand, founded in 1975, known for skincare products for sensitive skin.",
+  "korean": false,
+  "evidence": null
+ },
+ "skinceuticals-2": {
+  "name": "SkinCeuticals",
+  "type": "skincare brand",
+  "description": "An American skincare brand founded in 1997, known for its advanced, science-backed cosmeceutical formulations.",
+  "korean": false,
+  "evidence": null
+ },
+ "cerave-hydrating-cleanser": {
+  "name": "CeraVe Hydrating Cleanser",
+  "type": "cleanser",
+  "description": "A non-foaming hydrating facial cleanser from CeraVe, formulated for normal to dry skin.",
+  "korean": false,
+  "evidence": null
+ },
+ "neutrogena-2": {
+  "name": "Neutrogena",
+  "type": "brand",
+  "description": "American skincare, haircare, and cosmetics brand founded in 1930, known for dermatologist-recommended products.",
+  "korean": false,
+  "evidence": null
+ },
+ "cetaphil": {
+  "name": "Cetaphil",
+  "type": "brand",
+  "description": "American dermatological skincare brand, founded in 1947, known for gentle cleansers and moisturizers.",
+  "korean": false,
+  "evidence": null
+ },
+ "vanicream": {
+  "name": "Vanicream",
+  "type": "brand",
+  "description": "American skincare brand, founded in 1975, known for dermatologist-tested products free of common irritants.",
+  "korean": false,
+  "evidence": null
+ },
+ "cosrx": {
+  "name": "Cosrx",
+  "type": "brand",
+  "description": "South Korean skincare brand, founded in 2013, known for affordable, effective products with minimal ingredients.",
+  "korean": true,
+  "evidence": "South Korean skincare brand, founded in 20…"
+ },
+ "augustinus-bader": {
+  "name": "Augustinus Bader",
+  "type": "brand",
+  "description": "German luxury skincare brand, founded in 2018, known for its TFC8 technology in anti-aging products.",
+  "korean": false,
+  "evidence": null
+ },
+ "beauty-of-joseon": {
+  "name": "Beauty of Joseon",
+  "type": "brand",
+  "description": "South Korean skincare brand inspired by traditional Korean herbal medicine (Hanbang), known for gentle, effective formulations.",
+  "korean": true,
+  "evidence": "South Korean skincare brand inspired by tr…"
+ },
+ "la-roche-posay-toleriane-hydrating-gentle-face-cleanser": {
+  "name": "La Roche-Posay Toleriane Hydrating Gentle Face Cleanser",
+  "type": "cleanser",
+  "description": "A hydrating cream cleanser from La Roche-Posay, designed for normal to dry, sensitive skin.",
+  "korean": false,
+  "evidence": null
+ },
+ "eltamd": {
+  "name": "EltaMD",
+  "type": "brand",
+  "description": "American medical-grade skincare brand, founded in 1988, specializing in sunscreens and wound care.",
+  "korean": false,
+  "evidence": null
+ },
+ "vanicream-gentle-facial-cleanser": {
+  "name": "Vanicream Gentle Facial Cleanser",
+  "type": "cleanser",
+  "description": "A mild, soap-free facial cleanser from Vanicream, formulated for sensitive skin prone to irritation.",
+  "korean": false,
+  "evidence": null
+ },
+ "the-ordinary": {
+  "name": "The Ordinary",
+  "type": "brand",
+  "description": "Canadian skincare brand founded in 2016 by DECIEM, known for affordable, science-backed formulations.",
+  "korean": false,
+  "evidence": null
+ },
+ "the-ordinary-niacinamide-10-zinc-1": {
+  "name": "The Ordinary Niacinamide 10% + Zinc 1%",
+  "type": "product",
+  "description": "A concentrated serum from a Canadian skincare brand, featuring niacinamide and zinc to address blemishes and pore size.",
+  "korean": false,
+  "evidence": null
+ },
+ "clinique-take-the-day-off-cleansing-balm": {
+  "name": "Clinique Take the Day Off Cleansing Balm",
+  "type": "cleansing balm",
+  "description": "A popular makeup remover and cleansing balm from the American cosmetics brand Clinique, known for its gentle, effective formula.",
+  "korean": false,
+  "evidence": null
+ },
+ "farmacy-green-clean-cleansing-balm": {
+  "name": "Farmacy Green Clean Cleansing Balm",
+  "type": "cleansing balm",
+  "description": "Farmacy Beauty cleansing balm that melts away makeup, sunscreen, and other surface impurities.",
+  "korean": false,
+  "evidence": null
+ },
+ "cerave-renewing-sa-cleanser": {
+  "name": "CeraVe Renewing SA Cleanser",
+  "type": "face wash",
+  "description": "A renewing cleanser from CeraVe containing salicylic acid, designed to exfoliate and smooth skin.",
+  "korean": false,
+  "evidence": null
+ },
+ "elemis-pro-collagen-cleansing-balm": {
+  "name": "ELEMIS Pro-Collagen Cleansing Balm",
+  "type": "face wash",
+  "description": "A luxurious cleansing balm by ELEMIS, known for its anti-aging properties and ability to melt away makeup and impurities.",
+  "korean": false,
+  "evidence": null
+ },
+ "bioderma-sensibio-h2o-micellar-water": {
+  "name": "Bioderma Sensibio H2O Micellar Water",
+  "type": "micellar water",
+  "description": "A micellar water from French dermatological brand Bioderma, known for gentle cleansing and makeup removal.",
+  "korean": false,
+  "evidence": null
+ },
+ "la-roche-posay-effaclar-medicated-gel-cleanser": {
+  "name": "La Roche-Posay Effaclar Medicated Gel Cleanser",
+  "type": "product",
+  "description": "A French skincare product by La Roche-Posay, a L'Oréal brand, a medicated gel cleanser for acne-prone skin.",
+  "korean": false,
+  "evidence": null
+ },
+ "kiehl-s-ultra-facial-barrier-hydrating-cleanser": {
+  "name": "Kiehl’s Ultra Facial Barrier-Hydrating Cleanser",
+  "type": "facial cleanser",
+  "description": "Facial cleanser from American skincare brand Kiehl’s, designed to cleanse while supporting skin hydration.",
+  "korean": false,
+  "evidence": null
+ },
+ "e-l-f-holy-hydration-makeup-melting-cleansing-balm": {
+  "name": "e.l.f. Holy Hydration Makeup Melting Cleansing Balm",
+  "type": "product",
+  "description": "A solid oil-based cleansing balm from an American cosmetics brand, designed to melt away makeup and impurities.",
+  "korean": false,
+  "evidence": null
+ },
+ "cerave-foaming-facial-cleanser": {
+  "name": "CeraVe Foaming Facial Cleanser",
+  "type": "cleanser",
+  "description": "American skincare brand's gel-to-foam cleanser, formulated with ceramides for normal to oily skin to remove oil and makeup.",
+  "korean": false,
+  "evidence": null
+ },
+ "cerave-acne-control-cleanser-2-salicylic-acid": {
+  "name": "CeraVe Acne Control Cleanser (2% Salicylic Acid)",
+  "type": "product",
+  "description": "An American skincare product by CeraVe, a L'Oréal brand, formulated with 2% salicylic acid for acne control.",
+  "korean": false,
+  "evidence": null
+ },
+ "cetaphil-gentle-exfoliating-sa-cleanser": {
+  "name": "Cetaphil Gentle Exfoliating SA Cleanser",
+  "type": "cleanser",
+  "description": "A gentle exfoliating cleanser from Cetaphil, an American skincare brand, formulated with salicylic acid for sensitive skin.",
+  "korean": false,
+  "evidence": null
+ },
+ "cetaphil-gentle-skin-cleanser-2": {
+  "name": "Cetaphil Gentle Skin Cleanser",
+  "type": "product",
+  "description": "A gentle, soap-free facial cleanser suitable for all skin types, known for its non-irritating formula.",
+  "korean": false,
+  "evidence": null
+ },
+ "the-ordinary-glycolic-acid-7-exfoliating-toner": {
+  "name": "The Ordinary Glycolic Acid 7% Exfoliating Toner",
+  "type": "toner",
+  "description": "An exfoliating toner from Canadian brand The Ordinary, containing 7% glycolic acid to improve skin texture and radiance.",
+  "korean": false,
+  "evidence": null
+ },
+ "medicube-zero-pore-pads": {
+  "name": "Medicube Zero Pore Pads",
+  "type": "toner pad",
+  "description": "Korean skincare toner pads from Medicube, designed to help minimize the appearance of pores and control excess sebum.",
+  "korean": true,
+  "evidence": "Korean skincare toner pads from Medi…"
+ },
+ "paula-s-choice-2-bha-liquid-exfoliant": {
+  "name": "Paula’s Choice 2% BHA Liquid Exfoliant",
+  "type": "exfoliant",
+  "description": "A salicylic acid-based liquid exfoliant from Paula's Choice, used to unclog pores and improve skin texture.",
+  "korean": false,
+  "evidence": null
+ },
+ "tower-28-sos-spray": {
+  "name": "Tower 28 SOS Spray",
+  "type": "facial spray",
+  "description": "A facial spray by Tower 28 Beauty, featuring hypochlorous acid to soothe and purify sensitive or stressed skin.",
+  "korean": false,
+  "evidence": null
+ },
+ "glow-recipe-watermelon-glow-pha-bha-pore-tight-toner": {
+  "name": "Glow Recipe Watermelon Glow PHA + BHA Pore-Tight Toner",
+  "type": "toner",
+  "description": "A pore-tightening toner from the American brand Glow Recipe, featuring watermelon extract, PHA, and BHA.",
+  "korean": false,
+  "evidence": null
+ },
+ "cerave-hydrating-toner": {
+  "name": "CeraVe Hydrating Toner",
+  "type": "product",
+  "description": "A hydrating, alcohol-free toner from CeraVe, formulated with ceramides and hyaluronic acid to soothe and moisturize skin.",
+  "korean": false,
+  "evidence": null
+ },
+ "biodance-collagen-gel-toner-pads": {
+  "name": "Biodance Collagen Gel Toner Pads",
+  "type": "toner pad",
+  "description": "Korean skincare toner pads from Biodance, featuring a unique gel texture infused with collagen for hydration and elasticity.",
+  "korean": true,
+  "evidence": "Korean skincare toner pads from Biod…"
+ },
+ "anua-heartleaf-77-clear-pad": {
+  "name": "Anua Heartleaf 77 Clear Pad",
+  "type": "skincare product",
+  "description": "Korean skincare toner pads formulated with 77% heartleaf extract to soothe and gently exfoliate skin.",
+  "korean": true,
+  "evidence": "Korean skincare toner pads formulate…"
+ },
+ "pixi-glow-tonic": {
+  "name": "Pixi Glow Tonic",
+  "type": "toner",
+  "description": "A popular exfoliating toner from the British brand Pixi, known for its 5% glycolic acid formula.",
+  "korean": false,
+  "evidence": null
+ },
+ "caudalie-beauty-elixir": {
+  "name": "Caudalie Beauty Elixir",
+  "type": "facial mist",
+  "description": "A French facial mist inspired by Queen Isabelle of Hungary's elixir of youth, known for refreshing and setting makeup.",
+  "korean": false,
+  "evidence": null
+ },
+ "mediheal-madecassoside-blemish-pad": {
+  "name": "Mediheal Madecassoside Blemish Pad",
+  "type": "toner pad",
+  "description": "Korean skincare toner pads from MEDIHEAL, formulated with Madecassoside to help soothe blemishes and improve skin tone.",
+  "korean": true,
+  "evidence": "Korean skincare toner pads from MEDI…"
+ },
+ "biodance-collagen-peptide-jelly-serum-mist": {
+  "name": "Biodance Collagen Peptide Jelly Serum Mist",
+  "type": "facial mist",
+  "description": "Facial serum mist from South Korean skincare brand Biodance, formulated with collagen and peptides.",
+  "korean": true,
+  "evidence": "Facial serum mist from South Korean skincare brand Biodance, form…"
+ },
+ "la-roche-posay-thermal-spring-water-sprays": {
+  "name": "La Roche-Posay thermal spring water sprays",
+  "type": "face mist",
+  "description": "Face mists from French brand La Roche-Posay, utilizing thermal spring water known for its soothing and antioxidant properties.",
+  "korean": false,
+  "evidence": null
+ },
+ "good-molecules-niacinamide-brightening-toner": {
+  "name": "Good Molecules Niacinamide Brightening Toner",
+  "type": "product",
+  "description": "An affordable toner from Good Molecules, formulated with niacinamide and arbutin to brighten skin and reduce the appearance of pores.",
+  "korean": false,
+  "evidence": null
+ },
+ "laneige-cream-skin-toner-moisturizer": {
+  "name": "Laneige Cream Skin Toner & Moisturizer",
+  "type": "product",
+  "description": "A unique 2-in-1 product from Korean brand Laneige, combining the benefits of a toner and a moisturizer for deep hydration.",
+  "korean": true,
+  "evidence": "A unique 2-in-1 product from Korean brand Laneige, combining the…"
+ },
+ "la-roche-posay-mela-b3-serum": {
+  "name": "La Roche-Posay Mela B3 Serum",
+  "type": "niacinamide serum",
+  "description": "A serum by La Roche-Posay formulated with Melasyl and 10% Niacinamide to visibly reduce dark spots and prevent their reappearance.",
+  "korean": false,
+  "evidence": null
+ },
+ "skinceuticals-c-e-ferulic": {
+  "name": "SkinCeuticals C E Ferulic",
+  "type": "serum",
+  "description": "A powerful antioxidant serum from SkinCeuticals, known for its combination of Vitamin C, E, and Ferulic Acid.",
+  "korean": false,
+  "evidence": null
+ },
+ "the-ordinary-hyaluronic-acid-2-b5-with-ceramides": {
+  "name": "The Ordinary Hyaluronic Acid 2% + B5 (with Ceramides)",
+  "type": "serum",
+  "description": "A Canadian affordable skincare serum from The Ordinary, featuring 2% hyaluronic acid and vitamin B5 for surface and deeper hydration.",
+  "korean": false,
+  "evidence": null
+ },
+ "medik8-liquid-peptides": {
+  "name": "Medik8 Liquid Peptides",
+  "type": "peptide serum",
+  "description": "A multi-peptide serum from the UK-based skincare brand Medik8, known for its anti-aging benefits.",
+  "korean": false,
+  "evidence": null
+ },
+ "cerave-retinol-serum": {
+  "name": "CeraVe Retinol Serum",
+  "type": "skin care product",
+  "description": "A skin care product by CeraVe formulated with retinol to address skin concerns.",
+  "korean": false,
+  "evidence": null
+ },
+ "cerave-hydrating-hyaluronic-acid-serum": {
+  "name": "CeraVe Hydrating Hyaluronic Acid Serum",
+  "type": "serum",
+  "description": "A hydrating serum from CeraVe, formulated with hyaluronic acid to attract and retain moisture.",
+  "korean": false,
+  "evidence": null
+ },
+ "the-ordinary-multi-peptide-ha-serum": {
+  "name": "The Ordinary Multi-Peptide + HA Serum",
+  "type": "product",
+  "description": "A hydrating and anti-aging serum from a Canadian skincare brand, featuring multiple peptides and hyaluronic acid.",
+  "korean": false,
+  "evidence": null
+ },
+ "la-roche-posay-hyalu-b5": {
+  "name": "La Roche-Posay Hyalu B5",
+  "type": "product line",
+  "description": "A product line from La Roche-Posay, focused on anti-aging and hydration with hyaluronic acid and Vitamin B5.",
+  "korean": false,
+  "evidence": null
+ },
+ "paula-s-choice-10-niacinamide-booster": {
+  "name": "Paula’s Choice 10% Niacinamide Booster",
+  "type": "niacinamide booster",
+  "description": "Niacinamide booster serum from American skincare brand Paula's Choice, formulated with 10% niacinamide.",
+  "korean": false,
+  "evidence": null
+ },
+ "the-ordinary-multi-peptide-copper-peptides-1-serum": {
+  "name": "The Ordinary Multi-Peptide + Copper Peptides 1% Serum",
+  "type": "peptide serum",
+  "description": "An affordable, water-based serum from The Ordinary featuring multiple peptides and copper peptides for anti-aging support.",
+  "korean": false,
+  "evidence": null
+ },
+ "skinceuticals-discoloration-defense": {
+  "name": "SkinCeuticals Discoloration Defense",
+  "type": "niacinamide serum",
+  "description": "A multi-phase serum by SkinCeuticals, formulated to target visible skin discoloration and improve skin brightness.",
+  "korean": false,
+  "evidence": null
+ },
+ "sunday-riley-c-e-o-15-vitamin-c-brightening-serum": {
+  "name": "Sunday Riley C.E.O. 15% Vitamin C Brightening Serum",
+  "type": "vitamin c serum",
+  "description": "A popular vitamin C serum by American brand Sunday Riley, featuring 15% THD Ascorbate, a potent and stable form of vitamin C, for brightening and antioxidant benefits.",
+  "korean": false,
+  "evidence": null
+ },
+ "sunday-riley-b3-nice": {
+  "name": "Sunday Riley B3 Nice",
+  "type": "niacinamide serum",
+  "description": "A 10% niacinamide facial serum from American skincare brand Sunday Riley.",
+  "korean": false,
+  "evidence": null
+ },
+ "cosrx-the-hyaluronic-acid-3-serum": {
+  "name": "Cosrx The Hyaluronic Acid 3 Serum",
+  "type": "serum",
+  "description": "A South Korean skincare serum from Cosrx, formulated with 3% hyaluronic acid to provide intense hydration and moisture.",
+  "korean": true,
+  "evidence": "A South Korean skincare serum from Cosrx, fo…"
+ },
+ "cerave-moisturizing-cream": {
+  "name": "CeraVe Moisturizing Cream",
+  "type": "moisturizer",
+  "description": "A popular, rich moisturizing cream from CeraVe, formulated for dry and very dry skin on the face and body.",
+  "korean": false,
+  "evidence": null
+ },
+ "cerave-oil-control-moisturizing-gel-cream": {
+  "name": "CeraVe Oil Control Moisturizing Gel-Cream",
+  "type": "moisturizer",
+  "description": "An American dermatologist-developed gel-cream moisturizer from CeraVe, designed to hydrate and control oil for oily skin.",
+  "korean": false,
+  "evidence": null
+ },
+ "cerave-pm-facial-moisturizing-lotion": {
+  "name": "CeraVe PM Facial Moisturizing Lotion",
+  "type": "product",
+  "description": "A lightweight, evening facial moisturizer developed by dermatologists, formulated with ceramides to restore the skin barrier.",
+  "korean": false,
+  "evidence": null
+ },
+ "la-roche-posay-toleriane-double-repair-spf-30": {
+  "name": "La Roche-Posay Toleriane Double Repair SPF 30",
+  "type": "moisturizer with SPF",
+  "description": "A facial moisturizer with SPF 30 from the French skincare brand La Roche-Posay, designed to repair the skin barrier and provide sun protection.",
+  "korean": false,
+  "evidence": null
+ },
+ "la-roche-posay-toleriane-double-repair-matte-moisturizer": {
+  "name": "La Roche-Posay Toleriane Double Repair Matte Moisturizer",
+  "type": "moisturizer",
+  "description": "A French dermatological moisturizer from La Roche-Posay, designed to hydrate and repair skin while providing a matte finish.",
+  "korean": false,
+  "evidence": null
+ },
+ "neutrogena-hydro-boost-water-gel": {
+  "name": "Neutrogena Hydro Boost Water Gel",
+  "type": "product",
+  "description": "A lightweight, oil-free moisturizer from an American skincare brand, formulated with hyaluronic acid for intense hydration.",
+  "korean": false,
+  "evidence": null
+ },
+ "la-roche-posay-toleriane-double-repair-face-moisturizer": {
+  "name": "La Roche-Posay Toleriane Double Repair Face Moisturizer",
+  "type": "moisturizer",
+  "description": "A hydrating and barrier-repairing face moisturizer from La Roche-Posay, suitable for all skin types.",
+  "korean": false,
+  "evidence": null
+ },
+ "cerave-am-facial-moisturizing-lotion-spf-30": {
+  "name": "CeraVe AM Facial Moisturizing Lotion SPF 30",
+  "type": "facial moisturizer with spf",
+  "description": "A facial moisturizing lotion with broad-spectrum SPF 30, containing ceramides and hyaluronic acid.",
+  "korean": false,
+  "evidence": null
+ },
+ "vanicream-daily-facial-moisturizer": {
+  "name": "Vanicream Daily Facial Moisturizer",
+  "type": "moisturizer",
+  "description": "A lightweight, non-comedogenic daily facial moisturizer from Vanicream, designed for sensitive skin.",
+  "korean": false,
+  "evidence": null
+ },
+ "cerave-eye-repair-cream": {
+  "name": "CeraVe Eye Repair Cream",
+  "type": "skincare product",
+  "description": "An eye cream from CeraVe, formulated to reduce dark circles and puffiness with ceramides and hyaluronic acid.",
+  "korean": false,
+  "evidence": null
+ },
+ "kiehl-s-creamy-eye-treatment-with-avocado": {
+  "name": "Kiehl's Creamy Eye Treatment with Avocado",
+  "type": "eye cream",
+  "description": "Moisturizing eye cream from American skincare brand Kiehl's, made with avocado oil.",
+  "korean": false,
+  "evidence": null
+ },
+ "cerave-skin-renewing-night-cream": {
+  "name": "CeraVe Skin Renewing Night Cream",
+  "type": "night cream",
+  "description": "A hydrating night cream from the American skincare brand CeraVe, formulated with ceramides and peptides to support skin renewal.",
+  "korean": false,
+  "evidence": null
+ },
+ "roc-retinol-correxion-eye-cream": {
+  "name": "RoC Retinol Correxion Eye Cream",
+  "type": "eye cream",
+  "description": "An anti-aging eye cream from RoC, formulated with retinol to target fine lines, wrinkles, and dark circles around the eyes.",
+  "korean": false,
+  "evidence": null
+ },
+ "skinceuticals-triple-lipid-restore-2-4-2": {
+  "name": "SkinCeuticals Triple Lipid Restore 2:4:2",
+  "type": "moisturizer",
+  "description": "An anti-aging cream from American professional skincare brand SkinCeuticals, formulated with essential lipids to restore skin barrier function.",
+  "korean": false,
+  "evidence": null
+ },
+ "cerave-ultra-light-moisturizing-lotion-spf-30-2": {
+  "name": "CeraVe Ultra-Light Moisturizing Lotion SPF 30",
+  "type": "sunscreen",
+  "description": "An ultra-lightweight facial moisturizing lotion with SPF 30 from CeraVe, providing hydration and sun protection.",
+  "korean": false,
+  "evidence": null
+ },
+ "kiehl-s-ultra-facial-overnight-hydrating-mask-with-10-5-squalane": {
+  "name": "Kiehl’s Ultra Facial Overnight Hydrating Mask with 10.5% Squalane",
+  "type": "face mask",
+  "description": "An American overnight face mask by Kiehl's, featuring 10.5% squalane for intense hydration.",
+  "korean": false,
+  "evidence": null
+ },
+ "biodance-bio-collagen-real-deep-mask": {
+  "name": "BIODANCE Bio-Collagen Real Deep Mask",
+  "type": "face mask",
+  "description": "A Korean hydrogel sheet mask by BIODANCE, known for its deep hydration and collagen-boosting effects.",
+  "korean": true,
+  "evidence": "A Korean hydrogel sheet mask by BIODAN…"
+ },
+ "laneige-water-sleeping-mask": {
+  "name": "Laneige Water Sleeping Mask",
+  "type": "face mask",
+  "description": "A popular Korean overnight face mask by Laneige, known for its hydrating and brightening properties.",
+  "korean": true,
+  "evidence": "A popular Korean overnight face mask by Laneig…"
+ },
+ "summer-fridays-jet-lag-mask": {
+  "name": "Summer Fridays Jet Lag Mask",
+  "type": "face mask",
+  "description": "An American hydrating cream face mask by Summer Fridays, designed to soothe and nourish stressed skin.",
+  "korean": false,
+  "evidence": null
+ },
+ "kiehl-s-rare-earth-deep-pore-cleansing-mask": {
+  "name": "Kiehl's Rare Earth Deep Pore Cleansing Mask",
+  "type": "skin care product",
+  "description": "A deep pore cleansing mask by Kiehl's, formulated with Amazonian white clay to purify and minimize pores.",
+  "korean": false,
+  "evidence": null
+ },
+ "aztec-secret-indian-healing-clay": {
+  "name": "Aztec Secret Indian Healing Clay",
+  "type": "skin care product",
+  "description": "A popular bentonite clay powder used as a facial mask, known for its deep pore cleansing properties.",
+  "korean": false,
+  "evidence": null
+ },
+ "clinique-moisture-surge-overnight-mask": {
+  "name": "Clinique Moisture Surge Overnight Mask",
+  "type": "face mask",
+  "description": "An American skincare brand's overnight mask, designed to deeply hydrate and replenish skin's moisture barrier.",
+  "korean": false,
+  "evidence": null
+ },
+ "innisfree-super-volcanic-pore-clay-mask": {
+  "name": "Innisfree Super Volcanic Pore Clay Mask",
+  "type": "skin care product",
+  "description": "A Korean skincare mask from Innisfree, featuring Jeju volcanic clusters for powerful pore care and sebum absorption.",
+  "korean": true,
+  "evidence": "A Korean skincare mask from Innisfree,…"
+ },
+ "medicube-collagen-night-wrapping-mask": {
+  "name": "Medicube Collagen Night Wrapping Mask",
+  "type": "face mask",
+  "description": "A Korean overnight face mask by Medicube, formulated with collagen to improve skin elasticity and firmness.",
+  "korean": true,
+  "evidence": "A Korean overnight face mask by Medicu…"
+ },
+ "neutrogena-hydro-boost-hydrogel-mask": {
+  "name": "Neutrogena Hydro Boost Hydrogel Mask",
+  "type": "face mask",
+  "description": "An American skincare brand's hydrogel sheet mask, infused with hyaluronic acid for intense hydration.",
+  "korean": false,
+  "evidence": null
+ },
+ "origins-drink-up-intensive-overnight-hydrating-mask": {
+  "name": "Origins Drink Up Intensive Overnight Hydrating Mask",
+  "type": "face mask",
+  "description": "An American skincare brand's overnight face mask, formulated to deeply hydrate and replenish skin while sleeping.",
+  "korean": false,
+  "evidence": null
+ },
+ "patchology-flashmasque-hydrate-5-minute-sheet-mask": {
+  "name": "Patchology FlashMasque Hydrate 5 Minute Sheet Mask",
+  "type": "sheet face mask",
+  "description": "Hydrating sheet mask by Patchology, designed for a five-minute application and formulated with hyaluronic acid.",
+  "korean": false,
+  "evidence": null
+ },
+ "mediheal-n-m-f-ampoule-mask": {
+  "name": "MediHeal N.M.F. Ampoule Mask",
+  "type": "face mask",
+  "description": "A popular South Korean sheet mask from Mediheal, featuring Natural Moisturizing Factor (N.M.F.) to provide intense hydration.",
+  "korean": true,
+  "evidence": "A popular South Korean sheet mask from Mediheal, fea…"
+ },
+ "youth-to-the-people-superberry-hydrate-glow-dream-mask": {
+  "name": "Youth to the People Superberry Hydrate + Glow Dream Mask",
+  "type": "face mask",
+  "description": "An American overnight face mask by Youth to the People, featuring superberries for hydration and glow.",
+  "korean": false,
+  "evidence": null
+ },
+ "vt-cosmetics-cica-daily-soothing-mask": {
+  "name": "VT Cosmetics Cica Daily Soothing Mask",
+  "type": "sheet mask",
+  "description": "VT Cosmetics daily-use sheet mask featuring cica, a common name for centella asiatica in skincare.",
+  "korean": false,
+  "evidence": null
+ },
+ "elta-md-uv-clear": {
+  "name": "Elta MD UV Clear",
+  "type": "sunscreen",
+  "description": "A popular broad-spectrum facial sunscreen from EltaMD, known for its lightweight, oil-free formula.",
+  "korean": false,
+  "evidence": null
+ },
+ "colorescience-sunforgettable-total-protection-face-shield-flex-spf-50": {
+  "name": "Colorescience Sunforgettable Total Protection Face Shield Flex SPF 50",
+  "type": "tinted mineral sunscreen",
+  "description": "A tinted mineral sunscreen from the American brand Colorescience, offering broad-spectrum SPF 50 protection and adaptable coverage.",
+  "korean": false,
+  "evidence": null
+ },
+ "blue-lizard-sensitive-mineral-spf-50": {
+  "name": "Blue Lizard Sensitive Mineral SPF 50+",
+  "type": "sunscreen",
+  "description": "A mineral-based sunscreen from an Australian brand, designed for sensitive skin with SPF 50+.",
+  "korean": false,
+  "evidence": null
+ },
+ "colorescience-total-protection-no-show-mineral-sunscreen-spf-50": {
+  "name": "Colorescience Total Protection No-Show Mineral Sunscreen SPF 50",
+  "type": "sunscreen",
+  "description": "A mineral sunscreen from Colorescience, offering SPF 50 broad-spectrum protection with a no-show finish.",
+  "korean": false,
+  "evidence": null
+ },
+ "supergoop-unseen-sunscreen-spf-50": {
+  "name": "Supergoop! Unseen Sunscreen SPF 50",
+  "type": "sunscreen",
+  "description": "A clear, weightless, and scentless broad-spectrum sunscreen from the American brand Supergoop!, offering SPF 50 protection.",
+  "korean": false,
+  "evidence": null
+ },
+ "cerave-hydrating-mineral-sunscreen-sheer-tint-spf-30": {
+  "name": "CeraVe Hydrating Mineral Sunscreen Sheer Tint SPF 30",
+  "type": "sunscreen",
+  "description": "A tinted, mineral-based hydrating sunscreen from the American dermatological brand CeraVe, providing SPF 30 protection.",
+  "korean": false,
+  "evidence": null
+ },
+ "eltamd-uv-clear-tinted": {
+  "name": "EltaMD UV Clear Tinted",
+  "type": "sunscreen",
+  "description": "An American tinted facial sunscreen with SPF 46, formulated for sensitive and acne-prone skin. It contains zinc oxide and niacinamide for sun protection and skin benefits.",
+  "korean": false,
+  "evidence": null
+ },
+ "vanicream-facial-moisturizer-with-spf-30": {
+  "name": "Vanicream Facial Moisturizer with SPF 30",
+  "type": "moisturizer",
+  "description": "A fragrance-free facial moisturizer with SPF 30, produced by the American dermatological brand Vanicream, for sensitive skin.",
+  "korean": false,
+  "evidence": null
+ },
+ "la-roche-posay-anthelios-tinted-mineral-spf-50": {
+  "name": "La Roche-Posay Anthelios Tinted Mineral SPF 50",
+  "type": "product",
+  "description": "A tinted mineral sunscreen from La Roche-Posay, providing SPF 50 broad-spectrum protection with a natural finish.",
+  "korean": false,
+  "evidence": null
+ },
+ "la-roche-posay-anthelios-mineral-ultra-light-fluid-spf-50": {
+  "name": "La Roche-Posay Anthelios Mineral Ultra-Light Fluid SPF 50",
+  "type": "sunscreen",
+  "description": "A mineral sunscreen product from La Roche-Posay, a French dermo-cosmetic brand founded in 1975, known for skincare products.",
+  "korean": false,
+  "evidence": null
+ },
+ "blue-lizard-kids-mineral-sunscreen-spf-50": {
+  "name": "Blue Lizard Kids Mineral Sunscreen SPF 50+",
+  "type": "sunscreen",
+  "description": "A mineral-based sunscreen for children, offering SPF 50+ broad-spectrum protection. Known for its smart bottle technology that changes color in UV light.",
+  "korean": false,
+  "evidence": null
+ },
+ "banana-boat-light-as-air-spf-50": {
+  "name": "Banana Boat Light As Air SPF 50",
+  "type": "sunscreen",
+  "description": "A lightweight, broad-spectrum sunscreen with SPF 50 from the American sun care brand Banana Boat.",
+  "korean": false,
+  "evidence": null
+ },
+ "supergoop-play-everyday-lotion-spf-50": {
+  "name": "Supergoop Play Everyday Lotion SPF 50",
+  "type": "sunscreen product",
+  "description": "A popular chemical sunscreen lotion by Supergoop, offering broad-spectrum SPF 50 for daily and active use.",
+  "korean": false,
+  "evidence": null
+ },
+ "cerave-hydrating-sheer-sunscreen": {
+  "name": "CeraVe Hydrating Sheer Sunscreen",
+  "type": "sunscreen",
+  "description": "A sunscreen product by CeraVe, offering broad-spectrum protection with a hydrating, sheer finish.",
+  "korean": false,
+  "evidence": null
+ },
+ "supergoop-unseen-sunscreen-spf-40": {
+  "name": "Supergoop! Unseen Sunscreen SPF 40",
+  "type": "sunscreen product",
+  "description": "A clear, primer-like chemical sunscreen by Supergoop, providing broad-spectrum SPF 40 sun protection.",
+  "korean": false,
+  "evidence": null
+ },
+ "translucent-loose-setting-powder": {
+  "name": "Translucent Loose Setting Powder",
+  "type": "setting powder",
+  "description": "A popular translucent loose setting powder from the American cosmetics brand Laura Mercier, known for its finely milled texture and long-lasting finish.",
+  "korean": false,
+  "evidence": null
+ },
+ "charlotte-tilbury-lip-cheat-lip-liner": {
+  "name": "Charlotte Tilbury Lip Cheat Lip Liner",
+  "type": "lip liner",
+  "description": "A popular lip liner from the British makeup artist's brand, known for its long-lasting, waterproof formula.",
+  "korean": false,
+  "evidence": null
+ },
+ "k18-leave-in-molecular-hair-mask-2": {
+  "name": "K18 Leave-In Molecular Hair Mask",
+  "type": "hair mask",
+  "description": "A leave-in hair mask that uses patented K18Peptide™ technology to repair hair damage.",
+  "korean": false,
+  "evidence": null
+ },
+ "rogaine": {
+  "name": "Rogaine",
+  "type": "brand",
+  "description": "An American brand, owned by Johnson & Johnson, known for its minoxidil-based topical treatments for hair loss.",
+  "korean": false,
+  "evidence": null
+ },
+ "maybelline-fit-me-matte-poreless": {
+  "name": "Maybelline Fit Me Matte + Poreless",
+  "type": "foundation",
+  "description": "A liquid foundation from Maybelline, designed to provide a matte finish and minimize the appearance of pores for normal to oily skin.",
+  "korean": false,
+  "evidence": null
+ },
+ "e-l-f-glow-reviver-lip-oil": {
+  "name": "e.l.f. Glow Reviver Lip Oil",
+  "type": "lip oil",
+  "description": "An affordable lip oil from American cosmetics brand e.l.f. Cosmetics, offering a glossy finish and hydrating benefits.",
+  "korean": false,
+  "evidence": null
+ },
+ "pureology-hydrate-shampoo": {
+  "name": "Pureology Hydrate Shampoo",
+  "type": "shampoo",
+  "description": "A Pureology shampoo from the Hydrate line, formulated to gently cleanse and deeply moisturize dry, color-treated hair.",
+  "korean": false,
+  "evidence": null
+ },
+ "nizoral-anti-dandruff-shampoo": {
+  "name": "Nizoral Anti-Dandruff Shampoo",
+  "type": "shampoo",
+  "description": "A medicated shampoo containing ketoconazole, used to treat and control dandruff and seborrheic dermatitis.",
+  "korean": false,
+  "evidence": null
+ },
+ "estée-lauder-double-wear-stay-in-place": {
+  "name": "Estée Lauder Double Wear Stay-in-Place",
+  "type": "makeup foundation",
+  "description": "A long-wearing, full-coverage liquid foundation from the American brand Estée Lauder, known for its 24-hour wear and matte finish.",
+  "korean": false,
+  "evidence": null
+ },
+ "dior-addict-lip-glow-oil": {
+  "name": "Dior Addict Lip Glow Oil",
+  "type": "makeup product",
+  "description": "A luxury lip oil from French fashion house Dior, known for its nourishing formula and high-shine finish.",
+  "korean": false,
+  "evidence": null
+ },
+ "redken-acidic-color-gloss": {
+  "name": "Redken Acidic Color Gloss",
+  "type": "shampoo",
+  "description": "Sulfate-free shampoo from Redken, formulated to cleanse color-treated hair and help maintain color shine.",
+  "korean": false,
+  "evidence": null
+ },
+ "neutrogena-t-sal-shampoo": {
+  "name": "Neutrogena T/Sal Shampoo",
+  "type": "shampoo",
+  "description": "A therapeutic shampoo from Neutrogena containing salicylic acid to treat scalp buildup and dandruff.",
+  "korean": false,
+  "evidence": null
+ },
+ "ilia-super-serum-skin-tint": {
+  "name": "ILIA Super Serum Skin Tint",
+  "type": "skin tint",
+  "description": "A clean beauty skin tint from the American brand Ilia, combining light coverage with mineral SPF 40 and skincare benefits.",
+  "korean": false,
+  "evidence": null
+ },
+ "summer-fridays-lip-butter-balm": {
+  "name": "Summer Fridays Lip Butter Balm",
+  "type": "lip balm",
+  "description": "A tinted, hydrating lip balm from American skincare brand Summer Fridays, known for its buttery texture and soft shine.",
+  "korean": false,
+  "evidence": null
+ },
+ "olaplex-no-7-bonding-oil": {
+  "name": "Olaplex No.7 Bonding Oil",
+  "type": "hair oil",
+  "description": "A highly concentrated, weightless styling oil from Olaplex, designed to increase shine, softness, and color vibrancy.",
+  "korean": false,
+  "evidence": null
+ },
+ "nutrafol": {
+  "name": "Nutrafol",
+  "type": "supplement",
+  "description": "An American brand specializing in hair growth supplements formulated with natural ingredients for men and women.",
+  "korean": false,
+  "evidence": null
+ },
+ "radiant-creamy-concealer": {
+  "name": "Radiant Creamy Concealer",
+  "type": "concealer",
+  "description": "A best-selling creamy concealer from French cosmetics brand NARS, known for its buildable coverage and radiant finish.",
+  "korean": false,
+  "evidence": null
+ },
+ "aquaphor-lip-repair": {
+  "name": "Aquaphor Lip Repair",
+  "type": "product",
+  "description": "An American brand's dermatologist-recommended lip treatment, known for healing dry, cracked lips.",
+  "korean": false,
+  "evidence": null
+ },
+ "living-proof-perfect-hair-day-dry-shampoo": {
+  "name": "Living Proof Perfect Hair Day Dry Shampoo",
+  "type": "dry shampoo",
+  "description": "A popular dry shampoo from the US-based Living Proof, a hair care brand founded by scientists and stylists.",
+  "korean": false,
+  "evidence": null
+ },
+ "cerave-anti-dandruff-hydrating-shampoo": {
+  "name": "CeraVe Anti-Dandruff Hydrating Shampoo",
+  "type": "shampoo",
+  "description": "U.S. anti-dandruff shampoo from CeraVe, formulated with 1% pyrithione zinc and skin-care ingredients including ceramides.",
+  "korean": false,
+  "evidence": null
+ },
+ "sephora": {
+  "name": "Sephora",
+  "type": "retailer",
+  "description": "French multinational retailer of personal care and beauty products, founded in 1970. Its app offers a wide range of cosmetics, skincare, and fragrances.",
+  "korean": false,
+  "evidence": null
+ },
+ "sacheu-stayn-peel-off-lip-liner": {
+  "name": "Sacheu Stayn Peel-Off Lip Liner",
+  "type": "lip liner",
+  "description": "A peel-off lip liner by Sacheu, a beauty brand founded by influencer Sarah Cheung, designed for long-wear definition.",
+  "korean": false,
+  "evidence": null
+ },
+ "l-oréal-paris-everpure-sulfate-free-moisture-shampoo": {
+  "name": "L’Oréal Paris EverPure Sulfate-Free Moisture Shampoo",
+  "type": "shampoo",
+  "description": "A sulfate-free moisturizing shampoo from L’Oréal Paris, a French cosmetics company founded in 1909, a global leader in beauty products.",
+  "korean": false,
+  "evidence": null
+ },
+ "the-ordinary-multi-peptide-serum-for-hair-density": {
+  "name": "The Ordinary Multi-Peptide Serum for Hair Density",
+  "type": "hair serum",
+  "description": "A water-based hair serum from The Ordinary, formulated with multiple peptide complexes to support hair density.",
+  "korean": false,
+  "evidence": null
+ },
+ "nars-blush": {
+  "name": "NARS Blush",
+  "type": "blush",
+  "description": "A blush by NARS Cosmetics, a French cosmetics brand founded in 1994, famous for its iconic Orgasm shade.",
+  "korean": false,
+  "evidence": null
+ },
+ "merit-signature-lip": {
+  "name": "Merit Signature Lip",
+  "type": "lipstick",
+  "description": "A clean, minimalist lipstick from the American beauty brand Merit, known for its buildable color and hydrating formula.",
+  "korean": false,
+  "evidence": null
+ },
+ "kérastase": {
+  "name": "Kérastase",
+  "type": "brand",
+  "description": "A luxury hair care brand founded in 1964 in France, known for its professional hair care products and treatments.",
+  "korean": false,
+  "evidence": null
+ },
+ "head-shoulders-classic-clean": {
+  "name": "Head & Shoulders Classic Clean",
+  "type": "shampoo",
+  "description": "A widely recognized anti-dandruff shampoo from American brand Head & Shoulders, offering a clean scent and flake protection.",
+  "korean": false,
+  "evidence": null
+ },
+ "patrick-ta-crème-powder-duo": {
+  "name": "Patrick Ta Crème & Powder Duo",
+  "type": "blush palette",
+  "description": "A two-formula blush compact by makeup artist Patrick Ta’s beauty brand, pairing cream blush with coordinating powder blush.",
+  "korean": false,
+  "evidence": null
+ },
+ "huda-beauty-lip-contour-stain": {
+  "name": "Huda Beauty Lip Contour Stain",
+  "type": "lip stain",
+  "description": "A long-lasting lip stain from Huda Beauty, a cosmetics brand founded by Huda Kattan in 2013, known for its precise application.",
+  "korean": false,
+  "evidence": null
+ },
+ "olaplex-no-4-shampoo": {
+  "name": "Olaplex No. 4 Shampoo",
+  "type": "shampoo",
+  "description": "A shampoo from Olaplex that repairs and protects hair from daily stresses, containing Olaplex's bond-building chemistry.",
+  "korean": false,
+  "evidence": null
+ },
+ "vegamour-gro-revitalizing-shampoo": {
+  "name": "Vegamour Gro Revitalizing Shampoo",
+  "type": "shampoo",
+  "description": "A plant-based revitalizing shampoo from the American brand Vegamour, focused on promoting hair growth and reducing shedding.",
+  "korean": false,
+  "evidence": null
+ },
+ "estée-lauder-double-wear-stay-in-place-makeup": {
+  "name": "Estée Lauder Double Wear Stay-In-Place Makeup",
+  "type": "makeup foundation",
+  "description": "A long-wearing, full-coverage liquid foundation from the American brand Estée Lauder, known for its 24-hour wear and matte finish.",
+  "korean": false,
+  "evidence": null
+ },
+ "maybelline-super-stay-peel-off-lip-liner-stain": {
+  "name": "Maybelline Super Stay Peel Off Lip Liner Stain",
+  "type": "lip liner stain",
+  "description": "A peel-off lip liner stain from Maybelline, an American cosmetics brand founded in 1915, known for innovative products.",
+  "korean": false,
+  "evidence": null
+ },
+ "olaplex": {
+  "name": "Olaplex",
+  "type": "product",
+  "description": "An American haircare brand known for its patented bond-building technology that repairs and strengthens hair.",
+  "korean": false,
+  "evidence": null
+ },
+ "selsun-blue": {
+  "name": "Selsun Blue",
+  "type": "hair care brand",
+  "description": "American brand of medicated shampoos, primarily known for its selenium sulfide-based formulations to treat dandruff and seborrheic dermatitis.",
+  "korean": false,
+  "evidence": null
+ },
+ "saie-dew-blush": {
+  "name": "Saie Dew Blush",
+  "type": "blush",
+  "description": "A liquid blush from Saie, formulated to provide a dewy, natural flush of color to the cheeks.",
+  "korean": false,
+  "evidence": null
+ },
+ "wonderskin-wonder-blading-lip-stain": {
+  "name": "Wonderskin Wonder Blading Lip Stain",
+  "type": "lip stain",
+  "description": "A peel-off lip stain system from Wonderskin, known for its semi-permanent color technology.",
+  "korean": false,
+  "evidence": null
+ },
+ "olaplex-nº-3plus-complete-repair-treatment": {
+  "name": "OLAPLEX Nº.3PLUS Complete Repair Treatment",
+  "type": "hair treatment",
+  "description": "A hair treatment designed to repair and strengthen damaged hair, part of the Olaplex bond-building system.",
+  "korean": false,
+  "evidence": null
+ },
+ "vichy-dercos-selenium-sulfide-anti-dandruff-shampoo": {
+  "name": "Vichy Dercos Selenium Sulfide Anti-Dandruff Shampoo",
+  "type": "shampoo",
+  "description": "Anti-dandruff shampoo in Vichy’s Dercos hair-care range, formulated with selenium sulfide for dandruff-prone scalps.",
+  "korean": false,
+  "evidence": null
+ },
+ "softsculpt-transforming-skin-enhancer": {
+  "name": "SoftSculpt Transforming Skin Enhancer",
+  "type": "product",
+  "description": "A skin enhancer product from a brand like Mario, designed to add warmth, blur, and enhance the complexion with a natural finish.",
+  "korean": false,
+  "evidence": null
+ },
+ "maybelline-lifter-gloss": {
+  "name": "Maybelline Lifter Gloss",
+  "type": "lip gloss",
+  "description": "A hydrating lip gloss from Maybelline New York, formulated with hyaluronic acid for a sheer, high-shine finish.",
+  "korean": false,
+  "evidence": null
+ },
+ "madison-reed-radiant-hair-color-kit": {
+  "name": "Madison Reed Radiant Hair Color Kit",
+  "type": "hair dye kit",
+  "description": "A permanent, ammonia-free hair color kit by Madison Reed, known for its salon-quality results and nourishing ingredients.",
+  "korean": false,
+  "evidence": null
+ },
+ "head-shoulders-clinical-strength": {
+  "name": "Head & Shoulders Clinical Strength",
+  "type": "shampoo",
+  "description": "A powerful anti-dandruff shampoo from American brand Head & Shoulders, offering prescription-strength relief for severe dandruff.",
+  "korean": false,
+  "evidence": null
+ },
+ "tower-28-swipe-serum-concealer": {
+  "name": "Tower 28 Swipe Serum Concealer",
+  "type": "concealer",
+  "description": "A lightweight, serum-infused liquid concealer from Tower 28 Beauty, offering buildable coverage and skincare benefits.",
+  "korean": false,
+  "evidence": null
+ },
+ "mac-macximal-sleek-satin-lipstick": {
+  "name": "MAC MACximal Sleek Satin Lipstick",
+  "type": "lipstick",
+  "description": "A satin-finish lipstick from MAC Cosmetics, offering rich color and a comfortable, sleek feel.",
+  "korean": false,
+  "evidence": null
+ },
+ "olaplex-no-5-conditioner": {
+  "name": "Olaplex No. 5 Conditioner",
+  "type": "conditioner",
+  "description": "A conditioner from Olaplex, designed to hydrate and repair hair as part of their bond-building system.",
+  "korean": false,
+  "evidence": null
+ },
+ "living-proof-scalp-care-dry-scalp-treatment": {
+  "name": "Living Proof Scalp Care Dry Scalp Treatment",
+  "type": "scalp treatment",
+  "description": "A scalp treatment from Living Proof's Scalp Care line, specifically formulated to alleviate dry scalp symptoms.",
+  "korean": false,
+  "evidence": null
+ },
+ "soft-pinch-liquid-blush": {
+  "name": "Soft Pinch Liquid Blush",
+  "type": "product",
+  "description": "A lightweight, long-lasting liquid blush from Rare Beauty by Selena Gomez, known for its blendable formula and pigmented shades.",
+  "korean": false,
+  "evidence": null
+ },
+ "clarins-water-lip-stain-2": {
+  "name": "Clarins Water Lip Stain",
+  "type": "lip stain",
+  "description": "A lightweight water lip stain from Clarins, a French luxury skincare and cosmetics company founded in 1954.",
+  "korean": false,
+  "evidence": null
+ },
+ "batiste-original-dry-shampoo": {
+  "name": "Batiste Original Dry Shampoo",
+  "type": "dry shampoo",
+  "description": "A widely recognized and affordable dry shampoo from the UK-based brand Batiste, a global leader in dry shampoo.",
+  "korean": false,
+  "evidence": null
+ },
+ "briogeo-scalp-revival-charcoal-coconut-oil-exfoliating-shampoo": {
+  "name": "Briogeo Scalp Revival Charcoal + Coconut Oil Exfoliating Shampoo",
+  "type": "shampoo",
+  "description": "An exfoliating shampoo from American clean haircare brand Briogeo, featuring charcoal and coconut oil to detoxify and soothe the scalp.",
+  "korean": false,
+  "evidence": null
+ },
+ "charlotte-tilbury-airbrush-flawless-finish": {
+  "name": "Charlotte Tilbury Airbrush Flawless Finish",
+  "type": "setting powder",
+  "description": "A finely milled pressed setting powder from the British makeup artist's brand Charlotte Tilbury, designed to blur imperfections and reduce shine.",
+  "korean": false,
+  "evidence": null
+ },
+ "gloss-bomb-universal-lip-luminizer": {
+  "name": "Gloss Bomb Universal Lip Luminizer",
+  "type": "makeup product",
+  "description": "A best-selling lip gloss from Rihanna's American beauty brand Fenty Beauty, famous for its high shine and inclusive shades.",
+  "korean": false,
+  "evidence": null
+ },
+ "redken-2": {
+  "name": "Redken",
+  "type": "hair care brand",
+  "description": "American professional hair care brand, founded in 1960 and acquired by L'Oréal Groupe in 1993.",
+  "korean": false,
+  "evidence": null
+ },
+ "hers-triple-threat-shampoo": {
+  "name": "Hers Triple Threat Shampoo",
+  "type": "shampoo",
+  "description": "A strengthening shampoo from the American women's wellness brand Hers, designed to promote healthier, fuller-looking hair.",
+  "korean": false,
+  "evidence": null
+ },
+ "tower-28-sunnydays-spf-30-tinted-sunscreen-foundation": {
+  "name": "Tower 28 SunnyDays SPF 30 Tinted Sunscreen Foundation",
+  "type": "sunscreen product",
+  "description": "A tinted mineral sunscreen foundation by Tower 28, offering broad-spectrum SPF 30 coverage and sun protection.",
+  "korean": false,
+  "evidence": null
+ },
+ "laneige-lip-glowy-balm": {
+  "name": "Laneige Lip Glowy Balm",
+  "type": "product",
+  "description": "A South Korean beauty brand's lightweight lip balm, providing hydration and a subtle tint.",
+  "korean": true,
+  "evidence": "A South Korean beauty brand's lightweight li…"
+ },
+ "moroccanoil-treatment": {
+  "name": "Moroccanoil Treatment",
+  "type": "hair treatment",
+  "description": "A versatile, argan oil-infused hair treatment from Moroccanoil, known for its conditioning, styling, and finishing benefits.",
+  "korean": false,
+  "evidence": null
+ },
+ "nioxin-hair-fall-defense-shampoo": {
+  "name": "Nioxin Hair Fall Defense Shampoo",
+  "type": "shampoo",
+  "description": "Nioxin shampoo formulated to cleanse the scalp and help reduce hair breakage associated with hair fall.",
+  "korean": false,
+  "evidence": null
+ },
+ "dove-deep-moisture-body-wash-2": {
+  "name": "Dove Deep Moisture Body Wash",
+  "type": "body wash",
+  "description": "A popular body wash known for its moisturizing formula, designed to hydrate and soften skin.",
+  "korean": false,
+  "evidence": null
+ },
+ "lay-s-classic": {
+  "name": "Lay’s Classic",
+  "type": "potato chip",
+  "description": "Classic salted potato chips from Lay’s, a Frito-Lay brand owned by PepsiCo.",
+  "korean": false,
+  "evidence": null
+ },
+ "jongga": {
+  "name": "Jongga",
+  "type": "kimchi brand",
+  "description": "A leading South Korean kimchi brand, widely recognized for its traditional and diverse kimchi products. It is a major global exporter.",
+  "korean": true,
+  "evidence": "A leading South Korean kimchi brand, widely recogniz…"
+ },
+ "cholula": {
+  "name": "Cholula",
+  "type": "food brand",
+  "description": "Mexican hot sauce brand named after the city of Cholula, Puebla, known for its distinctive wooden cap.",
+  "korean": false,
+  "evidence": null
+ },
+ "dove": {
+  "name": "Dove",
+  "type": "company",
+  "description": "A British personal care brand owned by Unilever, known for its soaps, deodorants, and hair care products.",
+  "korean": false,
+  "evidence": null
+ },
+ "kirkland-signature": {
+  "name": "Kirkland Signature",
+  "type": "store brand",
+  "description": "Kirkland Signature is the private label brand of Costco Wholesale Corporation, an American multinational corporation. It offers a wide range of products, known for value and quality.",
+  "korean": false,
+  "evidence": null
+ },
+ "bibigo-2": {
+  "name": "Bibigo",
+  "type": "frozen dumplings brand",
+  "description": "South Korean food brand by CJ CheilJedang, specializing in frozen dumplings and other Korean cuisine.",
+  "korean": true,
+  "evidence": "South Korean food brand by CJ CheilJedang,…"
+ },
+ "heinz": {
+  "name": "Heinz",
+  "type": "company",
+  "description": "An American food company, renowned for its ketchup, founded in 1869.",
+  "korean": false,
+  "evidence": null
+ },
+ "salt-stone": {
+  "name": "Salt & Stone",
+  "type": "organization",
+  "description": "A beauty and wellness brand known for skincare and body care products.",
+  "korean": false,
+  "evidence": null
+ },
+ "cape-cod-kettle-cooked-original-sea-salt": {
+  "name": "Cape Cod Kettle Cooked Original Sea Salt",
+  "type": "potato chip",
+  "description": "Kettle-cooked potato chips from Cape Cod, seasoned with sea salt.",
+  "korean": false,
+  "evidence": null
+ },
+ "mother-in-law-s": {
+  "name": "Mother-in-Law’s",
+  "type": "kimchi brand",
+  "description": "American kimchi brand founded by Lauryn Chun, offering artisanal, small-batch kimchi. It is known for its traditional Korean recipes.",
+  "korean": false,
+  "evidence": null
+ },
+ "burlap-barrel-2": {
+  "name": "Burlap & Barrel",
+  "type": "food brand",
+  "description": "American spice company selling single-origin spices sourced directly from farmers.",
+  "korean": false,
+  "evidence": null
+ },
+ "o-keeffe-s-working-hands": {
+  "name": "O’Keeffe’s Working Hands",
+  "type": "hand cream",
+  "description": "An American brand of skincare products, O'Keeffe's Working Hands is a popular hand cream known for relieving extremely dry, cracked hands.",
+  "korean": false,
+  "evidence": null
+ },
+ "orville-redenbacher-s": {
+  "name": "Orville Redenbacher's",
+  "type": "brand",
+  "description": "American brand of popcorn products, founded in 1965 by Orville Redenbacher. It is owned by Conagra Brands.",
+  "korean": false,
+  "evidence": null
+ },
+ "cosmos-kimchi": {
+  "name": "Cosmos Kimchi",
+  "type": "kimchi brand",
+  "description": "American kimchi brand from Cosmos Food Co., a producer of Korean-style fermented foods.",
+  "korean": false,
+  "evidence": null
+ },
+ "hellmann-s": {
+  "name": "Hellmann’s",
+  "type": "food brand",
+  "description": "American food brand founded in 1913, widely recognized for its mayonnaise and other condiments.",
+  "korean": false,
+  "evidence": null
+ },
+ "bath-body-works": {
+  "name": "Bath & Body Works",
+  "type": "brand",
+  "description": "An American retail store chain founded in Ohio in 1990, specializing in lotions, soaps, fragrances, and candles.",
+  "korean": false,
+  "evidence": null
+ },
+ "walmart-great-value": {
+  "name": "Walmart Great Value",
+  "type": "brand",
+  "description": "The private label brand for Walmart, offering a wide range of affordable grocery and household products.",
+  "korean": false,
+  "evidence": null
+ },
+ "tobagi": {
+  "name": "Tobagi",
+  "type": "kimchi brand",
+  "description": "South Korean kimchi brand, known for traditional fermented cabbage kimchi. It is a popular choice in Korea and internationally.",
+  "korean": true,
+  "evidence": "South Korean kimchi brand, known for tradi…"
+ },
+ "stubb-s-original-legendary-bar-b-q-sauce": {
+  "name": "Stubb's Original Legendary Bar-B-Q Sauce",
+  "type": "bbq sauce",
+  "description": "An American barbecue sauce brand, founded by C.B. Stubblefield in Texas, known for its authentic, smoky flavor.",
+  "korean": false,
+  "evidence": null
+ },
+ "nécessaire-the-body-exfoliator": {
+  "name": "Nécessaire The Body Exfoliator",
+  "type": "body exfoliator",
+  "description": "A body exfoliator from Nécessaire, a US-based clean beauty brand founded in 2018, focusing on essential body care.",
+  "korean": false,
+  "evidence": null
+ },
+ "trader-joe-s": {
+  "name": "Trader Joe's",
+  "type": "company",
+  "description": "American chain of grocery stores headquartered in California, known for unique and private-label products.",
+  "korean": false,
+  "evidence": null
+ },
+ "cleveland-kitchen-classic-kimchi": {
+  "name": "Cleveland Kitchen Classic Kimchi",
+  "type": "kimchi brand",
+  "description": "American food company known for its fermented foods, including a classic kimchi. It focuses on probiotic-rich, unpasteurized products.",
+  "korean": false,
+  "evidence": null
+ },
+ "rao-s-homemade-marinara-sauce": {
+  "name": "Rao's Homemade Marinara Sauce",
+  "type": "pasta sauce",
+  "description": "A popular Italian-American pasta sauce brand, known for its premium marinara made with simple ingredients.",
+  "korean": false,
+  "evidence": null
+ },
+ "cerave-daily-moisturizing-lotion": {
+  "name": "CeraVe Daily Moisturizing Lotion",
+  "type": "lotion",
+  "description": "A lightweight, non-greasy moisturizing lotion from CeraVe, designed for daily hydration and barrier restoration.",
+  "korean": false,
+  "evidence": null
+ },
+ "jack-link-s": {
+  "name": "Jack Link’s",
+  "type": "product",
+  "description": "An American company known for its beef jerky and other meat snacks, founded in 1986.",
+  "korean": false,
+  "evidence": null
+ },
+ "sunja-s": {
+  "name": "Sunja’s",
+  "type": "kimchi brand",
+  "description": "U.S. kimchi brand known for making Korean-style fermented vegetables, including cabbage kimchi.",
+  "korean": false,
+  "evidence": null
+ },
+ "french-s": {
+  "name": "French’s",
+  "type": "food brand",
+  "description": "American food brand established in 1904, best known for its classic yellow mustard and crispy fried onions.",
+  "korean": false,
+  "evidence": null
+ },
+ "vanicream-gentle-body-wash-2": {
+  "name": "Vanicream Gentle Body Wash",
+  "type": "body wash",
+  "description": "An American skincare brand's body wash, formulated without common irritants for sensitive skin.",
+  "korean": false,
+  "evidence": null
+ },
+ "kettle-brand-sea-salt": {
+  "name": "Kettle Brand Sea Salt",
+  "type": "potato chip",
+  "description": "Kettle-cooked potato chips from Kettle Brand seasoned with sea salt.",
+  "korean": false,
+  "evidence": null
+ },
+ "lucky-foods-seoul-kimchi": {
+  "name": "Lucky Foods Seoul Kimchi",
+  "type": "kimchi brand",
+  "description": "American food company based in Oregon, specializing in authentic Korean fermented foods like kimchi since 1985.",
+  "korean": false,
+  "evidence": null
+ },
+ "penzeys-2": {
+  "name": "Penzeys",
+  "type": "food brand",
+  "description": "American spice company founded in 1986, known for its wide selection of high-quality spices and seasonings.",
+  "korean": false,
+  "evidence": null
+ },
+ "native": {
+  "name": "Native",
+  "type": "brand",
+  "description": "An American personal care brand, founded in 2015, known for its natural deodorants and other body care products.",
+  "korean": false,
+  "evidence": null
+ },
+ "rxbar": {
+  "name": "RxBar",
+  "type": "product",
+  "description": "A brand of protein bars known for listing a short list of whole food ingredients on the front of its packaging, founded in 2013 and acquired by Kellogg's.",
+  "korean": false,
+  "evidence": null
+ },
+ "twins-kimchi": {
+  "name": "Twins Kimchi",
+  "type": "kimchi brand",
+  "description": "US-based kimchi brand offering various types of kimchi, including vegan options. Founded by twin sisters, it emphasizes fresh ingredients.",
+  "korean": false,
+  "evidence": null
+ },
+ "frank-s-redhot": {
+  "name": "Frank’s RedHot",
+  "type": "food brand",
+  "description": "American hot sauce brand established in 1920, widely known as the original ingredient for Buffalo wings.",
+  "korean": false,
+  "evidence": null
+ },
+ "kp-bump-eraser-body-scrub": {
+  "name": "KP Bump Eraser Body Scrub",
+  "type": "body scrub",
+  "description": "A body scrub from First Aid Beauty, an American skincare brand, specifically formulated to target keratosis pilaris (KP).",
+  "korean": false,
+  "evidence": null
+ },
+ "trader-joe-s-ode-to-the-classic": {
+  "name": "Trader Joe’s Ode to the Classic",
+  "type": "potato chip",
+  "description": "Classic-style potato chips sold under Trader Joe’s private label.",
+  "korean": false,
+  "evidence": null
+ },
+ "wildbrine": {
+  "name": "Wildbrine",
+  "type": "kimchi brand",
+  "description": "California-based company specializing in fermented foods, including organic kimchi. It emphasizes raw, probiotic-rich products.",
+  "korean": false,
+  "evidence": null
+ },
+ "kroger": {
+  "name": "Kroger",
+  "type": "retailer",
+  "description": "Kroger is an American retail company founded in 1883, operating a large chain of supermarkets and multi-department stores across the United States.",
+  "korean": false,
+  "evidence": null
+ },
+ "l-occitane-20-shea-butter-hand-cream": {
+  "name": "L’Occitane 20% Shea Butter Hand Cream",
+  "type": "hand cream",
+  "description": "A best-selling hand cream from the French brand L'Occitane, enriched with 20% shea butter for intense hydration.",
+  "korean": false,
+  "evidence": null
+ },
+ "costco": {
+  "name": "Costco",
+  "type": "organization",
+  "description": "An American multinational corporation operating a chain of membership-only warehouse clubs that sell a wide variety of products in bulk.",
+  "korean": false,
+  "evidence": null
+ },
+ "sinto-gourmet": {
+  "name": "Sinto Gourmet",
+  "type": "kimchi brand",
+  "description": "U.S. food brand specializing in Korean products, including kimchi and other traditional prepared foods.",
+  "korean": false,
+  "evidence": null
+ },
+ "sweet-baby-ray-s-original-barbecue-sauce": {
+  "name": "Sweet Baby Ray’s Original Barbecue Sauce",
+  "type": "bbq sauce",
+  "description": "A popular American barbecue sauce, founded in 1985, known for its sweet and tangy flavor.",
+  "korean": false,
+  "evidence": null
+ },
+ "salts-of-the-earth-body-scrub": {
+  "name": "Salts of the Earth Body Scrub",
+  "type": "product",
+  "description": "A body exfoliating product that uses various salts as its primary abrasive ingredient.",
+  "korean": false,
+  "evidence": null
+ },
+ "country-archer": {
+  "name": "Country Archer",
+  "type": "snack brand",
+  "description": "American snack brand founded in 1977, specializing in gourmet jerky and meat sticks made with premium ingredients.",
+  "korean": false,
+  "evidence": null
+ },
+ "choi-s": {
+  "name": "Choi’s",
+  "type": "kimchi brand",
+  "description": "Kimchi brand producing Korean-style fermented cabbage and other varieties of kimchi.",
+  "korean": false,
+  "evidence": null
+ },
+ "simply-organic-2": {
+  "name": "Simply Organic",
+  "type": "spice brand",
+  "description": "American brand of organic spices, seasonings, and baking flavors, founded in 2001 as part of Frontier Co-op.",
+  "korean": false,
+  "evidence": null
+ },
+ "eucerin-advanced-repair-lotion-2": {
+  "name": "Eucerin Advanced Repair Lotion",
+  "type": "product",
+  "description": "A skincare product by Eucerin, a German brand, formulated to moisturize and repair very dry skin.",
+  "korean": false,
+  "evidence": null
+ },
+ "walmart": {
+  "name": "Walmart",
+  "type": "company",
+  "description": "American multinational retail corporation founded in 1962, operating a chain of hypermarkets, discount department stores, and grocery stores.",
+  "korean": false,
+  "evidence": null
+ },
+ "오천년": {
+  "name": "오천년",
+  "type": "kimchi brand",
+  "description": "South Korean kimchi brand, often translated as 'Ochunnyeon' or '5000 Years', known for traditional kimchi products.",
+  "korean": true,
+  "evidence": "South Korean kimchi brand, often translate…"
+ },
+ "kikkoman": {
+  "name": "Kikkoman",
+  "type": "food brand",
+  "description": "Japanese food brand founded in 1917, globally recognized for its naturally brewed soy sauce and other Asian sauces.",
+  "korean": false,
+  "evidence": null
+ },
+ "secret-clinical-strength": {
+  "name": "Secret Clinical Strength",
+  "type": "deodorant",
+  "description": "Clinical-strength antiperspirant and deodorant line from Secret, available in multiple scents and product formats.",
+  "korean": false,
+  "evidence": null
+ },
+ "barebells": {
+  "name": "Barebells",
+  "type": "food brand",
+  "description": "Swedish functional food brand established in 2016, specializing in protein bars and puddings with no added sugar.",
+  "korean": false,
+  "evidence": null
+ },
+ "pulmuone": {
+  "name": "Pulmuone",
+  "type": "kimchi brand",
+  "description": "South Korean food company founded in 1981, known for its natural and healthy food products, including kimchi.",
+  "korean": true,
+  "evidence": "South Korean food company founded in 1981,…"
+ },
+ "duke-s": {
+  "name": "Duke’s",
+  "type": "food brand",
+  "description": "American food brand founded in 1917, famous for its mayonnaise that contains no sugar.",
+  "korean": false,
+  "evidence": null
+ },
+ "chomps": {
+  "name": "Chomps",
+  "type": "food brand",
+  "description": "American snack brand founded in 2012, offering meat sticks made from grass-fed beef and other natural ingredients.",
+  "korean": false,
+  "evidence": null
+ },
+ "nasoya": {
+  "name": "Nasoya",
+  "type": "kimchi brand",
+  "description": "U.S. plant-based food brand known for tofu and offering products such as kimchi.",
+  "korean": false,
+  "evidence": null
+ },
+ "harney-sons": {
+  "name": "Harney & Sons",
+  "type": "tea brand",
+  "description": "An American tea company, founded in 1983, specializing in high-quality loose leaf and sachet teas.",
+  "korean": false,
+  "evidence": null
+ },
+ "olipop": {
+  "name": "Olipop",
+  "type": "beverage brand",
+  "description": "American beverage company founded in 2017, producing prebiotic sodas designed for gut health with low sugar content.",
+  "korean": false,
+  "evidence": null
+ },
+ "ippodo": {
+  "name": "Ippodo",
+  "type": "tea brand",
+  "description": "A Japanese tea company, founded in 1717 in Kyoto, specializing in traditional Japanese green teas.",
+  "korean": false,
+  "evidence": null
+ },
+ "celsius-functional-essential-energy-drink": {
+  "name": "Celsius Functional Essential Energy Drink",
+  "type": "energy drink",
+  "description": "Celsius Functional Essential Energy Drink is a fitness-focused energy drink containing meta-plus blend, promoting thermogenesis and energy.",
+  "korean": false,
+  "evidence": null
+ },
+ "lindt": {
+  "name": "Lindt",
+  "type": "food brand",
+  "description": "A Swiss chocolatier and confectionery company founded in 1845, famous for its chocolate truffles and bars, including the Lindor line.",
+  "korean": false,
+  "evidence": null
+ },
+ "coke-zero-sugar": {
+  "name": "Coke Zero Sugar",
+  "type": "soft drink",
+  "description": "A sugar-free, calorie-free version of Coca-Cola, launched in 2005 as Coke Zero and rebranded in 2017.",
+  "korean": false,
+  "evidence": null
+ },
+ "ito-en-oi-ocha": {
+  "name": "ITO EN (Oi Ocha)",
+  "type": "tea brand",
+  "description": "A major Japanese beverage company founded in 1966, renowned for its green tea products, including the Oi Ocha brand.",
+  "korean": false,
+  "evidence": null
+ },
+ "ghost-energy": {
+  "name": "Ghost Energy",
+  "type": "energy drink",
+  "description": "Ghost Energy is a popular energy drink known for its full-disclosure label, premium ingredients, and authentic flavor collaborations.",
+  "korean": false,
+  "evidence": null
+ },
+ "ghirardelli": {
+  "name": "Ghirardelli",
+  "type": "product",
+  "description": "An American confectioner founded by Domenico Ghirardelli in 1852 in San Francisco, known for premium chocolate products.",
+  "korean": false,
+  "evidence": null
+ },
+ "coca-cola-soft-drink": {
+  "name": "Coca-Cola (soft drink)",
+  "type": "soft drink",
+  "description": "American multinational beverage corporation founded in 1886, best known for its carbonated soft drink, Coca-Cola.",
+  "korean": false,
+  "evidence": null
+ },
+ "traditional-medicinals": {
+  "name": "Traditional Medicinals",
+  "type": "tea brand",
+  "description": "An American herbal tea company founded in 1974 in California, known for wellness teas such as Throat Coat and Nighty Night.",
+  "korean": false,
+  "evidence": null
+ },
+ "red-bull": {
+  "name": "Red Bull",
+  "type": "energy drink",
+  "description": "An Austrian energy drink company, founded in 1987, known for its caffeinated and taurine-infused beverages.",
+  "korean": false,
+  "evidence": null
+ },
+ "tony-s-chocolonely-2": {
+  "name": "Tony's Chocolonely",
+  "type": "chocolate brand",
+  "description": "A Dutch chocolate brand founded in 2005, known for its mission to make 100% slave-free chocolate.",
+  "korean": false,
+  "evidence": null
+ },
+ "spindrift": {
+  "name": "Spindrift",
+  "type": "product",
+  "description": "An American brand of sparkling water made with real squeezed fruit, offering a range of unsweetened and lightly sweetened beverages.",
+  "korean": false,
+  "evidence": null
+ },
+ "kettl": {
+  "name": "Kettl",
+  "type": "tea brand",
+  "description": "A New York-based Japanese tea company sourcing premium teas directly from growers in Japan.",
+  "korean": false,
+  "evidence": null
+ },
+ "alani-nu": {
+  "name": "Alani Nu",
+  "type": "energy drink",
+  "description": "Alani Nu is a health and wellness brand offering a range of products including energy drinks with unique flavor profiles.",
+  "korean": false,
+  "evidence": null
+ },
+ "snickers": {
+  "name": "Snickers",
+  "type": "product",
+  "description": "A popular chocolate bar made by Mars, Inc., consisting of nougat, caramel, peanuts, and milk chocolate, introduced in 1930.",
+  "korean": false,
+  "evidence": null
+ },
+ "dr-pepper": {
+  "name": "Dr. Pepper",
+  "type": "soft drink",
+  "description": "A carbonated soft drink first served in 1885, known for its unique blend of 23 flavors.",
+  "korean": false,
+  "evidence": null
+ },
+ "health-ade": {
+  "name": "Health-Ade",
+  "type": "beverage brand",
+  "description": "An American brand producing kombucha, a fermented tea beverage, founded in 2012 in Los Angeles.",
+  "korean": false,
+  "evidence": null
+ },
+ "monster-zero-ultra": {
+  "name": "Monster Zero Ultra",
+  "type": "energy drink",
+  "description": "Monster Zero Ultra is a sugar-free, zero-calorie energy drink from Monster Energy, known for its crisp taste and powerful energy blend.",
+  "korean": false,
+  "evidence": null
+ },
+ "reese-s": {
+  "name": "Reese's",
+  "type": "brand",
+  "description": "American confectionery brand, famous for its peanut butter cups invented in 1928 by H.B. Reese.",
+  "korean": false,
+  "evidence": null
+ },
+ "poppi": {
+  "name": "Poppi",
+  "type": "beverage brand",
+  "description": "American beverage company founded in 2016, known for its line of prebiotic sodas made with apple cider vinegar for gut health.",
+  "korean": false,
+  "evidence": null
+ },
+ "gt-s-synergy": {
+  "name": "GT's Synergy",
+  "type": "kombucha brand",
+  "description": "American kombucha brand founded in 1995 by GT Dave, known for its raw, fermented tea beverages.",
+  "korean": false,
+  "evidence": null
+ },
+ "zevia-energy": {
+  "name": "Zevia Energy",
+  "type": "energy drink",
+  "description": "Zevia Energy is a zero-calorie, naturally sweetened energy drink using stevia, offering clean energy with a variety of flavors.",
+  "korean": false,
+  "evidence": null
+ },
+ "sour-patch-kids-2": {
+  "name": "Sour Patch Kids",
+  "type": "candy brand",
+  "description": "A brand of soft, chewy, sour-then-sweet candies, originally created in Canada in the 1970s and now distributed globally.",
+  "korean": false,
+  "evidence": null
+ },
+ "dr-pepper-zero-sugar": {
+  "name": "Dr Pepper Zero Sugar",
+  "type": "product",
+  "description": "A zero-sugar soft drink offered by Keurig Dr Pepper, a variation of their original Dr Pepper flavor.",
+  "korean": false,
+  "evidence": null
+ },
+ "numi-organic-tea": {
+  "name": "Numi Organic Tea",
+  "type": "tea brand",
+  "description": "An American organic tea company, founded in 1999, known for its full-leaf, ethically sourced teas.",
+  "korean": false,
+  "evidence": null
+ },
+ "gatorade": {
+  "name": "Gatorade",
+  "type": "product",
+  "description": "An American brand of sports drinks and food products, founded in 1965, known for its electrolyte-rich beverages.",
+  "korean": false,
+  "evidence": null
+ },
+ "kit-kat": {
+  "name": "Kit Kat",
+  "type": "product",
+  "description": "A chocolate-covered wafer bar created by Rowntree's of York (UK) in 1935, now produced globally by Nestlé and in the US by Hershey.",
+  "korean": false,
+  "evidence": null
+ },
+ "la-croix": {
+  "name": "La Croix",
+  "type": "product",
+  "description": "An American brand of unsweetened, calorie-free sparkling water, known for its diverse range of natural fruit essences.",
+  "korean": false,
+  "evidence": null
+ },
+ "yogi-tea": {
+  "name": "Yogi Tea",
+  "type": "tea brand",
+  "description": "An American tea company, founded in 1984, known for its Ayurvedic herbal and spice tea blends.",
+  "korean": false,
+  "evidence": null
+ },
+ "lmnt": {
+  "name": "LMNT",
+  "type": "product",
+  "description": "An American brand of electrolyte drink mixes founded in 2018, known for its high-sodium, low-sugar formulations.",
+  "korean": false,
+  "evidence": null
+ },
+ "m-m-s": {
+  "name": "M&M's",
+  "type": "product",
+  "description": "Colorful, button-shaped chocolates produced by Mars, Inc. since 1941, featuring a hard candy shell.",
+  "korean": false,
+  "evidence": null
+ },
+ "zevia": {
+  "name": "Zevia",
+  "type": "product",
+  "description": "An American brand of zero-calorie, naturally sweetened beverages, primarily featuring soft drinks, sparkling water, and energy drinks.",
+  "korean": false,
+  "evidence": null
+ },
+ "twinings": {
+  "name": "Twinings",
+  "type": "tea brand",
+  "description": "A British tea company, founded in 1706, one of the oldest tea brands in the world.",
+  "korean": false,
+  "evidence": null
+ },
+ "skratch-labs-sport-hydration-drink-mix": {
+  "name": "Skratch Labs Sport Hydration Drink Mix",
+  "type": "product",
+  "description": "A sports hydration powder mix from Skratch Labs, an American company founded in 2012, known for its natural ingredients.",
+  "korean": false,
+  "evidence": null
+ },
+ "goldbears": {
+  "name": "Goldbears",
+  "type": "gummy candy",
+  "description": "The original gummy bear candy, produced by the German confectionery company Haribo, first created in 1922.",
+  "korean": false,
+  "evidence": null
+ },
+ "sprite": {
+  "name": "Sprite",
+  "type": "soft drink",
+  "description": "A lemon-lime flavored, caffeine-free soft drink owned by The Coca-Cola Company, introduced in 1961.",
+  "korean": false,
+  "evidence": null
+ },
+ "the-republic-of-tea": {
+  "name": "The Republic of Tea",
+  "type": "tea brand",
+  "description": "American tea company founded in 1992, known for its diverse range of premium teas and distinctive packaging.",
+  "korean": false,
+  "evidence": null
+ },
+ "nuun-sport-tablets": {
+  "name": "Nuun Sport tablets",
+  "type": "product",
+  "description": "Effervescent electrolyte tablets for hydration, produced by Nuun, an American company founded in 2004.",
+  "korean": false,
+  "evidence": null
+ },
+ "nerds-gummy-clusters": {
+  "name": "Nerds Gummy Clusters",
+  "type": "product",
+  "description": "A candy product from Ferrara Candy Company, combining chewy gummy centers with crunchy Nerds candy pieces.",
+  "korean": false,
+  "evidence": null
+ },
+ "uncle-matt-s": {
+  "name": "Uncle Matt’s",
+  "type": "orange juice",
+  "description": "An American brand specializing in organic juices, particularly orange juice, established in 1999.",
+  "korean": false,
+  "evidence": null
+ },
+ "vahdam": {
+  "name": "Vahdam",
+  "type": "tea brand",
+  "description": "An Indian tea brand, founded in 2015, known for directly sourcing fresh teas from Indian gardens.",
+  "korean": false,
+  "evidence": null
+ },
+ "red-bull-sugarfree": {
+  "name": "Red Bull Sugarfree",
+  "type": "energy drink",
+  "description": "Red Bull Sugarfree is a sugar-free version of the iconic Red Bull energy drink, providing a boost of energy without the calories.",
+  "korean": false,
+  "evidence": null
+ },
+ "haribo-2": {
+  "name": "Haribo",
+  "type": "candy brand",
+  "description": "A German confectionery company founded in 1920, best known for its gummi candies, especially Goldbears.",
+  "korean": false,
+  "evidence": null
+ },
+ "pure-leaf": {
+  "name": "Pure Leaf",
+  "type": "iced tea brand",
+  "description": "An American brand of iced tea beverages, owned by Unilever and PepsiCo, known for its real-brewed tea.",
+  "korean": false,
+  "evidence": null
+ },
+ "naoki-matcha": {
+  "name": "Naoki Matcha",
+  "type": "matcha brand",
+  "description": "A matcha brand known for sourcing premium Japanese matcha directly from farms, offering ceremonial and culinary grades.",
+  "korean": false,
+  "evidence": null
+ },
+ "bang-energy": {
+  "name": "Bang Energy",
+  "type": "energy drink",
+  "description": "American brand of energy drinks, known for its high caffeine content and various flavors, launched in 2012 by VPX Pharmaceuticals.",
+  "korean": false,
+  "evidence": null
+ },
+ "chocolove": {
+  "name": "Chocolove",
+  "type": "chocolate bar",
+  "description": "An American chocolate company founded in 1995 in Boulder, Colorado, known for its chocolate bars wrapped with a love poem.",
+  "korean": false,
+  "evidence": null
+ },
+ "culture-pop": {
+  "name": "Culture Pop",
+  "type": "product",
+  "description": "An American brand of probiotic sodas, known for incorporating live probiotics and real fruit juices into its carbonated beverages.",
+  "korean": false,
+  "evidence": null
+ },
+ "adagio-teas": {
+  "name": "Adagio Teas",
+  "type": "tea brand",
+  "description": "An American online tea retailer, founded in 1999, offering a wide selection of loose leaf teas and accessories.",
+  "korean": false,
+  "evidence": null
+ },
+ "reign-total-body-fuel": {
+  "name": "REIGN Total Body Fuel",
+  "type": "energy drink",
+  "description": "REIGN Total Body Fuel is a fitness-focused energy drink with BCAAs, CoQ10, and electrolytes, designed for active lifestyles.",
+  "korean": false,
+  "evidence": null
+ },
+ "see-s-assorted-chocolates": {
+  "name": "See’s Assorted Chocolates",
+  "type": "chocolate product",
+  "description": "A popular selection of chocolates from the American confectionery company See's Candies, founded in California in 1921.",
+  "korean": false,
+  "evidence": null
+ },
+ "sunkist-orange-zero-sugar": {
+  "name": "Sunkist Orange Zero Sugar",
+  "type": "soda",
+  "description": "A sugar-free version of the orange-flavored soft drink, Sunkist, owned by Keurig Dr Pepper, originally launched in 1979.",
+  "korean": false,
+  "evidence": null
+ },
+ "pure-leaf-unsweetened-black-tea": {
+  "name": "Pure Leaf Unsweetened Black Tea",
+  "type": "product",
+  "description": "A bottled unsweetened black tea beverage from the Pure Leaf brand, offering a natural tea taste.",
+  "korean": false,
+  "evidence": null
+ },
+ "monster-energy": {
+  "name": "Monster Energy",
+  "type": "energy drink",
+  "description": "An American brand of energy drinks, introduced by Hansen Natural Company (now Monster Beverage Corporation) in 2002.",
+  "korean": false,
+  "evidence": null
+ },
+ "skittles-2": {
+  "name": "Skittles",
+  "type": "candy brand",
+  "description": "A brand of fruit-flavored chewy candies, first introduced by the British company A.P. Storry Ltd in 1974.",
+  "korean": false,
+  "evidence": null
+ },
+ "sprite-zero-sugar": {
+  "name": "Sprite Zero Sugar",
+  "type": "product",
+  "description": "A lemon-lime flavored, sugar-free soft drink produced by The Coca-Cola Company, launched as Sprite Zero in 1974.",
+  "korean": false,
+  "evidence": null
+ },
+ "liquid-i-v-hydration-multiplier": {
+  "name": "Liquid I.V. Hydration Multiplier",
+  "type": "product",
+  "description": "A popular hydration supplement powder using Cellular Transport Technology, developed by an American company founded in 2012.",
+  "korean": false,
+  "evidence": null
+ },
+ "valrhona": {
+  "name": "Valrhona",
+  "type": "chocolate brand",
+  "description": "A French chocolate manufacturer founded in 1922 in Tain-l'Hermitage, known for its premium professional-grade couverture chocolate.",
+  "korean": false,
+  "evidence": null
+ },
+ "häagen-dazs-2": {
+  "name": "Häagen-Dazs",
+  "type": "ice cream brand",
+  "description": "An American ice cream brand, established in 1960. Recognised for its high-quality, premium ice cream.",
+  "korean": false,
+  "evidence": null
+ },
+ "wild-turkey-101-2": {
+  "name": "Wild Turkey 101",
+  "type": "bourbon",
+  "description": "American Kentucky straight bourbon whiskey, known for its high proof (101) and bold flavor profile, produced by Wild Turkey Distillery.",
+  "korean": false,
+  "evidence": null
+ },
+ "tillamook": {
+  "name": "Tillamook",
+  "type": "dairy brand",
+  "description": "American dairy cooperative based in Tillamook County, Oregon, founded in 1909. It is known for its cheese, ice cream, and yogurt.",
+  "korean": false,
+  "evidence": null
+ },
+ "samsung-s95h": {
+  "name": "Samsung S95H",
+  "type": "television",
+  "description": "A 2024 model QD-OLED television from Samsung, featuring advanced brightness and color technology.",
+  "korean": true,
+  "evidence": "Samsung 브랜드 제품 — South Korean multinational electronics cor…",
+  "inherited": true
+ },
+ "samsung-galaxy-s26-ultra": {
+  "name": "Samsung Galaxy S26 Ultra",
+  "type": "smartphone",
+  "description": "A hypothetical flagship Android smartphone by Samsung, known for its premium features, advanced camera system, and S Pen support.",
+  "korean": true,
+  "evidence": "Samsung 브랜드 제품 — South Korean multinational electronics cor…",
+  "inherited": true
+ },
+ "buffalo-trace-bourbon": {
+  "name": "Buffalo Trace Bourbon",
+  "type": "whiskey",
+  "description": "An American straight bourbon whiskey, produced by Buffalo Trace Distillery in Frankfort, Kentucky.",
+  "korean": false,
+  "evidence": null
+ },
+ "jeni-s-splendid-ice-creams": {
+  "name": "Jeni’s Splendid Ice Creams",
+  "type": "ice cream brand",
+  "description": "An American artisan ice cream company, founded by Jeni Britton Bauer in 2002. Known for creative, unique flavors using whole ingredients.",
+  "korean": false,
+  "evidence": null
+ },
+ "lg-c6-2026": {
+  "name": "LG C6 (2026)",
+  "type": "television",
+  "description": "2026 model-year OLED television identified as the C6 in LG's C-series TV line.",
+  "korean": true,
+  "evidence": "LG 브랜드 제품 — South Korean multinational electronics com…",
+  "inherited": true
+ },
+ "google-pixel-10a": {
+  "name": "Google Pixel 10a",
+  "type": "smartphone",
+  "description": "A line of Android smartphones developed by Google, known for their advanced camera systems and Google's software integration.",
+  "korean": false,
+  "evidence": null
+ },
+ "evan-williams-bottled-in-bond": {
+  "name": "Evan Williams Bottled in Bond",
+  "type": "whiskey",
+  "description": "A bottled-in-bond bourbon whiskey produced by Heaven Hill, aged for at least four years and bottled at 100 proof in accordance with the Bottled-in-Bond Act of 1897.",
+  "korean": false,
+  "evidence": null
+ },
+ "van-leeuwen": {
+  "name": "Van Leeuwen",
+  "type": "ice cream brand",
+  "description": "An American ice cream company established in New York City in 2008. Known for its classic and vegan ice cream made with simple, natural ingredients.",
+  "korean": false,
+  "evidence": null
+ },
+ "lg-g6-oled": {
+  "name": "LG G6 OLED",
+  "type": "tv",
+  "description": "A premium 4K OLED television model from LG, released in 2016, known for its picture-on-glass design.",
+  "korean": true,
+  "evidence": "LG 브랜드 제품 — South Korean multinational electronics com…",
+  "inherited": true
+ },
+ "iphone-18-pro-max-2": {
+  "name": "iPhone 18 Pro Max",
+  "type": "smartphone",
+  "description": "An unreleased, high-end smartphone model from Apple Inc., typically featuring advanced cameras and processors.",
+  "korean": false,
+  "evidence": null
+ },
+ "maker-s-mark": {
+  "name": "Maker’s Mark",
+  "type": "whiskey",
+  "description": "American small-batch bourbon whiskey produced in Loretto, Kentucky, founded in 1953, known for its hand-dipped red wax seal.",
+  "korean": false,
+  "evidence": null
+ },
+ "ben-jerry-s": {
+  "name": "Ben & Jerry’s",
+  "type": "ice cream brand",
+  "description": "An American ice cream company founded in 1978. Known for its unique flavors, chunk-filled ice cream, and social activism.",
+  "korean": false,
+  "evidence": null
+ },
+ "hisense-u6sf-pro": {
+  "name": "Hisense U6SF Pro",
+  "type": "television",
+  "description": "A Pro series Hisense smart television, likely featuring enhanced display technologies and smart features.",
+  "korean": false,
+  "evidence": null
+ },
+ "samsung-galaxy-z-fold-8": {
+  "name": "Samsung Galaxy Z Fold 8",
+  "type": "smartphone",
+  "description": "A foldable smartphone from Samsung Electronics, featuring a large, flexible display that can be folded for portability.",
+  "korean": true,
+  "evidence": "Samsung 브랜드 제품 — South Korean multinational electronics cor…",
+  "inherited": true
+ },
+ "tanqueray-london-dry-gin": {
+  "name": "Tanqueray London Dry Gin",
+  "type": "gin",
+  "description": "A classic British London Dry Gin, established in 1830, known for its bold, juniper-forward flavor.",
+  "korean": false,
+  "evidence": null
+ },
+ "talenti": {
+  "name": "Talenti",
+  "type": "gelato brand",
+  "description": "An American brand of gelato and sorbet, founded in 2002. Known for its transparent pint containers and extensive range of flavors.",
+  "korean": false,
+  "evidence": null
+ },
+ "sony-group-corporation": {
+  "name": "Sony Group Corporation",
+  "type": "organization",
+  "description": "Japanese multinational conglomerate corporation founded in 1946, known for its electronics, entertainment, and financial services.",
+  "korean": false,
+  "evidence": null
+ },
+ "apple-iphone-18-pro": {
+  "name": "Apple iPhone 18 Pro",
+  "type": "smartphone",
+  "description": "A future high-end smartphone model from Apple, expected to feature advanced technology and camera capabilities.",
+  "korean": false,
+  "evidence": null
+ },
+ "four-roses-single-barrel-2": {
+  "name": "Four Roses Single Barrel",
+  "type": "bourbon",
+  "description": "A single barrel Kentucky straight bourbon whiskey from Four Roses Distillery, known for its unique yeast strains.",
+  "korean": false,
+  "evidence": null
+ },
+ "mcconnell-s-fine-ice-creams": {
+  "name": "McConnell’s Fine Ice Creams",
+  "type": "ice cream brand",
+  "description": "An American ice cream company founded in Santa Barbara, California in 1949. Known for its small-batch, handcrafted ice cream using local, organic ingredients.",
+  "korean": false,
+  "evidence": null
+ },
+ "tcl-qm8l": {
+  "name": "TCL QM8L",
+  "type": "television",
+  "description": "A 2024 TCL Mini LED television model, known for its high brightness and local dimming zones.",
+  "korean": false,
+  "evidence": null
+ },
+ "oneplus-15-2": {
+  "name": "OnePlus 15",
+  "type": "smartphone",
+  "description": "OnePlus's flagship Android smartphone released in late 2025 as the successor to the OnePlus 13.",
+  "korean": false,
+  "evidence": null
+ },
+ "elijah-craig-small-batch": {
+  "name": "Elijah Craig Small Batch",
+  "type": "bourbon",
+  "description": "American Kentucky straight bourbon whiskey, a small batch offering from Heaven Hill Distillery, known for its balanced flavor.",
+  "korean": false,
+  "evidence": null
+ },
+ "graeter-s": {
+  "name": "Graeter’s",
+  "type": "ice cream brand",
+  "description": "An American ice cream manufacturer founded in 1870 in Cincinnati, Ohio. Famous for its French Pot process and large chocolate chips.",
+  "korean": false,
+  "evidence": null
+ },
+ "lg-c-series-oled": {
+  "name": "LG C-Series OLED",
+  "type": "television",
+  "description": "A popular line of LG OLED TVs, known for balancing premium features with a competitive price point.",
+  "korean": true,
+  "evidence": "LG 브랜드 제품 — South Korean multinational electronics com…",
+  "inherited": true
+ },
+ "apple": {
+  "name": "Apple",
+  "type": "company",
+  "description": "American multinational technology company founded in 1976, known for consumer electronics, software, and online services like the iPhone.",
+  "korean": false,
+  "evidence": null
+ },
+ "jameson": {
+  "name": "Jameson",
+  "type": "whiskey",
+  "description": "A prominent brand of triple-distilled blended Irish whiskey, established in 1780 in Dublin, Ireland.",
+  "korean": false,
+  "evidence": null
+ },
+ "trader-joe-s-sublime-ice-cream-sandwiches": {
+  "name": "Trader Joe’s Sublime Ice Cream Sandwiches",
+  "type": "ice cream sandwich",
+  "description": "An ice cream sandwich from Trader Joe's, featuring vanilla ice cream between two chocolate chip cookies, often with a chocolate coating.",
+  "korean": false,
+  "evidence": null
+ },
+ "lg-2": {
+  "name": "LG",
+  "type": "company",
+  "description": "South Korean multinational electronics company founded in 1958, producing a wide range of products including home appliances and HVAC systems.",
+  "korean": true,
+  "evidence": "South Korean multinational electronics com…"
+ },
+ "samsung-galaxy-a17-5g": {
+  "name": "Samsung Galaxy A17 5G",
+  "type": "smartphone",
+  "description": "An Android smartphone from Samsung's Galaxy A series, offering 5G connectivity and a balance of features and affordability.",
+  "korean": true,
+  "evidence": "Samsung 브랜드 제품 — South Korean multinational electronics cor…",
+  "inherited": true
+ },
+ "appleton-estate-12-year-rare-casks": {
+  "name": "Appleton Estate 12 Year Rare Casks",
+  "type": "rum",
+  "description": "A 12-year-old blended rum from Jamaica, known for its rich and fruity character.",
+  "korean": false,
+  "evidence": null
+ },
+ "talenti-roman-raspberry-sorbetto-2": {
+  "name": "Talenti Roman Raspberry Sorbetto",
+  "type": "sorbet product",
+  "description": "A Roman Raspberry flavored sorbetto product from the American gelato and sorbetto brand Talenti.",
+  "korean": false,
+  "evidence": null
+ },
+ "sony-bravia-9-ii": {
+  "name": "Sony Bravia 9 II",
+  "type": "television",
+  "description": "A 2024 model Mini-LED television from Sony, positioned as a flagship offering with advanced processing and display technology.",
+  "korean": false,
+  "evidence": null
+ },
+ "apple-iphone-17e": {
+  "name": "Apple iPhone 17e",
+  "type": "smartphone",
+  "description": "A future iteration in Apple's iPhone lineup, known for its iOS operating system, premium design, and integrated ecosystem.",
+  "korean": false,
+  "evidence": null
+ },
+ "grey-goose": {
+  "name": "Grey Goose",
+  "type": "vodka",
+  "description": "A French vodka brand, established in 1997, distilled from French wheat.",
+  "korean": false,
+  "evidence": null
+ },
+ "fatboy-ice-cream-sandwiches": {
+  "name": "FatBoy Ice Cream Sandwiches",
+  "type": "ice cream sandwich",
+  "description": "A brand of ice cream sandwiches known for their generous size, produced by Casper's Ice Cream.",
+  "korean": false,
+  "evidence": null
+ },
+ "sony-bravia-8-ii-oled": {
+  "name": "Sony Bravia 8 II OLED",
+  "type": "television",
+  "description": "A 2024 Sony OLED television model, known for its picture processing and immersive audio features.",
+  "korean": false,
+  "evidence": null
+ },
+ "samsung": {
+  "name": "Samsung",
+  "type": "company",
+  "description": "South Korean multinational electronics corporation founded in 1938, known for its smartphones, TVs, and appliances.",
+  "korean": true,
+  "evidence": "South Korean multinational electronics cor…"
+ },
+ "diplomático-reserva-exclusiva-2": {
+  "name": "Diplomático Reserva Exclusiva",
+  "type": "rum",
+  "description": "A premium dark rum from Venezuela, aged for up to 12 years, known for its rich, sweet, and complex flavor profile.",
+  "korean": false,
+  "evidence": null
+ },
+ "yasso-mint-chocolate-chip": {
+  "name": "Yasso (Mint Chocolate Chip)",
+  "type": "frozen yogurt bar",
+  "description": "A frozen yogurt bar from Yasso, known for its Greek yogurt-based frozen treats, featuring mint chocolate chip flavor.",
+  "korean": false,
+  "evidence": null
+ },
+ "lg-c6-oled-2026-2": {
+  "name": "LG C6 OLED 2026",
+  "type": "television",
+  "description": "A hypothetical 2026 LG OLED television model, part of LG's premium C-series lineup.",
+  "korean": true,
+  "evidence": "LG 브랜드 제품 — South Korean multinational electronics com…",
+  "inherited": true
+ },
+ "gabb-phone-4": {
+  "name": "Gabb Phone 4",
+  "type": "smartphone",
+  "description": "A smartphone designed for kids by Gabb, offering essential communication without internet, social media, or games.",
+  "korean": false,
+  "evidence": null
+ },
+ "belvedere-organic-2": {
+  "name": "Belvedere Organic",
+  "type": "vodka",
+  "description": "Polish vodka made from organically certified Dankowskie Diamond rye and water from Belvedere’s own wells.",
+  "korean": false,
+  "evidence": null
+ },
+ "halo-top": {
+  "name": "Halo Top",
+  "type": "food brand",
+  "description": "An American ice cream brand founded in 2011, known for its low-calorie, high-protein ice cream.",
+  "korean": false,
+  "evidence": null
+ },
+ "hisense-u7sg": {
+  "name": "Hisense U7SG",
+  "type": "television",
+  "description": "A Hisense ULED 4K television model, known for its Quantum Dot color and full array local dimming, offering a premium viewing experience.",
+  "korean": false,
+  "evidence": null
+ },
+ "google-pixel-11-pro": {
+  "name": "Google Pixel 11 Pro",
+  "type": "smartphone",
+  "description": "A future high-end smartphone model from Google, part of the Pixel 11 Series, offering premium features and camera capabilities.",
+  "korean": false,
+  "evidence": null
+ },
+ "hendrick-s": {
+  "name": "Hendrick’s",
+  "type": "gin",
+  "description": "A Scottish gin brand, launched in 1999, distinguished by its infusion of cucumber and rose petals.",
+  "korean": false,
+  "evidence": null
+ },
+ "ben-jerry-s-non-dairy-line": {
+  "name": "Ben & Jerry’s Non-Dairy Line",
+  "type": "ice cream brand",
+  "description": "A line of plant-based frozen desserts from the American ice cream company Ben & Jerry's, founded in 1978, offering dairy-free versions of popular flavors.",
+  "korean": false,
+  "evidence": null
+ },
+ "apple-tv-4k": {
+  "name": "Apple TV 4K",
+  "type": "streaming device",
+  "description": "A digital media player from Apple, offering streaming services and apps in 4K HDR resolution.",
+  "korean": false,
+  "evidence": null
+ },
+ "motorola-razr-fold": {
+  "name": "Motorola Razr Fold",
+  "type": "smartphone",
+  "description": "A series of flip foldable smartphones by Motorola, known for their compact design when closed.",
+  "korean": false,
+  "evidence": null
+ },
+ "old-forester-1920": {
+  "name": "Old Forester 1920",
+  "type": "whiskey",
+  "description": "An American Kentucky Straight Bourbon Whiskey from Old Forester, part of their Whiskey Row series, commemorating Prohibition-era bottling.",
+  "korean": false,
+  "evidence": null
+ },
+ "tcl-qm6k": {
+  "name": "TCL QM6K",
+  "type": "television",
+  "description": "A specific model of television manufactured by the Chinese electronics company TCL.",
+  "korean": false,
+  "evidence": null
+ },
+ "samsung-galaxy-z-fold-8-ultra": {
+  "name": "Samsung Galaxy Z Fold 8 Ultra",
+  "type": "foldable smartphone",
+  "description": "An unreleased, premium foldable smartphone from Samsung Electronics, known for its large, tablet-like display when unfolded.",
+  "korean": true,
+  "evidence": "Samsung 브랜드 제품 — South Korean multinational electronics cor…",
+  "inherited": true
+ },
+ "lalo-blanco": {
+  "name": "LALO Blanco",
+  "type": "tequila",
+  "description": "Unaged tequila made in Jalisco, Mexico, by LALO Tequila, a brand founded by Eduardo González.",
+  "korean": false,
+  "evidence": null
+ },
+ "base-apple-ipad-11th-gen": {
+  "name": "Base Apple iPad (11th Gen)",
+  "type": "tablet",
+  "description": "The 11th generation base model Apple iPad is a tablet released in 2024, featuring the A16 Bionic chip and a 10.9-inch Liquid Retina display.",
+  "korean": false,
+  "evidence": null
+ },
+ "sony-wf-1000xm6": {
+  "name": "Sony WF-1000XM6",
+  "type": "wireless earbuds",
+  "description": "Sony's premium wireless noise-cancelling earbuds, known for their advanced audio technology and sound quality.",
+  "korean": false,
+  "evidence": null
+ },
+ "apple-airpods-pro-3": {
+  "name": "Apple AirPods Pro 3",
+  "type": "wireless earbuds",
+  "description": "Apple's third-generation wireless noise-cancelling earbuds, known for seamless integration with Apple devices.",
+  "korean": false,
+  "evidence": null
+ },
+ "oura-ring-5": {
+  "name": "Oura Ring 5",
+  "type": "smart ring",
+  "description": "A future iteration of the Oura Ring, a smart ring designed for health tracking, including sleep, activity, and heart rate.",
+  "korean": false,
+  "evidence": null
+ },
+ "wd-my-passport": {
+  "name": "WD My Passport",
+  "type": "portable hard drive",
+  "description": "WD My Passport is a popular line of portable hard drives from Western Digital, offering compact and secure external storage.",
+  "korean": false,
+  "evidence": null
+ },
+ "sony-wh-1000xm6": {
+  "name": "Sony WH-1000XM6",
+  "type": "headphones",
+  "description": "A popular series of wireless noise-cancelling over-ear headphones from Japanese electronics company Sony, known for advanced audio technology and comfort.",
+  "korean": false,
+  "evidence": null
+ },
+ "garmin-venu-4": {
+  "name": "Garmin Venu 4",
+  "type": "smartwatch",
+  "description": "A GPS smartwatch from Garmin, recognized for its AMOLED display, extensive health monitoring, and advanced fitness tracking.",
+  "korean": false,
+  "evidence": null
+ },
+ "spigen": {
+  "name": "Spigen",
+  "type": "brand",
+  "description": "Spigen is a South Korean brand founded in 2008, known for designing and manufacturing mobile accessories, primarily phone cases, screen protectors, and chargers.",
+  "korean": true,
+  "evidence": "Spigen is a South Korean brand founded in 2008, known…"
+ },
+ "samsung-t7": {
+  "name": "Samsung T7",
+  "type": "portable ssd",
+  "description": "A series of portable solid-state drives (SSDs) manufactured by Samsung Electronics, known for their compact size and fast data transfer speeds.",
+  "korean": true,
+  "evidence": "Samsung 브랜드 제품 — South Korean multinational electronics cor…",
+  "inherited": true
+ },
+ "beats-powerbeats-pro-2": {
+  "name": "Beats Powerbeats Pro 2",
+  "type": "noise cancelling headphones",
+  "description": "True wireless noise-cancelling earbuds designed for fitness and active lifestyles.",
+  "korean": false,
+  "evidence": null
+ },
+ "samsung-galaxy-watch-9-2": {
+  "name": "Samsung Galaxy Watch 9",
+  "type": "product",
+  "description": "A forthcoming smartwatch from Samsung, expected to be the successor to the Galaxy Watch 7 series with enhanced features.",
+  "korean": true,
+  "evidence": "Samsung 브랜드 제품 — South Korean multinational electronics cor…",
+  "inherited": true
+ },
+ "otterbox": {
+  "name": "Otterbox",
+  "type": "brand",
+  "description": "American consumer electronics accessory company founded in 1998, famous for durable protective cases for smartphones and tablets.",
+  "korean": false,
+  "evidence": null
+ },
+ "seagate-expansion-desktop-2": {
+  "name": "Seagate Expansion Desktop",
+  "type": "external hard drive",
+  "description": "A desktop external hard drive from Seagate, offering high-capacity storage for computers.",
+  "korean": false,
+  "evidence": null
+ },
+ "samsung-galaxy-buds-4-pro": {
+  "name": "Samsung Galaxy Buds 4 Pro",
+  "type": "wireless earbuds",
+  "description": "Samsung's flagship wireless earbuds, featuring advanced audio capabilities and integration with Galaxy devices.",
+  "korean": true,
+  "evidence": "Samsung 브랜드 제품 — South Korean multinational electronics cor…",
+  "inherited": true
+ },
+ "google-pixel-watch-5-2": {
+  "name": "Google Pixel Watch 5",
+  "type": "smartwatch",
+  "description": "A hypothetical future smartwatch model from Google, expected to run Wear OS and integrate with Google's ecosystem.",
+  "korean": false,
+  "evidence": null
+ },
+ "casetify": {
+  "name": "CASETiFY",
+  "type": "brand",
+  "description": "Hong Kong-founded accessories brand known for customizable phone cases and artist-designed collaborations.",
+  "korean": false,
+  "evidence": null
+ },
+ "samsung-t7-shield": {
+  "name": "Samsung T7 Shield",
+  "type": "external ssd",
+  "description": "A rugged, portable solid-state drive (SSD) from Samsung, featuring enhanced durability and fast data transfer speeds.",
+  "korean": true,
+  "evidence": "Samsung 브랜드 제품 — South Korean multinational electronics cor…",
+  "inherited": true
+ },
+ "audeze-maxwell-2": {
+  "name": "Audeze Maxwell 2",
+  "type": "gaming headset",
+  "description": "A high-fidelity wireless gaming headset from Audeze, featuring planar magnetic drivers and extensive battery life.",
+  "korean": false,
+  "evidence": null
+ },
+ "apple-watch-se-3rd-generation": {
+  "name": "Apple Watch SE (3rd generation)",
+  "type": "smartwatch",
+  "description": "A smartwatch developed by Apple Inc., known for its integration with the Apple ecosystem and essential fitness tracking features.",
+  "korean": false,
+  "evidence": null
+ },
+ "otterbox-defender-series-pro": {
+  "name": "OtterBox Defender Series (Pro)",
+  "type": "phone case",
+  "description": "Protective smartphone case series from U.S. accessories company OtterBox, made for select phone models.",
+  "korean": false,
+  "evidence": null
+ },
+ "synology-ds925-2": {
+  "name": "Synology DS925+",
+  "type": "nas device",
+  "description": "A 4-bay network-attached storage (NAS) device from Synology, offering scalable storage and data management for small businesses.",
+  "korean": false,
+  "evidence": null
+ },
+ "bose-quietcomfort-ultra-headphones-gen-2": {
+  "name": "Bose QuietComfort Ultra Headphones (Gen 2)",
+  "type": "headphones",
+  "description": "The second generation of Bose's premium noise-cancelling headphones, offering superior audio quality and active noise cancellation.",
+  "korean": false,
+  "evidence": null
+ },
+ "apple-watch-series-11": {
+  "name": "Apple Watch Series 11",
+  "type": "product",
+  "description": "A future iteration of Apple's smartwatch series, expected to offer advancements in health monitoring, performance, and user experience.",
+  "korean": false,
+  "evidence": null
+ },
+ "mous": {
+  "name": "Mous",
+  "type": "brand",
+  "description": "British technology-accessories brand known for protective phone cases and its AiroShock impact-absorbing material.",
+  "korean": false,
+  "evidence": null
+ },
+ "wd-my-book": {
+  "name": "WD My Book",
+  "type": "external hard drive",
+  "description": "WD My Book is a series of external desktop hard drives from Western Digital, offering high-capacity storage for backups and archiving.",
+  "korean": false,
+  "evidence": null
+ },
+ "sennheiser-hd-800-s": {
+  "name": "Sennheiser HD 800 S",
+  "type": "headphones",
+  "description": "High-end open-back audiophile headphones from German audio company Sennheiser, known for exceptional soundstage and detail.",
+  "korean": false,
+  "evidence": null
+ },
+ "fitbit-air": {
+  "name": "Fitbit Air",
+  "type": "wearable",
+  "description": "A hypothetical or unreleased wearable device from Fitbit, a company known for fitness trackers and smartwatches.",
+  "korean": false,
+  "evidence": null
+ },
+ "spigen-glastr-ez-fit": {
+  "name": "Spigen GlasTR EZ Fit",
+  "type": "screen protector",
+  "description": "Spigen tempered-glass screen protector series supplied with an installation alignment frame for compatible devices.",
+  "korean": true,
+  "evidence": "Spigen 브랜드 제품 — Spigen is a South Korean brand founded in 2008, known…",
+  "inherited": true
+ },
+ "best-buy": {
+  "name": "Best Buy",
+  "type": "retailer",
+  "description": "An American multinational retailer of consumer electronics, founded in 1966, operating stores and an online presence.",
+  "korean": false,
+  "evidence": null
+ },
+ "anker-soundcore-space-a40": {
+  "name": "Anker Soundcore Space A40",
+  "type": "wireless earbuds",
+  "description": "Wireless noise-cancelling earbuds from Anker's Soundcore brand, offering adaptive ANC and a compact design.",
+  "korean": false,
+  "evidence": null
+ },
+ "whoop-5-0": {
+  "name": "WHOOP 5.0",
+  "type": "fitness tracker",
+  "description": "A future iteration of the screenless health and fitness tracker from WHOOP, expected to enhance physiological data collection and analysis.",
+  "korean": false,
+  "evidence": null
+ },
+ "peak-design": {
+  "name": "Peak Design",
+  "type": "brand",
+  "description": "American company founded in 2010, specializing in camera gear, bags, and accessories for photographers and travelers.",
+  "korean": false,
+  "evidence": null
+ },
+ "sandisk-extreme-pro-product": {
+  "name": "SanDisk Extreme PRO (product)",
+  "type": "usb flash drive",
+  "description": "SanDisk high-performance USB flash drive in the Extreme PRO product line, designed for portable file storage.",
+  "korean": false,
+  "evidence": null
+ },
+ "steelseries-arctis-nova-pro-omni": {
+  "name": "SteelSeries Arctis Nova Pro Omni",
+  "type": "gaming headset",
+  "description": "A premium gaming headset from SteelSeries, featuring high-fidelity audio, active noise cancellation, and multi-system compatibility.",
+  "korean": false,
+  "evidence": null
+ },
+ "apple-watch-series-12-2": {
+  "name": "Apple Watch Series 12",
+  "type": "smartwatch",
+  "description": "A hypothetical future model of the Apple Watch, a line of smartwatches produced by Apple Inc. known for their integration with the iOS ecosystem.",
+  "korean": false,
+  "evidence": null
+ },
+ "popsockets-magsafe-low-pro-grip-stand": {
+  "name": "PopSockets MagSafe Low-Pro Grip & Stand",
+  "type": "phone grip and stand",
+  "description": "A low-profile magnetic phone grip and stand from PopSockets, designed for MagSafe-compatible iPhones, offering a sleek profile.",
+  "korean": false,
+  "evidence": null
+ },
+ "samsung-t9": {
+  "name": "Samsung T9",
+  "type": "portable ssd",
+  "description": "The Samsung T9 is a high-speed portable solid-state drive (SSD), delivering exceptional performance for professional users and large file transfers.",
+  "korean": true,
+  "evidence": "Samsung 브랜드 제품 — South Korean multinational electronics cor…",
+  "inherited": true
+ },
+ "anker-soundcore-life-q30": {
+  "name": "Anker Soundcore Life Q30",
+  "type": "headphones",
+  "description": "Over-ear Bluetooth headphones by Anker's Soundcore brand, known for active noise cancellation and long battery life.",
+  "korean": false,
+  "evidence": null
+ },
+ "oura-gen-4": {
+  "name": "Oura Gen 4",
+  "type": "product",
+  "description": "The fourth-generation smart ring developed by Oura Health, building upon previous models with enhanced health tracking capabilities.",
+  "korean": false,
+  "evidence": null
+ },
+ "otterbox-defender-series": {
+  "name": "OtterBox Defender Series",
+  "type": "phone case",
+  "description": "Rugged protective smartphone case series made by American accessories company OtterBox, designed for select phone models.",
+  "korean": false,
+  "evidence": null
+ },
+ "crucial-bx500-1tb": {
+  "name": "Crucial BX500 1TB",
+  "type": "sata ssd",
+  "description": "The Crucial BX500 1TB is a 2.5-inch SATA III solid-state drive (SSD), offering an affordable upgrade for laptops and desktops.",
+  "korean": false,
+  "evidence": null
+ },
+ "bose-quietcomfort-ultra-earbuds-2nd-gen": {
+  "name": "Bose QuietComfort Ultra Earbuds (2nd Gen)",
+  "type": "wireless earbuds",
+  "description": "Bose's second-generation premium wireless noise-cancelling earbuds, featuring advanced acoustic and noise cancellation technology.",
+  "korean": false,
+  "evidence": null
+ },
+ "google-pixel-watch-4": {
+  "name": "Google Pixel Watch 4",
+  "type": "smartwatch",
+  "description": "A smartwatch developed by Google, featuring Wear OS and Google's health tracking capabilities.",
+  "korean": false,
+  "evidence": null
+ },
+ "popsockets-popgrip-for-magsafe": {
+  "name": "PopSockets PopGrip for MagSafe",
+  "type": "phone grip",
+  "description": "A magnetic phone grip by PopSockets, designed to attach and detach easily from MagSafe-compatible iPhones.",
+  "korean": false,
+  "evidence": null
+ },
+ "sandisk-extreme-pro-dual-drive": {
+  "name": "SanDisk Extreme Pro Dual Drive",
+  "type": "usb flash drive",
+  "description": "SanDisk dual-connector USB flash drive designed for transferring files between USB-C and USB-A devices.",
+  "korean": false,
+  "evidence": null
+ },
+ "bose-ultra-open-earbuds-2nd-gen": {
+  "name": "Bose Ultra Open Earbuds (2nd Gen)",
+  "type": "open-ear earbuds",
+  "description": "Open-ear true wireless earbuds from Bose, designed for comfort and situational awareness while listening to audio.",
+  "korean": false,
+  "evidence": null
+ },
+ "fitbit-charge-6": {
+  "name": "Fitbit Charge 6",
+  "type": "product",
+  "description": "A popular fitness tracker from Fitbit, released in 2023, offering comprehensive activity tracking, heart rate monitoring, and smart features.",
+  "korean": false,
+  "evidence": null
+ },
+ "uag-monarch-pro": {
+  "name": "UAG Monarch Pro",
+  "type": "phone case",
+  "description": "Protective smartphone case series from Urban Armor Gear, with select versions designed for magnetic charging and accessories.",
+  "korean": false,
+  "evidence": null
+ },
+ "synology-ds225-2": {
+  "name": "Synology DS225+",
+  "type": "nas device",
+  "description": "A 2-bay network-attached storage (NAS) device from Synology, designed for home and small office users.",
+  "korean": false,
+  "evidence": null
+ },
+ "anker-soundcore-p31i": {
+  "name": "Anker Soundcore P31i",
+  "type": "earbuds",
+  "description": "True wireless earbuds manufactured by Anker Innovations, known for their audio products.",
+  "korean": false,
+  "evidence": null
+ },
+ "apple-watch": {
+  "name": "Apple Watch",
+  "type": "product",
+  "description": "A line of smartwatches produced by Apple Inc. First released in 2015, it tracks fitness and health.",
+  "korean": false,
+  "evidence": null
+ },
+ "supcase-unicorn-beetle-pro": {
+  "name": "SUPCASE Unicorn Beetle Pro",
+  "type": "phone case",
+  "description": "Rugged smartphone case series by SUPCASE, typically featuring a built-in screen protector and belt-clip holster for select phone models.",
+  "korean": false,
+  "evidence": null
+ },
+ "samsung-bar-plus": {
+  "name": "Samsung BAR Plus",
+  "type": "usb flash drive",
+  "description": "Samsung metal-cased USB flash drive designed for portable data storage and everyday file transfers.",
+  "korean": true,
+  "evidence": "Samsung 브랜드 제품 — South Korean multinational electronics cor…",
+  "inherited": true
+ },
+ "shokz-openrun-2-pro": {
+  "name": "Shokz OpenRun 2 Pro",
+  "type": "earbuds",
+  "description": "Advanced bone conduction sports headphones from Shokz, offering improved sound quality and comfort for athletes.",
+  "korean": false,
+  "evidence": null
+ },
+ "samsung-galaxy-ring": {
+  "name": "Samsung Galaxy Ring",
+  "type": "product",
+  "description": "A smart ring under development by Samsung, expected to offer health and fitness tracking capabilities in a compact wearable form factor.",
+  "korean": true,
+  "evidence": "Samsung 브랜드 제품 — South Korean multinational electronics cor…",
+  "inherited": true
+ },
+ "belkin-ultraglass-2": {
+  "name": "Belkin UltraGlass 2",
+  "type": "screen protector",
+  "description": "Belkin ScreenForce line of tempered-glass screen protectors, marketed for impact and scratch resistance on compatible smartphones.",
+  "korean": false,
+  "evidence": null
+ },
+ "wd-elements-portable": {
+  "name": "WD Elements Portable",
+  "type": "portable hard drive",
+  "description": "WD Elements Portable is a compact external hard drive from Western Digital, providing convenient, no-frills storage on the go.",
+  "korean": false,
+  "evidence": null
+ },
+ "ticktalk-6": {
+  "name": "TickTalk 6",
+  "type": "smartwatch",
+  "description": "A 4G LTE smartwatch for kids, offering calling, messaging, GPS, and a camera, designed for parental peace of mind.",
+  "korean": false,
+  "evidence": null
+ },
+ "nomad-goods": {
+  "name": "Nomad Goods",
+  "type": "brand",
+  "description": "An American brand of premium tech accessories, including leather wallets, phone cases and chargers.",
+  "korean": false,
+  "evidence": null
+ },
+ "crucial-x10-series": {
+  "name": "Crucial X10 series",
+  "type": "portable ssd",
+  "description": "The Crucial X10 series encompasses high-performance portable solid-state drives (SSDs), offering fast and reliable external storage solutions.",
+  "korean": false,
+  "evidence": null
+ },
+ "smartish-gripzilla": {
+  "name": "Smartish Gripzilla",
+  "type": "phone case",
+  "description": "A phone case from Smartish featuring an integrated grip, designed to enhance handling and prevent drops.",
+  "korean": false,
+  "evidence": null
+ },
+ "whirlpool": {
+  "name": "Whirlpool",
+  "type": "brand",
+  "description": "An American multinational manufacturer and marketer of home appliances, founded in 1911, known for laundry and kitchen products.",
+  "korean": false,
+  "evidence": null
+ },
+ "ge-appliance-brand": {
+  "name": "GE (appliance brand)",
+  "type": "appliance brand",
+  "description": "GE is an American appliance brand whose product range includes refrigerators, freezers, and other household appliances.",
+  "korean": false,
+  "evidence": null
+ },
+ "breville-smart-oven-air-fryer-pro": {
+  "name": "Breville Smart Oven Air Fryer Pro",
+  "type": "kitchen appliance",
+  "description": "A Breville countertop oven with air frying, dehydrating, and various baking/roasting functions.",
+  "korean": false,
+  "evidence": null
+ },
+ "dyson-v15-detect-2": {
+  "name": "Dyson V15 Detect",
+  "type": "vacuum cleaner",
+  "description": "A Dyson cordless stick vacuum cleaner known for its illuminated cleaner head to reveal microscopic dust and an LCD screen.",
+  "korean": false,
+  "evidence": null
+ },
+ "bosch": {
+  "name": "Bosch",
+  "type": "company",
+  "description": "A German multinational engineering and technology company, known for automotive components, power tools, and home appliances, founded in 1886.",
+  "korean": false,
+  "evidence": null
+ },
+ "cosori-turboblaze-6-quart": {
+  "name": "Cosori TurboBlaze (6-quart)",
+  "type": "air fryer",
+  "description": "A 6-quart capacity air fryer model from Cosori, a brand specializing in kitchen appliances.",
+  "korean": false,
+  "evidence": null
+ },
+ "blueair-blue-pure-211i-max": {
+  "name": "Blueair Blue Pure 211i Max",
+  "type": "air purifier",
+  "description": "The Blueair Blue Pure 211i Max is a large-room smart air purifier featuring Blueair's HEPASilent filtration technology.",
+  "korean": false,
+  "evidence": null
+ },
+ "roborock-qrevo-edge-3-pro": {
+  "name": "Roborock Qrevo Edge 3 Pro",
+  "type": "robot vacuum",
+  "description": "A robot vacuum cleaner from Roborock, an advanced model in the Qrevo Edge series with enhanced features.",
+  "korean": false,
+  "evidence": null
+ },
+ "miele": {
+  "name": "Miele",
+  "type": "company",
+  "description": "A German manufacturer of high-end domestic appliances and commercial equipment, founded in 1899.",
+  "korean": false,
+  "evidence": null
+ },
+ "cuisinart-custom-14-cup-food-processor": {
+  "name": "Cuisinart Custom 14-Cup Food Processor",
+  "type": "food processor",
+  "description": "A 14-cup capacity food processor from Cuisinart, designed for various food preparation tasks.",
+  "korean": false,
+  "evidence": null
+ },
+ "winix-5530": {
+  "name": "Winix 5530",
+  "type": "air purifier",
+  "description": "A South Korean company founded in 1973, specializing in air purifiers, dehumidifiers, and water purifiers.",
+  "korean": true,
+  "evidence": "A South Korean company founded in 1973, spec…"
+ },
+ "shark-stratos-upright-vacuum": {
+  "name": "Shark Stratos Upright Vacuum",
+  "type": "product",
+  "description": "High-performance upright vacuum cleaner from SharkNinja, featuring advanced suction technologies and specialized brushrolls for deep cleaning.",
+  "korean": false,
+  "evidence": null
+ },
+ "maytag": {
+  "name": "Maytag",
+  "type": "company",
+  "description": "American home appliance brand founded in 1893, known for manufacturing washers, dryers, and refrigerators.",
+  "korean": false,
+  "evidence": null
+ },
+ "breville-mini-smart-oven-bov650xl": {
+  "name": "Breville Mini Smart Oven BOV650XL",
+  "type": "toaster oven",
+  "description": "A compact smart toaster oven from Breville, featuring Element IQ technology for precise and even cooking.",
+  "korean": false,
+  "evidence": null
+ },
+ "levoit-core-300": {
+  "name": "Levoit Core 300",
+  "type": "air purifier",
+  "description": "The Levoit Core 300 is a popular compact air purifier known for its cylindrical design and 360-degree filtration.",
+  "korean": false,
+  "evidence": null
+ },
+ "dreame-x60-max-ultra-complete-2": {
+  "name": "Dreame X60 Max Ultra Complete",
+  "type": "robot vacuum",
+  "description": "A premium robot vacuum and mop from Dreame Technology, featuring comprehensive automation and cleaning capabilities.",
+  "korean": false,
+  "evidence": null
+ },
+ "electrolux-700-series-elfw7738a": {
+  "name": "Electrolux 700 Series ELFW7738A",
+  "type": "washing machine",
+  "description": "A front-load washing machine model by Electrolux, known for its laundry appliance technology.",
+  "korean": false,
+  "evidence": null
+ },
+ "fellow-stagg-ekg-pro-electric-gooseneck-kettle": {
+  "name": "Fellow Stagg EKG Pro Electric Gooseneck Kettle",
+  "type": "electric kettle",
+  "description": "A high-end electric gooseneck kettle known for precise temperature control and a minimalist design, popular for pour-over coffee.",
+  "korean": false,
+  "evidence": null
+ },
+ "whynter-nex-arc-1230wn": {
+  "name": "Whynter NEX ARC-1230WN",
+  "type": "portable air conditioner",
+  "description": "A portable air conditioner from Whynter, known for its compact design and cooling capabilities.",
+  "korean": false,
+  "evidence": null
+ },
+ "sebo-2": {
+  "name": "SEBO",
+  "type": "company",
+  "description": "A German manufacturer of high-quality vacuum cleaners for domestic and commercial use, founded in 1978.",
+  "korean": false,
+  "evidence": null
+ },
+ "speed-queen": {
+  "name": "Speed Queen",
+  "type": "appliance brand",
+  "description": "American appliance brand specializing in laundry equipment, founded in 1908, known for its durable, commercial-grade washers and dryers.",
+  "korean": false,
+  "evidence": null
+ },
+ "vitamix-5200": {
+  "name": "Vitamix 5200",
+  "type": "blender",
+  "description": "A high-performance blender from Vitamix, renowned for its powerful motor and versatility in blending tasks.",
+  "korean": false,
+  "evidence": null
+ },
+ "coway-airmega-ap-1512hh-mighty": {
+  "name": "Coway Airmega AP-1512HH Mighty",
+  "type": "air purifier",
+  "description": "A popular air purifier by Coway, known for its compact size and multi-stage filtration system effective against various air pollutants.",
+  "korean": true,
+  "evidence": "수동 확인"
+ },
+ "roborock-saros-20": {
+  "name": "Roborock Saros 20",
+  "type": "robot vacuum",
+  "description": "A robot vacuum cleaner model from Roborock, designed for automated floor cleaning in homes.",
+  "korean": false,
+  "evidence": null
+ },
+ "samsung-bespoke-nsi6db990012aa": {
+  "name": "Samsung Bespoke NSI6DB990012AA",
+  "type": "induction range",
+  "description": "A Samsung Bespoke induction range, featuring modern design and advanced cooking technology.",
+  "korean": true,
+  "evidence": "Samsung 브랜드 제품 — South Korean multinational electronics cor…",
+  "inherited": true
+ },
+ "breville-smooth-wave-microwave": {
+  "name": "Breville Smooth Wave Microwave",
+  "type": "microwave",
+  "description": "A smart microwave oven from Breville, known for its 'Smooth Wave' inverter technology for even cooking.",
+  "korean": false,
+  "evidence": null
+ },
+ "coway-mighty2": {
+  "name": "Coway Mighty2",
+  "type": "air purifier",
+  "description": "The Coway Mighty2 is an air purifier model from the South Korean company Coway, an updated version of the popular Airmega Mighty.",
+  "korean": true,
+  "evidence": "수동 확인"
+ },
+ "shark-navigator-lift-away-nv352": {
+  "name": "Shark Navigator Lift-Away (NV352)",
+  "type": "vacuum cleaner",
+  "description": "A specific model of Shark Navigator upright vacuum cleaner, featuring the Lift-Away design for versatile cleaning.",
+  "korean": false,
+  "evidence": null
+ },
+ "bosch-800-series-b36ct80sns": {
+  "name": "Bosch 800 Series B36CT80SNS",
+  "type": "refrigerator model",
+  "description": "A Bosch 800 Series counter-depth French door refrigerator model, known for its Home Connect features and sleek design.",
+  "korean": false,
+  "evidence": null
+ },
+ "kitchenaid-artisan-mini-3-5-quart": {
+  "name": "KitchenAid Artisan Mini 3.5-Quart",
+  "type": "stand mixer",
+  "description": "Compact 3.5-quart tilt-head stand mixer from KitchenAid’s Artisan Mini line.",
+  "korean": false,
+  "evidence": null
+ },
+ "coway-airmega-mighty": {
+  "name": "Coway Airmega Mighty",
+  "type": "air purifier",
+  "description": "The Coway Airmega Mighty (AP-1512HH) is a South Korean-designed air purifier widely recognized for its performance and energy efficiency.",
+  "korean": true,
+  "evidence": "수동 확인"
+ },
+ "shark-ultracyclone-pet-pro-2": {
+  "name": "Shark UltraCyclone Pet Pro+",
+  "type": "handheld vacuum",
+  "description": "A handheld vacuum cleaner by Shark, designed for pet hair and quick cleanups, featuring UltraCyclone technology.",
+  "korean": false,
+  "evidence": null
+ },
+ "frigidaire-gallery-gcfi3060bf": {
+  "name": "Frigidaire Gallery GCFI3060BF",
+  "type": "induction range",
+  "description": "A Frigidaire Gallery 30-inch 5.4 cu. ft. Stainless Steel Electric Smart Induction Range with Air Fry and True Convection.",
+  "korean": false,
+  "evidence": null
+ },
+ "hamilton-beach-set-forget-6-quart-programmable-slow-cooker": {
+  "name": "Hamilton Beach Set & Forget 6-Quart Programmable Slow Cooker",
+  "type": "slow cooker",
+  "description": "A 6-quart programmable slow cooker by Hamilton Beach with cooking-time settings and a temperature probe for monitoring food as it cooks.",
+  "korean": false,
+  "evidence": null
+ },
+ "dreo-cruiser-pro-t1": {
+  "name": "Dreo Cruiser Pro T1",
+  "type": "tower fan",
+  "description": "A Dreo tower fan model, often recognized for its quiet performance and efficient air circulation capabilities.",
+  "korean": false,
+  "evidence": null
+ },
+ "dyson-v12-detect-slim": {
+  "name": "Dyson V12 Detect Slim",
+  "type": "cordless vacuum",
+  "description": "A lightweight cordless stick vacuum cleaner by British technology company Dyson, featuring laser detection for microscopic dust.",
+  "korean": false,
+  "evidence": null
+ },
+ "electrolux-elfe7637a": {
+  "name": "Electrolux ELFE7637A",
+  "type": "clothes dryer",
+  "description": "An Electrolux electric clothes dryer featuring Predictive Dry and LuxCare Lint Shield for thorough drying.",
+  "korean": false,
+  "evidence": null
+ },
+ "stand-mixer-kitchenaid": {
+  "name": "Stand Mixer (KitchenAid)",
+  "type": "stand mixer",
+  "description": "A classic stand mixer from KitchenAid, an American brand famous for its durable and versatile kitchen appliances.",
+  "korean": false,
+  "evidence": null
+ },
+ "levoit-vital-200s": {
+  "name": "Levoit Vital 200S",
+  "type": "air purifier",
+  "description": "The Levoit Vital 200S is a smart air purifier featuring a three-stage filtration system and a coverage area of up to 1,900 sq ft.",
+  "korean": false,
+  "evidence": null
+ },
+ "roborock-q10-s5": {
+  "name": "Roborock Q10 S5+",
+  "type": "robot vacuum and mop combo",
+  "description": "A Roborock robot vacuum and mop combo, offering automated floor cleaning with both dry and wet capabilities.",
+  "korean": false,
+  "evidence": null
+ },
+ "lg-lsil6336xe": {
+  "name": "LG LSIL6336XE",
+  "type": "induction range",
+  "description": "An LG 6.3 cu. ft. Smart Wi-Fi Enabled Induction Slide-in Range with ProBake Convection and EasyClean technology.",
+  "korean": true,
+  "evidence": "LG 브랜드 제품 — South Korean multinational electronics com…",
+  "inherited": true
+ },
+ "breville-sous-chef-16-food-processor-bfp800xl": {
+  "name": "Breville Sous Chef 16 Food Processor (BFP800XL)",
+  "type": "food processor",
+  "description": "A high-capacity food processor by Australian brand Breville, known for its powerful motor and versatile dicing capabilities.",
+  "korean": false,
+  "evidence": null
+ },
+ "levoit-core-600s": {
+  "name": "Levoit Core 600S",
+  "type": "air purifier",
+  "description": "The Levoit Core 600S is a large-room smart air purifier featuring a powerful 3-stage filtration system for expansive areas.",
+  "korean": false,
+  "evidence": null
+ },
+ "miele-classic-c1-pure-suction": {
+  "name": "Miele Classic C1 Pure Suction",
+  "type": "vacuum cleaner",
+  "description": "A bagged canister vacuum cleaner by German manufacturer Miele, known for its durable design and strong suction on hard floors.",
+  "korean": false,
+  "evidence": null
+ },
+ "midea-u-shaped-inverter": {
+  "name": "Midea U-Shaped Inverter",
+  "type": "product",
+  "description": "An innovative U-shaped window air conditioner from Midea, designed for quiet operation and easy window closure.",
+  "korean": false,
+  "evidence": null
+ },
+ "instant-vortex-plus-6-quart-air-fryer": {
+  "name": "Instant Vortex Plus 6-Quart Air Fryer",
+  "type": "air fryer",
+  "description": "A 6-quart air fryer from Instant Brands, offering multiple cooking functions including air frying, roasting, and baking.",
+  "korean": false,
+  "evidence": null
+ },
+ "hunter-aerodyne-smart": {
+  "name": "Hunter Aerodyne Smart",
+  "type": "smart ceiling fan",
+  "description": "A smart ceiling fan from Hunter's Aerodyne series, featuring modern design and smart home connectivity.",
+  "korean": false,
+  "evidence": null
+ },
+ "dyson": {
+  "name": "Dyson",
+  "type": "company",
+  "description": "A British technology company founded in 1991 by James Dyson, known for designing and manufacturing household appliances such as vacuum cleaners and air purifiers.",
+  "korean": false,
+  "evidence": null
+ },
+ "kitchenaid": {
+  "name": "KitchenAid",
+  "type": "appliance brand",
+  "description": "American home appliance brand, founded in 1919 as a division of Whirlpool Corporation, famous for its stand mixers and other kitchen tools.",
+  "korean": false,
+  "evidence": null
+ },
+ "ninja-foodi-dualzone": {
+  "name": "Ninja Foodi DualZone",
+  "type": "kitchen appliance",
+  "description": "A Ninja air fryer with two independent cooking zones to cook different foods in different ways simultaneously.",
+  "korean": false,
+  "evidence": null
+ },
+ "daikin": {
+  "name": "Daikin",
+  "type": "company",
+  "description": "A Japanese multinational air conditioning and compressor manufacturing company, founded in 1924.",
+  "korean": false,
+  "evidence": null
+ },
+ "shark-powerdetect-clean-empty": {
+  "name": "Shark PowerDetect Clean & Empty",
+  "type": "vacuum cleaner",
+  "description": "A Shark upright vacuum cleaner model featuring PowerDetect technology and a self-emptying base.",
+  "korean": false,
+  "evidence": null
+ },
+ "ankarsrum-assistent-original-2": {
+  "name": "Ankarsrum Assistent Original",
+  "type": "stand mixer",
+  "description": "",
+  "korean": false,
+  "evidence": null
+ },
+ "dreo": {
+  "name": "Dreo",
+  "type": "company",
+  "description": "A brand specializing in home appliances, including fans, air purifiers, and portable heaters.",
+  "korean": false,
+  "evidence": null
+ },
+ "bissell-proheat-2x-revolution-pet-pro-plus": {
+  "name": "Bissell ProHeat 2X Revolution Pet Pro Plus",
+  "type": "carpet cleaner",
+  "description": "An upright carpet cleaner from Bissell, designed with HeatWave Technology and specialized tools for pet messes.",
+  "korean": false,
+  "evidence": null
+ },
+ "cuisinart-3-in-1-cook-central": {
+  "name": "Cuisinart 3-In-1 Cook Central",
+  "type": "multi-cooker",
+  "description": "A multi-cooker by the American brand Cuisinart, designed for slow cooking, browning, and steaming in one unit.",
+  "korean": false,
+  "evidence": null
+ },
+ "levoit-core-400s": {
+  "name": "Levoit Core 400S",
+  "type": "air purifier",
+  "description": "The Levoit Core 400S is a smart air purifier with a 3-stage filtration system, suitable for medium to large rooms.",
+  "korean": false,
+  "evidence": null
+ },
+ "levoit-lv600s-smart-hybrid-ultrasonic-humidifier": {
+  "name": "Levoit LV600S Smart Hybrid Ultrasonic Humidifier",
+  "type": "humidifier",
+  "description": "A smart, ultrasonic humidifier by Levoit that adds moisture to the air using both warm and cool mist, controllable via app.",
+  "korean": false,
+  "evidence": null
+ },
+ "waterdrop-g3p600": {
+  "name": "Waterdrop G3P600",
+  "type": "under-sink RO system",
+  "description": "A tankless reverse osmosis (RO) water filtration system, providing 600 GPD fast flow and efficient purification for under-sink installation.",
+  "korean": false,
+  "evidence": null
+ },
+ "aquatru-classic": {
+  "name": "AquaTru Classic",
+  "type": "water filter",
+  "description": "A countertop reverse osmosis water purifier by AquaTru, known for its multi-stage filtration and ease of use.",
+  "korean": false,
+  "evidence": null
+ },
+ "staub-round-cocotte-5-5-qt": {
+  "name": "Staub Round Cocotte (5.5 Qt)",
+  "type": "cocotte",
+  "description": "A 5.5-quart round cocotte (Dutch oven) from Staub, a French manufacturer known for enameled cast iron cookware.",
+  "korean": false,
+  "evidence": null
+ },
+ "cloud-ro": {
+  "name": "Cloud RO",
+  "type": "water filter",
+  "description": "A brand of reverse osmosis (RO) water filtration systems, typically offering under-sink models for purified drinking water.",
+  "korean": false,
+  "evidence": null
+ },
+ "spectra-s1-plus": {
+  "name": "Spectra S1 Plus",
+  "type": "breast pump",
+  "description": "A popular hospital-grade electric breast pump known for its quiet motor, customizable settings, and rechargeable battery.",
+  "korean": false,
+  "evidence": null
+ },
+ "le-creuset-signature-5-5-quart-round-dutch-oven": {
+  "name": "Le Creuset Signature 5.5-Quart Round Dutch Oven",
+  "type": "dutch oven",
+  "description": "A 5.5-quart round enameled cast iron Dutch oven from French brand Le Creuset, renowned for its quality and vibrant colors since 1925.",
+  "korean": false,
+  "evidence": null
+ },
+ "aquasana-claryum-3-stage-max-flow": {
+  "name": "Aquasana Claryum 3-Stage Max Flow",
+  "type": "under-sink water filter",
+  "description": "An under-sink water filter system with three stages of filtration, offering high flow rates and comprehensive contaminant reduction.",
+  "korean": false,
+  "evidence": null
+ },
+ "dr-brown-s-options-anti-colic": {
+  "name": "Dr. Brown’s Options+ Anti-Colic",
+  "type": "baby bottle",
+  "description": "A baby bottle featuring an internal vent system to reduce air ingestion, promoting anti-colic feeding.",
+  "korean": false,
+  "evidence": null
+ },
+ "fridababy-quick-read-rectal-thermometer": {
+  "name": "FridaBaby Quick Read Rectal Thermometer",
+  "type": "thermometer",
+  "description": "A digital rectal thermometer designed for infants, known for its quick temperature readings.",
+  "korean": false,
+  "evidence": null
+ },
+ "caraway": {
+  "name": "Caraway",
+  "type": "brand",
+  "description": "An American direct-to-consumer brand, founded in 2018, known for its ceramic-coated nonstick cookware.",
+  "korean": false,
+  "evidence": null
+ },
+ "springwell-cf1-cf-series": {
+  "name": "SpringWell CF1 / CF Series",
+  "type": "water filtration system",
+  "description": "An American whole-house water filtration system by SpringWell, known for its high flow rates and contaminant reduction.",
+  "korean": false,
+  "evidence": null
+ },
+ "willow-go": {
+  "name": "Willow Go",
+  "type": "product",
+  "description": "A wearable, hands-free and wire-free breast pump from Willow, designed for discreet and convenient milk expression.",
+  "korean": false,
+  "evidence": null
+ },
+ "aveeno-baby-daily-moisture-gentle-bath-wash-shampoo-2": {
+  "name": "Aveeno Baby Daily Moisture Gentle Bath Wash & Shampoo",
+  "type": "product",
+  "description": "A baby cleansing product formulated with natural oat extract, designed for sensitive skin and daily use.",
+  "korean": false,
+  "evidence": null
+ },
+ "lodge-10-25-cast-iron-skillet": {
+  "name": "Lodge 10.25\" Cast Iron Skillet",
+  "type": "skillet",
+  "description": "A 10.25-inch cast iron skillet manufactured by Lodge, a US-based company founded in 1896, known for its durable cookware.",
+  "korean": false,
+  "evidence": null
+ },
+ "waterdrop-g3p800": {
+  "name": "Waterdrop G3P800",
+  "type": "water filter",
+  "description": "A tankless reverse osmosis (RO) water filtration system, offering fast flow rates and a high purification capacity for under-sink installation.",
+  "korean": false,
+  "evidence": null
+ },
+ "eufy-s1-pro": {
+  "name": "Eufy S1 Pro",
+  "type": "breast pump",
+  "description": "An electric breast pump from Eufy, part of Anker Innovations, known for its smart features and quiet operation.",
+  "korean": false,
+  "evidence": null
+ },
+ "cerave-baby-moisturizing-lotion": {
+  "name": "CeraVe Baby Moisturizing Lotion",
+  "type": "lotion",
+  "description": "A moisturizing lotion from CeraVe Baby, formulated with ceramides for hydrating and protecting delicate baby skin.",
+  "korean": false,
+  "evidence": null
+ },
+ "lodge-2": {
+  "name": "Lodge",
+  "type": "brand",
+  "description": "An American manufacturer, founded in 1896, specializing in cast iron cookware and accessories.",
+  "korean": false,
+  "evidence": null
+ },
+ "aquatru-carafe": {
+  "name": "AquaTru Carafe",
+  "type": "water filter",
+  "description": "A compact countertop reverse osmosis water purifier by AquaTru, featuring a removable carafe for serving purified water.",
+  "korean": false,
+  "evidence": null
+ },
+ "mockingbird-high-chair": {
+  "name": "Mockingbird High Chair",
+  "type": "high chair",
+  "description": "A modern and adjustable high chair designed for infants and toddlers, known for its minimalist aesthetic.",
+  "korean": false,
+  "evidence": null
+ },
+ "aveeno-baby-daily-moisture-lotion": {
+  "name": "Aveeno Baby Daily Moisture Lotion",
+  "type": "lotion",
+  "description": "A daily moisturizing lotion from Aveeno Baby, formulated with natural colloidal oatmeal to soothe and hydrate sensitive skin.",
+  "korean": false,
+  "evidence": null
+ },
+ "all-clad-d3": {
+  "name": "All-Clad D3",
+  "type": "cookware line",
+  "description": "A popular line of tri-ply clad stainless-steel cookware from American brand All-Clad, known for even heating and durability.",
+  "korean": false,
+  "evidence": null
+ },
+ "ispring-rcc7ak": {
+  "name": "iSpring RCC7AK",
+  "type": "under-sink RO system",
+  "description": "A 6-stage under-sink reverse osmosis (RO) water filter system with an alkaline remineralization stage, restoring healthy minerals to purified water.",
+  "korean": false,
+  "evidence": null
+ },
+ "momcozy-m5": {
+  "name": "Momcozy M5",
+  "type": "breast pump",
+  "description": "A compact, wearable breast pump from Momcozy, known for its hands-free design and portability.",
+  "korean": false,
+  "evidence": null
+ },
+ "blue-lizard-baby-mineral-sunscreen-spf-50": {
+  "name": "Blue Lizard Baby Mineral Sunscreen (SPF 50+)",
+  "type": "mineral sunscreen",
+  "description": "A mineral-based sunscreen from Blue Lizard, offering SPF 50+ protection specifically formulated for babies.",
+  "korean": false,
+  "evidence": null
+ },
+ "tramontina-tri-ply-clad": {
+  "name": "Tramontina Tri-Ply Clad",
+  "type": "product",
+  "description": "A line of clad stainless steel cookware by Tramontina, providing even heat distribution and durability.",
+  "korean": false,
+  "evidence": null
+ },
+ "bluevua-ropot-uv-countertop-reverse-osmosis-water-system": {
+  "name": "Bluevua ROPOT (UV) Countertop Reverse Osmosis Water System",
+  "type": "countertop reverse osmosis water system",
+  "description": "Bluevua countertop reverse osmosis water system with UV treatment and a removable water carafe.",
+  "korean": false,
+  "evidence": null
+ },
+ "ikea-antilop": {
+  "name": "IKEA Antilop",
+  "type": "high chair",
+  "description": "A simple, affordable, and easy-to-clean high chair from IKEA, widely recognized for its minimalist design.",
+  "korean": false,
+  "evidence": null
+ },
+ "cerave-baby-wash-shampoo-2": {
+  "name": "CeraVe Baby Wash & Shampoo",
+  "type": "product",
+  "description": "A popular, dermatologist-developed cleansing product for babies, known for its gentle, fragrance-free formula with ceramides.",
+  "korean": false,
+  "evidence": null
+ },
+ "all-clad-d3-stainless-10-piece-set": {
+  "name": "All-Clad D3 Stainless 10-Piece Set",
+  "type": "cookware set",
+  "description": "A premium American-made stainless steel cookware set, known for its tri-ply bonded construction for even heating and durability.",
+  "korean": false,
+  "evidence": null
+ },
+ "zerowater": {
+  "name": "ZeroWater",
+  "type": "water filter brand",
+  "description": "ZeroWater is an American brand specializing in water filtration pitchers and dispensers that claim to deliver 000 TDS (Total Dissolved Solids) water.",
+  "korean": false,
+  "evidence": null
+ },
+ "my-brest-friend-original": {
+  "name": "My Brest Friend Original",
+  "type": "nursing pillow",
+  "description": "",
+  "korean": false,
+  "evidence": null
+ },
+ "frida-baby-nailfrida-snipperclipper-set": {
+  "name": "Frida Baby NailFrida SnipperClipper Set",
+  "type": "nail clipper set",
+  "description": "A set from Frida Baby featuring their NailFrida and SnipperClipper for complete baby nail care.",
+  "korean": false,
+  "evidence": null
+ },
+ "wüsthof-classic-chef-s-knife-8": {
+  "name": "Wüsthof Classic Chef’s Knife (8\")",
+  "type": "chef's knife",
+  "description": "A German-made 8-inch chef's knife from Wüsthof's Classic series, featuring a forged high-carbon stainless steel blade and full tang.",
+  "korean": false,
+  "evidence": null
+ },
+ "brita-everyday-denali-with-elite-filter": {
+  "name": "Brita Everyday / Denali with Elite Filter",
+  "type": "water filter pitcher",
+  "description": "A Brita brand water filter pitcher, either the Everyday or Denali model, equipped with an Elite filter for enhanced contaminant reduction.",
+  "korean": false,
+  "evidence": null
+ },
+ "stokke-tripp-trapp": {
+  "name": "Stokke Tripp Trapp",
+  "type": "high chair",
+  "description": "A high chair from the Norwegian company Stokke, known for its adjustable design that grows with the child.",
+  "korean": false,
+  "evidence": null
+ },
+ "desitin-maximum-strength": {
+  "name": "Desitin Maximum Strength",
+  "type": "diaper rash cream",
+  "description": "A maximum strength diaper rash cream product from the brand Desitin.",
+  "korean": false,
+  "evidence": null
+ },
+ "greenpan": {
+  "name": "GreenPan",
+  "type": "brand",
+  "description": "Belgian brand of ceramic nonstick cookware and bakeware, known for its Thermolon coating, founded in 2007.",
+  "korean": false,
+  "evidence": null
+ },
+ "clearly-filtered": {
+  "name": "Clearly Filtered",
+  "type": "water filter",
+  "description": "An American brand offering advanced water filtration products, including pitchers and in-line filters, since 2011.",
+  "korean": false,
+  "evidence": null
+ },
+ "elvie-pump": {
+  "name": "Elvie Pump",
+  "type": "breast pump",
+  "description": "A silent, wearable smart breast pump from Elvie, designed for discreet and hands-free milk expression, controlled via an app.",
+  "korean": false,
+  "evidence": null
+ },
+ "aquaphor-baby-healing-ointment": {
+  "name": "Aquaphor Baby Healing Ointment",
+  "type": "ointment",
+  "description": "A multi-purpose healing ointment from Aquaphor Baby, used to protect and soothe dry, irritated skin in infants.",
+  "korean": false,
+  "evidence": null
+ },
+ "le-creuset": {
+  "name": "Le Creuset",
+  "type": "cookware manufacturer",
+  "description": "French cookware manufacturer founded in 1925, renowned for its colorful enameled cast-iron pots and pans.",
+  "korean": false,
+  "evidence": null
+ },
+ "ispring-wgb32b-3-stage-heavy-duty": {
+  "name": "iSpring WGB32B 3-Stage Heavy Duty",
+  "type": "water filtration system",
+  "description": "An American 3-stage whole-house water filtration system by iSpring, designed for heavy-duty contaminant removal.",
+  "korean": false,
+  "evidence": null
+ },
+ "evenflo-balance-wide-neck": {
+  "name": "Evenflo Balance+ Wide Neck",
+  "type": "baby bottle",
+  "description": "A baby bottle designed with a sloped, natural-shaped nipple to promote a proper latch and reduce nipple confusion.",
+  "korean": false,
+  "evidence": null
+ },
+ "babo-botanicals-sensitive-baby-spf-50": {
+  "name": "Babo Botanicals Sensitive Baby (SPF 50)",
+  "type": "sunscreen",
+  "description": "A mineral-based sunscreen for babies and sensitive skin, offering SPF 50 protection. It is known for its gentle, plant-derived ingredients.",
+  "korean": false,
+  "evidence": null
+ },
+ "misen-carbon-nonstick-skillet": {
+  "name": "Misen Carbon Nonstick Skillet",
+  "type": "skillet",
+  "description": "A carbon steel nonstick skillet by Misen, designed for durability and efficient cooking.",
+  "korean": false,
+  "evidence": null
+ },
+ "aquasana-claryum-direct-connect-aq-mf-1": {
+  "name": "Aquasana Claryum Direct Connect (AQ-MF-1)",
+  "type": "water filter",
+  "description": "An Aquasana under-sink water filter, the AQ-MF-1 uses Claryum filtration technology to reduce contaminants directly from your cold water line.",
+  "korean": false,
+  "evidence": null
+ },
+ "bumkins-silicone-grip-dish": {
+  "name": "Bumkins Silicone Grip Dish",
+  "type": "plate",
+  "description": "Bumkins Silicone Grip Dish is a children's plate made from food-grade silicone, featuring a strong suction base to prevent spills during mealtime.",
+  "korean": false,
+  "evidence": null
+ },
+ "braun-thermoscan-7-2": {
+  "name": "Braun ThermoScan 7",
+  "type": "thermometer",
+  "description": "An infrared ear thermometer from Braun with a pre-warmed tip and Age Precision age-adjustable fever guidance, the base model below the ThermoScan 7+.",
+  "korean": false,
+  "evidence": null
+ },
+ "merten-storck-pre-seasoned-carbon-steel-skillet": {
+  "name": "Merten & Storck Pre-Seasoned Carbon Steel Skillet",
+  "type": "product",
+  "description": "",
+  "korean": false,
+  "evidence": null
+ },
+ "lifestraw-home-7-cup-glass-water-filter-pitcher": {
+  "name": "LifeStraw Home 7 Cup Glass Water Filter Pitcher",
+  "type": "water filter pitcher",
+  "description": "A LifeStraw Home brand water filter pitcher with a 7-cup capacity and glass construction, designed for filtering tap water.",
+  "korean": false,
+  "evidence": null
+ },
+ "elvie-stride-3": {
+  "name": "Elvie Stride",
+  "type": "breast pump",
+  "description": "The original Elvie Stride, a hands-free wearable electric breast pump from UK company Elvie, predecessor of the Elvie Stride 2.",
+  "korean": false,
+  "evidence": null
+ },
+ "cerave-tear-free-baby-wash-shampoo": {
+  "name": "CeraVe Tear-Free Baby Wash & Shampoo",
+  "type": "product",
+  "description": "A tear-free baby wash and shampoo product from CeraVe, designed for gentle cleansing.",
+  "korean": false,
+  "evidence": null
+ },
+ "field-company-no-8": {
+  "name": "Field Company No. 8",
+  "type": "product",
+  "description": "A No. 8 size (10.25-inch) lightweight cast iron skillet from Field Company, featuring a smooth, machined cooking surface.",
+  "korean": false,
+  "evidence": null
+ },
+ "philips-avent-natural-response": {
+  "name": "Philips Avent Natural Response",
+  "type": "baby bottle",
+  "description": "A specific line of baby bottles and nipples from Philips Avent, designed to mimic the natural feeding rhythm of infants.",
+  "korean": false,
+  "evidence": null
+ },
+ "aquaphor-baby-wash-shampoo": {
+  "name": "Aquaphor Baby Wash & Shampoo",
+  "type": "wash & shampoo",
+  "description": "A 2-in-1 baby wash and shampoo from Aquaphor, designed to gently cleanse and moisturize infant skin and hair.",
+  "korean": false,
+  "evidence": null
+ },
+ "tramontina-tri-ply-clad-stainless-steel-cookware-sets": {
+  "name": "Tramontina tri-ply clad stainless steel cookware sets",
+  "type": "cookware set",
+  "description": "Cookware sets from Tramontina featuring a tri-ply clad construction of stainless steel surrounding an aluminum core for superior heat conduction.",
+  "korean": false,
+  "evidence": null
+ },
+ "ezpz-mini-mat": {
+  "name": "ezpz Mini Mat",
+  "type": "feeding tools",
+  "description": "A silicone placemat and plate in one, designed by ezpz, featuring suction to prevent spills and promote self-feeding for babies.",
+  "korean": false,
+  "evidence": null
+ },
+ "boudreaux-s-butt-paste-maximum-strength": {
+  "name": "Boudreaux’s Butt Paste Maximum Strength",
+  "type": "diaper rash cream",
+  "description": "A maximum strength diaper rash cream from Boudreaux's, known for its thick formula with zinc oxide to quickly relieve and prevent diaper rash.",
+  "korean": false,
+  "evidence": null
+ },
+ "safety-1st-light-zoom-clippers": {
+  "name": "Safety 1st Light Zoom Clippers",
+  "type": "nail clippers",
+  "description": "Baby nail clippers featuring a built-in light and magnifying glass for easier and safer trimming.",
+  "korean": false,
+  "evidence": null
+ }
+}

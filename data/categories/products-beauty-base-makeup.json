@@ -1,0 +1,656 @@
+{
+ "key": "products-beauty-base-makeup",
+ "group": "beauty",
+ "name_ko": "베이스 메이크업",
+ "name_en": "Base Makeup",
+ "na": {
+  "edition": {
+   "week_start": "2026-11-29",
+   "previous_week": null,
+   "methodology_version": "5.1",
+   "total": 256
+  },
+  "top": [
+   {
+    "rank": 1,
+    "previous_rank": null,
+    "name": "Translucent Loose Setting Powder",
+    "slug": "translucent-loose-setting-powder",
+    "korean": false,
+    "evidence": null,
+    "description": "A popular translucent loose setting powder from the American cosmetics brand Laura Mercier, known for its finely milled texture and long-lasting finish."
+   },
+   {
+    "rank": 2,
+    "previous_rank": null,
+    "name": "Maybelline Fit Me Matte + Poreless",
+    "slug": "maybelline-fit-me-matte-poreless",
+    "korean": false,
+    "evidence": null,
+    "description": "A liquid foundation from Maybelline, designed to provide a matte finish and minimize the appearance of pores for normal to oily skin."
+   },
+   {
+    "rank": 3,
+    "previous_rank": null,
+    "name": "Estée Lauder Double Wear Stay-in-Place",
+    "slug": "estée-lauder-double-wear-stay-in-place",
+    "korean": false,
+    "evidence": null,
+    "description": "A long-wearing, full-coverage liquid foundation from the American brand Estée Lauder, known for its 24-hour wear and matte finish."
+   },
+   {
+    "rank": 4,
+    "previous_rank": null,
+    "name": "ILIA Super Serum Skin Tint",
+    "slug": "ilia-super-serum-skin-tint",
+    "korean": false,
+    "evidence": null,
+    "description": "A clean beauty skin tint from the American brand Ilia, combining light coverage with mineral SPF 40 and skincare benefits."
+   },
+   {
+    "rank": 5,
+    "previous_rank": null,
+    "name": "Radiant Creamy Concealer",
+    "slug": "radiant-creamy-concealer",
+    "korean": false,
+    "evidence": null,
+    "description": "A best-selling creamy concealer from French cosmetics brand NARS, known for its buildable coverage and radiant finish."
+   },
+   {
+    "rank": 6,
+    "previous_rank": null,
+    "name": "Sephora",
+    "slug": "sephora",
+    "korean": false,
+    "evidence": null,
+    "description": "French multinational retailer of personal care and beauty products, founded in 1970. Its app offers a wide range of cosmetics, skincare, and fragrances."
+   },
+   {
+    "rank": 7,
+    "previous_rank": null,
+    "name": "NARS Blush",
+    "slug": "nars-blush",
+    "korean": false,
+    "evidence": null,
+    "description": "A blush by NARS Cosmetics, a French cosmetics brand founded in 1994, famous for its iconic Orgasm shade."
+   },
+   {
+    "rank": 8,
+    "previous_rank": null,
+    "name": "Patrick Ta Crème & Powder Duo",
+    "slug": "patrick-ta-crème-powder-duo",
+    "korean": false,
+    "evidence": null,
+    "description": "A two-formula blush compact by makeup artist Patrick Ta’s beauty brand, pairing cream blush with coordinating powder blush."
+   },
+   {
+    "rank": 9,
+    "previous_rank": null,
+    "name": "Estée Lauder Double Wear Stay-In-Place Makeup",
+    "slug": "estée-lauder-double-wear-stay-in-place-makeup",
+    "korean": false,
+    "evidence": null,
+    "description": "A long-wearing, full-coverage liquid foundation from the American brand Estée Lauder, known for its 24-hour wear and matte finish."
+   },
+   {
+    "rank": 10,
+    "previous_rank": null,
+    "name": "Saie Dew Blush",
+    "slug": "saie-dew-blush",
+    "korean": false,
+    "evidence": null,
+    "description": "A liquid blush from Saie, formulated to provide a dewy, natural flush of color to the cheeks."
+   },
+   {
+    "rank": 11,
+    "previous_rank": null,
+    "name": "SoftSculpt Transforming Skin Enhancer",
+    "slug": "softsculpt-transforming-skin-enhancer",
+    "korean": false,
+    "evidence": null,
+    "description": "A skin enhancer product from a brand like Mario, designed to add warmth, blur, and enhance the complexion with a natural finish."
+   },
+   {
+    "rank": 12,
+    "previous_rank": null,
+    "name": "Tower 28 Swipe Serum Concealer",
+    "slug": "tower-28-swipe-serum-concealer",
+    "korean": false,
+    "evidence": null,
+    "description": "A lightweight, serum-infused liquid concealer from Tower 28 Beauty, offering buildable coverage and skincare benefits."
+   },
+   {
+    "rank": 13,
+    "previous_rank": null,
+    "name": "Soft Pinch Liquid Blush",
+    "slug": "soft-pinch-liquid-blush",
+    "korean": false,
+    "evidence": null,
+    "description": "A lightweight, long-lasting liquid blush from Rare Beauty by Selena Gomez, known for its blendable formula and pigmented shades."
+   },
+   {
+    "rank": 14,
+    "previous_rank": null,
+    "name": "Charlotte Tilbury Airbrush Flawless Finish",
+    "slug": "charlotte-tilbury-airbrush-flawless-finish",
+    "korean": false,
+    "evidence": null,
+    "description": "A finely milled pressed setting powder from the British makeup artist's brand Charlotte Tilbury, designed to blur imperfections and reduce shine."
+   },
+   {
+    "rank": 15,
+    "previous_rank": null,
+    "name": "Tower 28 SunnyDays SPF 30 Tinted Sunscreen Foundation",
+    "slug": "tower-28-sunnydays-spf-30-tinted-sunscreen-foundation",
+    "korean": false,
+    "evidence": null,
+    "description": "A tinted mineral sunscreen foundation by Tower 28, offering broad-spectrum SPF 30 coverage and sun protection."
+   }
+  ],
+  "signal": "blank",
+  "surfaces": [
+   {
+    "model_id": "serpapi/google-ai-overview",
+    "name": "Google AI Overviews",
+    "role": "scored",
+    "weight": 28
+   },
+   {
+    "model_id": "openai/gpt-6-luna",
+    "name": "GPT-6 Luna",
+    "role": "scored",
+    "weight": 20
+   },
+   {
+    "model_id": "anthropic/claude-haiku-5.5",
+    "name": "Claude Haiku 5.5",
+    "role": "scored",
+    "weight": 17
+   },
+   {
+    "model_id": "google/gemini-3.5-flash-lite",
+    "name": "Gemini 3.5 Flash-Lite",
+    "role": "scored",
+    "weight": 16
+   },
+   {
+    "model_id": "serpapi/google-ai-mode",
+    "name": "Google AI Mode",
+    "role": "scored",
+    "weight": 11
+   },
+   {
+    "model_id": "serpapi/bing-copilot",
+    "name": "Microsoft Copilot",
+    "role": "scored",
+    "weight": 8
+   }
+  ],
+  "window": {
+   "from_week": "2026-11-29",
+   "to_week": "2026-11-29"
+  },
+  "korean_by_surface": [
+   {
+    "model_id": "serpapi/google-ai-overview",
+    "name": "Google AI Overviews",
+    "weight": 28,
+    "mentions": 0,
+    "trials": 0
+   },
+   {
+    "model_id": "openai/gpt-6-luna",
+    "name": "GPT-6 Luna",
+    "weight": 20,
+    "mentions": 0,
+    "trials": 0
+   },
+   {
+    "model_id": "anthropic/claude-haiku-5.5",
+    "name": "Claude Haiku 5.5",
+    "weight": 17,
+    "mentions": 0,
+    "trials": 0
+   },
+   {
+    "model_id": "google/gemini-3.5-flash-lite",
+    "name": "Gemini 3.5 Flash-Lite",
+    "weight": 16,
+    "mentions": 0,
+    "trials": 0
+   },
+   {
+    "model_id": "serpapi/google-ai-mode",
+    "name": "Google AI Mode",
+    "weight": 11,
+    "mentions": 0,
+    "trials": 0
+   },
+   {
+    "model_id": "serpapi/bing-copilot",
+    "name": "Microsoft Copilot",
+    "weight": 8,
+    "mentions": 0,
+    "trials": 0
+   }
+  ],
+  "korean_rows": [],
+  "leader_row": {
+   "name": "Translucent Loose Setting Powder",
+   "slug": "translucent-loose-setting-powder",
+   "cells": [
+    {
+     "model_id": "serpapi/google-ai-overview",
+     "trials": 7,
+     "mentions": 1
+    },
+    {
+     "model_id": "openai/gpt-6-luna",
+     "trials": 7,
+     "mentions": 1
+    },
+    {
+     "model_id": "anthropic/claude-haiku-5.5",
+     "trials": 7,
+     "mentions": 1
+    },
+    {
+     "model_id": "google/gemini-3.5-flash-lite",
+     "trials": 7,
+     "mentions": 1
+    },
+    {
+     "model_id": "serpapi/google-ai-mode",
+     "trials": 7,
+     "mentions": 1
+    },
+    {
+     "model_id": "serpapi/bing-copilot",
+     "trials": 7,
+     "mentions": 1
+    }
+   ],
+   "total": {
+    "trials": 42,
+    "mentions": 6
+   }
+  },
+  "citations": {
+   "week_start": "2026-11-29",
+   "answers": [
+    {
+     "model_id": "serpapi/google-ai-overview",
+     "asked": 7,
+     "answers": 7,
+     "cited_answers": 7
+    },
+    {
+     "model_id": "openai/gpt-6-luna",
+     "asked": 7,
+     "answers": 7,
+     "cited_answers": 6
+    },
+    {
+     "model_id": "anthropic/claude-haiku-5.5",
+     "asked": 7,
+     "answers": 7,
+     "cited_answers": 7
+    },
+    {
+     "model_id": "google/gemini-3.5-flash-lite",
+     "asked": 7,
+     "answers": 7,
+     "cited_answers": 7
+    },
+    {
+     "model_id": "serpapi/google-ai-mode",
+     "asked": 7,
+     "answers": 7,
+     "cited_answers": 7
+    },
+    {
+     "model_id": "serpapi/bing-copilot",
+     "asked": 7,
+     "answers": 7,
+     "cited_answers": 7
+    }
+   ],
+   "types": [
+    {
+     "type": "other",
+     "responses": 40,
+     "answers": 42
+    },
+    {
+     "type": "shopping",
+     "responses": 14,
+     "answers": 42
+    },
+    {
+     "type": "social",
+     "responses": 9,
+     "answers": 42
+    },
+    {
+     "type": "community",
+     "responses": 4,
+     "answers": 42
+    },
+    {
+     "type": "portal",
+     "responses": 3,
+     "answers": 42
+    },
+    {
+     "type": "media",
+     "responses": 2,
+     "answers": 42
+    }
+   ],
+   "domains": [
+    {
+     "domain": "allure.com",
+     "type": "other",
+     "responses": 14,
+     "models": 3,
+     "top_url": {
+      "url": "https://www.allure.com/gallery/best-setting-powder",
+      "title": "9 Best Setting Powders for Blurring Pores and Diffusing Shine"
+     }
+    },
+    {
+     "domain": "shopping.google.com",
+     "type": "shopping",
+     "responses": 14,
+     "models": 2,
+     "top_url": {
+      "url": "https://www.google.com/search?ibp=oshop&prds=pvt%3Ahg%2Cpvo%3A29%2Cproductid%3A10074708870425283109%2Ccatalogid%3A10623075073794089529%2Cgpcid%3A967107176936717016%2Cmid%3A576462379572086815&q=product",
+      "title": "NARS Radiant Creamy Concealer"
+     }
+    },
+    {
+     "domain": "byrdie.com",
+     "type": "other",
+     "responses": 9,
+     "models": 3,
+     "top_url": {
+      "url": "https://www.byrdie.com/best-concealers-4585002",
+      "title": "The 15 Best Concealers of 2026, Tested and Reviewed - Byrdie"
+     }
+    },
+    {
+     "domain": "youtube.com",
+     "type": "social",
+     "responses": 9,
+     "models": 2,
+     "top_url": {
+      "url": "https://www.youtube.com/watch?v=Rx2cRLn4ASo",
+      "title": null
+     }
+    },
+    {
+     "domain": "sephora.com",
+     "type": "other",
+     "responses": 7,
+     "models": 3,
+     "top_url": {
+      "url": "https://www.sephora.com/shop/foundation-makeup?ref=filters%5BRating%5D%3D4-inf%2Cfilters%5BskinType%5D%3DoilySk",
+      "title": "Best Foundations For Oily Skin | Sephora"
+     }
+    },
+    {
+     "domain": "lemon8-app.com",
+     "type": "other",
+     "responses": 5,
+     "models": 2,
+     "top_url": {
+      "url": "https://www.lemon8-app.com/experience/best-setting-powders-from-sephora?region=us",
+      "title": null
+     }
+    },
+    {
+     "domain": "ulta.com",
+     "type": "other",
+     "responses": 5,
+     "models": 4,
+     "top_url": null
+    },
+    {
+     "domain": "whowhatwear.com",
+     "type": "other",
+     "responses": 5,
+     "models": 3,
+     "top_url": null
+    }
+   ]
+  },
+  "focus": {
+   "slug": "translucent-loose-setting-powder",
+   "name": "Translucent Loose Setting Powder",
+   "korean": false,
+   "window": {
+    "to_week": "2026-11-29",
+    "weeks": 4
+   },
+   "sources": [
+    {
+     "domain": "allure.com",
+     "type": "other",
+     "answers": 5,
+     "questions": 1,
+     "surfaces": 3
+    },
+    {
+     "domain": "ulta.com",
+     "type": "other",
+     "answers": 5,
+     "questions": 1,
+     "surfaces": 5
+    },
+    {
+     "domain": "shopping.google.com",
+     "type": "shopping",
+     "answers": 4,
+     "questions": 1,
+     "surfaces": 2
+    },
+    {
+     "domain": "cnn.com",
+     "type": "media",
+     "answers": 3,
+     "questions": 1,
+     "surfaces": 3
+    },
+    {
+     "domain": "thirstybear.com",
+     "type": "other",
+     "answers": 3,
+     "questions": 1,
+     "surfaces": 2
+    },
+    {
+     "domain": "voguescandinavia.com",
+     "type": "other",
+     "answers": 3,
+     "questions": 1,
+     "surfaces": 3
+    }
+   ],
+   "co_mentions": [
+    {
+     "name": "Charlotte Tilbury Airbrush Flawless Finish",
+     "slug": "charlotte-tilbury-airbrush-flawless-finish",
+     "answers": 10
+    },
+    {
+     "name": "Huda Beauty Easy Bake Loose Powder",
+     "slug": "huda-beauty-easy-bake-loose-powder",
+     "answers": 7
+    },
+    {
+     "name": "e.l.f. Halo Glow Setting Powder",
+     "slug": "e-l-f-halo-glow-setting-powder",
+     "answers": 6
+    },
+    {
+     "name": "Kosas Cloud Set",
+     "slug": "kosas-cloud-set",
+     "answers": 6
+    },
+    {
+     "name": "ONE/SIZE Ultimate Blurring Powder",
+     "slug": "one-size-ultimate-blurring-powder",
+     "answers": 6
+    },
+    {
+     "name": "Hourglass Veil Translucent Setting Powder",
+     "slug": "hourglass-veil-translucent-setting-powder",
+     "answers": 4
+    }
+   ]
+  }
+ },
+ "kr": {
+  "edition": {
+   "week_start": "2026-12-20",
+   "previous_week": "2026-12-13",
+   "methodology_version": "7.2",
+   "total": 263
+  },
+  "top": [
+   {
+    "rank": 1,
+    "previous_rank": 1,
+    "name": "정샘물 에센셜 스킨 누더 쿠션",
+    "slug": "정샘물-에센셜-스킨-누더-쿠션"
+   },
+   {
+    "rank": 2,
+    "previous_rank": 2,
+    "name": "베네피트 더 포어페셔널",
+    "slug": "베네피트-더-포어페셔널"
+   },
+   {
+    "rank": 3,
+    "previous_rank": 3,
+    "name": "에스티 로더 – 더블웨어 스테이 인 플레이스 메이크업",
+    "slug": "에스티-로더-더블웨어-스테이-인-플레이스-메이크업"
+   },
+   {
+    "rank": 4,
+    "previous_rank": 4,
+    "name": "헤라 블랙 쿠션",
+    "slug": "헤라-블랙-쿠션"
+   },
+   {
+    "rank": 5,
+    "previous_rank": 5,
+    "name": "클리오 킬커버 파운웨어 쿠션",
+    "slug": "클리오-킬커버-파운웨어-쿠션"
+   },
+   {
+    "rank": 6,
+    "previous_rank": 8,
+    "name": "어반디케이 올 나이터 메이크업 세팅 픽서",
+    "slug": "어반디케이-올-나이터-메이크업-세팅-픽서"
+   },
+   {
+    "rank": 7,
+    "previous_rank": 6,
+    "name": "스킨푸드 연어 다크서클 컨실러",
+    "slug": "스킨푸드-연어-다크서클-컨실러"
+   },
+   {
+    "rank": 8,
+    "previous_rank": 9,
+    "name": "에스쁘아 프로 테일러 비글로우 볼륨 쿠션",
+    "slug": "에스쁘아-프로-테일러-비글로우-볼륨-쿠션"
+   },
+   {
+    "rank": 9,
+    "previous_rank": 11,
+    "name": "So Natural All Day Tight Makeup Fixer",
+    "slug": "so-natural-all-day-tight-makeup-fixer"
+   },
+   {
+    "rank": 10,
+    "previous_rank": 10,
+    "name": "더샘 커버 퍼펙션 트리플 팟 컨실러",
+    "slug": "더샘-커버-퍼펙션-트리플-팟-컨실러"
+   }
+  ],
+  "citations": {
+   "week_start": "2026-12-20",
+   "types": [
+    {
+     "type": "other",
+     "responses": 22,
+     "answers": 36
+    },
+    {
+     "type": "shopping",
+     "responses": 16,
+     "answers": 36
+    },
+    {
+     "type": "directory",
+     "responses": 15,
+     "answers": 36
+    },
+    {
+     "type": "portal",
+     "responses": 14,
+     "answers": 36
+    },
+    {
+     "type": "social",
+     "responses": 9,
+     "answers": 36
+    },
+    {
+     "type": "community",
+     "responses": 4,
+     "answers": 36
+    },
+    {
+     "type": "media",
+     "responses": 1,
+     "answers": 36
+    }
+   ],
+   "domains": [
+    {
+     "domain": "glowpick.com",
+     "type": "directory",
+     "responses": 15
+    },
+    {
+     "domain": "blog.naver.com",
+     "type": "portal",
+     "responses": 10
+    },
+    {
+     "domain": "unpa.me",
+     "type": "other",
+     "responses": 9
+    },
+    {
+     "domain": "youtube.com",
+     "type": "social",
+     "responses": 7
+    },
+    {
+     "domain": "product.shopping.naver.com",
+     "type": "shopping",
+     "responses": 6
+    },
+    {
+     "domain": "oliveyoung.co.kr",
+     "type": "shopping",
+     "responses": 6
+    }
+   ]
+  }
+ },
+ "fetched_at": "2026-12-20T21:55:21.422Z"
+}

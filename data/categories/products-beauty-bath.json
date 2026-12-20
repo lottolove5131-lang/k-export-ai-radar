@@ -1,0 +1,666 @@
+{
+ "key": "products-beauty-bath",
+ "group": "beauty",
+ "name_ko": "배스 및 바디케어",
+ "name_en": "Bath & Body",
+ "na": {
+  "edition": {
+   "week_start": "2026-11-29",
+   "previous_week": null,
+   "methodology_version": "5.1",
+   "total": 309
+  },
+  "top": [
+   {
+    "rank": 1,
+    "previous_rank": null,
+    "name": "Dove Deep Moisture Body Wash",
+    "slug": "dove-deep-moisture-body-wash-2",
+    "korean": false,
+    "evidence": null,
+    "description": "A popular body wash known for its moisturizing formula, designed to hydrate and soften skin."
+   },
+   {
+    "rank": 2,
+    "previous_rank": null,
+    "name": "Dove",
+    "slug": "dove",
+    "korean": false,
+    "evidence": null,
+    "description": "A British personal care brand owned by Unilever, known for its soaps, deodorants, and hair care products."
+   },
+   {
+    "rank": 3,
+    "previous_rank": null,
+    "name": "Salt & Stone",
+    "slug": "salt-stone",
+    "korean": false,
+    "evidence": null,
+    "description": "A beauty and wellness brand known for skincare and body care products."
+   },
+   {
+    "rank": 4,
+    "previous_rank": null,
+    "name": "O’Keeffe’s Working Hands",
+    "slug": "o-keeffe-s-working-hands",
+    "korean": false,
+    "evidence": null,
+    "description": "An American brand of skincare products, O'Keeffe's Working Hands is a popular hand cream known for relieving extremely dry, cracked hands."
+   },
+   {
+    "rank": 5,
+    "previous_rank": null,
+    "name": "CeraVe Moisturizing Cream",
+    "slug": "cerave-moisturizing-cream",
+    "korean": false,
+    "evidence": null,
+    "description": "A popular, rich moisturizing cream from CeraVe, formulated for dry and very dry skin on the face and body."
+   },
+   {
+    "rank": 6,
+    "previous_rank": null,
+    "name": "Bath & Body Works",
+    "slug": "bath-body-works",
+    "korean": false,
+    "evidence": null,
+    "description": "An American retail store chain founded in Ohio in 1990, specializing in lotions, soaps, fragrances, and candles."
+   },
+   {
+    "rank": 7,
+    "previous_rank": null,
+    "name": "Nécessaire The Body Exfoliator",
+    "slug": "nécessaire-the-body-exfoliator",
+    "korean": false,
+    "evidence": null,
+    "description": "A body exfoliator from Nécessaire, a US-based clean beauty brand founded in 2018, focusing on essential body care."
+   },
+   {
+    "rank": 8,
+    "previous_rank": null,
+    "name": "CeraVe Daily Moisturizing Lotion",
+    "slug": "cerave-daily-moisturizing-lotion",
+    "korean": false,
+    "evidence": null,
+    "description": "A lightweight, non-greasy moisturizing lotion from CeraVe, designed for daily hydration and barrier restoration."
+   },
+   {
+    "rank": 9,
+    "previous_rank": null,
+    "name": "Vanicream Gentle Body Wash",
+    "slug": "vanicream-gentle-body-wash-2",
+    "korean": false,
+    "evidence": null,
+    "description": "An American skincare brand's body wash, formulated without common irritants for sensitive skin."
+   },
+   {
+    "rank": 10,
+    "previous_rank": null,
+    "name": "Native",
+    "slug": "native",
+    "korean": false,
+    "evidence": null,
+    "description": "An American personal care brand, founded in 2015, known for its natural deodorants and other body care products."
+   },
+   {
+    "rank": 11,
+    "previous_rank": null,
+    "name": "KP Bump Eraser Body Scrub",
+    "slug": "kp-bump-eraser-body-scrub",
+    "korean": false,
+    "evidence": null,
+    "description": "A body scrub from First Aid Beauty, an American skincare brand, specifically formulated to target keratosis pilaris (KP)."
+   },
+   {
+    "rank": 12,
+    "previous_rank": null,
+    "name": "L’Occitane 20% Shea Butter Hand Cream",
+    "slug": "l-occitane-20-shea-butter-hand-cream",
+    "korean": false,
+    "evidence": null,
+    "description": "A best-selling hand cream from the French brand L'Occitane, enriched with 20% shea butter for intense hydration."
+   },
+   {
+    "rank": 13,
+    "previous_rank": null,
+    "name": "Salts of the Earth Body Scrub",
+    "slug": "salts-of-the-earth-body-scrub",
+    "korean": false,
+    "evidence": null,
+    "description": "A body exfoliating product that uses various salts as its primary abrasive ingredient."
+   },
+   {
+    "rank": 14,
+    "previous_rank": null,
+    "name": "Eucerin Advanced Repair Lotion",
+    "slug": "eucerin-advanced-repair-lotion-2",
+    "korean": false,
+    "evidence": null,
+    "description": "A skincare product by Eucerin, a German brand, formulated to moisturize and repair very dry skin."
+   },
+   {
+    "rank": 15,
+    "previous_rank": null,
+    "name": "Secret Clinical Strength",
+    "slug": "secret-clinical-strength",
+    "korean": false,
+    "evidence": null,
+    "description": "Clinical-strength antiperspirant and deodorant line from Secret, available in multiple scents and product formats."
+   }
+  ],
+  "signal": "blank",
+  "surfaces": [
+   {
+    "model_id": "serpapi/google-ai-overview",
+    "name": "Google AI Overviews",
+    "role": "scored",
+    "weight": 28
+   },
+   {
+    "model_id": "openai/gpt-6-luna",
+    "name": "GPT-6 Luna",
+    "role": "scored",
+    "weight": 20
+   },
+   {
+    "model_id": "anthropic/claude-haiku-5.5",
+    "name": "Claude Haiku 5.5",
+    "role": "scored",
+    "weight": 17
+   },
+   {
+    "model_id": "google/gemini-3.5-flash-lite",
+    "name": "Gemini 3.5 Flash-Lite",
+    "role": "scored",
+    "weight": 16
+   },
+   {
+    "model_id": "serpapi/google-ai-mode",
+    "name": "Google AI Mode",
+    "role": "scored",
+    "weight": 11
+   },
+   {
+    "model_id": "serpapi/bing-copilot",
+    "name": "Microsoft Copilot",
+    "role": "scored",
+    "weight": 8
+   }
+  ],
+  "window": {
+   "from_week": "2026-11-29",
+   "to_week": "2026-11-29"
+  },
+  "korean_by_surface": [
+   {
+    "model_id": "serpapi/google-ai-overview",
+    "name": "Google AI Overviews",
+    "weight": 28,
+    "mentions": 0,
+    "trials": 0
+   },
+   {
+    "model_id": "openai/gpt-6-luna",
+    "name": "GPT-6 Luna",
+    "weight": 20,
+    "mentions": 0,
+    "trials": 0
+   },
+   {
+    "model_id": "anthropic/claude-haiku-5.5",
+    "name": "Claude Haiku 5.5",
+    "weight": 17,
+    "mentions": 0,
+    "trials": 0
+   },
+   {
+    "model_id": "google/gemini-3.5-flash-lite",
+    "name": "Gemini 3.5 Flash-Lite",
+    "weight": 16,
+    "mentions": 0,
+    "trials": 0
+   },
+   {
+    "model_id": "serpapi/google-ai-mode",
+    "name": "Google AI Mode",
+    "weight": 11,
+    "mentions": 0,
+    "trials": 0
+   },
+   {
+    "model_id": "serpapi/bing-copilot",
+    "name": "Microsoft Copilot",
+    "weight": 8,
+    "mentions": 0,
+    "trials": 0
+   }
+  ],
+  "korean_rows": [],
+  "leader_row": {
+   "name": "Dove Deep Moisture Body Wash",
+   "slug": "dove-deep-moisture-body-wash-2",
+   "cells": [
+    {
+     "model_id": "serpapi/google-ai-overview",
+     "trials": 9,
+     "mentions": 1
+    },
+    {
+     "model_id": "openai/gpt-6-luna",
+     "trials": 9,
+     "mentions": 0
+    },
+    {
+     "model_id": "anthropic/claude-haiku-5.5",
+     "trials": 9,
+     "mentions": 1
+    },
+    {
+     "model_id": "google/gemini-3.5-flash-lite",
+     "trials": 9,
+     "mentions": 2
+    },
+    {
+     "model_id": "serpapi/google-ai-mode",
+     "trials": 9,
+     "mentions": 2
+    },
+    {
+     "model_id": "serpapi/bing-copilot",
+     "trials": 9,
+     "mentions": 1
+    }
+   ],
+   "total": {
+    "trials": 54,
+    "mentions": 7
+   }
+  },
+  "citations": {
+   "week_start": "2026-11-29",
+   "answers": [
+    {
+     "model_id": "serpapi/google-ai-overview",
+     "asked": 9,
+     "answers": 9,
+     "cited_answers": 9
+    },
+    {
+     "model_id": "openai/gpt-6-luna",
+     "asked": 9,
+     "answers": 9,
+     "cited_answers": 9
+    },
+    {
+     "model_id": "anthropic/claude-haiku-5.5",
+     "asked": 9,
+     "answers": 9,
+     "cited_answers": 9
+    },
+    {
+     "model_id": "google/gemini-3.5-flash-lite",
+     "asked": 9,
+     "answers": 9,
+     "cited_answers": 9
+    },
+    {
+     "model_id": "serpapi/google-ai-mode",
+     "asked": 9,
+     "answers": 9,
+     "cited_answers": 9
+    },
+    {
+     "model_id": "serpapi/bing-copilot",
+     "asked": 9,
+     "answers": 9,
+     "cited_answers": 9
+    }
+   ],
+   "types": [
+    {
+     "type": "other",
+     "responses": 53,
+     "answers": 54
+    },
+    {
+     "type": "shopping",
+     "responses": 23,
+     "answers": 54
+    },
+    {
+     "type": "media",
+     "responses": 11,
+     "answers": 54
+    },
+    {
+     "type": "social",
+     "responses": 8,
+     "answers": 54
+    },
+    {
+     "type": "community",
+     "responses": 6,
+     "answers": 54
+    },
+    {
+     "type": "portal",
+     "responses": 4,
+     "answers": 54
+    },
+    {
+     "type": "reference",
+     "responses": 4,
+     "answers": 54
+    }
+   ],
+   "domains": [
+    {
+     "domain": "shopping.google.com",
+     "type": "shopping",
+     "responses": 17,
+     "models": 2,
+     "top_url": {
+      "url": "https://www.google.com/search?ibp=oshop&prds=pvt:hg,pvo:29,mid:576462807119792067,imageDocid:9923555929578966383,gpcid:2897717844172864021,headlineOfferDocid:14026935461222381875,catalogid:17660162588383221750,productDocid:11541245125198329439,rds:PC_2897717844172864021%7CPROD_PC_2897717844172864021&q=product",
+      "title": "Oars  Alps Natural DeodorantGo to product viewer dialog for this item."
+     }
+    },
+    {
+     "domain": "allure.com",
+     "type": "other",
+     "responses": 14,
+     "models": 3,
+     "top_url": {
+      "url": "https://www.allure.com/story/best-drugstore-body-washes",
+      "title": "9 Best Drugstore Body Washes We've Tested That Don't ... - Allure"
+     }
+    },
+    {
+     "domain": "nbcnews.com",
+     "type": "other",
+     "responses": 10,
+     "models": 3,
+     "top_url": {
+      "url": "https://www.nbcnews.com/select/shopping/best-body-lotions-rcna235267",
+      "title": "Tested: 21+ Best Body Lotions for Dry Skin | NBC Selected"
+     }
+    },
+    {
+     "domain": "youtube.com",
+     "type": "social",
+     "responses": 7,
+     "models": 2,
+     "top_url": null
+    },
+    {
+     "domain": "byrdie.com",
+     "type": "other",
+     "responses": 7,
+     "models": 3,
+     "top_url": {
+      "url": "https://www.byrdie.com/best-body-scrubs-4159724",
+      "title": "The 8 Best Body Scrubs of 2026, Tested and Derm-Backed"
+     }
+    },
+    {
+     "domain": "reddit.com",
+     "type": "community",
+     "responses": 6,
+     "models": 1,
+     "top_url": null
+    },
+    {
+     "domain": "today.com",
+     "type": "other",
+     "responses": 6,
+     "models": 3,
+     "top_url": {
+      "url": "https://www.today.com/shop/best-hand-creams-rcna165403",
+      "title": "The 28 Best Hand Creams of 2026, Tested and Reviewed - TODAY"
+     }
+    },
+    {
+     "domain": "consumerreports.org",
+     "type": "other",
+     "responses": 5,
+     "models": 2,
+     "top_url": {
+      "url": "https://www.consumerreports.org/health/bath-body-soaps/",
+      "title": "Best Bath & Body Soap Reviews"
+     }
+    }
+   ]
+  },
+  "focus": {
+   "slug": "dove-deep-moisture-body-wash-2",
+   "name": "Dove Deep Moisture Body Wash",
+   "korean": false,
+   "window": {
+    "to_week": "2026-11-29",
+    "weeks": 4
+   },
+   "sources": [
+    {
+     "domain": "shopping.google.com",
+     "type": "shopping",
+     "answers": 5,
+     "questions": 2,
+     "surfaces": 2
+    },
+    {
+     "domain": "allure.com",
+     "type": "other",
+     "answers": 4,
+     "questions": 2,
+     "surfaces": 2
+    },
+    {
+     "domain": "ulta.com",
+     "type": "other",
+     "answers": 4,
+     "questions": 2,
+     "surfaces": 4
+    },
+    {
+     "domain": "layersofbeauty.com",
+     "type": "other",
+     "answers": 3,
+     "questions": 2,
+     "surfaces": 2
+    },
+    {
+     "domain": "nytimes.com",
+     "type": "media",
+     "answers": 3,
+     "questions": 1,
+     "surfaces": 2
+    },
+    {
+     "domain": "whowhatwear.com",
+     "type": "other",
+     "answers": 3,
+     "questions": 1,
+     "surfaces": 2
+    }
+   ],
+   "co_mentions": [
+    {
+     "name": "Vanicream Gentle Body Wash",
+     "slug": "vanicream-gentle-body-wash-2",
+     "answers": 6
+    },
+    {
+     "name": "La Roche-Posay Lipikar AP+ Gentle Foaming Moisturizing Wash",
+     "slug": "la-roche-posay-lipikar-ap-gentle-foaming-moisturizing-wash",
+     "answers": 5
+    },
+    {
+     "name": "Naturium The Glow Getter Multi-Oil Hydrating Body Wash",
+     "slug": "naturium-the-glow-getter-multi-oil-hydrating-body-wash",
+     "answers": 4
+    },
+    {
+     "name": "Aveeno Daily Moisturizing Body Wash",
+     "slug": "aveeno-daily-moisturizing-body-wash-2",
+     "answers": 4
+    },
+    {
+     "name": "Cetaphil Ultra Gentle Body Wash",
+     "slug": "cetaphil-ultra-gentle-body-wash",
+     "answers": 4
+    },
+    {
+     "name": "Nécessaire The Body Wash",
+     "slug": "nécessaire-the-body-wash",
+     "answers": 4
+    }
+   ]
+  }
+ },
+ "kr": {
+  "edition": {
+   "week_start": "2026-12-20",
+   "previous_week": "2026-12-13",
+   "methodology_version": "7.2",
+   "total": 562
+  },
+  "top": [
+   {
+    "rank": 1,
+    "previous_rank": 1,
+    "name": "일리윤 세라마이드 아토 로션",
+    "slug": "일리윤-세라마이드-아토-로션"
+   },
+   {
+    "rank": 2,
+    "previous_rank": 2,
+    "name": "일리윤",
+    "slug": "일리윤"
+   },
+   {
+    "rank": 3,
+    "previous_rank": 3,
+    "name": "쿤달 퓨어 바디워시 베이비파우더향",
+    "slug": "쿤달-퓨어-바디워시-베이비파우더향"
+   },
+   {
+    "rank": 4,
+    "previous_rank": 4,
+    "name": "더마비 데일리 모이스처 바디로션",
+    "slug": "더마비-데일리-모이스처-바디로션"
+   },
+   {
+    "rank": 5,
+    "previous_rank": 5,
+    "name": "더마비 프레쉬 모이스처 바디로션",
+    "slug": "더마비-프레쉬-모이스처-바디로션"
+   },
+   {
+    "rank": 6,
+    "previous_rank": 8,
+    "name": "더마비 세라엠디 리페어 오일",
+    "slug": "더마비-세라엠디-리페어-오일"
+   },
+   {
+    "rank": 7,
+    "previous_rank": 9,
+    "name": "Cetaphil",
+    "slug": "cetaphil-2"
+   },
+   {
+    "rank": 8,
+    "previous_rank": 6,
+    "name": "이솝 레저렉션 아로마틱 핸드 밤",
+    "slug": "이솝-레저렉션-아로마틱-핸드-밤"
+   },
+   {
+    "rank": 9,
+    "previous_rank": 12,
+    "name": "더마비",
+    "slug": "더마비"
+   },
+   {
+    "rank": 10,
+    "previous_rank": 7,
+    "name": "Cetaphil 모이스춰라이징 로션",
+    "slug": "cetaphil-모이스춰라이징-로션"
+   }
+  ],
+  "citations": {
+   "week_start": "2026-12-20",
+   "types": [
+    {
+     "type": "other",
+     "responses": 25,
+     "answers": 48
+    },
+    {
+     "type": "shopping",
+     "responses": 20,
+     "answers": 48
+    },
+    {
+     "type": "portal",
+     "responses": 19,
+     "answers": 48
+    },
+    {
+     "type": "directory",
+     "responses": 17,
+     "answers": 48
+    },
+    {
+     "type": "social",
+     "responses": 11,
+     "answers": 48
+    },
+    {
+     "type": "media",
+     "responses": 11,
+     "answers": 48
+    },
+    {
+     "type": "community",
+     "responses": 5,
+     "answers": 48
+    },
+    {
+     "type": "public",
+     "responses": 2,
+     "answers": 48
+    }
+   ],
+   "domains": [
+    {
+     "domain": "glowpick.com",
+     "type": "directory",
+     "responses": 16
+    },
+    {
+     "domain": "blog.naver.com",
+     "type": "portal",
+     "responses": 14
+    },
+    {
+     "domain": "youtube.com",
+     "type": "social",
+     "responses": 11
+    },
+    {
+     "domain": "product.shopping.naver.com",
+     "type": "shopping",
+     "responses": 8
+    },
+    {
+     "domain": "oliveyoung.co.kr",
+     "type": "shopping",
+     "responses": 6
+    },
+    {
+     "domain": "genrank.com",
+     "type": "other",
+     "responses": 5
+    }
+   ]
+  }
+ },
+ "fetched_at": "2026-12-20T21:55:56.675Z"
+}

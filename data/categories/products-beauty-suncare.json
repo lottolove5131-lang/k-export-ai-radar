@@ -1,0 +1,677 @@
+{
+ "key": "products-beauty-suncare",
+ "group": "beauty",
+ "name_ko": "선케어 및 자외선 차단제",
+ "name_en": "Sunscreen & Sun Care",
+ "na": {
+  "edition": {
+   "week_start": "2026-11-29",
+   "previous_week": null,
+   "methodology_version": "5.1",
+   "total": 250
+  },
+  "top": [
+   {
+    "rank": 1,
+    "previous_rank": null,
+    "name": "Elta MD UV Clear",
+    "slug": "elta-md-uv-clear",
+    "korean": false,
+    "evidence": null,
+    "description": "A popular broad-spectrum facial sunscreen from EltaMD, known for its lightweight, oil-free formula."
+   },
+   {
+    "rank": 2,
+    "previous_rank": null,
+    "name": "Colorescience Sunforgettable Total Protection Face Shield Flex SPF 50",
+    "slug": "colorescience-sunforgettable-total-protection-face-shield-flex-spf-50",
+    "korean": false,
+    "evidence": null,
+    "description": "A tinted mineral sunscreen from the American brand Colorescience, offering broad-spectrum SPF 50 protection and adaptable coverage."
+   },
+   {
+    "rank": 3,
+    "previous_rank": null,
+    "name": "Blue Lizard Sensitive Mineral SPF 50+",
+    "slug": "blue-lizard-sensitive-mineral-spf-50",
+    "korean": false,
+    "evidence": null,
+    "description": "A mineral-based sunscreen from an Australian brand, designed for sensitive skin with SPF 50+."
+   },
+   {
+    "rank": 4,
+    "previous_rank": null,
+    "name": "Colorescience Total Protection No-Show Mineral Sunscreen SPF 50",
+    "slug": "colorescience-total-protection-no-show-mineral-sunscreen-spf-50",
+    "korean": false,
+    "evidence": null,
+    "description": "A mineral sunscreen from Colorescience, offering SPF 50 broad-spectrum protection with a no-show finish."
+   },
+   {
+    "rank": 5,
+    "previous_rank": null,
+    "name": "Supergoop! Unseen Sunscreen SPF 50",
+    "slug": "supergoop-unseen-sunscreen-spf-50",
+    "korean": false,
+    "evidence": null,
+    "description": "A clear, weightless, and scentless broad-spectrum sunscreen from the American brand Supergoop!, offering SPF 50 protection."
+   },
+   {
+    "rank": 6,
+    "previous_rank": null,
+    "name": "CeraVe Hydrating Mineral Sunscreen Sheer Tint SPF 30",
+    "slug": "cerave-hydrating-mineral-sunscreen-sheer-tint-spf-30",
+    "korean": false,
+    "evidence": null,
+    "description": "A tinted, mineral-based hydrating sunscreen from the American dermatological brand CeraVe, providing SPF 30 protection."
+   },
+   {
+    "rank": 7,
+    "previous_rank": null,
+    "name": "EltaMD UV Clear Tinted",
+    "slug": "eltamd-uv-clear-tinted",
+    "korean": false,
+    "evidence": null,
+    "description": "An American tinted facial sunscreen with SPF 46, formulated for sensitive and acne-prone skin. It contains zinc oxide and niacinamide for sun protection and skin benefits."
+   },
+   {
+    "rank": 8,
+    "previous_rank": null,
+    "name": "Vanicream Facial Moisturizer with SPF 30",
+    "slug": "vanicream-facial-moisturizer-with-spf-30",
+    "korean": false,
+    "evidence": null,
+    "description": "A fragrance-free facial moisturizer with SPF 30, produced by the American dermatological brand Vanicream, for sensitive skin."
+   },
+   {
+    "rank": 9,
+    "previous_rank": null,
+    "name": "La Roche-Posay Anthelios Tinted Mineral SPF 50",
+    "slug": "la-roche-posay-anthelios-tinted-mineral-spf-50",
+    "korean": false,
+    "evidence": null,
+    "description": "A tinted mineral sunscreen from La Roche-Posay, providing SPF 50 broad-spectrum protection with a natural finish."
+   },
+   {
+    "rank": 10,
+    "previous_rank": null,
+    "name": "La Roche-Posay Anthelios Mineral Ultra-Light Fluid SPF 50",
+    "slug": "la-roche-posay-anthelios-mineral-ultra-light-fluid-spf-50",
+    "korean": false,
+    "evidence": null,
+    "description": "A mineral sunscreen product from La Roche-Posay, a French dermo-cosmetic brand founded in 1975, known for skincare products."
+   },
+   {
+    "rank": 11,
+    "previous_rank": null,
+    "name": "Blue Lizard Kids Mineral Sunscreen SPF 50+",
+    "slug": "blue-lizard-kids-mineral-sunscreen-spf-50",
+    "korean": false,
+    "evidence": null,
+    "description": "A mineral-based sunscreen for children, offering SPF 50+ broad-spectrum protection. Known for its smart bottle technology that changes color in UV light."
+   },
+   {
+    "rank": 12,
+    "previous_rank": null,
+    "name": "Banana Boat Light As Air SPF 50",
+    "slug": "banana-boat-light-as-air-spf-50",
+    "korean": false,
+    "evidence": null,
+    "description": "A lightweight, broad-spectrum sunscreen with SPF 50 from the American sun care brand Banana Boat."
+   },
+   {
+    "rank": 13,
+    "previous_rank": null,
+    "name": "Supergoop Play Everyday Lotion SPF 50",
+    "slug": "supergoop-play-everyday-lotion-spf-50",
+    "korean": false,
+    "evidence": null,
+    "description": "A popular chemical sunscreen lotion by Supergoop, offering broad-spectrum SPF 50 for daily and active use."
+   },
+   {
+    "rank": 14,
+    "previous_rank": null,
+    "name": "CeraVe Hydrating Sheer Sunscreen",
+    "slug": "cerave-hydrating-sheer-sunscreen",
+    "korean": false,
+    "evidence": null,
+    "description": "A sunscreen product by CeraVe, offering broad-spectrum protection with a hydrating, sheer finish."
+   },
+   {
+    "rank": 15,
+    "previous_rank": null,
+    "name": "Supergoop! Unseen Sunscreen SPF 40",
+    "slug": "supergoop-unseen-sunscreen-spf-40",
+    "korean": false,
+    "evidence": null,
+    "description": "A clear, primer-like chemical sunscreen by Supergoop, providing broad-spectrum SPF 40 sun protection."
+   }
+  ],
+  "signal": "blank",
+  "surfaces": [
+   {
+    "model_id": "serpapi/google-ai-overview",
+    "name": "Google AI Overviews",
+    "role": "scored",
+    "weight": 28
+   },
+   {
+    "model_id": "openai/gpt-6-luna",
+    "name": "GPT-6 Luna",
+    "role": "scored",
+    "weight": 20
+   },
+   {
+    "model_id": "anthropic/claude-haiku-5.5",
+    "name": "Claude Haiku 5.5",
+    "role": "scored",
+    "weight": 17
+   },
+   {
+    "model_id": "google/gemini-3.5-flash-lite",
+    "name": "Gemini 3.5 Flash-Lite",
+    "role": "scored",
+    "weight": 16
+   },
+   {
+    "model_id": "serpapi/google-ai-mode",
+    "name": "Google AI Mode",
+    "role": "scored",
+    "weight": 11
+   },
+   {
+    "model_id": "serpapi/bing-copilot",
+    "name": "Microsoft Copilot",
+    "role": "scored",
+    "weight": 8
+   }
+  ],
+  "window": {
+   "from_week": "2026-11-29",
+   "to_week": "2026-11-29"
+  },
+  "korean_by_surface": [
+   {
+    "model_id": "serpapi/google-ai-overview",
+    "name": "Google AI Overviews",
+    "weight": 28,
+    "mentions": 0,
+    "trials": 0
+   },
+   {
+    "model_id": "openai/gpt-6-luna",
+    "name": "GPT-6 Luna",
+    "weight": 20,
+    "mentions": 0,
+    "trials": 0
+   },
+   {
+    "model_id": "anthropic/claude-haiku-5.5",
+    "name": "Claude Haiku 5.5",
+    "weight": 17,
+    "mentions": 0,
+    "trials": 0
+   },
+   {
+    "model_id": "google/gemini-3.5-flash-lite",
+    "name": "Gemini 3.5 Flash-Lite",
+    "weight": 16,
+    "mentions": 0,
+    "trials": 0
+   },
+   {
+    "model_id": "serpapi/google-ai-mode",
+    "name": "Google AI Mode",
+    "weight": 11,
+    "mentions": 0,
+    "trials": 0
+   },
+   {
+    "model_id": "serpapi/bing-copilot",
+    "name": "Microsoft Copilot",
+    "weight": 8,
+    "mentions": 0,
+    "trials": 0
+   }
+  ],
+  "korean_rows": [],
+  "leader_row": {
+   "name": "Elta MD UV Clear",
+   "slug": "elta-md-uv-clear",
+   "cells": [
+    {
+     "model_id": "serpapi/google-ai-overview",
+     "trials": 9,
+     "mentions": 1
+    },
+    {
+     "model_id": "openai/gpt-6-luna",
+     "trials": 9,
+     "mentions": 2
+    },
+    {
+     "model_id": "anthropic/claude-haiku-5.5",
+     "trials": 9,
+     "mentions": 3
+    },
+    {
+     "model_id": "google/gemini-3.5-flash-lite",
+     "trials": 9,
+     "mentions": 5
+    },
+    {
+     "model_id": "serpapi/google-ai-mode",
+     "trials": 9,
+     "mentions": 4
+    },
+    {
+     "model_id": "serpapi/bing-copilot",
+     "trials": 9,
+     "mentions": 5
+    }
+   ],
+   "total": {
+    "trials": 54,
+    "mentions": 20
+   }
+  },
+  "citations": {
+   "week_start": "2026-11-29",
+   "answers": [
+    {
+     "model_id": "serpapi/google-ai-overview",
+     "asked": 9,
+     "answers": 9,
+     "cited_answers": 9
+    },
+    {
+     "model_id": "openai/gpt-6-luna",
+     "asked": 9,
+     "answers": 9,
+     "cited_answers": 9
+    },
+    {
+     "model_id": "anthropic/claude-haiku-5.5",
+     "asked": 9,
+     "answers": 9,
+     "cited_answers": 9
+    },
+    {
+     "model_id": "google/gemini-3.5-flash-lite",
+     "asked": 9,
+     "answers": 9,
+     "cited_answers": 9
+    },
+    {
+     "model_id": "serpapi/google-ai-mode",
+     "asked": 9,
+     "answers": 9,
+     "cited_answers": 9
+    },
+    {
+     "model_id": "serpapi/bing-copilot",
+     "asked": 9,
+     "answers": 9,
+     "cited_answers": 9
+    }
+   ],
+   "types": [
+    {
+     "type": "other",
+     "responses": 52,
+     "answers": 54
+    },
+    {
+     "type": "media",
+     "responses": 21,
+     "answers": 54
+    },
+    {
+     "type": "shopping",
+     "responses": 19,
+     "answers": 54
+    },
+    {
+     "type": "social",
+     "responses": 5,
+     "answers": 54
+    },
+    {
+     "type": "community",
+     "responses": 5,
+     "answers": 54
+    },
+    {
+     "type": "reference",
+     "responses": 4,
+     "answers": 54
+    },
+    {
+     "type": "directory",
+     "responses": 3,
+     "answers": 54
+    },
+    {
+     "type": "portal",
+     "responses": 2,
+     "answers": 54
+    }
+   ],
+   "domains": [
+    {
+     "domain": "shopping.google.com",
+     "type": "shopping",
+     "responses": 18,
+     "models": 2,
+     "top_url": {
+      "url": "https://www.google.com/search?ibp=oshop&prds=pvt%3Ahg%2Cpvo%3A29%2Cproductid%3A1716281065482031039%2Ccatalogid%3A10573871662379959395%2Cgpcid%3A15936224202416782055%2Cmid%3A576462852378171085&q=product",
+      "title": "Colorescience Sunforgettable Total Protection Face Shield Flex SPF 50"
+     }
+    },
+    {
+     "domain": "nbcnews.com",
+     "type": "other",
+     "responses": 13,
+     "models": 4,
+     "top_url": {
+      "url": "https://www.nbcnews.com/select/amp/ncna1305708",
+      "title": "The best sunscreens of 2026, tested and reviewed"
+     }
+    },
+    {
+     "domain": "forbes.com",
+     "type": "media",
+     "responses": 12,
+     "models": 4,
+     "top_url": {
+      "url": "https://www.forbes.com/sites/forbes-personal-shopper/article/best-sunscreens/",
+      "title": "Best Sunscreens 2026 - Forbes Vetted"
+     }
+    },
+    {
+     "domain": "allure.com",
+     "type": "other",
+     "responses": 11,
+     "models": 3,
+     "top_url": {
+      "url": "https://www.allure.com/best-mineral-sunscreen",
+      "title": "9 Best Mineral Sunscreens That Won't Leave a White Cast"
+     }
+    },
+    {
+     "domain": "aad.org",
+     "type": "other",
+     "responses": 9,
+     "models": 1,
+     "top_url": {
+      "url": "https://www.aad.org/public/everyday-care/sun-protection/shade-clothing-sunscreen/understand-sunscreen-labels",
+      "title": "How to decode a sunscreen label"
+     }
+    },
+    {
+     "domain": "whowhatwear.com",
+     "type": "other",
+     "responses": 9,
+     "models": 4,
+     "top_url": {
+      "url": "https://www.whowhatwear.com/beauty/skin/best-face-sunscreen",
+      "title": "The 10 Best Face Sunscreens in 2026, Tested and Reviewed"
+     }
+    },
+    {
+     "domain": "treelinereview.com",
+     "type": "other",
+     "responses": 9,
+     "models": 5,
+     "top_url": {
+      "url": "https://www.treelinereview.com/gearreviews/best-face-sunscreen",
+      "title": "Best Face Sunscreens of 2026 (Long-Term Tested) - Treeline Review"
+     }
+    },
+    {
+     "domain": "doctorrogers.com",
+     "type": "other",
+     "responses": 8,
+     "models": 3,
+     "top_url": {
+      "url": "https://www.doctorrogers.com/blogs/blog/sunscreen-guide-dermatologist-recommended-essentials",
+      "title": "Sunscreen Guide 2026: Dermatologist Recommended Essentials"
+     }
+    }
+   ]
+  },
+  "focus": {
+   "slug": "elta-md-uv-clear",
+   "name": "Elta MD UV Clear",
+   "korean": false,
+   "window": {
+    "to_week": "2026-11-29",
+    "weeks": 4
+   },
+   "sources": [
+    {
+     "domain": "nbcnews.com",
+     "type": "other",
+     "answers": 25,
+     "questions": 12,
+     "surfaces": 4
+    },
+    {
+     "domain": "shopping.google.com",
+     "type": "shopping",
+     "answers": 18,
+     "questions": 11,
+     "surfaces": 2
+    },
+    {
+     "domain": "healthline.com",
+     "type": "reference",
+     "answers": 16,
+     "questions": 6,
+     "surfaces": 4
+    },
+    {
+     "domain": "forbes.com",
+     "type": "media",
+     "answers": 14,
+     "questions": 6,
+     "surfaces": 4
+    },
+    {
+     "domain": "fortune.com",
+     "type": "other",
+     "answers": 13,
+     "questions": 6,
+     "surfaces": 5
+    },
+    {
+     "domain": "youtube.com",
+     "type": "social",
+     "answers": 12,
+     "questions": 7,
+     "surfaces": 3
+    }
+   ],
+   "co_mentions": [
+    {
+     "name": "CeraVe Hydrating Cleanser",
+     "slug": "cerave-hydrating-cleanser",
+     "answers": 17
+    },
+    {
+     "name": "Supergoop! Unseen Sunscreen SPF 40",
+     "slug": "supergoop-unseen-sunscreen-spf-40",
+     "answers": 15
+    },
+    {
+     "name": "La Roche-Posay Toleriane Hydrating Gentle Face Cleanser",
+     "slug": "la-roche-posay-toleriane-hydrating-gentle-face-cleanser",
+     "answers": 13
+    },
+    {
+     "name": "La Roche-Posay Toleriane Double Repair Face Moisturizer",
+     "slug": "la-roche-posay-toleriane-double-repair-face-moisturizer",
+     "answers": 12
+    },
+    {
+     "name": "SkinCeuticals C E Ferulic",
+     "slug": "skinceuticals-c-e-ferulic",
+     "answers": 12
+    },
+    {
+     "name": "Vanicream Gentle Facial Cleanser",
+     "slug": "vanicream-gentle-facial-cleanser",
+     "answers": 12
+    }
+   ]
+  }
+ },
+ "kr": {
+  "edition": {
+   "week_start": "2026-12-20",
+   "previous_week": "2026-12-13",
+   "methodology_version": "7.2",
+   "total": 325
+  },
+  "top": [
+   {
+    "rank": 1,
+    "previous_rank": 3,
+    "name": "라운드랩 자작나무 수분 선크림",
+    "slug": "라운드랩-자작나무-수분-선크림"
+   },
+   {
+    "rank": 2,
+    "previous_rank": 1,
+    "name": "구달 맑은 어성초 진정 수분 선크림",
+    "slug": "구달-맑은-어성초-진정-수분-선크림"
+   },
+   {
+    "rank": 3,
+    "previous_rank": 2,
+    "name": "닥터지 그린 마일드 업 선 플러스",
+    "slug": "닥터지-그린-마일드-업-선-플러스"
+   },
+   {
+    "rank": 4,
+    "previous_rank": 4,
+    "name": "에스트라 더마 UV365 장벽수분 무기자차 선크림",
+    "slug": "에스트라-더마-uv365-장벽수분-무기자차-선크림"
+   },
+   {
+    "rank": 5,
+    "previous_rank": 5,
+    "name": "부쉬맨 워터프루프 프로 선크림",
+    "slug": "부쉬맨-워터프루프-프로-선크림"
+   },
+   {
+    "rank": 6,
+    "previous_rank": 6,
+    "name": "식물나라 워터프루프 선크림",
+    "slug": "식물나라-워터프루프-선크림"
+   },
+   {
+    "rank": 7,
+    "previous_rank": 10,
+    "name": "달바 워터풀 톤업 선크림",
+    "slug": "달바-워터풀-톤업-선크림"
+   },
+   {
+    "rank": 8,
+    "previous_rank": 7,
+    "name": "AHC 마스터즈 에어리치 선스틱",
+    "slug": "ahc-마스터즈-에어리치-선스틱"
+   },
+   {
+    "rank": 9,
+    "previous_rank": 8,
+    "name": "아떼 비건 릴리프 무기자차 선크림",
+    "slug": "아떼-비건-릴리프-무기자차-선크림"
+   },
+   {
+    "rank": 10,
+    "previous_rank": 9,
+    "name": "제로이드 데일리 선크림",
+    "slug": "제로이드-데일리-선크림"
+   }
+  ],
+  "citations": {
+   "week_start": "2026-12-20",
+   "types": [
+    {
+     "type": "other",
+     "responses": 26,
+     "answers": 48
+    },
+    {
+     "type": "shopping",
+     "responses": 23,
+     "answers": 48
+    },
+    {
+     "type": "portal",
+     "responses": 18,
+     "answers": 48
+    },
+    {
+     "type": "directory",
+     "responses": 16,
+     "answers": 48
+    },
+    {
+     "type": "community",
+     "responses": 7,
+     "answers": 48
+    },
+    {
+     "type": "social",
+     "responses": 6,
+     "answers": 48
+    },
+    {
+     "type": "media",
+     "responses": 5,
+     "answers": 48
+    },
+    {
+     "type": "public",
+     "responses": 1,
+     "answers": 48
+    }
+   ],
+   "domains": [
+    {
+     "domain": "glowpick.com",
+     "type": "directory",
+     "responses": 14
+    },
+    {
+     "domain": "blog.naver.com",
+     "type": "portal",
+     "responses": 13
+    },
+    {
+     "domain": "oliveyoung.co.kr",
+     "type": "shopping",
+     "responses": 13
+    },
+    {
+     "domain": "product.shopping.naver.com",
+     "type": "shopping",
+     "responses": 8
+    },
+    {
+     "domain": "youtube.com",
+     "type": "social",
+     "responses": 6
+    },
+    {
+     "domain": "hwahae.co.kr",
+     "type": "directory",
+     "responses": 5
+    }
+   ]
+  }
+ },
+ "fetched_at": "2026-12-20T21:55:19.230Z"
+}

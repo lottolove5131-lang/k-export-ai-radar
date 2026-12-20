@@ -1,0 +1,704 @@
+{
+ "key": "products-beauty-lip",
+ "group": "beauty",
+ "name_ko": "립 메이크업",
+ "name_en": "Lip Makeup",
+ "na": {
+  "edition": {
+   "week_start": "2026-11-29",
+   "previous_week": null,
+   "methodology_version": "5.1",
+   "total": 177
+  },
+  "top": [
+   {
+    "rank": 1,
+    "previous_rank": null,
+    "name": "Charlotte Tilbury Lip Cheat Lip Liner",
+    "slug": "charlotte-tilbury-lip-cheat-lip-liner",
+    "korean": false,
+    "evidence": null,
+    "description": "A popular lip liner from the British makeup artist's brand, known for its long-lasting, waterproof formula."
+   },
+   {
+    "rank": 2,
+    "previous_rank": null,
+    "name": "e.l.f. Glow Reviver Lip Oil",
+    "slug": "e-l-f-glow-reviver-lip-oil",
+    "korean": false,
+    "evidence": null,
+    "description": "An affordable lip oil from American cosmetics brand e.l.f. Cosmetics, offering a glossy finish and hydrating benefits."
+   },
+   {
+    "rank": 3,
+    "previous_rank": null,
+    "name": "Dior Addict Lip Glow Oil",
+    "slug": "dior-addict-lip-glow-oil",
+    "korean": false,
+    "evidence": null,
+    "description": "A luxury lip oil from French fashion house Dior, known for its nourishing formula and high-shine finish."
+   },
+   {
+    "rank": 4,
+    "previous_rank": null,
+    "name": "Summer Fridays Lip Butter Balm",
+    "slug": "summer-fridays-lip-butter-balm",
+    "korean": false,
+    "evidence": null,
+    "description": "A tinted, hydrating lip balm from American skincare brand Summer Fridays, known for its buttery texture and soft shine."
+   },
+   {
+    "rank": 5,
+    "previous_rank": null,
+    "name": "Aquaphor Lip Repair",
+    "slug": "aquaphor-lip-repair",
+    "korean": false,
+    "evidence": null,
+    "description": "An American brand's dermatologist-recommended lip treatment, known for healing dry, cracked lips."
+   },
+   {
+    "rank": 6,
+    "previous_rank": null,
+    "name": "Sacheu Stayn Peel-Off Lip Liner",
+    "slug": "sacheu-stayn-peel-off-lip-liner",
+    "korean": false,
+    "evidence": null,
+    "description": "A peel-off lip liner by Sacheu, a beauty brand founded by influencer Sarah Cheung, designed for long-wear definition."
+   },
+   {
+    "rank": 7,
+    "previous_rank": null,
+    "name": "Merit Signature Lip",
+    "slug": "merit-signature-lip",
+    "korean": false,
+    "evidence": null,
+    "description": "A clean, minimalist lipstick from the American beauty brand Merit, known for its buildable color and hydrating formula."
+   },
+   {
+    "rank": 8,
+    "previous_rank": null,
+    "name": "Huda Beauty Lip Contour Stain",
+    "slug": "huda-beauty-lip-contour-stain",
+    "korean": false,
+    "evidence": null,
+    "description": "A long-lasting lip stain from Huda Beauty, a cosmetics brand founded by Huda Kattan in 2013, known for its precise application."
+   },
+   {
+    "rank": 9,
+    "previous_rank": null,
+    "name": "Maybelline Super Stay Peel Off Lip Liner Stain",
+    "slug": "maybelline-super-stay-peel-off-lip-liner-stain",
+    "korean": false,
+    "evidence": null,
+    "description": "A peel-off lip liner stain from Maybelline, an American cosmetics brand founded in 1915, known for innovative products."
+   },
+   {
+    "rank": 10,
+    "previous_rank": null,
+    "name": "Wonderskin Wonder Blading Lip Stain",
+    "slug": "wonderskin-wonder-blading-lip-stain",
+    "korean": false,
+    "evidence": null,
+    "description": "A peel-off lip stain system from Wonderskin, known for its semi-permanent color technology."
+   },
+   {
+    "rank": 11,
+    "previous_rank": null,
+    "name": "Maybelline Lifter Gloss",
+    "slug": "maybelline-lifter-gloss",
+    "korean": false,
+    "evidence": null,
+    "description": "A hydrating lip gloss from Maybelline New York, formulated with hyaluronic acid for a sheer, high-shine finish."
+   },
+   {
+    "rank": 12,
+    "previous_rank": null,
+    "name": "MAC MACximal Sleek Satin Lipstick",
+    "slug": "mac-macximal-sleek-satin-lipstick",
+    "korean": false,
+    "evidence": null,
+    "description": "A satin-finish lipstick from MAC Cosmetics, offering rich color and a comfortable, sleek feel."
+   },
+   {
+    "rank": 13,
+    "previous_rank": null,
+    "name": "Clarins Water Lip Stain",
+    "slug": "clarins-water-lip-stain-2",
+    "korean": false,
+    "evidence": null,
+    "description": "A lightweight water lip stain from Clarins, a French luxury skincare and cosmetics company founded in 1954."
+   },
+   {
+    "rank": 14,
+    "previous_rank": null,
+    "name": "Gloss Bomb Universal Lip Luminizer",
+    "slug": "gloss-bomb-universal-lip-luminizer",
+    "korean": false,
+    "evidence": null,
+    "description": "A best-selling lip gloss from Rihanna's American beauty brand Fenty Beauty, famous for its high shine and inclusive shades."
+   },
+   {
+    "rank": 15,
+    "previous_rank": null,
+    "name": "Laneige Lip Glowy Balm",
+    "slug": "laneige-lip-glowy-balm",
+    "korean": true,
+    "evidence": "A South Korean beauty brand's lightweight li…",
+    "description": "A South Korean beauty brand's lightweight lip balm, providing hydration and a subtle tint."
+   }
+  ],
+  "signal": "niche",
+  "surfaces": [
+   {
+    "model_id": "serpapi/google-ai-overview",
+    "name": "Google AI Overviews",
+    "role": "scored",
+    "weight": 28
+   },
+   {
+    "model_id": "openai/gpt-6-luna",
+    "name": "GPT-6 Luna",
+    "role": "scored",
+    "weight": 20
+   },
+   {
+    "model_id": "anthropic/claude-haiku-5.5",
+    "name": "Claude Haiku 5.5",
+    "role": "scored",
+    "weight": 17
+   },
+   {
+    "model_id": "google/gemini-3.5-flash-lite",
+    "name": "Gemini 3.5 Flash-Lite",
+    "role": "scored",
+    "weight": 16
+   },
+   {
+    "model_id": "serpapi/google-ai-mode",
+    "name": "Google AI Mode",
+    "role": "scored",
+    "weight": 11
+   },
+   {
+    "model_id": "serpapi/bing-copilot",
+    "name": "Microsoft Copilot",
+    "role": "scored",
+    "weight": 8
+   }
+  ],
+  "window": {
+   "from_week": "2026-11-29",
+   "to_week": "2026-11-29"
+  },
+  "korean_by_surface": [
+   {
+    "model_id": "serpapi/google-ai-overview",
+    "name": "Google AI Overviews",
+    "weight": 28,
+    "mentions": 1,
+    "trials": 5
+   },
+   {
+    "model_id": "openai/gpt-6-luna",
+    "name": "GPT-6 Luna",
+    "weight": 20,
+    "mentions": 0,
+    "trials": 5
+   },
+   {
+    "model_id": "anthropic/claude-haiku-5.5",
+    "name": "Claude Haiku 5.5",
+    "weight": 17,
+    "mentions": 0,
+    "trials": 5
+   },
+   {
+    "model_id": "google/gemini-3.5-flash-lite",
+    "name": "Gemini 3.5 Flash-Lite",
+    "weight": 16,
+    "mentions": 1,
+    "trials": 5
+   },
+   {
+    "model_id": "serpapi/google-ai-mode",
+    "name": "Google AI Mode",
+    "weight": 11,
+    "mentions": 0,
+    "trials": 5
+   },
+   {
+    "model_id": "serpapi/bing-copilot",
+    "name": "Microsoft Copilot",
+    "weight": 8,
+    "mentions": 1,
+    "trials": 5
+   }
+  ],
+  "korean_rows": [
+   {
+    "name": "Laneige Lip Glowy Balm",
+    "slug": "laneige-lip-glowy-balm",
+    "rank": 15,
+    "cells": [
+     {
+      "model_id": "serpapi/google-ai-overview",
+      "trials": 5,
+      "mentions": 1
+     },
+     {
+      "model_id": "openai/gpt-6-luna",
+      "trials": 5,
+      "mentions": 0
+     },
+     {
+      "model_id": "anthropic/claude-haiku-5.5",
+      "trials": 5,
+      "mentions": 0
+     },
+     {
+      "model_id": "google/gemini-3.5-flash-lite",
+      "trials": 5,
+      "mentions": 1
+     },
+     {
+      "model_id": "serpapi/google-ai-mode",
+      "trials": 5,
+      "mentions": 0
+     },
+     {
+      "model_id": "serpapi/bing-copilot",
+      "trials": 5,
+      "mentions": 1
+     }
+    ],
+    "total": {
+     "trials": 30,
+     "mentions": 3
+    }
+   }
+  ],
+  "leader_row": {
+   "name": "Charlotte Tilbury Lip Cheat Lip Liner",
+   "slug": "charlotte-tilbury-lip-cheat-lip-liner",
+   "cells": [
+    {
+     "model_id": "serpapi/google-ai-overview",
+     "trials": 5,
+     "mentions": 1
+    },
+    {
+     "model_id": "openai/gpt-6-luna",
+     "trials": 5,
+     "mentions": 1
+    },
+    {
+     "model_id": "anthropic/claude-haiku-5.5",
+     "trials": 5,
+     "mentions": 1
+    },
+    {
+     "model_id": "google/gemini-3.5-flash-lite",
+     "trials": 5,
+     "mentions": 1
+    },
+    {
+     "model_id": "serpapi/google-ai-mode",
+     "trials": 5,
+     "mentions": 1
+    },
+    {
+     "model_id": "serpapi/bing-copilot",
+     "trials": 5,
+     "mentions": 1
+    }
+   ],
+   "total": {
+    "trials": 30,
+    "mentions": 6
+   }
+  },
+  "citations": {
+   "week_start": "2026-11-29",
+   "answers": [
+    {
+     "model_id": "serpapi/google-ai-overview",
+     "asked": 5,
+     "answers": 5,
+     "cited_answers": 5
+    },
+    {
+     "model_id": "openai/gpt-6-luna",
+     "asked": 5,
+     "answers": 5,
+     "cited_answers": 5
+    },
+    {
+     "model_id": "anthropic/claude-haiku-5.5",
+     "asked": 5,
+     "answers": 5,
+     "cited_answers": 5
+    },
+    {
+     "model_id": "google/gemini-3.5-flash-lite",
+     "asked": 5,
+     "answers": 5,
+     "cited_answers": 5
+    },
+    {
+     "model_id": "serpapi/google-ai-mode",
+     "asked": 5,
+     "answers": 5,
+     "cited_answers": 5
+    },
+    {
+     "model_id": "serpapi/bing-copilot",
+     "asked": 5,
+     "answers": 5,
+     "cited_answers": 5
+    }
+   ],
+   "types": [
+    {
+     "type": "other",
+     "responses": 29,
+     "answers": 30
+    },
+    {
+     "type": "shopping",
+     "responses": 11,
+     "answers": 30
+    },
+    {
+     "type": "media",
+     "responses": 7,
+     "answers": 30
+    },
+    {
+     "type": "portal",
+     "responses": 3,
+     "answers": 30
+    },
+    {
+     "type": "social",
+     "responses": 3,
+     "answers": 30
+    },
+    {
+     "type": "community",
+     "responses": 3,
+     "answers": 30
+    }
+   ],
+   "domains": [
+    {
+     "domain": "shopping.google.com",
+     "type": "shopping",
+     "responses": 10,
+     "models": 2,
+     "top_url": {
+      "url": "https://www.google.com/search?ibp=oshop&prds=pvt%3Ahg%2Cpvo%3A29%2Cproductid%3A11071862946543061406%2Ccatalogid%3A6792721556197735329%2Cgpcid%3A1452637533679338749%2Cmid%3A576462741326011569&q=product",
+      "title": "Laneige Lip Glowy Balm"
+     }
+    },
+    {
+     "domain": "allure.com",
+     "type": "other",
+     "responses": 9,
+     "models": 3,
+     "top_url": {
+      "url": "https://www.allure.com/story/best-of-beauty-2026-lips-winners",
+      "title": "The 2026 Best of Beauty-Winning Lip Products Will Transform Your Lip Combo | Allure"
+     }
+    },
+    {
+     "domain": "whowhatwear.com",
+     "type": "other",
+     "responses": 8,
+     "models": 4,
+     "top_url": {
+      "url": "https://www.whowhatwear.com/best-lipsticks",
+      "title": "The 14 Best Lipsticks of 2026, Reviewed and Tested by Editors | Who What Wear"
+     }
+    },
+    {
+     "domain": "today.com",
+     "type": "other",
+     "responses": 5,
+     "models": 4,
+     "top_url": {
+      "url": "https://www.today.com/shop/ranked-best-lip-stains-rcna593645",
+      "title": "Best Lip Stains That Last All Day, Ranked by an Editor"
+     }
+    },
+    {
+     "domain": "cosmopolitan.com",
+     "type": "other",
+     "responses": 3,
+     "models": 3,
+     "top_url": {
+      "url": "https://www.cosmopolitan.com/style-beauty/beauty/g71088198/best-lip-glosses/",
+      "title": "The Best Lip Glosses for Top-Tier Hydration, Tested and Loved by Cosmo Editors"
+     }
+    },
+    {
+     "domain": "goodhousekeeping.com",
+     "type": "other",
+     "responses": 3,
+     "models": 2,
+     "top_url": {
+      "url": "https://www.goodhousekeeping.com/uk/product-reviews/fashion-and-beauty/g74146333/best-lip-balms-dry-lips/",
+      "title": "The 12 best lip balms you can buy, based on 10 years of testing"
+     }
+    },
+    {
+     "domain": "independent.co.uk",
+     "type": "other",
+     "responses": 3,
+     "models": 2,
+     "top_url": {
+      "url": "https://www.independent.co.uk/extras/indybest/fashion-beauty/make-up/best-lip-gloss-b2584326.html",
+      "title": "Best lip glosses for long-lasting shine, tried and tested"
+     }
+    },
+    {
+     "domain": "nytimes.com",
+     "type": "media",
+     "responses": 3,
+     "models": 2,
+     "top_url": {
+      "url": "https://www.nytimes.com/wirecutter/reviews/best-lip-balm/",
+      "title": "The 6 Best Lip Balms of 2026 | Reviews by Wirecutter"
+     }
+    }
+   ]
+  },
+  "focus": {
+   "slug": "laneige-lip-glowy-balm",
+   "name": "Laneige Lip Glowy Balm",
+   "korean": true,
+   "window": {
+    "to_week": "2026-11-29",
+    "weeks": 4
+   },
+   "sources": [
+    {
+     "domain": "businessinsider.com",
+     "type": "media",
+     "answers": 2,
+     "questions": 1,
+     "surfaces": 1
+    },
+    {
+     "domain": "skindeepdiaries.com",
+     "type": "other",
+     "answers": 2,
+     "questions": 1,
+     "surfaces": 1
+    },
+    {
+     "domain": "allure.com",
+     "type": "other",
+     "answers": 1,
+     "questions": 1,
+     "surfaces": 1
+    },
+    {
+     "domain": "cnn.com",
+     "type": "media",
+     "answers": 1,
+     "questions": 1,
+     "surfaces": 1
+    },
+    {
+     "domain": "findthisbest.com",
+     "type": "other",
+     "answers": 1,
+     "questions": 1,
+     "surfaces": 1
+    },
+    {
+     "domain": "goodhousekeeping.com",
+     "type": "other",
+     "answers": 1,
+     "questions": 1,
+     "surfaces": 1
+    }
+   ],
+   "co_mentions": [
+    {
+     "name": "Summer Fridays Lip Butter Balm",
+     "slug": "summer-fridays-lip-butter-balm",
+     "answers": 4
+    },
+    {
+     "name": "Aquaphor Lip Repair",
+     "slug": "aquaphor-lip-repair",
+     "answers": 3
+    },
+    {
+     "name": "Burt’s Bees Lip Balm",
+     "slug": "burt-s-bees-lip-balm",
+     "answers": 3
+    },
+    {
+     "name": "Olehenriksen Pout Preserve Peptide Lip Treatment",
+     "slug": "olehenriksen-pout-preserve-peptide-lip-treatment",
+     "answers": 3
+    },
+    {
+     "name": "Rhode Peptide Lip Treatment",
+     "slug": "rhode-peptide-lip-treatment",
+     "answers": 3
+    },
+    {
+     "name": "Augustinus Bader The Lip Balm",
+     "slug": "augustinus-bader-the-lip-balm",
+     "answers": 2
+    }
+   ]
+  }
+ },
+ "kr": {
+  "edition": {
+   "week_start": "2026-12-20",
+   "previous_week": "2026-12-13",
+   "methodology_version": "7.2",
+   "total": 299
+  },
+  "top": [
+   {
+    "rank": 1,
+    "previous_rank": 1,
+    "name": "토니모리 - 퍼펙트립스 쇼킹립",
+    "slug": "토니모리-퍼펙트립스-쇼킹립"
+   },
+   {
+    "rank": 2,
+    "previous_rank": 2,
+    "name": "맥",
+    "slug": "맥"
+   },
+   {
+    "rank": 3,
+    "previous_rank": 4,
+    "name": "페리페라 잉크 무드 글로이 틴트",
+    "slug": "페리페라-잉크-무드-글로이-틴트"
+   },
+   {
+    "rank": 4,
+    "previous_rank": 3,
+    "name": "에뛰드 픽싱 틴트",
+    "slug": "에뛰드-픽싱-틴트"
+   },
+   {
+    "rank": 5,
+    "previous_rank": 6,
+    "name": "Romand",
+    "slug": "romand"
+   },
+   {
+    "rank": 6,
+    "previous_rank": 5,
+    "name": "3CE",
+    "slug": "3ce"
+   },
+   {
+    "rank": 7,
+    "previous_rank": 7,
+    "name": "롬앤 더 쥬시 래스팅 틴트",
+    "slug": "롬앤-더-쥬시-래스팅-틴트"
+   },
+   {
+    "rank": 8,
+    "previous_rank": 10,
+    "name": "헤라",
+    "slug": "hera"
+   },
+   {
+    "rank": 9,
+    "previous_rank": 8,
+    "name": "컬러그램 누디 블러 틴트",
+    "slug": "컬러그램-누디-블러-틴트"
+   },
+   {
+    "rank": 10,
+    "previous_rank": 9,
+    "name": "토리든 솔리드인 세라마이드 립 에센스",
+    "slug": "토리든-솔리드인-세라마이드-립-에센스"
+   }
+  ],
+  "citations": {
+   "week_start": "2026-12-20",
+   "types": [
+    {
+     "type": "other",
+     "responses": 13,
+     "answers": 30
+    },
+    {
+     "type": "shopping",
+     "responses": 12,
+     "answers": 30
+    },
+    {
+     "type": "directory",
+     "responses": 11,
+     "answers": 30
+    },
+    {
+     "type": "portal",
+     "responses": 9,
+     "answers": 30
+    },
+    {
+     "type": "social",
+     "responses": 7,
+     "answers": 30
+    },
+    {
+     "type": "media",
+     "responses": 5,
+     "answers": 30
+    },
+    {
+     "type": "reference",
+     "responses": 1,
+     "answers": 30
+    }
+   ],
+   "domains": [
+    {
+     "domain": "glowpick.com",
+     "type": "directory",
+     "responses": 11
+    },
+    {
+     "domain": "blog.naver.com",
+     "type": "portal",
+     "responses": 6
+    },
+    {
+     "domain": "product.shopping.naver.com",
+     "type": "shopping",
+     "responses": 5
+    },
+    {
+     "domain": "youtube.com",
+     "type": "social",
+     "responses": 5
+    },
+    {
+     "domain": "harpersbazaar.co.kr",
+     "type": "media",
+     "responses": 5
+    },
+    {
+     "domain": "oliveyoung.co.kr",
+     "type": "shopping",
+     "responses": 4
+    }
+   ]
+  }
+ },
+ "fetched_at": "2026-12-20T21:55:49.998Z"
+}

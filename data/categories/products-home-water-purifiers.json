@@ -1,0 +1,672 @@
+{
+ "key": "products-home-water-purifiers",
+ "group": "home",
+ "name_ko": "정수기",
+ "name_en": "Water Purifiers",
+ "na": {
+  "edition": {
+   "week_start": "2026-11-29",
+   "previous_week": null,
+   "methodology_version": "5.1",
+   "total": 118
+  },
+  "top": [
+   {
+    "rank": 1,
+    "previous_rank": null,
+    "name": "Waterdrop G3P600",
+    "slug": "waterdrop-g3p600",
+    "korean": false,
+    "evidence": null,
+    "description": "A tankless reverse osmosis (RO) water filtration system, providing 600 GPD fast flow and efficient purification for under-sink installation."
+   },
+   {
+    "rank": 2,
+    "previous_rank": null,
+    "name": "AquaTru Classic",
+    "slug": "aquatru-classic",
+    "korean": false,
+    "evidence": null,
+    "description": "A countertop reverse osmosis water purifier by AquaTru, known for its multi-stage filtration and ease of use."
+   },
+   {
+    "rank": 3,
+    "previous_rank": null,
+    "name": "Cloud RO",
+    "slug": "cloud-ro",
+    "korean": false,
+    "evidence": null,
+    "description": "A brand of reverse osmosis (RO) water filtration systems, typically offering under-sink models for purified drinking water."
+   },
+   {
+    "rank": 4,
+    "previous_rank": null,
+    "name": "Aquasana Claryum 3-Stage Max Flow",
+    "slug": "aquasana-claryum-3-stage-max-flow",
+    "korean": false,
+    "evidence": null,
+    "description": "An under-sink water filter system with three stages of filtration, offering high flow rates and comprehensive contaminant reduction."
+   },
+   {
+    "rank": 5,
+    "previous_rank": null,
+    "name": "SpringWell CF1 / CF Series",
+    "slug": "springwell-cf1-cf-series",
+    "korean": false,
+    "evidence": null,
+    "description": "An American whole-house water filtration system by SpringWell, known for its high flow rates and contaminant reduction."
+   },
+   {
+    "rank": 6,
+    "previous_rank": null,
+    "name": "Waterdrop G3P800",
+    "slug": "waterdrop-g3p800",
+    "korean": false,
+    "evidence": null,
+    "description": "A tankless reverse osmosis (RO) water filtration system, offering fast flow rates and a high purification capacity for under-sink installation."
+   },
+   {
+    "rank": 7,
+    "previous_rank": null,
+    "name": "AquaTru Carafe",
+    "slug": "aquatru-carafe",
+    "korean": false,
+    "evidence": null,
+    "description": "A compact countertop reverse osmosis water purifier by AquaTru, featuring a removable carafe for serving purified water."
+   },
+   {
+    "rank": 8,
+    "previous_rank": null,
+    "name": "iSpring RCC7AK",
+    "slug": "ispring-rcc7ak",
+    "korean": false,
+    "evidence": null,
+    "description": "A 6-stage under-sink reverse osmosis (RO) water filter system with an alkaline remineralization stage, restoring healthy minerals to purified water."
+   },
+   {
+    "rank": 9,
+    "previous_rank": null,
+    "name": "Bluevua ROPOT (UV) Countertop Reverse Osmosis Water System",
+    "slug": "bluevua-ropot-uv-countertop-reverse-osmosis-water-system",
+    "korean": false,
+    "evidence": null,
+    "description": "Bluevua countertop reverse osmosis water system with UV treatment and a removable water carafe."
+   },
+   {
+    "rank": 10,
+    "previous_rank": null,
+    "name": "ZeroWater",
+    "slug": "zerowater",
+    "korean": false,
+    "evidence": null,
+    "description": "ZeroWater is an American brand specializing in water filtration pitchers and dispensers that claim to deliver 000 TDS (Total Dissolved Solids) water."
+   },
+   {
+    "rank": 11,
+    "previous_rank": null,
+    "name": "Brita Everyday / Denali with Elite Filter",
+    "slug": "brita-everyday-denali-with-elite-filter",
+    "korean": false,
+    "evidence": null,
+    "description": "A Brita brand water filter pitcher, either the Everyday or Denali model, equipped with an Elite filter for enhanced contaminant reduction."
+   },
+   {
+    "rank": 12,
+    "previous_rank": null,
+    "name": "Clearly Filtered",
+    "slug": "clearly-filtered",
+    "korean": false,
+    "evidence": null,
+    "description": "An American brand offering advanced water filtration products, including pitchers and in-line filters, since 2011."
+   },
+   {
+    "rank": 13,
+    "previous_rank": null,
+    "name": "iSpring WGB32B 3-Stage Heavy Duty",
+    "slug": "ispring-wgb32b-3-stage-heavy-duty",
+    "korean": false,
+    "evidence": null,
+    "description": "An American 3-stage whole-house water filtration system by iSpring, designed for heavy-duty contaminant removal."
+   },
+   {
+    "rank": 14,
+    "previous_rank": null,
+    "name": "Aquasana Claryum Direct Connect (AQ-MF-1)",
+    "slug": "aquasana-claryum-direct-connect-aq-mf-1",
+    "korean": false,
+    "evidence": null,
+    "description": "An Aquasana under-sink water filter, the AQ-MF-1 uses Claryum filtration technology to reduce contaminants directly from your cold water line."
+   },
+   {
+    "rank": 15,
+    "previous_rank": null,
+    "name": "LifeStraw Home 7 Cup Glass Water Filter Pitcher",
+    "slug": "lifestraw-home-7-cup-glass-water-filter-pitcher",
+    "korean": false,
+    "evidence": null,
+    "description": "A LifeStraw Home brand water filter pitcher with a 7-cup capacity and glass construction, designed for filtering tap water."
+   }
+  ],
+  "signal": "blank",
+  "surfaces": [
+   {
+    "model_id": "serpapi/google-ai-overview",
+    "name": "Google AI Overviews",
+    "role": "scored",
+    "weight": 28
+   },
+   {
+    "model_id": "openai/gpt-6-luna",
+    "name": "GPT-6 Luna",
+    "role": "scored",
+    "weight": 20
+   },
+   {
+    "model_id": "anthropic/claude-haiku-5.5",
+    "name": "Claude Haiku 5.5",
+    "role": "scored",
+    "weight": 17
+   },
+   {
+    "model_id": "google/gemini-3.5-flash-lite",
+    "name": "Gemini 3.5 Flash-Lite",
+    "role": "scored",
+    "weight": 16
+   },
+   {
+    "model_id": "serpapi/google-ai-mode",
+    "name": "Google AI Mode",
+    "role": "scored",
+    "weight": 11
+   },
+   {
+    "model_id": "serpapi/bing-copilot",
+    "name": "Microsoft Copilot",
+    "role": "scored",
+    "weight": 8
+   }
+  ],
+  "window": {
+   "from_week": "2026-11-29",
+   "to_week": "2026-11-29"
+  },
+  "korean_by_surface": [
+   {
+    "model_id": "serpapi/google-ai-overview",
+    "name": "Google AI Overviews",
+    "weight": 28,
+    "mentions": 0,
+    "trials": 0
+   },
+   {
+    "model_id": "openai/gpt-6-luna",
+    "name": "GPT-6 Luna",
+    "weight": 20,
+    "mentions": 0,
+    "trials": 0
+   },
+   {
+    "model_id": "anthropic/claude-haiku-5.5",
+    "name": "Claude Haiku 5.5",
+    "weight": 17,
+    "mentions": 0,
+    "trials": 0
+   },
+   {
+    "model_id": "google/gemini-3.5-flash-lite",
+    "name": "Gemini 3.5 Flash-Lite",
+    "weight": 16,
+    "mentions": 0,
+    "trials": 0
+   },
+   {
+    "model_id": "serpapi/google-ai-mode",
+    "name": "Google AI Mode",
+    "weight": 11,
+    "mentions": 0,
+    "trials": 0
+   },
+   {
+    "model_id": "serpapi/bing-copilot",
+    "name": "Microsoft Copilot",
+    "weight": 8,
+    "mentions": 0,
+    "trials": 0
+   }
+  ],
+  "korean_rows": [],
+  "leader_row": {
+   "name": "Waterdrop G3P600",
+   "slug": "waterdrop-g3p600",
+   "cells": [
+    {
+     "model_id": "serpapi/google-ai-overview",
+     "trials": 6,
+     "mentions": 3
+    },
+    {
+     "model_id": "openai/gpt-6-luna",
+     "trials": 6,
+     "mentions": 1
+    },
+    {
+     "model_id": "anthropic/claude-haiku-5.5",
+     "trials": 6,
+     "mentions": 1
+    },
+    {
+     "model_id": "google/gemini-3.5-flash-lite",
+     "trials": 6,
+     "mentions": 3
+    },
+    {
+     "model_id": "serpapi/google-ai-mode",
+     "trials": 6,
+     "mentions": 0
+    },
+    {
+     "model_id": "serpapi/bing-copilot",
+     "trials": 6,
+     "mentions": 1
+    }
+   ],
+   "total": {
+    "trials": 36,
+    "mentions": 9
+   }
+  },
+  "citations": {
+   "week_start": "2026-11-29",
+   "answers": [
+    {
+     "model_id": "serpapi/google-ai-overview",
+     "asked": 6,
+     "answers": 6,
+     "cited_answers": 6
+    },
+    {
+     "model_id": "openai/gpt-6-luna",
+     "asked": 6,
+     "answers": 6,
+     "cited_answers": 6
+    },
+    {
+     "model_id": "anthropic/claude-haiku-5.5",
+     "asked": 6,
+     "answers": 6,
+     "cited_answers": 6
+    },
+    {
+     "model_id": "google/gemini-3.5-flash-lite",
+     "asked": 6,
+     "answers": 6,
+     "cited_answers": 6
+    },
+    {
+     "model_id": "serpapi/google-ai-mode",
+     "asked": 6,
+     "answers": 6,
+     "cited_answers": 6
+    },
+    {
+     "model_id": "serpapi/bing-copilot",
+     "asked": 6,
+     "answers": 6,
+     "cited_answers": 6
+    }
+   ],
+   "types": [
+    {
+     "type": "other",
+     "responses": 34,
+     "answers": 36
+    },
+    {
+     "type": "media",
+     "responses": 14,
+     "answers": 36
+    },
+    {
+     "type": "shopping",
+     "responses": 11,
+     "answers": 36
+    },
+    {
+     "type": "social",
+     "responses": 10,
+     "answers": 36
+    },
+    {
+     "type": "public",
+     "responses": 4,
+     "answers": 36
+    },
+    {
+     "type": "community",
+     "responses": 3,
+     "answers": 36
+    },
+    {
+     "type": "portal",
+     "responses": 1,
+     "answers": 36
+    },
+    {
+     "type": "directory",
+     "responses": 1,
+     "answers": 36
+    }
+   ],
+   "domains": [
+    {
+     "domain": "waterfilterguru.com",
+     "type": "other",
+     "responses": 13,
+     "models": 4,
+     "top_url": {
+      "url": "https://waterfilterguru.com/best-water-filter-pitcher-reviews/",
+      "title": "The Best Water Filter Pitchers I've Personally Tested"
+     }
+    },
+    {
+     "domain": "shopping.google.com",
+     "type": "shopping",
+     "responses": 11,
+     "models": 2,
+     "top_url": {
+      "url": "https://www.google.com/search?ibp=oshop&prds=pvt%3Ahg%2Cpvo%3A29%2Cproductid%3A2028107623309172157%2Ccatalogid%3A16581832881079802019%2Cgpcid%3A12196327197398440809%2Cmid%3A576462872267106445&q=product",
+      "title": "ROPOT Countertop Reverse Osmosis Water System"
+     }
+    },
+    {
+     "domain": "youtube.com",
+     "type": "social",
+     "responses": 9,
+     "models": 3,
+     "top_url": {
+      "url": "https://www.youtube.com/watch?v=EXTbd8SNrsI",
+      "title": "6 Best Whole House Water Filter Systems 2026"
+     }
+    },
+    {
+     "domain": "nytimes.com",
+     "type": "media",
+     "responses": 7,
+     "models": 2,
+     "top_url": {
+      "url": "https://www.nytimes.com/wirecutter/reviews/best-reverse-osmosis-systems/",
+      "title": "The Best Reverse Osmosis Systems of 2026 | Reviews by Wirecutter"
+     }
+    },
+    {
+     "domain": "consumerreports.org",
+     "type": "other",
+     "responses": 6,
+     "models": 4,
+     "top_url": {
+      "url": "https://www.consumerreports.org/home-garden/water-filters/best-countertop-water-filters-of-the-year-a5496254289",
+      "title": "Your membership has expired"
+     }
+    },
+    {
+     "domain": "techgearlab.com",
+     "type": "other",
+     "responses": 6,
+     "models": 3,
+     "top_url": {
+      "url": "https://www.techgearlab.com/topics/kitchen/best-water-filter",
+      "title": "The Best Water Filters of 2026 | Lab Tested & Ranked - GearLab"
+     }
+    },
+    {
+     "domain": "worldwaterreserve.com",
+     "type": "other",
+     "responses": 6,
+     "models": 3,
+     "top_url": {
+      "url": "https://worldwaterreserve.com/best-under-sink-water-filter/",
+      "title": "Best Under-Sink Water Filters (2026): 6 Picks Compared"
+     }
+    },
+    {
+     "domain": "bobvila.com",
+     "type": "other",
+     "responses": 5,
+     "models": 3,
+     "top_url": {
+      "url": "https://www.bobvila.com/reviews/best-countertop-water-filter-options/",
+      "title": "The Best Countertop Water Filters, Tested and Reviewed - Bob Vila"
+     }
+    }
+   ]
+  },
+  "focus": {
+   "slug": "waterdrop-g3p600",
+   "name": "Waterdrop G3P600",
+   "korean": false,
+   "window": {
+    "to_week": "2026-11-29",
+    "weeks": 4
+   },
+   "sources": [
+    {
+     "domain": "techgearlab.com",
+     "type": "other",
+     "answers": 7,
+     "questions": 3,
+     "surfaces": 5
+    },
+    {
+     "domain": "youtube.com",
+     "type": "social",
+     "answers": 6,
+     "questions": 3,
+     "surfaces": 3
+    },
+    {
+     "domain": "shopping.google.com",
+     "type": "shopping",
+     "answers": 5,
+     "questions": 3,
+     "surfaces": 2
+    },
+    {
+     "domain": "waterfilterguru.com",
+     "type": "other",
+     "answers": 5,
+     "questions": 3,
+     "surfaces": 3
+    },
+    {
+     "domain": "nytimes.com",
+     "type": "media",
+     "answers": 4,
+     "questions": 2,
+     "surfaces": 2
+    },
+    {
+     "domain": "aquasana.com",
+     "type": "other",
+     "answers": 3,
+     "questions": 1,
+     "surfaces": 2
+    }
+   ],
+   "co_mentions": [
+    {
+     "name": "Waterdrop G3P800",
+     "slug": "waterdrop-g3p800",
+     "answers": 8
+    },
+    {
+     "name": "Aquasana Claryum 3-Stage Max Flow",
+     "slug": "aquasana-claryum-3-stage-max-flow",
+     "answers": 8
+    },
+    {
+     "name": "Cloud RO",
+     "slug": "cloud-ro",
+     "answers": 7
+    },
+    {
+     "name": "AquaTru Classic",
+     "slug": "aquatru-classic",
+     "answers": 6
+    },
+    {
+     "name": "iSpring RCC7AK",
+     "slug": "ispring-rcc7ak",
+     "answers": 5
+    },
+    {
+     "name": "APEC ROES-50",
+     "slug": "apec-roes-50",
+     "answers": 5
+    }
+   ]
+  }
+ },
+ "kr": {
+  "edition": {
+   "week_start": "2026-12-20",
+   "previous_week": "2026-12-13",
+   "methodology_version": "7.2",
+   "total": 281
+  },
+  "top": [
+   {
+    "rank": 1,
+    "previous_rank": 2,
+    "name": "코웨이",
+    "slug": "코웨이"
+   },
+   {
+    "rank": 2,
+    "previous_rank": 1,
+    "name": "코웨이 아이콘 정수기 3",
+    "slug": "코웨이-아이콘-정수기-3"
+   },
+   {
+    "rank": 3,
+    "previous_rank": 3,
+    "name": "SK매직",
+    "slug": "sk매직"
+   },
+   {
+    "rank": 4,
+    "previous_rank": 4,
+    "name": "LG전자",
+    "slug": "lg전자"
+   },
+   {
+    "rank": 5,
+    "previous_rank": 5,
+    "name": "브리타",
+    "slug": "브리타"
+   },
+   {
+    "rank": 6,
+    "previous_rank": 6,
+    "name": "Cuckoo Electronics",
+    "slug": "cuckoo-electronics"
+   },
+   {
+    "rank": 7,
+    "previous_rank": 7,
+    "name": "청호나이스",
+    "slug": "청호나이스"
+   },
+   {
+    "rank": 8,
+    "previous_rank": 9,
+    "name": "퓨어발란스 무전원 직수 정수기",
+    "slug": "퓨어발란스-무전원-직수-정수기"
+   },
+   {
+    "rank": 9,
+    "previous_rank": 8,
+    "name": "쿠쿠 인스퓨어 MINI100 정수기",
+    "slug": "쿠쿠-인스퓨어-mini100-정수기"
+   },
+   {
+    "rank": 10,
+    "previous_rank": 15,
+    "name": "SK매직 초소형 플러스 직수 정수기",
+    "slug": "sk매직-초소형-플러스-직수-정수기"
+   }
+  ],
+  "citations": {
+   "week_start": "2026-12-20",
+   "types": [
+    {
+     "type": "other",
+     "responses": 29,
+     "answers": 36
+    },
+    {
+     "type": "portal",
+     "responses": 12,
+     "answers": 36
+    },
+    {
+     "type": "shopping",
+     "responses": 10,
+     "answers": 36
+    },
+    {
+     "type": "social",
+     "responses": 8,
+     "answers": 36
+    },
+    {
+     "type": "media",
+     "responses": 4,
+     "answers": 36
+    },
+    {
+     "type": "directory",
+     "responses": 2,
+     "answers": 36
+    },
+    {
+     "type": "public",
+     "responses": 2,
+     "answers": 36
+    }
+   ],
+   "domains": [
+    {
+     "domain": "rentre.kr",
+     "type": "other",
+     "responses": 12
+    },
+    {
+     "domain": "blog.naver.com",
+     "type": "portal",
+     "responses": 8
+    },
+    {
+     "domain": "nosearch.com",
+     "type": "other",
+     "responses": 8
+    },
+    {
+     "domain": "youtube.com",
+     "type": "social",
+     "responses": 7
+    },
+    {
+     "domain": "product.shopping.naver.com",
+     "type": "shopping",
+     "responses": 6
+    },
+    {
+     "domain": "ajd.co.kr",
+     "type": "other",
+     "responses": 6
+    }
+   ]
+  }
+ },
+ "fetched_at": "2026-12-20T21:59:21.269Z"
+}

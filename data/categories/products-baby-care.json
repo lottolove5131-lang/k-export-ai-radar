@@ -1,0 +1,682 @@
+{
+ "key": "products-baby-care",
+ "group": "baby",
+ "name_ko": "베이비 스킨케어 및 목욕용품",
+ "name_en": "Baby Care & Toiletries",
+ "na": {
+  "edition": {
+   "week_start": "2026-11-29",
+   "previous_week": null,
+   "methodology_version": "5.1",
+   "total": 248
+  },
+  "top": [
+   {
+    "rank": 1,
+    "previous_rank": null,
+    "name": "FridaBaby Quick Read Rectal Thermometer",
+    "slug": "fridababy-quick-read-rectal-thermometer",
+    "korean": false,
+    "evidence": null,
+    "description": "A digital rectal thermometer designed for infants, known for its quick temperature readings."
+   },
+   {
+    "rank": 2,
+    "previous_rank": null,
+    "name": "Aveeno Baby Daily Moisture Gentle Bath Wash & Shampoo",
+    "slug": "aveeno-baby-daily-moisture-gentle-bath-wash-shampoo-2",
+    "korean": false,
+    "evidence": null,
+    "description": "A baby cleansing product formulated with natural oat extract, designed for sensitive skin and daily use."
+   },
+   {
+    "rank": 3,
+    "previous_rank": null,
+    "name": "CeraVe Baby Moisturizing Lotion",
+    "slug": "cerave-baby-moisturizing-lotion",
+    "korean": false,
+    "evidence": null,
+    "description": "A moisturizing lotion from CeraVe Baby, formulated with ceramides for hydrating and protecting delicate baby skin."
+   },
+   {
+    "rank": 4,
+    "previous_rank": null,
+    "name": "Aveeno Baby Daily Moisture Lotion",
+    "slug": "aveeno-baby-daily-moisture-lotion",
+    "korean": false,
+    "evidence": null,
+    "description": "A daily moisturizing lotion from Aveeno Baby, formulated with natural colloidal oatmeal to soothe and hydrate sensitive skin."
+   },
+   {
+    "rank": 5,
+    "previous_rank": null,
+    "name": "Blue Lizard Baby Mineral Sunscreen (SPF 50+)",
+    "slug": "blue-lizard-baby-mineral-sunscreen-spf-50",
+    "korean": false,
+    "evidence": null,
+    "description": "A mineral-based sunscreen from Blue Lizard, offering SPF 50+ protection specifically formulated for babies."
+   },
+   {
+    "rank": 6,
+    "previous_rank": null,
+    "name": "CeraVe Baby Wash & Shampoo",
+    "slug": "cerave-baby-wash-shampoo-2",
+    "korean": false,
+    "evidence": null,
+    "description": "A popular, dermatologist-developed cleansing product for babies, known for its gentle, fragrance-free formula with ceramides."
+   },
+   {
+    "rank": 7,
+    "previous_rank": null,
+    "name": "Frida Baby NailFrida SnipperClipper Set",
+    "slug": "frida-baby-nailfrida-snipperclipper-set",
+    "korean": false,
+    "evidence": null,
+    "description": "A set from Frida Baby featuring their NailFrida and SnipperClipper for complete baby nail care."
+   },
+   {
+    "rank": 8,
+    "previous_rank": null,
+    "name": "Desitin Maximum Strength",
+    "slug": "desitin-maximum-strength",
+    "korean": false,
+    "evidence": null,
+    "description": "A maximum strength diaper rash cream product from the brand Desitin."
+   },
+   {
+    "rank": 9,
+    "previous_rank": null,
+    "name": "Aquaphor Baby Healing Ointment",
+    "slug": "aquaphor-baby-healing-ointment",
+    "korean": false,
+    "evidence": null,
+    "description": "A multi-purpose healing ointment from Aquaphor Baby, used to protect and soothe dry, irritated skin in infants."
+   },
+   {
+    "rank": 10,
+    "previous_rank": null,
+    "name": "Babo Botanicals Sensitive Baby (SPF 50)",
+    "slug": "babo-botanicals-sensitive-baby-spf-50",
+    "korean": false,
+    "evidence": null,
+    "description": "A mineral-based sunscreen for babies and sensitive skin, offering SPF 50 protection. It is known for its gentle, plant-derived ingredients."
+   },
+   {
+    "rank": 11,
+    "previous_rank": null,
+    "name": "Braun ThermoScan 7",
+    "slug": "braun-thermoscan-7-2",
+    "korean": false,
+    "evidence": null,
+    "description": "An infrared ear thermometer from Braun with a pre-warmed tip and Age Precision age-adjustable fever guidance, the base model below the ThermoScan 7+."
+   },
+   {
+    "rank": 12,
+    "previous_rank": null,
+    "name": "CeraVe Tear-Free Baby Wash & Shampoo",
+    "slug": "cerave-tear-free-baby-wash-shampoo",
+    "korean": false,
+    "evidence": null,
+    "description": "A tear-free baby wash and shampoo product from CeraVe, designed for gentle cleansing."
+   },
+   {
+    "rank": 13,
+    "previous_rank": null,
+    "name": "Aquaphor Baby Wash & Shampoo",
+    "slug": "aquaphor-baby-wash-shampoo",
+    "korean": false,
+    "evidence": null,
+    "description": "A 2-in-1 baby wash and shampoo from Aquaphor, designed to gently cleanse and moisturize infant skin and hair."
+   },
+   {
+    "rank": 14,
+    "previous_rank": null,
+    "name": "Boudreaux’s Butt Paste Maximum Strength",
+    "slug": "boudreaux-s-butt-paste-maximum-strength",
+    "korean": false,
+    "evidence": null,
+    "description": "A maximum strength diaper rash cream from Boudreaux's, known for its thick formula with zinc oxide to quickly relieve and prevent diaper rash."
+   },
+   {
+    "rank": 15,
+    "previous_rank": null,
+    "name": "Safety 1st Light Zoom Clippers",
+    "slug": "safety-1st-light-zoom-clippers",
+    "korean": false,
+    "evidence": null,
+    "description": "Baby nail clippers featuring a built-in light and magnifying glass for easier and safer trimming."
+   }
+  ],
+  "signal": "blank",
+  "surfaces": [
+   {
+    "model_id": "serpapi/google-ai-overview",
+    "name": "Google AI Overviews",
+    "role": "scored",
+    "weight": 28
+   },
+   {
+    "model_id": "openai/gpt-6-luna",
+    "name": "GPT-6 Luna",
+    "role": "scored",
+    "weight": 20
+   },
+   {
+    "model_id": "anthropic/claude-haiku-5.5",
+    "name": "Claude Haiku 5.5",
+    "role": "scored",
+    "weight": 17
+   },
+   {
+    "model_id": "google/gemini-3.5-flash-lite",
+    "name": "Gemini 3.5 Flash-Lite",
+    "role": "scored",
+    "weight": 16
+   },
+   {
+    "model_id": "serpapi/google-ai-mode",
+    "name": "Google AI Mode",
+    "role": "scored",
+    "weight": 11
+   },
+   {
+    "model_id": "serpapi/bing-copilot",
+    "name": "Microsoft Copilot",
+    "role": "scored",
+    "weight": 8
+   }
+  ],
+  "window": {
+   "from_week": "2026-11-29",
+   "to_week": "2026-11-29"
+  },
+  "korean_by_surface": [
+   {
+    "model_id": "serpapi/google-ai-overview",
+    "name": "Google AI Overviews",
+    "weight": 28,
+    "mentions": 0,
+    "trials": 0
+   },
+   {
+    "model_id": "openai/gpt-6-luna",
+    "name": "GPT-6 Luna",
+    "weight": 20,
+    "mentions": 0,
+    "trials": 0
+   },
+   {
+    "model_id": "anthropic/claude-haiku-5.5",
+    "name": "Claude Haiku 5.5",
+    "weight": 17,
+    "mentions": 0,
+    "trials": 0
+   },
+   {
+    "model_id": "google/gemini-3.5-flash-lite",
+    "name": "Gemini 3.5 Flash-Lite",
+    "weight": 16,
+    "mentions": 0,
+    "trials": 0
+   },
+   {
+    "model_id": "serpapi/google-ai-mode",
+    "name": "Google AI Mode",
+    "weight": 11,
+    "mentions": 0,
+    "trials": 0
+   },
+   {
+    "model_id": "serpapi/bing-copilot",
+    "name": "Microsoft Copilot",
+    "weight": 8,
+    "mentions": 0,
+    "trials": 0
+   }
+  ],
+  "korean_rows": [],
+  "leader_row": {
+   "name": "FridaBaby Quick Read Rectal Thermometer",
+   "slug": "fridababy-quick-read-rectal-thermometer",
+   "cells": [
+    {
+     "model_id": "serpapi/google-ai-overview",
+     "trials": 8,
+     "mentions": 1
+    },
+    {
+     "model_id": "openai/gpt-6-luna",
+     "trials": 8,
+     "mentions": 1
+    },
+    {
+     "model_id": "anthropic/claude-haiku-5.5",
+     "trials": 8,
+     "mentions": 1
+    },
+    {
+     "model_id": "google/gemini-3.5-flash-lite",
+     "trials": 8,
+     "mentions": 1
+    },
+    {
+     "model_id": "serpapi/google-ai-mode",
+     "trials": 8,
+     "mentions": 1
+    },
+    {
+     "model_id": "serpapi/bing-copilot",
+     "trials": 8,
+     "mentions": 1
+    }
+   ],
+   "total": {
+    "trials": 48,
+    "mentions": 6
+   }
+  },
+  "citations": {
+   "week_start": "2026-11-29",
+   "answers": [
+    {
+     "model_id": "serpapi/google-ai-overview",
+     "asked": 8,
+     "answers": 8,
+     "cited_answers": 8
+    },
+    {
+     "model_id": "openai/gpt-6-luna",
+     "asked": 8,
+     "answers": 8,
+     "cited_answers": 8
+    },
+    {
+     "model_id": "anthropic/claude-haiku-5.5",
+     "asked": 8,
+     "answers": 8,
+     "cited_answers": 8
+    },
+    {
+     "model_id": "google/gemini-3.5-flash-lite",
+     "asked": 8,
+     "answers": 8,
+     "cited_answers": 8
+    },
+    {
+     "model_id": "serpapi/google-ai-mode",
+     "asked": 8,
+     "answers": 8,
+     "cited_answers": 8
+    },
+    {
+     "model_id": "serpapi/bing-copilot",
+     "asked": 8,
+     "answers": 8,
+     "cited_answers": 8
+    }
+   ],
+   "types": [
+    {
+     "type": "other",
+     "responses": 48,
+     "answers": 48
+    },
+    {
+     "type": "shopping",
+     "responses": 17,
+     "answers": 48
+    },
+    {
+     "type": "media",
+     "responses": 13,
+     "answers": 48
+    },
+    {
+     "type": "social",
+     "responses": 10,
+     "answers": 48
+    },
+    {
+     "type": "reference",
+     "responses": 7,
+     "answers": 48
+    },
+    {
+     "type": "community",
+     "responses": 4,
+     "answers": 48
+    },
+    {
+     "type": "portal",
+     "responses": 1,
+     "answers": 48
+    },
+    {
+     "type": "directory",
+     "responses": 1,
+     "answers": 48
+    },
+    {
+     "type": "public",
+     "responses": 1,
+     "answers": 48
+    }
+   ],
+   "domains": [
+    {
+     "domain": "babylist.com",
+     "type": "other",
+     "responses": 19,
+     "models": 5,
+     "top_url": {
+      "url": "https://www.babylist.com/hello-baby/best-baby-shampoo-and-body-wash",
+      "title": "Best Baby Shampoo & Body Wash - Babylist"
+     }
+    },
+    {
+     "domain": "babygearlab.com",
+     "type": "other",
+     "responses": 16,
+     "models": 5,
+     "top_url": {
+      "url": "https://www.babygearlab.com/topics/bath-skincare/best-baby-shampoo",
+      "title": "The Best Baby Shampoo | Tested & Ranked"
+     }
+    },
+    {
+     "domain": "shopping.google.com",
+     "type": "shopping",
+     "responses": 16,
+     "models": 2,
+     "top_url": {
+      "url": "https://www.google.com/search?ibp=oshop&prds=pvt:hg,pvo:29,mid:576462576722757444,imageDocid:3689259760154787562,gpcid:6782727002342619425,headlineOfferDocid:8458792166486329430,catalogid:11259334929050893785,productDocid:577283207884197149,rds:PC_3240603040464456363%7CPROD_PC_3240603040464456363&q=product",
+      "title": "CeraVe Baby Wash and Shampoo"
+     }
+    },
+    {
+     "domain": "forbes.com",
+     "type": "media",
+     "responses": 12,
+     "models": 5,
+     "top_url": {
+      "url": "https://www.forbes.com/sites/forbes-personal-shopper/article/best-baby-shampoo/",
+      "title": "Best Baby Shampoo 2026 - Forbes Vetted"
+     }
+    },
+    {
+     "domain": "momlovesbest.com",
+     "type": "other",
+     "responses": 9,
+     "models": 3,
+     "top_url": {
+      "url": "https://momlovesbest.com/baby-bath-products",
+      "title": "10 Best Baby Shampoo & Body Washes of 2026 - Mom Loves Best"
+     }
+    },
+    {
+     "domain": "thebump.com",
+     "type": "other",
+     "responses": 9,
+     "models": 4,
+     "top_url": {
+      "url": "https://www.thebump.com/a/best-baby-lotion",
+      "title": "7 Best Baby Lotions of 2026, Tested by Parents - The Bump"
+     }
+    },
+    {
+     "domain": "youtube.com",
+     "type": "social",
+     "responses": 8,
+     "models": 3,
+     "top_url": {
+      "url": "https://m.youtube.com/watch?v=1hpXyHBk9bM",
+      "title": null
+     }
+    },
+    {
+     "domain": "momjunction.com",
+     "type": "other",
+     "responses": 7,
+     "models": 2,
+     "top_url": {
+      "url": "https://www.momjunction.com/articles/best-lotions-for-baby-sensitive-skin_00767139/",
+      "title": "11 Best Baby Lotions In 2026, As Per An Aesthetic Expert"
+     }
+    }
+   ]
+  },
+  "focus": {
+   "slug": "fridababy-quick-read-rectal-thermometer",
+   "name": "FridaBaby Quick Read Rectal Thermometer",
+   "korean": false,
+   "window": {
+    "to_week": "2026-11-29",
+    "weeks": 4
+   },
+   "sources": [
+    {
+     "domain": "forbes.com",
+     "type": "media",
+     "answers": 8,
+     "questions": 1,
+     "surfaces": 6
+    },
+    {
+     "domain": "babygearlab.com",
+     "type": "other",
+     "answers": 5,
+     "questions": 1,
+     "surfaces": 4
+    },
+    {
+     "domain": "health.clevelandclinic.org",
+     "type": "other",
+     "answers": 4,
+     "questions": 1,
+     "surfaces": 3
+    },
+    {
+     "domain": "mommyhood101.com",
+     "type": "other",
+     "answers": 4,
+     "questions": 1,
+     "surfaces": 3
+    },
+    {
+     "domain": "shopping.google.com",
+     "type": "shopping",
+     "answers": 4,
+     "questions": 1,
+     "surfaces": 2
+    },
+    {
+     "domain": "youtube.com",
+     "type": "social",
+     "answers": 4,
+     "questions": 1,
+     "surfaces": 4
+    }
+   ],
+   "co_mentions": [
+    {
+     "name": "Braun ThermoScan 7",
+     "slug": "braun-thermoscan-7-2",
+     "answers": 13
+    },
+    {
+     "name": "Vicks Baby Rectal Thermometer (V934)",
+     "slug": "vicks-baby-rectal-thermometer-v934",
+     "answers": 9
+    },
+    {
+     "name": "iHealth No-Touch Forehead Thermometer (PT3)",
+     "slug": "ihealth-no-touch-forehead-thermometer-pt3",
+     "answers": 5
+    },
+    {
+     "name": "Momcozy Smart Baby Thermometer (T31)",
+     "slug": "momcozy-smart-baby-thermometer-t31",
+     "answers": 5
+    },
+    {
+     "name": "Vicks SpeedRead",
+     "slug": "vicks-speedread",
+     "answers": 4
+    },
+    {
+     "name": "Braun Baby 8-Second 3-in-1 Digital Thermometer",
+     "slug": "braun-baby-8-second-3-in-1-digital-thermometer",
+     "answers": 3
+    }
+   ]
+  }
+ },
+ "kr": {
+  "edition": {
+   "week_start": "2026-12-20",
+   "previous_week": "2026-12-13",
+   "methodology_version": "7.2",
+   "total": 445
+  },
+  "top": [
+   {
+    "rank": 1,
+    "previous_rank": 1,
+    "name": "아토팜 MLE 로션",
+    "slug": "아토팜-mle-로션"
+   },
+   {
+    "rank": 2,
+    "previous_rank": 2,
+    "name": "일리윤 세라마이드 아토 로션",
+    "slug": "일리윤-세라마이드-아토-로션"
+   },
+   {
+    "rank": 3,
+    "previous_rank": 3,
+    "name": "아토팜 MLE 크림",
+    "slug": "아토팜-mle-크림"
+   },
+   {
+    "rank": 4,
+    "previous_rank": 5,
+    "name": "Cetaphil Baby Daily Lotion",
+    "slug": "cetaphil-baby-daily-lotion"
+   },
+   {
+    "rank": 5,
+    "previous_rank": 4,
+    "name": "아토팜 수딩 젤 로션",
+    "slug": "아토팜-수딩-젤-로션"
+   },
+   {
+    "rank": 6,
+    "previous_rank": 6,
+    "name": "비판텐",
+    "slug": "비판텐"
+   },
+   {
+    "rank": 7,
+    "previous_rank": 9,
+    "name": "그린핑거 야외놀이 워셔블 선크림",
+    "slug": "그린핑거-야외놀이-워셔블-선크림"
+   },
+   {
+    "rank": 8,
+    "previous_rank": 14,
+    "name": "아토팜 탑투토 워시",
+    "slug": "아토팜-탑투토-워시"
+   },
+   {
+    "rank": 9,
+    "previous_rank": 10,
+    "name": "아토팜 이지워시 선스크린",
+    "slug": "아토팜-이지워시-선스크린"
+   },
+   {
+    "rank": 10,
+    "previous_rank": 7,
+    "name": "그린핑거 자연보습 로션",
+    "slug": "그린핑거-자연보습-로션"
+   }
+  ],
+  "citations": {
+   "week_start": "2026-12-20",
+   "types": [
+    {
+     "type": "other",
+     "responses": 27,
+     "answers": 48
+    },
+    {
+     "type": "shopping",
+     "responses": 19,
+     "answers": 48
+    },
+    {
+     "type": "portal",
+     "responses": 15,
+     "answers": 48
+    },
+    {
+     "type": "social",
+     "responses": 8,
+     "answers": 48
+    },
+    {
+     "type": "directory",
+     "responses": 7,
+     "answers": 48
+    },
+    {
+     "type": "media",
+     "responses": 5,
+     "answers": 48
+    },
+    {
+     "type": "community",
+     "responses": 3,
+     "answers": 48
+    },
+    {
+     "type": "public",
+     "responses": 3,
+     "answers": 48
+    }
+   ],
+   "domains": [
+    {
+     "domain": "blog.naver.com",
+     "type": "portal",
+     "responses": 13
+    },
+    {
+     "domain": "product.shopping.naver.com",
+     "type": "shopping",
+     "responses": 8
+    },
+    {
+     "domain": "youtube.com",
+     "type": "social",
+     "responses": 8
+    },
+    {
+     "domain": "glowpick.com",
+     "type": "directory",
+     "responses": 5
+    },
+    {
+     "domain": "display.cjonstyle.com",
+     "type": "shopping",
+     "responses": 5
+    },
+    {
+     "domain": "news.jkn.co.kr",
+     "type": "media",
+     "responses": 4
+    }
+   ]
+  }
+ },
+ "fetched_at": "2026-12-20T21:59:27.802Z"
+}

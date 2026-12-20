@@ -1,0 +1,654 @@
+{
+ "key": "products-food-spirits",
+ "group": "food",
+ "name_ko": "위스키 및 증류주",
+ "name_en": "Whiskey & Spirits",
+ "na": {
+  "edition": {
+   "week_start": "2026-11-29",
+   "previous_week": null,
+   "methodology_version": "5.1",
+   "total": 420
+  },
+  "top": [
+   {
+    "rank": 1,
+    "previous_rank": null,
+    "name": "Wild Turkey 101",
+    "slug": "wild-turkey-101-2",
+    "korean": false,
+    "evidence": null,
+    "description": "American Kentucky straight bourbon whiskey, known for its high proof (101) and bold flavor profile, produced by Wild Turkey Distillery."
+   },
+   {
+    "rank": 2,
+    "previous_rank": null,
+    "name": "Buffalo Trace Bourbon",
+    "slug": "buffalo-trace-bourbon",
+    "korean": false,
+    "evidence": null,
+    "description": "An American straight bourbon whiskey, produced by Buffalo Trace Distillery in Frankfort, Kentucky."
+   },
+   {
+    "rank": 3,
+    "previous_rank": null,
+    "name": "Evan Williams Bottled in Bond",
+    "slug": "evan-williams-bottled-in-bond",
+    "korean": false,
+    "evidence": null,
+    "description": "A bottled-in-bond bourbon whiskey produced by Heaven Hill, aged for at least four years and bottled at 100 proof in accordance with the Bottled-in-Bond Act of 1897."
+   },
+   {
+    "rank": 4,
+    "previous_rank": null,
+    "name": "Maker’s Mark",
+    "slug": "maker-s-mark",
+    "korean": false,
+    "evidence": null,
+    "description": "American small-batch bourbon whiskey produced in Loretto, Kentucky, founded in 1953, known for its hand-dipped red wax seal."
+   },
+   {
+    "rank": 5,
+    "previous_rank": null,
+    "name": "Tanqueray London Dry Gin",
+    "slug": "tanqueray-london-dry-gin",
+    "korean": false,
+    "evidence": null,
+    "description": "A classic British London Dry Gin, established in 1830, known for its bold, juniper-forward flavor."
+   },
+   {
+    "rank": 6,
+    "previous_rank": null,
+    "name": "Four Roses Single Barrel",
+    "slug": "four-roses-single-barrel-2",
+    "korean": false,
+    "evidence": null,
+    "description": "A single barrel Kentucky straight bourbon whiskey from Four Roses Distillery, known for its unique yeast strains."
+   },
+   {
+    "rank": 7,
+    "previous_rank": null,
+    "name": "Elijah Craig Small Batch",
+    "slug": "elijah-craig-small-batch",
+    "korean": false,
+    "evidence": null,
+    "description": "American Kentucky straight bourbon whiskey, a small batch offering from Heaven Hill Distillery, known for its balanced flavor."
+   },
+   {
+    "rank": 8,
+    "previous_rank": null,
+    "name": "Jameson",
+    "slug": "jameson",
+    "korean": false,
+    "evidence": null,
+    "description": "A prominent brand of triple-distilled blended Irish whiskey, established in 1780 in Dublin, Ireland."
+   },
+   {
+    "rank": 9,
+    "previous_rank": null,
+    "name": "Appleton Estate 12 Year Rare Casks",
+    "slug": "appleton-estate-12-year-rare-casks",
+    "korean": false,
+    "evidence": null,
+    "description": "A 12-year-old blended rum from Jamaica, known for its rich and fruity character."
+   },
+   {
+    "rank": 10,
+    "previous_rank": null,
+    "name": "Grey Goose",
+    "slug": "grey-goose",
+    "korean": false,
+    "evidence": null,
+    "description": "A French vodka brand, established in 1997, distilled from French wheat."
+   },
+   {
+    "rank": 11,
+    "previous_rank": null,
+    "name": "Diplomático Reserva Exclusiva",
+    "slug": "diplomático-reserva-exclusiva-2",
+    "korean": false,
+    "evidence": null,
+    "description": "A premium dark rum from Venezuela, aged for up to 12 years, known for its rich, sweet, and complex flavor profile."
+   },
+   {
+    "rank": 12,
+    "previous_rank": null,
+    "name": "Belvedere Organic",
+    "slug": "belvedere-organic-2",
+    "korean": false,
+    "evidence": null,
+    "description": "Polish vodka made from organically certified Dankowskie Diamond rye and water from Belvedere’s own wells."
+   },
+   {
+    "rank": 13,
+    "previous_rank": null,
+    "name": "Hendrick’s",
+    "slug": "hendrick-s",
+    "korean": false,
+    "evidence": null,
+    "description": "A Scottish gin brand, launched in 1999, distinguished by its infusion of cucumber and rose petals."
+   },
+   {
+    "rank": 14,
+    "previous_rank": null,
+    "name": "Old Forester 1920",
+    "slug": "old-forester-1920",
+    "korean": false,
+    "evidence": null,
+    "description": "An American Kentucky Straight Bourbon Whiskey from Old Forester, part of their Whiskey Row series, commemorating Prohibition-era bottling."
+   },
+   {
+    "rank": 15,
+    "previous_rank": null,
+    "name": "LALO Blanco",
+    "slug": "lalo-blanco",
+    "korean": false,
+    "evidence": null,
+    "description": "Unaged tequila made in Jalisco, Mexico, by LALO Tequila, a brand founded by Eduardo González."
+   }
+  ],
+  "signal": "blank",
+  "surfaces": [
+   {
+    "model_id": "serpapi/google-ai-overview",
+    "name": "Google AI Overviews",
+    "role": "scored",
+    "weight": 28
+   },
+   {
+    "model_id": "openai/gpt-6-luna",
+    "name": "GPT-6 Luna",
+    "role": "scored",
+    "weight": 20
+   },
+   {
+    "model_id": "anthropic/claude-haiku-5.5",
+    "name": "Claude Haiku 5.5",
+    "role": "scored",
+    "weight": 17
+   },
+   {
+    "model_id": "google/gemini-3.5-flash-lite",
+    "name": "Gemini 3.5 Flash-Lite",
+    "role": "scored",
+    "weight": 16
+   },
+   {
+    "model_id": "serpapi/google-ai-mode",
+    "name": "Google AI Mode",
+    "role": "scored",
+    "weight": 11
+   },
+   {
+    "model_id": "serpapi/bing-copilot",
+    "name": "Microsoft Copilot",
+    "role": "scored",
+    "weight": 8
+   }
+  ],
+  "window": {
+   "from_week": "2026-11-29",
+   "to_week": "2026-11-29"
+  },
+  "korean_by_surface": [
+   {
+    "model_id": "serpapi/google-ai-overview",
+    "name": "Google AI Overviews",
+    "weight": 28,
+    "mentions": 0,
+    "trials": 0
+   },
+   {
+    "model_id": "openai/gpt-6-luna",
+    "name": "GPT-6 Luna",
+    "weight": 20,
+    "mentions": 0,
+    "trials": 0
+   },
+   {
+    "model_id": "anthropic/claude-haiku-5.5",
+    "name": "Claude Haiku 5.5",
+    "weight": 17,
+    "mentions": 0,
+    "trials": 0
+   },
+   {
+    "model_id": "google/gemini-3.5-flash-lite",
+    "name": "Gemini 3.5 Flash-Lite",
+    "weight": 16,
+    "mentions": 0,
+    "trials": 0
+   },
+   {
+    "model_id": "serpapi/google-ai-mode",
+    "name": "Google AI Mode",
+    "weight": 11,
+    "mentions": 0,
+    "trials": 0
+   },
+   {
+    "model_id": "serpapi/bing-copilot",
+    "name": "Microsoft Copilot",
+    "weight": 8,
+    "mentions": 0,
+    "trials": 0
+   }
+  ],
+  "korean_rows": [],
+  "leader_row": {
+   "name": "Wild Turkey 101",
+   "slug": "wild-turkey-101-2",
+   "cells": [
+    {
+     "model_id": "serpapi/google-ai-overview",
+     "trials": 10,
+     "mentions": 3
+    },
+    {
+     "model_id": "openai/gpt-6-luna",
+     "trials": 10,
+     "mentions": 2
+    },
+    {
+     "model_id": "anthropic/claude-haiku-5.5",
+     "trials": 10,
+     "mentions": 4
+    },
+    {
+     "model_id": "google/gemini-3.5-flash-lite",
+     "trials": 10,
+     "mentions": 2
+    },
+    {
+     "model_id": "serpapi/google-ai-mode",
+     "trials": 10,
+     "mentions": 2
+    },
+    {
+     "model_id": "serpapi/bing-copilot",
+     "trials": 10,
+     "mentions": 1
+    }
+   ],
+   "total": {
+    "trials": 60,
+    "mentions": 14
+   }
+  },
+  "citations": {
+   "week_start": "2026-11-29",
+   "answers": [
+    {
+     "model_id": "serpapi/google-ai-overview",
+     "asked": 10,
+     "answers": 10,
+     "cited_answers": 10
+    },
+    {
+     "model_id": "openai/gpt-6-luna",
+     "asked": 10,
+     "answers": 10,
+     "cited_answers": 10
+    },
+    {
+     "model_id": "anthropic/claude-haiku-5.5",
+     "asked": 10,
+     "answers": 10,
+     "cited_answers": 10
+    },
+    {
+     "model_id": "google/gemini-3.5-flash-lite",
+     "asked": 10,
+     "answers": 10,
+     "cited_answers": 10
+    },
+    {
+     "model_id": "serpapi/google-ai-mode",
+     "asked": 10,
+     "answers": 10,
+     "cited_answers": 10
+    },
+    {
+     "model_id": "serpapi/bing-copilot",
+     "asked": 10,
+     "answers": 10,
+     "cited_answers": 10
+    }
+   ],
+   "types": [
+    {
+     "type": "other",
+     "responses": 59,
+     "answers": 60
+    },
+    {
+     "type": "social",
+     "responses": 15,
+     "answers": 60
+    },
+    {
+     "type": "community",
+     "responses": 13,
+     "answers": 60
+    },
+    {
+     "type": "media",
+     "responses": 12,
+     "answers": 60
+    },
+    {
+     "type": "portal",
+     "responses": 2,
+     "answers": 60
+    },
+    {
+     "type": "reference",
+     "responses": 1,
+     "answers": 60
+    }
+   ],
+   "domains": [
+    {
+     "domain": "vinepair.com",
+     "type": "other",
+     "responses": 22,
+     "models": 5,
+     "top_url": {
+      "url": "https://vinepair.com/buy-this-booze/best-vodkas-2026/",
+      "title": "The 20 Best Vodkas for 2026"
+     }
+    },
+    {
+     "domain": "thewhiskeywash.com",
+     "type": "other",
+     "responses": 17,
+     "models": 6,
+     "top_url": {
+      "url": "https://thewhiskeywash.com/best-whiskies/best-beginner-whiskey/",
+      "title": "Best Beginner Whiskey 2026 | Easy Bottles to Start With"
+     }
+    },
+    {
+     "domain": "youtube.com",
+     "type": "social",
+     "responses": 15,
+     "models": 4,
+     "top_url": {
+      "url": "https://www.youtube.com/watch?v=E29CRYZQpoI",
+      "title": "Top 5 Best Canned Cocktails & Seltzers for Summer 2026"
+     }
+    },
+    {
+     "domain": "reddit.com",
+     "type": "community",
+     "responses": 13,
+     "models": 3,
+     "top_url": {
+      "url": "https://www.reddit.com/r/Gin/comments/188w2cy/what_is_the_best_gin_of_them_all/",
+      "title": "What IS the best gin of them all? - Reddit"
+     }
+    },
+    {
+     "domain": "tastingtable.com",
+     "type": "other",
+     "responses": 11,
+     "models": 2,
+     "top_url": null
+    },
+    {
+     "domain": "12x75.com",
+     "type": "other",
+     "responses": 10,
+     "models": 4,
+     "top_url": {
+      "url": "https://www.12x75.com/best-whiskey/",
+      "title": "Best Whiskey 2026"
+     }
+    },
+    {
+     "domain": "boozemakers.com",
+     "type": "other",
+     "responses": 9,
+     "models": 2,
+     "top_url": {
+      "url": "https://www.boozemakers.com/articles/top-10-whiskeys",
+      "title": "The 10 Best Whiskeys of 2026: A World Tour of Excellence"
+     }
+    },
+    {
+     "domain": "forbes.com",
+     "type": "media",
+     "responses": 9,
+     "models": 5,
+     "top_url": {
+      "url": "https://www.forbes.com/sites/chrisperugini/2026/11/09/the-worlds-best-whiskies-at-the-2026-top-shelf-awards/",
+      "title": "The World's Best Whiskies At The 2026 Top Shelf Awards - Forbes"
+     }
+    }
+   ]
+  },
+  "focus": {
+   "slug": "wild-turkey-101-2",
+   "name": "Wild Turkey 101",
+   "korean": false,
+   "window": {
+    "to_week": "2026-11-29",
+    "weeks": 4
+   },
+   "sources": [
+    {
+     "domain": "thewhiskeywash.com",
+     "type": "other",
+     "answers": 13,
+     "questions": 4,
+     "surfaces": 5
+    },
+    {
+     "domain": "vinepair.com",
+     "type": "other",
+     "answers": 11,
+     "questions": 4,
+     "surfaces": 4
+    },
+    {
+     "domain": "12x75.com",
+     "type": "other",
+     "answers": 8,
+     "questions": 4,
+     "surfaces": 2
+    },
+    {
+     "domain": "boozemakers.com",
+     "type": "other",
+     "answers": 8,
+     "questions": 4,
+     "surfaces": 2
+    },
+    {
+     "domain": "tastingtable.com",
+     "type": "other",
+     "answers": 6,
+     "questions": 3,
+     "surfaces": 2
+    },
+    {
+     "domain": "youtube.com",
+     "type": "social",
+     "answers": 6,
+     "questions": 3,
+     "surfaces": 2
+    }
+   ],
+   "co_mentions": [
+    {
+     "name": "Evan Williams Bottled in Bond",
+     "slug": "evan-williams-bottled-in-bond",
+     "answers": 12
+    },
+    {
+     "name": "Elijah Craig Small Batch",
+     "slug": "elijah-craig-small-batch",
+     "answers": 9
+    },
+    {
+     "name": "Four Roses Single Barrel",
+     "slug": "four-roses-single-barrel-2",
+     "answers": 9
+    },
+    {
+     "name": "George T. Stagg",
+     "slug": "george-t-stagg",
+     "answers": 7
+    },
+    {
+     "name": "Rittenhouse Rye Bottled-in-Bond",
+     "slug": "rittenhouse-rye-bottled-in-bond",
+     "answers": 7
+    },
+    {
+     "name": "Knob Creek 9 Year (100 Proof)",
+     "slug": "knob-creek-9-year-100-proof",
+     "answers": 6
+    }
+   ]
+  }
+ },
+ "kr": {
+  "edition": {
+   "week_start": "2026-12-20",
+   "previous_week": "2026-12-13",
+   "methodology_version": "7.2",
+   "total": 387
+  },
+  "top": [
+   {
+    "rank": 1,
+    "previous_rank": 1,
+    "name": "제임슨 스탠다드",
+    "slug": "제임슨-스탠다드"
+   },
+   {
+    "rank": 2,
+    "previous_rank": 3,
+    "name": "조니워커 블랙 라벨",
+    "slug": "조니워커-블랙-라벨"
+   },
+   {
+    "rank": 3,
+    "previous_rank": 2,
+    "name": "글렌피딕 12년",
+    "slug": "글렌피딕-12년"
+   },
+   {
+    "rank": 4,
+    "previous_rank": 4,
+    "name": "메이커스 마크",
+    "slug": "메이커스-마크"
+   },
+   {
+    "rank": 5,
+    "previous_rank": 6,
+    "name": "Wild Turkey 101",
+    "slug": "wild-turkey-101"
+   },
+   {
+    "rank": 6,
+    "previous_rank": 5,
+    "name": "조니 워커 블루 라벨",
+    "slug": "조니-워커-블루-라벨"
+   },
+   {
+    "rank": 7,
+    "previous_rank": 8,
+    "name": "버팔로 트레이스",
+    "slug": "버팔로-트레이스"
+   },
+   {
+    "rank": 8,
+    "previous_rank": 7,
+    "name": "산토리 가쿠빈",
+    "slug": "산토리-가쿠빈"
+   },
+   {
+    "rank": 9,
+    "previous_rank": 9,
+    "name": "화요 25",
+    "slug": "화요-25"
+   },
+   {
+    "rank": 10,
+    "previous_rank": 10,
+    "name": "발베니 더블우드 12년",
+    "slug": "발베니-더블우드-12년"
+   }
+  ],
+  "citations": {
+   "week_start": "2026-12-20",
+   "types": [
+    {
+     "type": "other",
+     "responses": 32,
+     "answers": 48
+    },
+    {
+     "type": "portal",
+     "responses": 21,
+     "answers": 48
+    },
+    {
+     "type": "social",
+     "responses": 13,
+     "answers": 48
+    },
+    {
+     "type": "media",
+     "responses": 11,
+     "answers": 48
+    },
+    {
+     "type": "community",
+     "responses": 8,
+     "answers": 48
+    },
+    {
+     "type": "shopping",
+     "responses": 4,
+     "answers": 48
+    }
+   ],
+   "domains": [
+    {
+     "domain": "blog.naver.com",
+     "type": "portal",
+     "responses": 16
+    },
+    {
+     "domain": "youtube.com",
+     "type": "social",
+     "responses": 12
+    },
+    {
+     "domain": "dailyshot.co",
+     "type": "other",
+     "responses": 7
+    },
+    {
+     "domain": "gqkorea.co.kr",
+     "type": "media",
+     "responses": 6
+    },
+    {
+     "domain": "product.shopping.naver.com",
+     "type": "shopping",
+     "responses": 3
+    },
+    {
+     "domain": "jejusamjung.com",
+     "type": "other",
+     "responses": 3
+    }
+   ]
+  }
+ },
+ "fetched_at": "2026-12-20T21:57:37.811Z"
+}

@@ -1,0 +1,832 @@
+{
+ "key": "products-home-air",
+ "group": "home",
+ "name_ko": "공기청정기 및 냉난방 가전",
+ "name_en": "Air Purifiers & Climate Appliances",
+ "na": {
+  "edition": {
+   "week_start": "2026-11-29",
+   "previous_week": null,
+   "methodology_version": "5.1",
+   "total": 281
+  },
+  "top": [
+   {
+    "rank": 1,
+    "previous_rank": null,
+    "name": "Blueair Blue Pure 211i Max",
+    "slug": "blueair-blue-pure-211i-max",
+    "korean": false,
+    "evidence": null,
+    "description": "The Blueair Blue Pure 211i Max is a large-room smart air purifier featuring Blueair's HEPASilent filtration technology."
+   },
+   {
+    "rank": 2,
+    "previous_rank": null,
+    "name": "Winix 5530",
+    "slug": "winix-5530",
+    "korean": true,
+    "evidence": "A South Korean company founded in 1973, spec…",
+    "description": "A South Korean company founded in 1973, specializing in air purifiers, dehumidifiers, and water purifiers."
+   },
+   {
+    "rank": 3,
+    "previous_rank": null,
+    "name": "Levoit Core 300",
+    "slug": "levoit-core-300",
+    "korean": false,
+    "evidence": null,
+    "description": "The Levoit Core 300 is a popular compact air purifier known for its cylindrical design and 360-degree filtration."
+   },
+   {
+    "rank": 4,
+    "previous_rank": null,
+    "name": "Whynter NEX ARC-1230WN",
+    "slug": "whynter-nex-arc-1230wn",
+    "korean": false,
+    "evidence": null,
+    "description": "A portable air conditioner from Whynter, known for its compact design and cooling capabilities."
+   },
+   {
+    "rank": 5,
+    "previous_rank": null,
+    "name": "Coway Airmega AP-1512HH Mighty",
+    "slug": "coway-airmega-ap-1512hh-mighty",
+    "korean": true,
+    "evidence": "수동 확인",
+    "description": "A popular air purifier by Coway, known for its compact size and multi-stage filtration system effective against various air pollutants."
+   },
+   {
+    "rank": 6,
+    "previous_rank": null,
+    "name": "Coway Mighty2",
+    "slug": "coway-mighty2",
+    "korean": true,
+    "evidence": "수동 확인",
+    "description": "The Coway Mighty2 is an air purifier model from the South Korean company Coway, an updated version of the popular Airmega Mighty."
+   },
+   {
+    "rank": 7,
+    "previous_rank": null,
+    "name": "Coway Airmega Mighty",
+    "slug": "coway-airmega-mighty",
+    "korean": true,
+    "evidence": "수동 확인",
+    "description": "The Coway Airmega Mighty (AP-1512HH) is a South Korean-designed air purifier widely recognized for its performance and energy efficiency."
+   },
+   {
+    "rank": 8,
+    "previous_rank": null,
+    "name": "Dreo Cruiser Pro T1",
+    "slug": "dreo-cruiser-pro-t1",
+    "korean": false,
+    "evidence": null,
+    "description": "A Dreo tower fan model, often recognized for its quiet performance and efficient air circulation capabilities."
+   },
+   {
+    "rank": 9,
+    "previous_rank": null,
+    "name": "Levoit Vital 200S",
+    "slug": "levoit-vital-200s",
+    "korean": false,
+    "evidence": null,
+    "description": "The Levoit Vital 200S is a smart air purifier featuring a three-stage filtration system and a coverage area of up to 1,900 sq ft."
+   },
+   {
+    "rank": 10,
+    "previous_rank": null,
+    "name": "Levoit Core 600S",
+    "slug": "levoit-core-600s",
+    "korean": false,
+    "evidence": null,
+    "description": "The Levoit Core 600S is a large-room smart air purifier featuring a powerful 3-stage filtration system for expansive areas."
+   },
+   {
+    "rank": 11,
+    "previous_rank": null,
+    "name": "Hunter Aerodyne Smart",
+    "slug": "hunter-aerodyne-smart",
+    "korean": false,
+    "evidence": null,
+    "description": "A smart ceiling fan from Hunter's Aerodyne series, featuring modern design and smart home connectivity."
+   },
+   {
+    "rank": 12,
+    "previous_rank": null,
+    "name": "Daikin",
+    "slug": "daikin",
+    "korean": false,
+    "evidence": null,
+    "description": "A Japanese multinational air conditioning and compressor manufacturing company, founded in 1924."
+   },
+   {
+    "rank": 13,
+    "previous_rank": null,
+    "name": "Dreo",
+    "slug": "dreo",
+    "korean": false,
+    "evidence": null,
+    "description": "A brand specializing in home appliances, including fans, air purifiers, and portable heaters."
+   },
+   {
+    "rank": 14,
+    "previous_rank": null,
+    "name": "Levoit Core 400S",
+    "slug": "levoit-core-400s",
+    "korean": false,
+    "evidence": null,
+    "description": "The Levoit Core 400S is a smart air purifier with a 3-stage filtration system, suitable for medium to large rooms."
+   },
+   {
+    "rank": 15,
+    "previous_rank": null,
+    "name": "Levoit LV600S Smart Hybrid Ultrasonic Humidifier",
+    "slug": "levoit-lv600s-smart-hybrid-ultrasonic-humidifier",
+    "korean": false,
+    "evidence": null,
+    "description": "A smart, ultrasonic humidifier by Levoit that adds moisture to the air using both warm and cool mist, controllable via app."
+   }
+  ],
+  "signal": "open",
+  "surfaces": [
+   {
+    "model_id": "serpapi/google-ai-overview",
+    "name": "Google AI Overviews",
+    "role": "scored",
+    "weight": 28
+   },
+   {
+    "model_id": "openai/gpt-6-luna",
+    "name": "GPT-6 Luna",
+    "role": "scored",
+    "weight": 20
+   },
+   {
+    "model_id": "anthropic/claude-haiku-5.5",
+    "name": "Claude Haiku 5.5",
+    "role": "scored",
+    "weight": 17
+   },
+   {
+    "model_id": "google/gemini-3.5-flash-lite",
+    "name": "Gemini 3.5 Flash-Lite",
+    "role": "scored",
+    "weight": 16
+   },
+   {
+    "model_id": "serpapi/google-ai-mode",
+    "name": "Google AI Mode",
+    "role": "scored",
+    "weight": 11
+   },
+   {
+    "model_id": "serpapi/bing-copilot",
+    "name": "Microsoft Copilot",
+    "role": "scored",
+    "weight": 8
+   }
+  ],
+  "window": {
+   "from_week": "2026-11-29",
+   "to_week": "2026-11-29"
+  },
+  "korean_by_surface": [
+   {
+    "model_id": "serpapi/google-ai-overview",
+    "name": "Google AI Overviews",
+    "weight": 28,
+    "mentions": 3,
+    "trials": 10
+   },
+   {
+    "model_id": "openai/gpt-6-luna",
+    "name": "GPT-6 Luna",
+    "weight": 20,
+    "mentions": 3,
+    "trials": 10
+   },
+   {
+    "model_id": "anthropic/claude-haiku-5.5",
+    "name": "Claude Haiku 5.5",
+    "weight": 17,
+    "mentions": 2,
+    "trials": 10
+   },
+   {
+    "model_id": "google/gemini-3.5-flash-lite",
+    "name": "Gemini 3.5 Flash-Lite",
+    "weight": 16,
+    "mentions": 6,
+    "trials": 10
+   },
+   {
+    "model_id": "serpapi/google-ai-mode",
+    "name": "Google AI Mode",
+    "weight": 11,
+    "mentions": 5,
+    "trials": 10
+   },
+   {
+    "model_id": "serpapi/bing-copilot",
+    "name": "Microsoft Copilot",
+    "weight": 8,
+    "mentions": 3,
+    "trials": 10
+   }
+  ],
+  "korean_rows": [
+   {
+    "name": "Winix 5530",
+    "slug": "winix-5530",
+    "rank": 2,
+    "cells": [
+     {
+      "model_id": "serpapi/google-ai-overview",
+      "trials": 10,
+      "mentions": 0
+     },
+     {
+      "model_id": "openai/gpt-6-luna",
+      "trials": 10,
+      "mentions": 2
+     },
+     {
+      "model_id": "anthropic/claude-haiku-5.5",
+      "trials": 10,
+      "mentions": 0
+     },
+     {
+      "model_id": "google/gemini-3.5-flash-lite",
+      "trials": 10,
+      "mentions": 2
+     },
+     {
+      "model_id": "serpapi/google-ai-mode",
+      "trials": 10,
+      "mentions": 1
+     },
+     {
+      "model_id": "serpapi/bing-copilot",
+      "trials": 10,
+      "mentions": 2
+     }
+    ],
+    "total": {
+     "trials": 60,
+     "mentions": 7
+    }
+   },
+   {
+    "name": "Coway Airmega AP-1512HH Mighty",
+    "slug": "coway-airmega-ap-1512hh-mighty",
+    "rank": 5,
+    "cells": [
+     {
+      "model_id": "serpapi/google-ai-overview",
+      "trials": 10,
+      "mentions": 1
+     },
+     {
+      "model_id": "openai/gpt-6-luna",
+      "trials": 10,
+      "mentions": 1
+     },
+     {
+      "model_id": "anthropic/claude-haiku-5.5",
+      "trials": 10,
+      "mentions": 1
+     },
+     {
+      "model_id": "google/gemini-3.5-flash-lite",
+      "trials": 10,
+      "mentions": 1
+     },
+     {
+      "model_id": "serpapi/google-ai-mode",
+      "trials": 10,
+      "mentions": 1
+     },
+     {
+      "model_id": "serpapi/bing-copilot",
+      "trials": 10,
+      "mentions": 0
+     }
+    ],
+    "total": {
+     "trials": 60,
+     "mentions": 5
+    }
+   },
+   {
+    "name": "Coway Mighty2",
+    "slug": "coway-mighty2",
+    "rank": 6,
+    "cells": [
+     {
+      "model_id": "serpapi/google-ai-overview",
+      "trials": 10,
+      "mentions": 1
+     },
+     {
+      "model_id": "openai/gpt-6-luna",
+      "trials": 10,
+      "mentions": 0
+     },
+     {
+      "model_id": "anthropic/claude-haiku-5.5",
+      "trials": 10,
+      "mentions": 1
+     },
+     {
+      "model_id": "google/gemini-3.5-flash-lite",
+      "trials": 10,
+      "mentions": 1
+     },
+     {
+      "model_id": "serpapi/google-ai-mode",
+      "trials": 10,
+      "mentions": 1
+     },
+     {
+      "model_id": "serpapi/bing-copilot",
+      "trials": 10,
+      "mentions": 1
+     }
+    ],
+    "total": {
+     "trials": 60,
+     "mentions": 5
+    }
+   },
+   {
+    "name": "Coway Airmega Mighty",
+    "slug": "coway-airmega-mighty",
+    "rank": 7,
+    "cells": [
+     {
+      "model_id": "serpapi/google-ai-overview",
+      "trials": 10,
+      "mentions": 1
+     },
+     {
+      "model_id": "openai/gpt-6-luna",
+      "trials": 10,
+      "mentions": 0
+     },
+     {
+      "model_id": "anthropic/claude-haiku-5.5",
+      "trials": 10,
+      "mentions": 0
+     },
+     {
+      "model_id": "google/gemini-3.5-flash-lite",
+      "trials": 10,
+      "mentions": 2
+     },
+     {
+      "model_id": "serpapi/google-ai-mode",
+      "trials": 10,
+      "mentions": 2
+     },
+     {
+      "model_id": "serpapi/bing-copilot",
+      "trials": 10,
+      "mentions": 0
+     }
+    ],
+    "total": {
+     "trials": 60,
+     "mentions": 5
+    }
+   }
+  ],
+  "leader_row": {
+   "name": "Blueair Blue Pure 211i Max",
+   "slug": "blueair-blue-pure-211i-max",
+   "cells": [
+    {
+     "model_id": "serpapi/google-ai-overview",
+     "trials": 10,
+     "mentions": 2
+    },
+    {
+     "model_id": "openai/gpt-6-luna",
+     "trials": 10,
+     "mentions": 0
+    },
+    {
+     "model_id": "anthropic/claude-haiku-5.5",
+     "trials": 10,
+     "mentions": 2
+    },
+    {
+     "model_id": "google/gemini-3.5-flash-lite",
+     "trials": 10,
+     "mentions": 1
+    },
+    {
+     "model_id": "serpapi/google-ai-mode",
+     "trials": 10,
+     "mentions": 1
+    },
+    {
+     "model_id": "serpapi/bing-copilot",
+     "trials": 10,
+     "mentions": 0
+    }
+   ],
+   "total": {
+    "trials": 60,
+    "mentions": 6
+   }
+  },
+  "citations": {
+   "week_start": "2026-11-29",
+   "answers": [
+    {
+     "model_id": "serpapi/google-ai-overview",
+     "asked": 10,
+     "answers": 9,
+     "cited_answers": 9
+    },
+    {
+     "model_id": "openai/gpt-6-luna",
+     "asked": 10,
+     "answers": 10,
+     "cited_answers": 10
+    },
+    {
+     "model_id": "anthropic/claude-haiku-5.5",
+     "asked": 10,
+     "answers": 10,
+     "cited_answers": 10
+    },
+    {
+     "model_id": "google/gemini-3.5-flash-lite",
+     "asked": 10,
+     "answers": 10,
+     "cited_answers": 10
+    },
+    {
+     "model_id": "serpapi/google-ai-mode",
+     "asked": 10,
+     "answers": 10,
+     "cited_answers": 10
+    },
+    {
+     "model_id": "serpapi/bing-copilot",
+     "asked": 10,
+     "answers": 10,
+     "cited_answers": 10
+    }
+   ],
+   "types": [
+    {
+     "type": "other",
+     "responses": 56,
+     "answers": 59
+    },
+    {
+     "type": "media",
+     "responses": 37,
+     "answers": 59
+    },
+    {
+     "type": "shopping",
+     "responses": 18,
+     "answers": 59
+    },
+    {
+     "type": "social",
+     "responses": 12,
+     "answers": 59
+    },
+    {
+     "type": "public",
+     "responses": 7,
+     "answers": 59
+    },
+    {
+     "type": "portal",
+     "responses": 5,
+     "answers": 59
+    },
+    {
+     "type": "community",
+     "responses": 5,
+     "answers": 59
+    }
+   ],
+   "domains": [
+    {
+     "domain": "rtings.com",
+     "type": "other",
+     "responses": 19,
+     "models": 5,
+     "top_url": {
+      "url": "https://www.rtings.com/air-conditioner/reviews/best/portable",
+      "title": "The 4 Best Portable Air Conditioners of 2026 - RTINGS.com"
+     }
+    },
+    {
+     "domain": "shopping.google.com",
+     "type": "shopping",
+     "responses": 18,
+     "models": 2,
+     "top_url": {
+      "url": "https://www.google.com/search?ibp=oshop&prds=pvt:hg,pvo:29,mid:576462563263624639,imageDocid:13261266289734999552,gpcid:13225146122390411169,headlineOfferDocid:8536733158323687137,catalogid:6678094591745642908,productDocid:11492363411698905576,rds:PC_13225146122390411169%7CPROD_PC_13225146122390411169&q=product",
+      "title": "Coway Airmega AP-1512HH Mighty"
+     }
+    },
+    {
+     "domain": "forbes.com",
+     "type": "media",
+     "responses": 18,
+     "models": 4,
+     "top_url": {
+      "url": "https://www.forbes.com/sites/forbes-personal-shopper/article/best-air-purifier-for-allergies/",
+      "title": "Best Air Purifiers For Allergies 2026 - Forbes Vetted"
+     }
+    },
+    {
+     "domain": "nytimes.com",
+     "type": "media",
+     "responses": 12,
+     "models": 2,
+     "top_url": {
+      "url": "https://www.nytimes.com/wirecutter/reviews/best-air-purifier/",
+      "title": "The 4 Best Air Purifiers of 2026 | Reviews by Wirecutter"
+     }
+    },
+    {
+     "domain": "youtube.com",
+     "type": "social",
+     "responses": 12,
+     "models": 4,
+     "top_url": {
+      "url": "https://www.youtube.com/watch?v=gH-j_1J34sw",
+      "title": "6 Best Humidifiers 2026"
+     }
+    },
+    {
+     "domain": "consumerreports.org",
+     "type": "other",
+     "responses": 9,
+     "models": 4,
+     "top_url": {
+      "url": "https://www.consumerreports.org/appliances/air-purifiers/best-air-purifiers-of-the-year-a1197763201/",
+      "title": "8 Best Air Purifiers of 2026, Tested by Our Experts - Consumer Reports"
+     }
+    },
+    {
+     "domain": "bobvila.com",
+     "type": "other",
+     "responses": 9,
+     "models": 4,
+     "top_url": {
+      "url": "https://www.bobvila.com/reviews/best-ceiling-fans-2025/",
+      "title": "The Best Ceiling Fans of 2025 | Tested by Bob Vila"
+     }
+    },
+    {
+     "domain": "housefresh.com",
+     "type": "other",
+     "responses": 8,
+     "models": 4,
+     "top_url": {
+      "url": "https://housefresh.com/best-air-purifiers-we-tested/",
+      "title": "The best air purifiers you can buy in 2026 - HouseFresh"
+     }
+    }
+   ]
+  },
+  "focus": {
+   "slug": "winix-5530",
+   "name": "Winix 5530",
+   "korean": true,
+   "window": {
+    "to_week": "2026-11-29",
+    "weeks": 4
+   },
+   "sources": [
+    {
+     "domain": "rtings.com",
+     "type": "other",
+     "answers": 11,
+     "questions": 3,
+     "surfaces": 5
+    },
+    {
+     "domain": "housefresh.com",
+     "type": "other",
+     "answers": 6,
+     "questions": 3,
+     "surfaces": 4
+    },
+    {
+     "domain": "epa.gov",
+     "type": "public",
+     "answers": 4,
+     "questions": 2,
+     "surfaces": 1
+    },
+    {
+     "domain": "forbes.com",
+     "type": "media",
+     "answers": 4,
+     "questions": 3,
+     "surfaces": 1
+    },
+    {
+     "domain": "techgearlab.com",
+     "type": "other",
+     "answers": 3,
+     "questions": 2,
+     "surfaces": 2
+    },
+    {
+     "domain": "ahamverifide.org",
+     "type": "other",
+     "answers": 2,
+     "questions": 2,
+     "surfaces": 1
+    }
+   ],
+   "co_mentions": [
+    {
+     "name": "Blueair Blue Signature Large",
+     "slug": "blueair-blue-signature-large",
+     "answers": 5
+    },
+    {
+     "name": "Levoit Vital 200S",
+     "slug": "levoit-vital-200s",
+     "answers": 5
+    },
+    {
+     "name": "AirFanta 3Pro",
+     "slug": "airfanta-3pro",
+     "answers": 4
+    },
+    {
+     "name": "Coway Airmega Mighty",
+     "slug": "coway-airmega-mighty",
+     "answers": 4
+    },
+    {
+     "name": "Levoit Core 300",
+     "slug": "levoit-core-300",
+     "answers": 4
+    },
+    {
+     "name": "Dreo Air Purifier 539S",
+     "slug": "dreo-air-purifier-539s",
+     "answers": 4
+    }
+   ]
+  }
+ },
+ "kr": {
+  "edition": {
+   "week_start": "2026-12-20",
+   "previous_week": "2026-12-13",
+   "methodology_version": "7.2",
+   "total": 338
+  },
+  "top": [
+   {
+    "rank": 1,
+    "previous_rank": 2,
+    "name": "LG전자",
+    "slug": "lg전자"
+   },
+   {
+    "rank": 2,
+    "previous_rank": 1,
+    "name": "Samsung Electronics",
+    "slug": "samsung-electronics-2"
+   },
+   {
+    "rank": 3,
+    "previous_rank": 4,
+    "name": "위닉스",
+    "slug": "위닉스"
+   },
+   {
+    "rank": 4,
+    "previous_rank": 3,
+    "name": "경동나비엔",
+    "slug": "경동나비엔"
+   },
+   {
+    "rank": 5,
+    "previous_rank": 9,
+    "name": "캐리어",
+    "slug": "캐리어"
+   },
+   {
+    "rank": 6,
+    "previous_rank": 8,
+    "name": "일월",
+    "slug": "일월"
+   },
+   {
+    "rank": 7,
+    "previous_rank": 5,
+    "name": "파세코",
+    "slug": "파세코"
+   },
+   {
+    "rank": 8,
+    "previous_rank": 7,
+    "name": "스팀보이",
+    "slug": "스팀보이"
+   },
+   {
+    "rank": 9,
+    "previous_rank": 6,
+    "name": "코웨이",
+    "slug": "코웨이"
+   },
+   {
+    "rank": 10,
+    "previous_rank": 13,
+    "name": "LG 퓨리케어 360° 플러스 AS305DWWA",
+    "slug": "lg-퓨리케어-360-플러스-as305dwwa"
+   }
+  ],
+  "citations": {
+   "week_start": "2026-12-20",
+   "types": [
+    {
+     "type": "other",
+     "responses": 34,
+     "answers": 48
+    },
+    {
+     "type": "portal",
+     "responses": 19,
+     "answers": 48
+    },
+    {
+     "type": "shopping",
+     "responses": 11,
+     "answers": 48
+    },
+    {
+     "type": "social",
+     "responses": 9,
+     "answers": 48
+    },
+    {
+     "type": "community",
+     "responses": 6,
+     "answers": 48
+    },
+    {
+     "type": "media",
+     "responses": 5,
+     "answers": 48
+    },
+    {
+     "type": "public",
+     "responses": 3,
+     "answers": 48
+    }
+   ],
+   "domains": [
+    {
+     "domain": "blog.naver.com",
+     "type": "portal",
+     "responses": 12
+    },
+    {
+     "domain": "nosearch.com",
+     "type": "other",
+     "responses": 11
+    },
+    {
+     "domain": "youtube.com",
+     "type": "social",
+     "responses": 9
+    },
+    {
+     "domain": "product.shopping.naver.com",
+     "type": "shopping",
+     "responses": 7
+    },
+    {
+     "domain": "ajd.co.kr",
+     "type": "other",
+     "responses": 7
+    },
+    {
+     "domain": "lge.co.kr",
+     "type": "other",
+     "responses": 6
+    }
+   ]
+  }
+ },
+ "fetched_at": "2026-12-20T21:58:52.616Z"
+}

@@ -1,0 +1,684 @@
+{
+ "key": "products-food-chocolate",
+ "group": "food",
+ "name_ko": "초콜릿 및 캔디",
+ "name_en": "Chocolate & Candy",
+ "na": {
+  "edition": {
+   "week_start": "2026-11-29",
+   "previous_week": null,
+   "methodology_version": "5.1",
+   "total": 281
+  },
+  "top": [
+   {
+    "rank": 1,
+    "previous_rank": null,
+    "name": "Lindt",
+    "slug": "lindt",
+    "korean": false,
+    "evidence": null,
+    "description": "A Swiss chocolatier and confectionery company founded in 1845, famous for its chocolate truffles and bars, including the Lindor line."
+   },
+   {
+    "rank": 2,
+    "previous_rank": null,
+    "name": "Ghirardelli",
+    "slug": "ghirardelli",
+    "korean": false,
+    "evidence": null,
+    "description": "An American confectioner founded by Domenico Ghirardelli in 1852 in San Francisco, known for premium chocolate products."
+   },
+   {
+    "rank": 3,
+    "previous_rank": null,
+    "name": "Tony's Chocolonely",
+    "slug": "tony-s-chocolonely-2",
+    "korean": false,
+    "evidence": null,
+    "description": "A Dutch chocolate brand founded in 2005, known for its mission to make 100% slave-free chocolate."
+   },
+   {
+    "rank": 4,
+    "previous_rank": null,
+    "name": "Snickers",
+    "slug": "snickers",
+    "korean": false,
+    "evidence": null,
+    "description": "A popular chocolate bar made by Mars, Inc., consisting of nougat, caramel, peanuts, and milk chocolate, introduced in 1930."
+   },
+   {
+    "rank": 5,
+    "previous_rank": null,
+    "name": "Reese's",
+    "slug": "reese-s",
+    "korean": false,
+    "evidence": null,
+    "description": "American confectionery brand, famous for its peanut butter cups invented in 1928 by H.B. Reese."
+   },
+   {
+    "rank": 6,
+    "previous_rank": null,
+    "name": "Sour Patch Kids",
+    "slug": "sour-patch-kids-2",
+    "korean": false,
+    "evidence": null,
+    "description": "A brand of soft, chewy, sour-then-sweet candies, originally created in Canada in the 1970s and now distributed globally."
+   },
+   {
+    "rank": 7,
+    "previous_rank": null,
+    "name": "Kit Kat",
+    "slug": "kit-kat",
+    "korean": false,
+    "evidence": null,
+    "description": "A chocolate-covered wafer bar created by Rowntree's of York (UK) in 1935, now produced globally by Nestlé and in the US by Hershey."
+   },
+   {
+    "rank": 8,
+    "previous_rank": null,
+    "name": "M&M's",
+    "slug": "m-m-s",
+    "korean": false,
+    "evidence": null,
+    "description": "Colorful, button-shaped chocolates produced by Mars, Inc. since 1941, featuring a hard candy shell."
+   },
+   {
+    "rank": 9,
+    "previous_rank": null,
+    "name": "Goldbears",
+    "slug": "goldbears",
+    "korean": false,
+    "evidence": null,
+    "description": "The original gummy bear candy, produced by the German confectionery company Haribo, first created in 1922."
+   },
+   {
+    "rank": 10,
+    "previous_rank": null,
+    "name": "Nerds Gummy Clusters",
+    "slug": "nerds-gummy-clusters",
+    "korean": false,
+    "evidence": null,
+    "description": "A candy product from Ferrara Candy Company, combining chewy gummy centers with crunchy Nerds candy pieces."
+   },
+   {
+    "rank": 11,
+    "previous_rank": null,
+    "name": "Haribo",
+    "slug": "haribo-2",
+    "korean": false,
+    "evidence": null,
+    "description": "A German confectionery company founded in 1920, best known for its gummi candies, especially Goldbears."
+   },
+   {
+    "rank": 12,
+    "previous_rank": null,
+    "name": "Chocolove",
+    "slug": "chocolove",
+    "korean": false,
+    "evidence": null,
+    "description": "An American chocolate company founded in 1995 in Boulder, Colorado, known for its chocolate bars wrapped with a love poem."
+   },
+   {
+    "rank": 13,
+    "previous_rank": null,
+    "name": "See’s Assorted Chocolates",
+    "slug": "see-s-assorted-chocolates",
+    "korean": false,
+    "evidence": null,
+    "description": "A popular selection of chocolates from the American confectionery company See's Candies, founded in California in 1921."
+   },
+   {
+    "rank": 14,
+    "previous_rank": null,
+    "name": "Skittles",
+    "slug": "skittles-2",
+    "korean": false,
+    "evidence": null,
+    "description": "A brand of fruit-flavored chewy candies, first introduced by the British company A.P. Storry Ltd in 1974."
+   },
+   {
+    "rank": 15,
+    "previous_rank": null,
+    "name": "Valrhona",
+    "slug": "valrhona",
+    "korean": false,
+    "evidence": null,
+    "description": "A French chocolate manufacturer founded in 1922 in Tain-l'Hermitage, known for its premium professional-grade couverture chocolate."
+   }
+  ],
+  "signal": "blank",
+  "surfaces": [
+   {
+    "model_id": "serpapi/google-ai-overview",
+    "name": "Google AI Overviews",
+    "role": "scored",
+    "weight": 28
+   },
+   {
+    "model_id": "openai/gpt-6-luna",
+    "name": "GPT-6 Luna",
+    "role": "scored",
+    "weight": 20
+   },
+   {
+    "model_id": "anthropic/claude-haiku-5.5",
+    "name": "Claude Haiku 5.5",
+    "role": "scored",
+    "weight": 17
+   },
+   {
+    "model_id": "google/gemini-3.5-flash-lite",
+    "name": "Gemini 3.5 Flash-Lite",
+    "role": "scored",
+    "weight": 16
+   },
+   {
+    "model_id": "serpapi/google-ai-mode",
+    "name": "Google AI Mode",
+    "role": "scored",
+    "weight": 11
+   },
+   {
+    "model_id": "serpapi/bing-copilot",
+    "name": "Microsoft Copilot",
+    "role": "scored",
+    "weight": 8
+   }
+  ],
+  "window": {
+   "from_week": "2026-11-29",
+   "to_week": "2026-11-29"
+  },
+  "korean_by_surface": [
+   {
+    "model_id": "serpapi/google-ai-overview",
+    "name": "Google AI Overviews",
+    "weight": 28,
+    "mentions": 0,
+    "trials": 0
+   },
+   {
+    "model_id": "openai/gpt-6-luna",
+    "name": "GPT-6 Luna",
+    "weight": 20,
+    "mentions": 0,
+    "trials": 0
+   },
+   {
+    "model_id": "anthropic/claude-haiku-5.5",
+    "name": "Claude Haiku 5.5",
+    "weight": 17,
+    "mentions": 0,
+    "trials": 0
+   },
+   {
+    "model_id": "google/gemini-3.5-flash-lite",
+    "name": "Gemini 3.5 Flash-Lite",
+    "weight": 16,
+    "mentions": 0,
+    "trials": 0
+   },
+   {
+    "model_id": "serpapi/google-ai-mode",
+    "name": "Google AI Mode",
+    "weight": 11,
+    "mentions": 0,
+    "trials": 0
+   },
+   {
+    "model_id": "serpapi/bing-copilot",
+    "name": "Microsoft Copilot",
+    "weight": 8,
+    "mentions": 0,
+    "trials": 0
+   }
+  ],
+  "korean_rows": [],
+  "leader_row": {
+   "name": "Lindt",
+   "slug": "lindt",
+   "cells": [
+    {
+     "model_id": "serpapi/google-ai-overview",
+     "trials": 9,
+     "mentions": 3
+    },
+    {
+     "model_id": "openai/gpt-6-luna",
+     "trials": 9,
+     "mentions": 2
+    },
+    {
+     "model_id": "anthropic/claude-haiku-5.5",
+     "trials": 9,
+     "mentions": 4
+    },
+    {
+     "model_id": "google/gemini-3.5-flash-lite",
+     "trials": 9,
+     "mentions": 0
+    },
+    {
+     "model_id": "serpapi/google-ai-mode",
+     "trials": 9,
+     "mentions": 0
+    },
+    {
+     "model_id": "serpapi/bing-copilot",
+     "trials": 9,
+     "mentions": 4
+    }
+   ],
+   "total": {
+    "trials": 54,
+    "mentions": 13
+   }
+  },
+  "citations": {
+   "week_start": "2026-11-29",
+   "answers": [
+    {
+     "model_id": "serpapi/google-ai-overview",
+     "asked": 9,
+     "answers": 9,
+     "cited_answers": 9
+    },
+    {
+     "model_id": "openai/gpt-6-luna",
+     "asked": 9,
+     "answers": 9,
+     "cited_answers": 8
+    },
+    {
+     "model_id": "anthropic/claude-haiku-5.5",
+     "asked": 9,
+     "answers": 9,
+     "cited_answers": 9
+    },
+    {
+     "model_id": "google/gemini-3.5-flash-lite",
+     "asked": 9,
+     "answers": 9,
+     "cited_answers": 9
+    },
+    {
+     "model_id": "serpapi/google-ai-mode",
+     "asked": 9,
+     "answers": 9,
+     "cited_answers": 9
+    },
+    {
+     "model_id": "serpapi/bing-copilot",
+     "asked": 9,
+     "answers": 9,
+     "cited_answers": 9
+    }
+   ],
+   "types": [
+    {
+     "type": "other",
+     "responses": 52,
+     "answers": 54
+    },
+    {
+     "type": "shopping",
+     "responses": 14,
+     "answers": 54
+    },
+    {
+     "type": "portal",
+     "responses": 13,
+     "answers": 54
+    },
+    {
+     "type": "social",
+     "responses": 10,
+     "answers": 54
+    },
+    {
+     "type": "community",
+     "responses": 7,
+     "answers": 54
+    },
+    {
+     "type": "media",
+     "responses": 5,
+     "answers": 54
+    },
+    {
+     "type": "reference",
+     "responses": 5,
+     "answers": 54
+    },
+    {
+     "type": "directory",
+     "responses": 3,
+     "answers": 54
+    },
+    {
+     "type": "public",
+     "responses": 1,
+     "answers": 54
+    }
+   ],
+   "domains": [
+    {
+     "domain": "tastingtable.com",
+     "type": "other",
+     "responses": 21,
+     "models": 5,
+     "top_url": {
+      "url": "https://www.tastingtable.com/1693191/dark-chocolate-brands-ranked/",
+      "title": "20 Grocery Store Dark Chocolate Brands, Ranked Worst To Best - Tasting Table"
+     }
+    },
+    {
+     "domain": "shopping.google.com",
+     "type": "shopping",
+     "responses": 13,
+     "models": 2,
+     "top_url": {
+      "url": "https://www.google.com/search?ibp=oshop&prds=pvt%3Ahg%2Cpvo%3A29%2Cproductid%3A2032911032753266823%2Ccatalogid%3A6004920327381890263%2Cgpcid%3A9547832437749654842%2Cmid%3A576462892308178209&q=product",
+      "title": "Ferrero Rocher Hazelnut Chocolates"
+     }
+    },
+    {
+     "domain": "facebook.com",
+     "type": "social",
+     "responses": 6,
+     "models": 2,
+     "top_url": {
+      "url": "https://www.facebook.com/61592699588268/posts/comparing-the-top-4-milk-chocolate-brands-you-will-be-surprised-what-my-top-pick/122107211481423319/",
+      "title": "Comparing the top 4 milk chocolate brands. You will be surprised what my top pick was. ..."
+     }
+    },
+    {
+     "domain": "google.com",
+     "type": "portal",
+     "responses": 6,
+     "models": 1,
+     "top_url": {
+      "url": "https://www.google.com/search?q=baking&udm=50",
+      "title": "baking"
+     }
+    },
+    {
+     "domain": "globalbrandsmagazine.com",
+     "type": "other",
+     "responses": 6,
+     "models": 2,
+     "top_url": {
+      "url": "https://www.globalbrandsmagazine.com/best-chocolate-brands-in-the-world/",
+      "title": "Best Chocolate Brands in the World 2026: Top 10 Ranked"
+     }
+    },
+    {
+     "domain": "thetakeout.com",
+     "type": "other",
+     "responses": 6,
+     "models": 5,
+     "top_url": {
+      "url": "https://www.thetakeout.com/1889550/dark-chocolate-bars-ranked-worst-best/",
+      "title": "Dark Chocolate Bars, Ranked - The Takeout"
+     }
+    },
+    {
+     "domain": "yahoo.com",
+     "type": "portal",
+     "responses": 6,
+     "models": 2,
+     "top_url": null
+    },
+    {
+     "domain": "sporked.com",
+     "type": "other",
+     "responses": 6,
+     "models": 4,
+     "top_url": {
+      "url": "https://sporked.com/article/best-gummy-candy/",
+      "title": "Best Gummy Candy (Including Sour Gummies, Peach Rings, and ... - Sporked"
+     }
+    }
+   ]
+  },
+  "focus": {
+   "slug": "lindt",
+   "name": "Lindt",
+   "korean": false,
+   "window": {
+    "to_week": "2026-11-29",
+    "weeks": 4
+   },
+   "sources": [
+    {
+     "domain": "tastingtable.com",
+     "type": "other",
+     "answers": 8,
+     "questions": 5,
+     "surfaces": 3
+    },
+    {
+     "domain": "shopping.google.com",
+     "type": "shopping",
+     "answers": 7,
+     "questions": 5,
+     "surfaces": 1
+    },
+    {
+     "domain": "globalbrandsmagazine.com",
+     "type": "other",
+     "answers": 6,
+     "questions": 4,
+     "surfaces": 2
+    },
+    {
+     "domain": "eatthis.com",
+     "type": "other",
+     "answers": 5,
+     "questions": 2,
+     "surfaces": 2
+    },
+    {
+     "domain": "2foodtrippers.com",
+     "type": "other",
+     "answers": 4,
+     "questions": 2,
+     "surfaces": 4
+    },
+    {
+     "domain": "chocolatebrands.org",
+     "type": "other",
+     "answers": 4,
+     "questions": 3,
+     "surfaces": 2
+    }
+   ],
+   "co_mentions": [
+    {
+     "name": "Tony's Chocolonely",
+     "slug": "tony-s-chocolonely-2",
+     "answers": 17
+    },
+    {
+     "name": "Ghirardelli",
+     "slug": "ghirardelli",
+     "answers": 14
+    },
+    {
+     "name": "Kit Kat",
+     "slug": "kit-kat",
+     "answers": 10
+    },
+    {
+     "name": "M&M's",
+     "slug": "m-m-s",
+     "answers": 9
+    },
+    {
+     "name": "Snickers",
+     "slug": "snickers",
+     "answers": 9
+    },
+    {
+     "name": "Godiva",
+     "slug": "godiva",
+     "answers": 8
+    }
+   ]
+  }
+ },
+ "kr": {
+  "edition": {
+   "week_start": "2026-12-20",
+   "previous_week": "2026-12-13",
+   "methodology_version": "7.2",
+   "total": 517
+  },
+  "top": [
+   {
+    "rank": 1,
+    "previous_rank": 1,
+    "name": "Godiva",
+    "slug": "godiva-2"
+   },
+   {
+    "rank": 2,
+    "previous_rank": 3,
+    "name": "페레로 로쉐",
+    "slug": "페레로-로쉐"
+   },
+   {
+    "rank": 3,
+    "previous_rank": 2,
+    "name": "린트",
+    "slug": "린트"
+   },
+   {
+    "rank": 4,
+    "previous_rank": 4,
+    "name": "김보람 초콜릿",
+    "slug": "김보람-초콜릿"
+   },
+   {
+    "rank": 5,
+    "previous_rank": 5,
+    "name": "삐아프",
+    "slug": "삐아프"
+   },
+   {
+    "rank": 6,
+    "previous_rank": 8,
+    "name": "피에르 마르콜리니",
+    "slug": "피에르-마르콜리니"
+   },
+   {
+    "rank": 7,
+    "previous_rank": 6,
+    "name": "La Maison du Chocolat",
+    "slug": "la-maison-du-chocolat-2"
+   },
+   {
+    "rank": 8,
+    "previous_rank": 9,
+    "name": "드림 카카오 82%",
+    "slug": "드림-카카오-82"
+   },
+   {
+    "rank": 9,
+    "previous_rank": 10,
+    "name": "하리보 골드베렌",
+    "slug": "하리보-골드베렌"
+   },
+   {
+    "rank": 10,
+    "previous_rank": 7,
+    "name": "린트 엑설런스 다크 초콜릿",
+    "slug": "린트-엑설런스-다크-초콜릿"
+   }
+  ],
+  "citations": {
+   "week_start": "2026-12-20",
+   "types": [
+    {
+     "type": "other",
+     "responses": 28,
+     "answers": 48
+    },
+    {
+     "type": "portal",
+     "responses": 22,
+     "answers": 48
+    },
+    {
+     "type": "shopping",
+     "responses": 22,
+     "answers": 48
+    },
+    {
+     "type": "social",
+     "responses": 12,
+     "answers": 48
+    },
+    {
+     "type": "community",
+     "responses": 8,
+     "answers": 48
+    },
+    {
+     "type": "media",
+     "responses": 6,
+     "answers": 48
+    },
+    {
+     "type": "reference",
+     "responses": 2,
+     "answers": 48
+    },
+    {
+     "type": "public",
+     "responses": 2,
+     "answers": 48
+    },
+    {
+     "type": "directory",
+     "responses": 1,
+     "answers": 48
+    }
+   ],
+   "domains": [
+    {
+     "domain": "blog.naver.com",
+     "type": "portal",
+     "responses": 15
+    },
+    {
+     "domain": "youtube.com",
+     "type": "social",
+     "responses": 9
+    },
+    {
+     "domain": "product.shopping.naver.com",
+     "type": "shopping",
+     "responses": 8
+    },
+    {
+     "domain": "genrank.com",
+     "type": "other",
+     "responses": 5
+    },
+    {
+     "domain": "reddit.com",
+     "type": "community",
+     "responses": 5
+    },
+    {
+     "domain": "kurly.com",
+     "type": "shopping",
+     "responses": 4
+    }
+   ]
+  }
+ },
+ "fetched_at": "2026-12-20T21:57:07.015Z"
+}

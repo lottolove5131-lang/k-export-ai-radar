@@ -1,0 +1,679 @@
+{
+ "key": "products-food-energy-drinks",
+ "group": "food",
+ "name_ko": "에너지 및 스포츠 음료",
+ "name_en": "Energy & Sports Drinks",
+ "na": {
+  "edition": {
+   "week_start": "2026-11-29",
+   "previous_week": null,
+   "methodology_version": "5.1",
+   "total": 207
+  },
+  "top": [
+   {
+    "rank": 1,
+    "previous_rank": null,
+    "name": "Celsius Functional Essential Energy Drink",
+    "slug": "celsius-functional-essential-energy-drink",
+    "korean": false,
+    "evidence": null,
+    "description": "Celsius Functional Essential Energy Drink is a fitness-focused energy drink containing meta-plus blend, promoting thermogenesis and energy."
+   },
+   {
+    "rank": 2,
+    "previous_rank": null,
+    "name": "Ghost Energy",
+    "slug": "ghost-energy",
+    "korean": false,
+    "evidence": null,
+    "description": "Ghost Energy is a popular energy drink known for its full-disclosure label, premium ingredients, and authentic flavor collaborations."
+   },
+   {
+    "rank": 3,
+    "previous_rank": null,
+    "name": "Red Bull",
+    "slug": "red-bull",
+    "korean": false,
+    "evidence": null,
+    "description": "An Austrian energy drink company, founded in 1987, known for its caffeinated and taurine-infused beverages."
+   },
+   {
+    "rank": 4,
+    "previous_rank": null,
+    "name": "Alani Nu",
+    "slug": "alani-nu",
+    "korean": false,
+    "evidence": null,
+    "description": "Alani Nu is a health and wellness brand offering a range of products including energy drinks with unique flavor profiles."
+   },
+   {
+    "rank": 5,
+    "previous_rank": null,
+    "name": "Monster Zero Ultra",
+    "slug": "monster-zero-ultra",
+    "korean": false,
+    "evidence": null,
+    "description": "Monster Zero Ultra is a sugar-free, zero-calorie energy drink from Monster Energy, known for its crisp taste and powerful energy blend."
+   },
+   {
+    "rank": 6,
+    "previous_rank": null,
+    "name": "Zevia Energy",
+    "slug": "zevia-energy",
+    "korean": false,
+    "evidence": null,
+    "description": "Zevia Energy is a zero-calorie, naturally sweetened energy drink using stevia, offering clean energy with a variety of flavors."
+   },
+   {
+    "rank": 7,
+    "previous_rank": null,
+    "name": "Gatorade",
+    "slug": "gatorade",
+    "korean": false,
+    "evidence": null,
+    "description": "An American brand of sports drinks and food products, founded in 1965, known for its electrolyte-rich beverages."
+   },
+   {
+    "rank": 8,
+    "previous_rank": null,
+    "name": "LMNT",
+    "slug": "lmnt",
+    "korean": false,
+    "evidence": null,
+    "description": "An American brand of electrolyte drink mixes founded in 2018, known for its high-sodium, low-sugar formulations."
+   },
+   {
+    "rank": 9,
+    "previous_rank": null,
+    "name": "Skratch Labs Sport Hydration Drink Mix",
+    "slug": "skratch-labs-sport-hydration-drink-mix",
+    "korean": false,
+    "evidence": null,
+    "description": "A sports hydration powder mix from Skratch Labs, an American company founded in 2012, known for its natural ingredients."
+   },
+   {
+    "rank": 10,
+    "previous_rank": null,
+    "name": "Nuun Sport tablets",
+    "slug": "nuun-sport-tablets",
+    "korean": false,
+    "evidence": null,
+    "description": "Effervescent electrolyte tablets for hydration, produced by Nuun, an American company founded in 2004."
+   },
+   {
+    "rank": 11,
+    "previous_rank": null,
+    "name": "Red Bull Sugarfree",
+    "slug": "red-bull-sugarfree",
+    "korean": false,
+    "evidence": null,
+    "description": "Red Bull Sugarfree is a sugar-free version of the iconic Red Bull energy drink, providing a boost of energy without the calories."
+   },
+   {
+    "rank": 12,
+    "previous_rank": null,
+    "name": "Bang Energy",
+    "slug": "bang-energy",
+    "korean": false,
+    "evidence": null,
+    "description": "American brand of energy drinks, known for its high caffeine content and various flavors, launched in 2012 by VPX Pharmaceuticals."
+   },
+   {
+    "rank": 13,
+    "previous_rank": null,
+    "name": "REIGN Total Body Fuel",
+    "slug": "reign-total-body-fuel",
+    "korean": false,
+    "evidence": null,
+    "description": "REIGN Total Body Fuel is a fitness-focused energy drink with BCAAs, CoQ10, and electrolytes, designed for active lifestyles."
+   },
+   {
+    "rank": 14,
+    "previous_rank": null,
+    "name": "Monster Energy",
+    "slug": "monster-energy",
+    "korean": false,
+    "evidence": null,
+    "description": "An American brand of energy drinks, introduced by Hansen Natural Company (now Monster Beverage Corporation) in 2002."
+   },
+   {
+    "rank": 15,
+    "previous_rank": null,
+    "name": "Liquid I.V. Hydration Multiplier",
+    "slug": "liquid-i-v-hydration-multiplier",
+    "korean": false,
+    "evidence": null,
+    "description": "A popular hydration supplement powder using Cellular Transport Technology, developed by an American company founded in 2012."
+   }
+  ],
+  "signal": "blank",
+  "surfaces": [
+   {
+    "model_id": "serpapi/google-ai-overview",
+    "name": "Google AI Overviews",
+    "role": "scored",
+    "weight": 28
+   },
+   {
+    "model_id": "openai/gpt-6-luna",
+    "name": "GPT-6 Luna",
+    "role": "scored",
+    "weight": 20
+   },
+   {
+    "model_id": "anthropic/claude-haiku-5.5",
+    "name": "Claude Haiku 5.5",
+    "role": "scored",
+    "weight": 17
+   },
+   {
+    "model_id": "google/gemini-3.5-flash-lite",
+    "name": "Gemini 3.5 Flash-Lite",
+    "role": "scored",
+    "weight": 16
+   },
+   {
+    "model_id": "serpapi/google-ai-mode",
+    "name": "Google AI Mode",
+    "role": "scored",
+    "weight": 11
+   },
+   {
+    "model_id": "serpapi/bing-copilot",
+    "name": "Microsoft Copilot",
+    "role": "scored",
+    "weight": 8
+   }
+  ],
+  "window": {
+   "from_week": "2026-11-29",
+   "to_week": "2026-11-29"
+  },
+  "korean_by_surface": [
+   {
+    "model_id": "serpapi/google-ai-overview",
+    "name": "Google AI Overviews",
+    "weight": 28,
+    "mentions": 0,
+    "trials": 0
+   },
+   {
+    "model_id": "openai/gpt-6-luna",
+    "name": "GPT-6 Luna",
+    "weight": 20,
+    "mentions": 0,
+    "trials": 0
+   },
+   {
+    "model_id": "anthropic/claude-haiku-5.5",
+    "name": "Claude Haiku 5.5",
+    "weight": 17,
+    "mentions": 0,
+    "trials": 0
+   },
+   {
+    "model_id": "google/gemini-3.5-flash-lite",
+    "name": "Gemini 3.5 Flash-Lite",
+    "weight": 16,
+    "mentions": 0,
+    "trials": 0
+   },
+   {
+    "model_id": "serpapi/google-ai-mode",
+    "name": "Google AI Mode",
+    "weight": 11,
+    "mentions": 0,
+    "trials": 0
+   },
+   {
+    "model_id": "serpapi/bing-copilot",
+    "name": "Microsoft Copilot",
+    "weight": 8,
+    "mentions": 0,
+    "trials": 0
+   }
+  ],
+  "korean_rows": [],
+  "leader_row": {
+   "name": "Celsius Functional Essential Energy Drink",
+   "slug": "celsius-functional-essential-energy-drink",
+   "cells": [
+    {
+     "model_id": "serpapi/google-ai-overview",
+     "trials": 9,
+     "mentions": 3
+    },
+    {
+     "model_id": "openai/gpt-6-luna",
+     "trials": 9,
+     "mentions": 2
+    },
+    {
+     "model_id": "anthropic/claude-haiku-5.5",
+     "trials": 9,
+     "mentions": 5
+    },
+    {
+     "model_id": "google/gemini-3.5-flash-lite",
+     "trials": 9,
+     "mentions": 4
+    },
+    {
+     "model_id": "serpapi/google-ai-mode",
+     "trials": 9,
+     "mentions": 4
+    },
+    {
+     "model_id": "serpapi/bing-copilot",
+     "trials": 9,
+     "mentions": 5
+    }
+   ],
+   "total": {
+    "trials": 54,
+    "mentions": 23
+   }
+  },
+  "citations": {
+   "week_start": "2026-11-29",
+   "answers": [
+    {
+     "model_id": "serpapi/google-ai-overview",
+     "asked": 9,
+     "answers": 9,
+     "cited_answers": 9
+    },
+    {
+     "model_id": "openai/gpt-6-luna",
+     "asked": 9,
+     "answers": 9,
+     "cited_answers": 9
+    },
+    {
+     "model_id": "anthropic/claude-haiku-5.5",
+     "asked": 9,
+     "answers": 9,
+     "cited_answers": 9
+    },
+    {
+     "model_id": "google/gemini-3.5-flash-lite",
+     "asked": 9,
+     "answers": 9,
+     "cited_answers": 9
+    },
+    {
+     "model_id": "serpapi/google-ai-mode",
+     "asked": 9,
+     "answers": 9,
+     "cited_answers": 9
+    },
+    {
+     "model_id": "serpapi/bing-copilot",
+     "asked": 9,
+     "answers": 9,
+     "cited_answers": 9
+    }
+   ],
+   "types": [
+    {
+     "type": "other",
+     "responses": 51,
+     "answers": 54
+    },
+    {
+     "type": "shopping",
+     "responses": 16,
+     "answers": 54
+    },
+    {
+     "type": "portal",
+     "responses": 11,
+     "answers": 54
+    },
+    {
+     "type": "social",
+     "responses": 11,
+     "answers": 54
+    },
+    {
+     "type": "reference",
+     "responses": 9,
+     "answers": 54
+    },
+    {
+     "type": "public",
+     "responses": 9,
+     "answers": 54
+    },
+    {
+     "type": "community",
+     "responses": 8,
+     "answers": 54
+    },
+    {
+     "type": "media",
+     "responses": 8,
+     "answers": 54
+    }
+   ],
+   "domains": [
+    {
+     "domain": "garagegymreviews.com",
+     "type": "other",
+     "responses": 19,
+     "models": 5,
+     "top_url": {
+      "url": "https://www.garagegymreviews.com/best-energy-drinks",
+      "title": "Best Energy Drinks (2026): Tested By Fitness Experts | Garage Gym Reviews"
+     }
+    },
+    {
+     "domain": "shopping.google.com",
+     "type": "shopping",
+     "responses": 14,
+     "models": 2,
+     "top_url": {
+      "url": "https://www.google.com/search?ibp=oshop&prds=pvt%3Ahg%2Cpvo%3A29%2Cproductid%3A11276930820684089122%2Ccatalogid%3A5602615401335981626%2Cgpcid%3A13355950902340865541&q=product",
+      "title": "C4 Energy Drink"
+     }
+    },
+    {
+     "domain": "facebook.com",
+     "type": "social",
+     "responses": 8,
+     "models": 2,
+     "top_url": {
+      "url": "https://www.facebook.com/christuckpage/videos/the-best-energy-drinks-tier-list/1135028762206054/",
+      "title": "The Best Energy Drinks Tier List | Chris Tuck"
+     }
+    },
+    {
+     "domain": "reddit.com",
+     "type": "community",
+     "responses": 8,
+     "models": 3,
+     "top_url": null
+    },
+    {
+     "domain": "sporked.com",
+     "type": "other",
+     "responses": 8,
+     "models": 5,
+     "top_url": {
+      "url": "https://sporked.com/article/best-energy-drink/",
+      "title": "We Tried More Than 100 Energy Drinks to find the Best Energy Drinks"
+     }
+    },
+    {
+     "domain": "health.yahoo.com",
+     "type": "portal",
+     "responses": 7,
+     "models": 4,
+     "top_url": {
+      "url": "https://health.yahoo.com/wellness/nutrition/vitamins-supplements/article/best-energy-drink-144751208.html",
+      "title": "Rev up your routine with the 9 best energy drinks in 2026, tested and reviewed by a dietitian"
+     }
+    },
+    {
+     "domain": "energydrinkratings.com",
+     "type": "other",
+     "responses": 7,
+     "models": 4,
+     "top_url": {
+      "url": "https://energydrinkratings.com/blog/strongest-energy-drinks",
+      "title": "Strongest Energy Drinks 2026: Every 300mg Can Ranked"
+     }
+    },
+    {
+     "domain": "fda.gov",
+     "type": "public",
+     "responses": 6,
+     "models": 1,
+     "top_url": {
+      "url": "https://www.fda.gov/consumers/consumer-updates/spilling-beans-how-much-caffeine-too-much?source=govdelivery",
+      "title": "Spilling the Beans: How Much Caffeine is Too Much? | FDA"
+     }
+    }
+   ]
+  },
+  "focus": {
+   "slug": "celsius-functional-essential-energy-drink",
+   "name": "Celsius Functional Essential Energy Drink",
+   "korean": false,
+   "window": {
+    "to_week": "2026-11-29",
+    "weeks": 4
+   },
+   "sources": [
+    {
+     "domain": "garagegymreviews.com",
+     "type": "other",
+     "answers": 17,
+     "questions": 4,
+     "surfaces": 6
+    },
+    {
+     "domain": "sporked.com",
+     "type": "other",
+     "answers": 14,
+     "questions": 3,
+     "surfaces": 5
+    },
+    {
+     "domain": "health.yahoo.com",
+     "type": "portal",
+     "answers": 11,
+     "questions": 4,
+     "surfaces": 4
+    },
+    {
+     "domain": "shopping.google.com",
+     "type": "shopping",
+     "answers": 11,
+     "questions": 4,
+     "surfaces": 2
+    },
+    {
+     "domain": "takeroon.com",
+     "type": "other",
+     "answers": 8,
+     "questions": 4,
+     "surfaces": 4
+    },
+    {
+     "domain": "tierbuddy.com",
+     "type": "other",
+     "answers": 7,
+     "questions": 2,
+     "surfaces": 2
+    }
+   ],
+   "co_mentions": [
+    {
+     "name": "Ghost Energy",
+     "slug": "ghost-energy",
+     "answers": 27
+    },
+    {
+     "name": "Alani Nu",
+     "slug": "alani-nu",
+     "answers": 24
+    },
+    {
+     "name": "Red Bull",
+     "slug": "red-bull",
+     "answers": 22
+    },
+    {
+     "name": "Monster Energy",
+     "slug": "monster-energy",
+     "answers": 15
+    },
+    {
+     "name": "Monster Zero Ultra",
+     "slug": "monster-zero-ultra",
+     "answers": 13
+    },
+    {
+     "name": "Zevia Energy",
+     "slug": "zevia-energy",
+     "answers": 12
+    }
+   ]
+  }
+ },
+ "kr": {
+  "edition": {
+   "week_start": "2026-12-20",
+   "previous_week": "2026-12-13",
+   "methodology_version": "7.2",
+   "total": 334
+  },
+  "top": [
+   {
+    "rank": 1,
+    "previous_rank": 1,
+    "name": "몬스터 에너지 울트라",
+    "slug": "몬스터-에너지-울트라"
+   },
+   {
+    "rank": 2,
+    "previous_rank": 2,
+    "name": "Red Bull Sugarfree",
+    "slug": "red-bull-sugarfree-2"
+   },
+   {
+    "rank": 3,
+    "previous_rank": 3,
+    "name": "핫식스 더킹 제로",
+    "slug": "핫식스-더킹-제로"
+   },
+   {
+    "rank": 4,
+    "previous_rank": 4,
+    "name": "레드불",
+    "slug": "레드불"
+   },
+   {
+    "rank": 5,
+    "previous_rank": 5,
+    "name": "박카스 (박카스F)",
+    "slug": "박카스-박카스f"
+   },
+   {
+    "rank": 6,
+    "previous_rank": 6,
+    "name": "핫식스",
+    "slug": "핫식스"
+   },
+   {
+    "rank": 7,
+    "previous_rank": 8,
+    "name": "포카리스웨트",
+    "slug": "포카리스웨트"
+   },
+   {
+    "rank": 8,
+    "previous_rank": 7,
+    "name": "Powerade",
+    "slug": "powerade-2"
+   },
+   {
+    "rank": 9,
+    "previous_rank": 9,
+    "name": "몬스터",
+    "slug": "몬스터"
+   },
+   {
+    "rank": 10,
+    "previous_rank": 10,
+    "name": "Gatorade",
+    "slug": "gatorade-2"
+   }
+  ],
+  "citations": {
+   "week_start": "2026-12-20",
+   "types": [
+    {
+     "type": "other",
+     "responses": 31,
+     "answers": 48
+    },
+    {
+     "type": "portal",
+     "responses": 20,
+     "answers": 48
+    },
+    {
+     "type": "shopping",
+     "responses": 16,
+     "answers": 48
+    },
+    {
+     "type": "social",
+     "responses": 11,
+     "answers": 48
+    },
+    {
+     "type": "media",
+     "responses": 11,
+     "answers": 48
+    },
+    {
+     "type": "community",
+     "responses": 9,
+     "answers": 48
+    },
+    {
+     "type": "reference",
+     "responses": 7,
+     "answers": 48
+    },
+    {
+     "type": "public",
+     "responses": 5,
+     "answers": 48
+    },
+    {
+     "type": "directory",
+     "responses": 4,
+     "answers": 48
+    }
+   ],
+   "domains": [
+    {
+     "domain": "blog.naver.com",
+     "type": "portal",
+     "responses": 15
+    },
+    {
+     "domain": "youtube.com",
+     "type": "social",
+     "responses": 11
+    },
+    {
+     "domain": "product.shopping.naver.com",
+     "type": "shopping",
+     "responses": 7
+    },
+    {
+     "domain": "namu.wiki",
+     "type": "reference",
+     "responses": 5
+    },
+    {
+     "domain": "a-ha.io",
+     "type": "community",
+     "responses": 4
+    },
+    {
+     "domain": "ckadu.com",
+     "type": "other",
+     "responses": 4
+    }
+   ]
+  }
+ },
+ "fetched_at": "2026-12-20T21:57:04.819Z"
+}

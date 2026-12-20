@@ -1,0 +1,544 @@
+{
+ "generated_at": "2026-12-20T21:59:27.821Z",
+ "na_week": "2026-11-29",
+ "kr_week": "2026-12-20",
+ "complete": true,
+ "calls_last_run": 146,
+ "groups": [
+  {
+   "id": "beauty",
+   "name": "화장품"
+  },
+  {
+   "id": "food",
+   "name": "식품·음료"
+  },
+  {
+   "id": "electronics",
+   "name": "전자기기"
+  },
+  {
+   "id": "home",
+   "name": "가전·리빙"
+  },
+  {
+   "id": "baby",
+   "name": "유아용품"
+  }
+ ],
+ "categories": [
+  {
+   "key": "products-beauty-skincare",
+   "group": "beauty",
+   "name_ko": "스킨케어",
+   "name_en": "Skincare",
+   "signal": "open",
+   "korean_count": 2,
+   "best_korean": {
+    "name": "Cosrx",
+    "rank": 8
+   },
+   "na_leader": "CeraVe",
+   "kr_leader": "Aestura",
+   "na_week": "2026-11-29",
+   "kr_week": "2026-12-20"
+  },
+  {
+   "key": "products-beauty-cleansing",
+   "group": "beauty",
+   "name_ko": "클렌징",
+   "name_en": "Cleansers",
+   "signal": "blank",
+   "korean_count": 0,
+   "best_korean": null,
+   "na_leader": "CeraVe Hydrating Cleanser",
+   "kr_leader": "바이오더마 센시비오 H2O",
+   "na_week": "2026-11-29",
+   "kr_week": "2026-12-20"
+  },
+  {
+   "key": "products-beauty-toner",
+   "group": "beauty",
+   "name_ko": "토너 및 패드",
+   "name_en": "Toners & Pads",
+   "signal": "open",
+   "korean_count": 6,
+   "best_korean": {
+    "name": "Medicube Zero Pore Pads",
+    "rank": 2
+   },
+   "na_leader": "The Ordinary Glycolic Acid 7% Exfoliating Toner",
+   "kr_leader": "토니모리 원더 세라마이드 모찌 토너",
+   "na_week": "2026-11-29",
+   "kr_week": "2026-12-20"
+  },
+  {
+   "key": "products-beauty-serum",
+   "group": "beauty",
+   "name_ko": "세럼 및 앰플",
+   "name_en": "Serums & Ampoules",
+   "signal": "niche",
+   "korean_count": 1,
+   "best_korean": {
+    "name": "Cosrx The Hyaluronic Acid 3 Serum",
+    "rank": 15
+   },
+   "na_leader": "La Roche-Posay Mela B3 Serum",
+   "kr_leader": "아이오페 레티놀 슈퍼 바운스 세럼",
+   "na_week": "2026-11-29",
+   "kr_week": "2026-12-20"
+  },
+  {
+   "key": "products-beauty-moisturizer",
+   "group": "beauty",
+   "name_ko": "크림 및 로션",
+   "name_en": "Creams & Moisturizers",
+   "signal": "blank",
+   "korean_count": 0,
+   "best_korean": null,
+   "na_leader": "CeraVe Moisturizing Cream",
+   "kr_leader": "Aestura Atobarrier 365 Cream",
+   "na_week": "2026-11-29",
+   "kr_week": "2026-12-20"
+  },
+  {
+   "key": "products-beauty-masks",
+   "group": "beauty",
+   "name_ko": "마스크팩",
+   "name_en": "Sheet Masks & Packs",
+   "signal": "open",
+   "korean_count": 5,
+   "best_korean": {
+    "name": "BIODANCE Bio-Collagen Real Deep Mask",
+    "rank": 2
+   },
+   "na_leader": "Kiehl’s Ultra Facial Overnight Hydrating Mask with 10.5% Squalane",
+   "kr_leader": "비플레인 녹두 모공 클레이 팩",
+   "na_week": "2026-11-29",
+   "kr_week": "2026-12-20"
+  },
+  {
+   "key": "products-beauty-suncare",
+   "group": "beauty",
+   "name_ko": "선케어 및 자외선 차단제",
+   "name_en": "Sunscreen & Sun Care",
+   "signal": "blank",
+   "korean_count": 0,
+   "best_korean": null,
+   "na_leader": "Elta MD UV Clear",
+   "kr_leader": "라운드랩 자작나무 수분 선크림",
+   "na_week": "2026-11-29",
+   "kr_week": "2026-12-20"
+  },
+  {
+   "key": "products-beauty-base-makeup",
+   "group": "beauty",
+   "name_ko": "베이스 메이크업",
+   "name_en": "Base Makeup",
+   "signal": "blank",
+   "korean_count": 0,
+   "best_korean": null,
+   "na_leader": "Translucent Loose Setting Powder",
+   "kr_leader": "정샘물 에센셜 스킨 누더 쿠션",
+   "na_week": "2026-11-29",
+   "kr_week": "2026-12-20"
+  },
+  {
+   "key": "products-beauty-lip",
+   "group": "beauty",
+   "name_ko": "립 메이크업",
+   "name_en": "Lip Makeup",
+   "signal": "niche",
+   "korean_count": 1,
+   "best_korean": {
+    "name": "Laneige Lip Glowy Balm",
+    "rank": 15
+   },
+   "na_leader": "Charlotte Tilbury Lip Cheat Lip Liner",
+   "kr_leader": "토니모리 - 퍼펙트립스 쇼킹립",
+   "na_week": "2026-11-29",
+   "kr_week": "2026-12-20"
+  },
+  {
+   "key": "products-beauty-haircare",
+   "group": "beauty",
+   "name_ko": "헤어케어",
+   "name_en": "Hair Care",
+   "signal": "blank",
+   "korean_count": 0,
+   "best_korean": null,
+   "na_leader": "K18 Leave-In Molecular Hair Mask",
+   "kr_leader": "모로칸오일 트리트먼트 오리지널",
+   "na_week": "2026-11-29",
+   "kr_week": "2026-12-20"
+  },
+  {
+   "key": "products-beauty-scalp",
+   "group": "beauty",
+   "name_ko": "두피 및 탈모 케어",
+   "name_en": "Scalp & Hair Loss Care",
+   "signal": "blank",
+   "korean_count": 0,
+   "best_korean": null,
+   "na_leader": "Rogaine",
+   "kr_leader": "라보에이치 두피강화 샴푸",
+   "na_week": "2026-11-29",
+   "kr_week": "2026-12-20"
+  },
+  {
+   "key": "products-beauty-bath",
+   "group": "beauty",
+   "name_ko": "배스 및 바디케어",
+   "name_en": "Bath & Body",
+   "signal": "blank",
+   "korean_count": 0,
+   "best_korean": null,
+   "na_leader": "Dove Deep Moisture Body Wash",
+   "kr_leader": "일리윤 세라마이드 아토 로션",
+   "na_week": "2026-11-29",
+   "kr_week": "2026-12-20"
+  },
+  {
+   "key": "products-food-instant",
+   "group": "food",
+   "name_ko": "라면 및 간편식",
+   "name_en": "Instant Noodles & Ready Meals",
+   "signal": "open",
+   "korean_count": 3,
+   "best_korean": {
+    "name": "Shin Ramyun",
+    "rank": 3
+   },
+   "na_leader": "Factor",
+   "kr_leader": "농심 신라면",
+   "na_week": "2026-11-29",
+   "kr_week": "2026-12-20"
+  },
+  {
+   "key": "products-food-snacks",
+   "group": "food",
+   "name_ko": "스낵 및 과자",
+   "name_en": "Snacks & Chips",
+   "signal": "blank",
+   "korean_count": 0,
+   "best_korean": null,
+   "na_leader": "Lay’s Classic",
+   "kr_leader": "빈츠",
+   "na_week": "2026-11-29",
+   "kr_week": "2026-12-20"
+  },
+  {
+   "key": "products-food-kimchi",
+   "group": "food",
+   "name_ko": "김치",
+   "name_en": "Kimchi",
+   "signal": "open",
+   "korean_count": 5,
+   "best_korean": {
+    "name": "Jongga",
+    "rank": 1
+   },
+   "na_leader": "Jongga",
+   "kr_leader": "종가",
+   "na_week": "2026-11-29",
+   "kr_week": "2026-12-20"
+  },
+  {
+   "key": "products-food-condiments",
+   "group": "food",
+   "name_ko": "소스 및 조미료",
+   "name_en": "Sauces & Condiments",
+   "signal": "blank",
+   "korean_count": 0,
+   "best_korean": null,
+   "na_leader": "Cholula",
+   "kr_leader": "청정원",
+   "na_week": "2026-11-29",
+   "kr_week": "2026-12-20"
+  },
+  {
+   "key": "products-food-tea",
+   "group": "food",
+   "name_ko": "차(티)",
+   "name_en": "Tea",
+   "signal": "blank",
+   "korean_count": 0,
+   "best_korean": null,
+   "na_leader": "Harney & Sons",
+   "kr_leader": "Osulloc",
+   "na_week": "2026-11-29",
+   "kr_week": "2026-12-20"
+  },
+  {
+   "key": "products-food-softdrinks",
+   "group": "food",
+   "name_ko": "탄산음료 및 주스",
+   "name_en": "Soft Drinks & Juices",
+   "signal": "blank",
+   "korean_count": 0,
+   "best_korean": null,
+   "na_leader": "Olipop",
+   "kr_leader": "나랑드 사이다 제로",
+   "na_week": "2026-11-29",
+   "kr_week": "2026-12-20"
+  },
+  {
+   "key": "products-food-energy-drinks",
+   "group": "food",
+   "name_ko": "에너지 및 스포츠 음료",
+   "name_en": "Energy & Sports Drinks",
+   "signal": "blank",
+   "korean_count": 0,
+   "best_korean": null,
+   "na_leader": "Celsius Functional Essential Energy Drink",
+   "kr_leader": "몬스터 에너지 울트라",
+   "na_week": "2026-11-29",
+   "kr_week": "2026-12-20"
+  },
+  {
+   "key": "products-food-chocolate",
+   "group": "food",
+   "name_ko": "초콜릿 및 캔디",
+   "name_en": "Chocolate & Candy",
+   "signal": "blank",
+   "korean_count": 0,
+   "best_korean": null,
+   "na_leader": "Lindt",
+   "kr_leader": "Godiva",
+   "na_week": "2026-11-29",
+   "kr_week": "2026-12-20"
+  },
+  {
+   "key": "products-food-frozen",
+   "group": "food",
+   "name_ko": "아이스크림 및 빙과",
+   "name_en": "Ice Cream & Frozen Desserts",
+   "signal": "blank",
+   "korean_count": 0,
+   "best_korean": null,
+   "na_leader": "Häagen-Dazs",
+   "kr_leader": "Häagen-Dazs",
+   "na_week": "2026-11-29",
+   "kr_week": "2026-12-20"
+  },
+  {
+   "key": "products-food-spirits",
+   "group": "food",
+   "name_ko": "위스키 및 증류주",
+   "name_en": "Whiskey & Spirits",
+   "signal": "blank",
+   "korean_count": 0,
+   "best_korean": null,
+   "na_leader": "Wild Turkey 101",
+   "kr_leader": "제임슨 스탠다드",
+   "na_week": "2026-11-29",
+   "kr_week": "2026-12-20"
+  },
+  {
+   "key": "products-electronics-tvs",
+   "group": "electronics",
+   "name_ko": "TV 및 디스플레이",
+   "name_en": "TVs & Displays",
+   "signal": "open",
+   "korean_count": 7,
+   "best_korean": {
+    "name": "Samsung S95H",
+    "rank": 1
+   },
+   "na_leader": "Samsung S95H",
+   "kr_leader": "Samsung S95H OLED",
+   "na_week": "2026-11-29",
+   "kr_week": "2026-12-20"
+  },
+  {
+   "key": "products-electronics-phones",
+   "group": "electronics",
+   "name_ko": "스마트폰 및 태블릿",
+   "name_en": "Smartphones & Tablets",
+   "signal": "open",
+   "korean_count": 5,
+   "best_korean": {
+    "name": "Samsung Galaxy S26 Ultra",
+    "rank": 1
+   },
+   "na_leader": "Samsung Galaxy S26 Ultra",
+   "kr_leader": "삼성 갤럭시 S26 울트라",
+   "na_week": "2026-11-29",
+   "kr_week": "2026-12-20"
+  },
+  {
+   "key": "products-electronics-audio",
+   "group": "electronics",
+   "name_ko": "오디오 및 헤드폰",
+   "name_en": "Audio & Headphones",
+   "signal": "open",
+   "korean_count": 1,
+   "best_korean": {
+    "name": "Samsung Galaxy Buds 4 Pro",
+    "rank": 5
+   },
+   "na_leader": "Sony WF-1000XM6",
+   "kr_leader": "Apple AirPods Pro 3",
+   "na_week": "2026-11-29",
+   "kr_week": "2026-12-20"
+  },
+  {
+   "key": "products-electronics-wearables",
+   "group": "electronics",
+   "name_ko": "웨어러블 및 스마트워치",
+   "name_en": "Wearables & Smartwatches",
+   "signal": "open",
+   "korean_count": 2,
+   "best_korean": {
+    "name": "Samsung Galaxy Watch 9",
+    "rank": 3
+   },
+   "na_leader": "Oura Ring 5",
+   "kr_leader": "Samsung Galaxy Ring",
+   "na_week": "2026-11-29",
+   "kr_week": "2026-12-20"
+  },
+  {
+   "key": "products-electronics-storage",
+   "group": "electronics",
+   "name_ko": "저장장치 및 메모리",
+   "name_en": "Storage & Memory",
+   "signal": "open",
+   "korean_count": 4,
+   "best_korean": {
+    "name": "Samsung T7",
+    "rank": 2
+   },
+   "na_leader": "WD My Passport",
+   "kr_leader": "Synology DS225+",
+   "na_week": "2026-11-29",
+   "kr_week": "2026-12-20"
+  },
+  {
+   "key": "products-electronics-phone-accessories",
+   "group": "electronics",
+   "name_ko": "휴대폰 케이스 및 액세서리",
+   "name_en": "Phone Cases & Accessories",
+   "signal": "open",
+   "korean_count": 2,
+   "best_korean": {
+    "name": "Spigen",
+    "rank": 1
+   },
+   "na_leader": "Spigen",
+   "kr_leader": "케이스티파이",
+   "na_week": "2026-11-29",
+   "kr_week": "2026-12-20"
+  },
+  {
+   "key": "products-home-appliances-major",
+   "group": "home",
+   "name_ko": "대형 가전",
+   "name_en": "Major Home Appliances",
+   "signal": "open",
+   "korean_count": 3,
+   "best_korean": {
+    "name": "LG",
+    "rank": 1
+   },
+   "na_leader": "LG",
+   "kr_leader": "LG전자",
+   "na_week": "2026-11-29",
+   "kr_week": "2026-12-20"
+  },
+  {
+   "key": "products-home-appliances-small",
+   "group": "home",
+   "name_ko": "소형 주방가전",
+   "name_en": "Small Kitchen Appliances",
+   "signal": "blank",
+   "korean_count": 0,
+   "best_korean": null,
+   "na_leader": "Breville Smart Oven Air Fryer Pro",
+   "kr_leader": "미닉스 더 플렌더 PRO",
+   "na_week": "2026-11-29",
+   "kr_week": "2026-12-20"
+  },
+  {
+   "key": "products-home-vacuums",
+   "group": "home",
+   "name_ko": "청소기 및 로봇청소기",
+   "name_en": "Vacuums & Floor Care",
+   "signal": "blank",
+   "korean_count": 0,
+   "best_korean": null,
+   "na_leader": "Dyson V15 Detect",
+   "kr_leader": "로보락 S10 MaxV Ultra",
+   "na_week": "2026-11-29",
+   "kr_week": "2026-12-20"
+  },
+  {
+   "key": "products-home-air",
+   "group": "home",
+   "name_ko": "공기청정기 및 냉난방 가전",
+   "name_en": "Air Purifiers & Climate Appliances",
+   "signal": "open",
+   "korean_count": 4,
+   "best_korean": {
+    "name": "Winix 5530",
+    "rank": 2
+   },
+   "na_leader": "Blueair Blue Pure 211i Max",
+   "kr_leader": "LG전자",
+   "na_week": "2026-11-29",
+   "kr_week": "2026-12-20"
+  },
+  {
+   "key": "products-home-water-purifiers",
+   "group": "home",
+   "name_ko": "정수기",
+   "name_en": "Water Purifiers",
+   "signal": "blank",
+   "korean_count": 0,
+   "best_korean": null,
+   "na_leader": "Waterdrop G3P600",
+   "kr_leader": "코웨이",
+   "na_week": "2026-11-29",
+   "kr_week": "2026-12-20"
+  },
+  {
+   "key": "products-home-cookware",
+   "group": "home",
+   "name_ko": "조리도구 및 베이킹용품",
+   "name_en": "Cookware & Bakeware",
+   "signal": "blank",
+   "korean_count": 0,
+   "best_korean": null,
+   "na_leader": "Staub Round Cocotte (5.5 Qt)",
+   "kr_leader": "노르딕웨어",
+   "na_week": "2026-11-29",
+   "kr_week": "2026-12-20"
+  },
+  {
+   "key": "products-baby-feeding",
+   "group": "baby",
+   "name_ko": "수유 및 이유 용품",
+   "name_en": "Baby Feeding & Nursing",
+   "signal": "blank",
+   "korean_count": 0,
+   "best_korean": null,
+   "na_leader": "Spectra S1 Plus",
+   "kr_leader": "스펙트라 Wearable",
+   "na_week": "2026-11-29",
+   "kr_week": "2026-12-20"
+  },
+  {
+   "key": "products-baby-care",
+   "group": "baby",
+   "name_ko": "베이비 스킨케어 및 목욕용품",
+   "name_en": "Baby Care & Toiletries",
+   "signal": "blank",
+   "korean_count": 0,
+   "best_korean": null,
+   "na_leader": "FridaBaby Quick Read Rectal Thermometer",
+   "kr_leader": "아토팜 MLE 로션",
+   "na_week": "2026-11-29",
+   "kr_week": "2026-12-20"
+  }
+ ]
+}

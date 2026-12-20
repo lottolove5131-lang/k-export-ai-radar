@@ -1,0 +1,755 @@
+{
+ "key": "products-beauty-skincare",
+ "group": "beauty",
+ "name_ko": "스킨케어",
+ "name_en": "Skincare",
+ "na": {
+  "edition": {
+   "week_start": "2026-11-29",
+   "previous_week": null,
+   "methodology_version": "5.1",
+   "total": 245
+  },
+  "top": [
+   {
+    "rank": 1,
+    "previous_rank": null,
+    "name": "CeraVe",
+    "slug": "cerave",
+    "korean": false,
+    "evidence": null,
+    "description": "American skincare brand, founded in 2005, known for products containing ceramides and hyaluronic acid."
+   },
+   {
+    "rank": 2,
+    "previous_rank": null,
+    "name": "La Roche-Posay",
+    "slug": "la-roche-posay",
+    "korean": false,
+    "evidence": null,
+    "description": "French dermo-cosmetic brand, founded in 1975, known for skincare products for sensitive skin."
+   },
+   {
+    "rank": 3,
+    "previous_rank": null,
+    "name": "SkinCeuticals",
+    "slug": "skinceuticals-2",
+    "korean": false,
+    "evidence": null,
+    "description": "An American skincare brand founded in 1997, known for its advanced, science-backed cosmeceutical formulations."
+   },
+   {
+    "rank": 4,
+    "previous_rank": null,
+    "name": "CeraVe Hydrating Cleanser",
+    "slug": "cerave-hydrating-cleanser",
+    "korean": false,
+    "evidence": null,
+    "description": "A non-foaming hydrating facial cleanser from CeraVe, formulated for normal to dry skin."
+   },
+   {
+    "rank": 5,
+    "previous_rank": null,
+    "name": "Neutrogena",
+    "slug": "neutrogena-2",
+    "korean": false,
+    "evidence": null,
+    "description": "American skincare, haircare, and cosmetics brand founded in 1930, known for dermatologist-recommended products."
+   },
+   {
+    "rank": 6,
+    "previous_rank": null,
+    "name": "Cetaphil",
+    "slug": "cetaphil",
+    "korean": false,
+    "evidence": null,
+    "description": "American dermatological skincare brand, founded in 1947, known for gentle cleansers and moisturizers."
+   },
+   {
+    "rank": 7,
+    "previous_rank": null,
+    "name": "Vanicream",
+    "slug": "vanicream",
+    "korean": false,
+    "evidence": null,
+    "description": "American skincare brand, founded in 1975, known for dermatologist-tested products free of common irritants."
+   },
+   {
+    "rank": 8,
+    "previous_rank": null,
+    "name": "Cosrx",
+    "slug": "cosrx",
+    "korean": true,
+    "evidence": "South Korean skincare brand, founded in 20…",
+    "description": "South Korean skincare brand, founded in 2013, known for affordable, effective products with minimal ingredients."
+   },
+   {
+    "rank": 9,
+    "previous_rank": null,
+    "name": "Augustinus Bader",
+    "slug": "augustinus-bader",
+    "korean": false,
+    "evidence": null,
+    "description": "German luxury skincare brand, founded in 2018, known for its TFC8 technology in anti-aging products."
+   },
+   {
+    "rank": 10,
+    "previous_rank": null,
+    "name": "Beauty of Joseon",
+    "slug": "beauty-of-joseon",
+    "korean": true,
+    "evidence": "South Korean skincare brand inspired by tr…",
+    "description": "South Korean skincare brand inspired by traditional Korean herbal medicine (Hanbang), known for gentle, effective formulations."
+   },
+   {
+    "rank": 11,
+    "previous_rank": null,
+    "name": "La Roche-Posay Toleriane Hydrating Gentle Face Cleanser",
+    "slug": "la-roche-posay-toleriane-hydrating-gentle-face-cleanser",
+    "korean": false,
+    "evidence": null,
+    "description": "A hydrating cream cleanser from La Roche-Posay, designed for normal to dry, sensitive skin."
+   },
+   {
+    "rank": 12,
+    "previous_rank": null,
+    "name": "EltaMD",
+    "slug": "eltamd",
+    "korean": false,
+    "evidence": null,
+    "description": "American medical-grade skincare brand, founded in 1988, specializing in sunscreens and wound care."
+   },
+   {
+    "rank": 13,
+    "previous_rank": null,
+    "name": "Vanicream Gentle Facial Cleanser",
+    "slug": "vanicream-gentle-facial-cleanser",
+    "korean": false,
+    "evidence": null,
+    "description": "A mild, soap-free facial cleanser from Vanicream, formulated for sensitive skin prone to irritation."
+   },
+   {
+    "rank": 14,
+    "previous_rank": null,
+    "name": "The Ordinary",
+    "slug": "the-ordinary",
+    "korean": false,
+    "evidence": null,
+    "description": "Canadian skincare brand founded in 2016 by DECIEM, known for affordable, science-backed formulations."
+   },
+   {
+    "rank": 15,
+    "previous_rank": null,
+    "name": "The Ordinary Niacinamide 10% + Zinc 1%",
+    "slug": "the-ordinary-niacinamide-10-zinc-1",
+    "korean": false,
+    "evidence": null,
+    "description": "A concentrated serum from a Canadian skincare brand, featuring niacinamide and zinc to address blemishes and pore size."
+   }
+  ],
+  "signal": "open",
+  "surfaces": [
+   {
+    "model_id": "serpapi/google-ai-overview",
+    "name": "Google AI Overviews",
+    "role": "scored",
+    "weight": 28
+   },
+   {
+    "model_id": "openai/gpt-6-luna",
+    "name": "GPT-6 Luna",
+    "role": "scored",
+    "weight": 20
+   },
+   {
+    "model_id": "anthropic/claude-haiku-5.5",
+    "name": "Claude Haiku 5.5",
+    "role": "scored",
+    "weight": 17
+   },
+   {
+    "model_id": "google/gemini-3.5-flash-lite",
+    "name": "Gemini 3.5 Flash-Lite",
+    "role": "scored",
+    "weight": 16
+   },
+   {
+    "model_id": "serpapi/google-ai-mode",
+    "name": "Google AI Mode",
+    "role": "scored",
+    "weight": 11
+   },
+   {
+    "model_id": "serpapi/bing-copilot",
+    "name": "Microsoft Copilot",
+    "role": "scored",
+    "weight": 8
+   }
+  ],
+  "window": {
+   "from_week": "2026-11-29",
+   "to_week": "2026-11-29"
+  },
+  "korean_by_surface": [
+   {
+    "model_id": "serpapi/google-ai-overview",
+    "name": "Google AI Overviews",
+    "weight": 28,
+    "mentions": 2,
+    "trials": 8
+   },
+   {
+    "model_id": "openai/gpt-6-luna",
+    "name": "GPT-6 Luna",
+    "weight": 20,
+    "mentions": 2,
+    "trials": 8
+   },
+   {
+    "model_id": "anthropic/claude-haiku-5.5",
+    "name": "Claude Haiku 5.5",
+    "weight": 17,
+    "mentions": 2,
+    "trials": 8
+   },
+   {
+    "model_id": "google/gemini-3.5-flash-lite",
+    "name": "Gemini 3.5 Flash-Lite",
+    "weight": 16,
+    "mentions": 2,
+    "trials": 8
+   },
+   {
+    "model_id": "serpapi/google-ai-mode",
+    "name": "Google AI Mode",
+    "weight": 11,
+    "mentions": 2,
+    "trials": 8
+   },
+   {
+    "model_id": "serpapi/bing-copilot",
+    "name": "Microsoft Copilot",
+    "weight": 8,
+    "mentions": 2,
+    "trials": 8
+   }
+  ],
+  "korean_rows": [
+   {
+    "name": "Cosrx",
+    "slug": "cosrx",
+    "rank": 8,
+    "cells": [
+     {
+      "model_id": "serpapi/google-ai-overview",
+      "trials": 8,
+      "mentions": 1
+     },
+     {
+      "model_id": "openai/gpt-6-luna",
+      "trials": 8,
+      "mentions": 1
+     },
+     {
+      "model_id": "anthropic/claude-haiku-5.5",
+      "trials": 8,
+      "mentions": 1
+     },
+     {
+      "model_id": "google/gemini-3.5-flash-lite",
+      "trials": 8,
+      "mentions": 1
+     },
+     {
+      "model_id": "serpapi/google-ai-mode",
+      "trials": 8,
+      "mentions": 1
+     },
+     {
+      "model_id": "serpapi/bing-copilot",
+      "trials": 8,
+      "mentions": 1
+     }
+    ],
+    "total": {
+     "trials": 48,
+     "mentions": 6
+    }
+   },
+   {
+    "name": "Beauty of Joseon",
+    "slug": "beauty-of-joseon",
+    "rank": 10,
+    "cells": [
+     {
+      "model_id": "serpapi/google-ai-overview",
+      "trials": 8,
+      "mentions": 1
+     },
+     {
+      "model_id": "openai/gpt-6-luna",
+      "trials": 8,
+      "mentions": 1
+     },
+     {
+      "model_id": "anthropic/claude-haiku-5.5",
+      "trials": 8,
+      "mentions": 1
+     },
+     {
+      "model_id": "google/gemini-3.5-flash-lite",
+      "trials": 8,
+      "mentions": 1
+     },
+     {
+      "model_id": "serpapi/google-ai-mode",
+      "trials": 8,
+      "mentions": 1
+     },
+     {
+      "model_id": "serpapi/bing-copilot",
+      "trials": 8,
+      "mentions": 1
+     }
+    ],
+    "total": {
+     "trials": 48,
+     "mentions": 6
+    }
+   }
+  ],
+  "leader_row": {
+   "name": "CeraVe",
+   "slug": "cerave",
+   "cells": [
+    {
+     "model_id": "serpapi/google-ai-overview",
+     "trials": 8,
+     "mentions": 2
+    },
+    {
+     "model_id": "openai/gpt-6-luna",
+     "trials": 8,
+     "mentions": 3
+    },
+    {
+     "model_id": "anthropic/claude-haiku-5.5",
+     "trials": 8,
+     "mentions": 3
+    },
+    {
+     "model_id": "google/gemini-3.5-flash-lite",
+     "trials": 8,
+     "mentions": 3
+    },
+    {
+     "model_id": "serpapi/google-ai-mode",
+     "trials": 8,
+     "mentions": 4
+    },
+    {
+     "model_id": "serpapi/bing-copilot",
+     "trials": 8,
+     "mentions": 2
+    }
+   ],
+   "total": {
+    "trials": 48,
+    "mentions": 17
+   }
+  },
+  "citations": {
+   "week_start": "2026-11-29",
+   "answers": [
+    {
+     "model_id": "serpapi/google-ai-overview",
+     "asked": 8,
+     "answers": 8,
+     "cited_answers": 8
+    },
+    {
+     "model_id": "openai/gpt-6-luna",
+     "asked": 8,
+     "answers": 8,
+     "cited_answers": 8
+    },
+    {
+     "model_id": "anthropic/claude-haiku-5.5",
+     "asked": 8,
+     "answers": 8,
+     "cited_answers": 8
+    },
+    {
+     "model_id": "google/gemini-3.5-flash-lite",
+     "asked": 8,
+     "answers": 8,
+     "cited_answers": 8
+    },
+    {
+     "model_id": "serpapi/google-ai-mode",
+     "asked": 8,
+     "answers": 8,
+     "cited_answers": 8
+    },
+    {
+     "model_id": "serpapi/bing-copilot",
+     "asked": 8,
+     "answers": 8,
+     "cited_answers": 8
+    }
+   ],
+   "types": [
+    {
+     "type": "other",
+     "responses": 47,
+     "answers": 48
+    },
+    {
+     "type": "shopping",
+     "responses": 11,
+     "answers": 48
+    },
+    {
+     "type": "community",
+     "responses": 5,
+     "answers": 48
+    },
+    {
+     "type": "media",
+     "responses": 5,
+     "answers": 48
+    },
+    {
+     "type": "social",
+     "responses": 4,
+     "answers": 48
+    },
+    {
+     "type": "portal",
+     "responses": 3,
+     "answers": 48
+    },
+    {
+     "type": "reference",
+     "responses": 2,
+     "answers": 48
+    }
+   ],
+   "domains": [
+    {
+     "domain": "shopping.google.com",
+     "type": "shopping",
+     "responses": 11,
+     "models": 2,
+     "top_url": {
+      "url": "https://www.google.com/search?ibp=oshop&prds=pvt:hg,pvo:29,mid:576462807816226092,imageDocid:9247160923119383417,gpcid:3815268929454108456,headlineOfferDocid:10410395901725598319,catalogid:6496534904937252841,productDocid:14201886893293570789,rds:PC_3815268929454108456%7CPROD_PC_3815268929454108456&q=product",
+      "title": "EltaMD UV Clear Broad Spectrum SPF 46"
+     }
+    },
+    {
+     "domain": "ulta.com",
+     "type": "other",
+     "responses": 10,
+     "models": 3,
+     "top_url": {
+      "url": "https://www.ulta.com/discover/skin/best-affordable-skincare",
+      "title": "Best Affordable Skin Care 2026"
+     }
+    },
+    {
+     "domain": "aad.org",
+     "type": "other",
+     "responses": 7,
+     "models": 1,
+     "top_url": {
+      "url": "https://www.aad.org/public/everyday-care/skin-care-secrets/anti-aging/selecting-anti-aging-products",
+      "title": "How to select anti-aging skin care products"
+     }
+    },
+    {
+     "domain": "reddit.com",
+     "type": "community",
+     "responses": 5,
+     "models": 3,
+     "top_url": {
+      "url": "https://www.reddit.com/r/30PlusSkinCare/comments/1dt5hyc/what_are_some_high_end_skin_care_products_that/",
+      "title": "What are some high end skin care products that are worth the money?"
+     }
+    },
+    {
+     "domain": "thedermdigest.com",
+     "type": "other",
+     "responses": 5,
+     "models": 3,
+     "top_url": {
+      "url": "https://thedermdigest.com/embargoed-do-not-publish-u-s-news-world-report-ranks-top-otc-skincare-brands/",
+      "title": "U.S. News & World Report Ranks Top OTC Skincare Brands - The Dermatology Digest"
+     }
+    },
+    {
+     "domain": "whowhatwear.com",
+     "type": "other",
+     "responses": 4,
+     "models": 2,
+     "top_url": {
+      "url": "https://www.whowhatwear.com/uk/products-dermatologists-use",
+      "title": null
+     }
+    },
+    {
+     "domain": "allure.com",
+     "type": "other",
+     "responses": 4,
+     "models": 3,
+     "top_url": {
+      "url": "https://www.allure.com/story/best-korean-skin-care-brands",
+      "title": "17 Best Korean Skin-Care Brands, According to Allure Editors | Allure"
+     }
+    },
+    {
+     "domain": "globalbrandsmagazine.com",
+     "type": "other",
+     "responses": 4,
+     "models": 3,
+     "top_url": {
+      "url": "https://www.globalbrandsmagazine.com/skincare-brands-in-the-world/",
+      "title": "Best Skincare Brands in the World 2026: Top 10 Ranked"
+     }
+    }
+   ]
+  },
+  "focus": {
+   "slug": "cosrx",
+   "name": "Cosrx",
+   "korean": true,
+   "window": {
+    "to_week": "2026-11-29",
+    "weeks": 4
+   },
+   "sources": [
+    {
+     "domain": "allure.com",
+     "type": "other",
+     "answers": 5,
+     "questions": 2,
+     "surfaces": 2
+    },
+    {
+     "domain": "biodance.com",
+     "type": "other",
+     "answers": 4,
+     "questions": 1,
+     "surfaces": 2
+    },
+    {
+     "domain": "hannaru.com",
+     "type": "other",
+     "answers": 4,
+     "questions": 1,
+     "surfaces": 3
+    },
+    {
+     "domain": "korean-skincare-store.com",
+     "type": "other",
+     "answers": 4,
+     "questions": 1,
+     "surfaces": 3
+    },
+    {
+     "domain": "reddit.com",
+     "type": "community",
+     "answers": 4,
+     "questions": 2,
+     "surfaces": 2
+    },
+    {
+     "domain": "shopping.google.com",
+     "type": "shopping",
+     "answers": 4,
+     "questions": 2,
+     "surfaces": 2
+    }
+   ],
+   "co_mentions": [
+    {
+     "name": "Beauty of Joseon",
+     "slug": "beauty-of-joseon",
+     "answers": 14
+    },
+    {
+     "name": "Laneige",
+     "slug": "laneige",
+     "answers": 11
+    },
+    {
+     "name": "Round Lab",
+     "slug": "round-lab",
+     "answers": 10
+    },
+    {
+     "name": "Torriden",
+     "slug": "torriden-2",
+     "answers": 10
+    },
+    {
+     "name": "SKIN1004",
+     "slug": "skin1004-2",
+     "answers": 9
+    },
+    {
+     "name": "Sulwhasoo",
+     "slug": "sulwhasoo",
+     "answers": 9
+    }
+   ]
+  }
+ },
+ "kr": {
+  "edition": {
+   "week_start": "2026-12-20",
+   "previous_week": "2026-12-13",
+   "methodology_version": "7.2",
+   "total": 285
+  },
+  "top": [
+   {
+    "rank": 1,
+    "previous_rank": 1,
+    "name": "Aestura",
+    "slug": "aestura-2"
+   },
+   {
+    "rank": 2,
+    "previous_rank": 2,
+    "name": "토리든",
+    "slug": "토리든"
+   },
+   {
+    "rank": 3,
+    "previous_rank": 3,
+    "name": "라운드랩",
+    "slug": "라운드랩"
+   },
+   {
+    "rank": 4,
+    "previous_rank": 5,
+    "name": "Dr.G",
+    "slug": "dr-g"
+   },
+   {
+    "rank": 5,
+    "previous_rank": 4,
+    "name": "설화수",
+    "slug": "설화수"
+   },
+   {
+    "rank": 6,
+    "previous_rank": 7,
+    "name": "IOPE",
+    "slug": "iope"
+   },
+   {
+    "rank": 7,
+    "previous_rank": 6,
+    "name": "Aestura Atobarrier 365 Cream",
+    "slug": "aestura-atobarrier-365-cream-2"
+   },
+   {
+    "rank": 8,
+    "previous_rank": 8,
+    "name": "아누아",
+    "slug": "아누아"
+   },
+   {
+    "rank": 9,
+    "previous_rank": 12,
+    "name": "La Roche-Posay",
+    "slug": "la-roche-posay-2"
+   },
+   {
+    "rank": 10,
+    "previous_rank": 13,
+    "name": "일리윤 세라마이드 아토 로션",
+    "slug": "일리윤-세라마이드-아토-로션"
+   }
+  ],
+  "citations": {
+   "week_start": "2026-12-20",
+   "types": [
+    {
+     "type": "other",
+     "responses": 18,
+     "answers": 30
+    },
+    {
+     "type": "portal",
+     "responses": 14,
+     "answers": 30
+    },
+    {
+     "type": "shopping",
+     "responses": 13,
+     "answers": 30
+    },
+    {
+     "type": "social",
+     "responses": 7,
+     "answers": 30
+    },
+    {
+     "type": "directory",
+     "responses": 7,
+     "answers": 30
+    },
+    {
+     "type": "media",
+     "responses": 4,
+     "answers": 30
+    },
+    {
+     "type": "community",
+     "responses": 3,
+     "answers": 30
+    },
+    {
+     "type": "reference",
+     "responses": 1,
+     "answers": 30
+    }
+   ],
+   "domains": [
+    {
+     "domain": "blog.naver.com",
+     "type": "portal",
+     "responses": 8
+    },
+    {
+     "domain": "oliveyoung.co.kr",
+     "type": "shopping",
+     "responses": 8
+    },
+    {
+     "domain": "youtube.com",
+     "type": "social",
+     "responses": 7
+    },
+    {
+     "domain": "hwahae.co.kr",
+     "type": "directory",
+     "responses": 6
+    },
+    {
+     "domain": "product.shopping.naver.com",
+     "type": "shopping",
+     "responses": 5
+    },
+    {
+     "domain": "glowpick.com",
+     "type": "directory",
+     "responses": 4
+    }
+   ]
+  }
+ },
+ "fetched_at": "2026-12-20T21:54:41.904Z"
+}

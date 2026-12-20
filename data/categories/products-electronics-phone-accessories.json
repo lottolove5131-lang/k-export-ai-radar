@@ -1,0 +1,732 @@
+{
+ "key": "products-electronics-phone-accessories",
+ "group": "electronics",
+ "name_ko": "휴대폰 케이스 및 액세서리",
+ "name_en": "Phone Cases & Accessories",
+ "na": {
+  "edition": {
+   "week_start": "2026-11-29",
+   "previous_week": null,
+   "methodology_version": "5.1",
+   "total": 207
+  },
+  "top": [
+   {
+    "rank": 1,
+    "previous_rank": null,
+    "name": "Spigen",
+    "slug": "spigen",
+    "korean": true,
+    "evidence": "Spigen is a South Korean brand founded in 2008, known…",
+    "description": "Spigen is a South Korean brand founded in 2008, known for designing and manufacturing mobile accessories, primarily phone cases, screen protectors, and chargers."
+   },
+   {
+    "rank": 2,
+    "previous_rank": null,
+    "name": "Otterbox",
+    "slug": "otterbox",
+    "korean": false,
+    "evidence": null,
+    "description": "American consumer electronics accessory company founded in 1998, famous for durable protective cases for smartphones and tablets."
+   },
+   {
+    "rank": 3,
+    "previous_rank": null,
+    "name": "CASETiFY",
+    "slug": "casetify",
+    "korean": false,
+    "evidence": null,
+    "description": "Hong Kong-founded accessories brand known for customizable phone cases and artist-designed collaborations."
+   },
+   {
+    "rank": 4,
+    "previous_rank": null,
+    "name": "OtterBox Defender Series (Pro)",
+    "slug": "otterbox-defender-series-pro",
+    "korean": false,
+    "evidence": null,
+    "description": "Protective smartphone case series from U.S. accessories company OtterBox, made for select phone models."
+   },
+   {
+    "rank": 5,
+    "previous_rank": null,
+    "name": "Mous",
+    "slug": "mous",
+    "korean": false,
+    "evidence": null,
+    "description": "British technology-accessories brand known for protective phone cases and its AiroShock impact-absorbing material."
+   },
+   {
+    "rank": 6,
+    "previous_rank": null,
+    "name": "Spigen GlasTR EZ Fit",
+    "slug": "spigen-glastr-ez-fit",
+    "korean": true,
+    "evidence": "Spigen 브랜드 제품 — Spigen is a South Korean brand founded in 2008, known…",
+    "description": "Spigen tempered-glass screen protector series supplied with an installation alignment frame for compatible devices."
+   },
+   {
+    "rank": 7,
+    "previous_rank": null,
+    "name": "Peak Design",
+    "slug": "peak-design",
+    "korean": false,
+    "evidence": null,
+    "description": "American company founded in 2010, specializing in camera gear, bags, and accessories for photographers and travelers."
+   },
+   {
+    "rank": 8,
+    "previous_rank": null,
+    "name": "PopSockets MagSafe Low-Pro Grip & Stand",
+    "slug": "popsockets-magsafe-low-pro-grip-stand",
+    "korean": false,
+    "evidence": null,
+    "description": "A low-profile magnetic phone grip and stand from PopSockets, designed for MagSafe-compatible iPhones, offering a sleek profile."
+   },
+   {
+    "rank": 9,
+    "previous_rank": null,
+    "name": "OtterBox Defender Series",
+    "slug": "otterbox-defender-series",
+    "korean": false,
+    "evidence": null,
+    "description": "Rugged protective smartphone case series made by American accessories company OtterBox, designed for select phone models."
+   },
+   {
+    "rank": 10,
+    "previous_rank": null,
+    "name": "PopSockets PopGrip for MagSafe",
+    "slug": "popsockets-popgrip-for-magsafe",
+    "korean": false,
+    "evidence": null,
+    "description": "A magnetic phone grip by PopSockets, designed to attach and detach easily from MagSafe-compatible iPhones."
+   },
+   {
+    "rank": 11,
+    "previous_rank": null,
+    "name": "UAG Monarch Pro",
+    "slug": "uag-monarch-pro",
+    "korean": false,
+    "evidence": null,
+    "description": "Protective smartphone case series from Urban Armor Gear, with select versions designed for magnetic charging and accessories."
+   },
+   {
+    "rank": 12,
+    "previous_rank": null,
+    "name": "SUPCASE Unicorn Beetle Pro",
+    "slug": "supcase-unicorn-beetle-pro",
+    "korean": false,
+    "evidence": null,
+    "description": "Rugged smartphone case series by SUPCASE, typically featuring a built-in screen protector and belt-clip holster for select phone models."
+   },
+   {
+    "rank": 13,
+    "previous_rank": null,
+    "name": "Belkin UltraGlass 2",
+    "slug": "belkin-ultraglass-2",
+    "korean": false,
+    "evidence": null,
+    "description": "Belkin ScreenForce line of tempered-glass screen protectors, marketed for impact and scratch resistance on compatible smartphones."
+   },
+   {
+    "rank": 14,
+    "previous_rank": null,
+    "name": "Nomad Goods",
+    "slug": "nomad-goods",
+    "korean": false,
+    "evidence": null,
+    "description": "An American brand of premium tech accessories, including leather wallets, phone cases and chargers."
+   },
+   {
+    "rank": 15,
+    "previous_rank": null,
+    "name": "Smartish Gripzilla",
+    "slug": "smartish-gripzilla",
+    "korean": false,
+    "evidence": null,
+    "description": "A phone case from Smartish featuring an integrated grip, designed to enhance handling and prevent drops."
+   }
+  ],
+  "signal": "open",
+  "surfaces": [
+   {
+    "model_id": "serpapi/google-ai-overview",
+    "name": "Google AI Overviews",
+    "role": "scored",
+    "weight": 28
+   },
+   {
+    "model_id": "openai/gpt-6-luna",
+    "name": "GPT-6 Luna",
+    "role": "scored",
+    "weight": 20
+   },
+   {
+    "model_id": "anthropic/claude-haiku-5.5",
+    "name": "Claude Haiku 5.5",
+    "role": "scored",
+    "weight": 17
+   },
+   {
+    "model_id": "google/gemini-3.5-flash-lite",
+    "name": "Gemini 3.5 Flash-Lite",
+    "role": "scored",
+    "weight": 16
+   },
+   {
+    "model_id": "serpapi/google-ai-mode",
+    "name": "Google AI Mode",
+    "role": "scored",
+    "weight": 11
+   },
+   {
+    "model_id": "serpapi/bing-copilot",
+    "name": "Microsoft Copilot",
+    "role": "scored",
+    "weight": 8
+   }
+  ],
+  "window": {
+   "from_week": "2026-11-29",
+   "to_week": "2026-11-29"
+  },
+  "korean_by_surface": [
+   {
+    "model_id": "serpapi/google-ai-overview",
+    "name": "Google AI Overviews",
+    "weight": 28,
+    "mentions": 2,
+    "trials": 6
+   },
+   {
+    "model_id": "openai/gpt-6-luna",
+    "name": "GPT-6 Luna",
+    "weight": 20,
+    "mentions": 1,
+    "trials": 6
+   },
+   {
+    "model_id": "anthropic/claude-haiku-5.5",
+    "name": "Claude Haiku 5.5",
+    "weight": 17,
+    "mentions": 2,
+    "trials": 6
+   },
+   {
+    "model_id": "google/gemini-3.5-flash-lite",
+    "name": "Gemini 3.5 Flash-Lite",
+    "weight": 16,
+    "mentions": 2,
+    "trials": 6
+   },
+   {
+    "model_id": "serpapi/google-ai-mode",
+    "name": "Google AI Mode",
+    "weight": 11,
+    "mentions": 2,
+    "trials": 6
+   },
+   {
+    "model_id": "serpapi/bing-copilot",
+    "name": "Microsoft Copilot",
+    "weight": 8,
+    "mentions": 1,
+    "trials": 6
+   }
+  ],
+  "korean_rows": [
+   {
+    "name": "Spigen",
+    "slug": "spigen",
+    "rank": 1,
+    "cells": [
+     {
+      "model_id": "serpapi/google-ai-overview",
+      "trials": 6,
+      "mentions": 2
+     },
+     {
+      "model_id": "openai/gpt-6-luna",
+      "trials": 6,
+      "mentions": 1
+     },
+     {
+      "model_id": "anthropic/claude-haiku-5.5",
+      "trials": 6,
+      "mentions": 1
+     },
+     {
+      "model_id": "google/gemini-3.5-flash-lite",
+      "trials": 6,
+      "mentions": 1
+     },
+     {
+      "model_id": "serpapi/google-ai-mode",
+      "trials": 6,
+      "mentions": 1
+     },
+     {
+      "model_id": "serpapi/bing-copilot",
+      "trials": 6,
+      "mentions": 1
+     }
+    ],
+    "total": {
+     "trials": 36,
+     "mentions": 7
+    }
+   },
+   {
+    "name": "Spigen GlasTR EZ Fit",
+    "slug": "spigen-glastr-ez-fit",
+    "rank": 6,
+    "cells": [
+     {
+      "model_id": "serpapi/google-ai-overview",
+      "trials": 6,
+      "mentions": 0
+     },
+     {
+      "model_id": "openai/gpt-6-luna",
+      "trials": 6,
+      "mentions": 0
+     },
+     {
+      "model_id": "anthropic/claude-haiku-5.5",
+      "trials": 6,
+      "mentions": 1
+     },
+     {
+      "model_id": "google/gemini-3.5-flash-lite",
+      "trials": 6,
+      "mentions": 1
+     },
+     {
+      "model_id": "serpapi/google-ai-mode",
+      "trials": 6,
+      "mentions": 1
+     },
+     {
+      "model_id": "serpapi/bing-copilot",
+      "trials": 6,
+      "mentions": 0
+     }
+    ],
+    "total": {
+     "trials": 36,
+     "mentions": 3
+    }
+   }
+  ],
+  "leader_row": {
+   "name": "Spigen",
+   "slug": "spigen",
+   "cells": [
+    {
+     "model_id": "serpapi/google-ai-overview",
+     "trials": 6,
+     "mentions": 2
+    },
+    {
+     "model_id": "openai/gpt-6-luna",
+     "trials": 6,
+     "mentions": 1
+    },
+    {
+     "model_id": "anthropic/claude-haiku-5.5",
+     "trials": 6,
+     "mentions": 1
+    },
+    {
+     "model_id": "google/gemini-3.5-flash-lite",
+     "trials": 6,
+     "mentions": 1
+    },
+    {
+     "model_id": "serpapi/google-ai-mode",
+     "trials": 6,
+     "mentions": 1
+    },
+    {
+     "model_id": "serpapi/bing-copilot",
+     "trials": 6,
+     "mentions": 1
+    }
+   ],
+   "total": {
+    "trials": 36,
+    "mentions": 7
+   }
+  },
+  "citations": {
+   "week_start": "2026-11-29",
+   "answers": [
+    {
+     "model_id": "serpapi/google-ai-overview",
+     "asked": 6,
+     "answers": 6,
+     "cited_answers": 6
+    },
+    {
+     "model_id": "openai/gpt-6-luna",
+     "asked": 6,
+     "answers": 6,
+     "cited_answers": 5
+    },
+    {
+     "model_id": "anthropic/claude-haiku-5.5",
+     "asked": 6,
+     "answers": 6,
+     "cited_answers": 6
+    },
+    {
+     "model_id": "google/gemini-3.5-flash-lite",
+     "asked": 6,
+     "answers": 6,
+     "cited_answers": 6
+    },
+    {
+     "model_id": "serpapi/google-ai-mode",
+     "asked": 6,
+     "answers": 6,
+     "cited_answers": 6
+    },
+    {
+     "model_id": "serpapi/bing-copilot",
+     "asked": 6,
+     "answers": 6,
+     "cited_answers": 6
+    }
+   ],
+   "types": [
+    {
+     "type": "other",
+     "responses": 34,
+     "answers": 36
+    },
+    {
+     "type": "media",
+     "responses": 20,
+     "answers": 36
+    },
+    {
+     "type": "shopping",
+     "responses": 12,
+     "answers": 36
+    },
+    {
+     "type": "social",
+     "responses": 11,
+     "answers": 36
+    },
+    {
+     "type": "community",
+     "responses": 8,
+     "answers": 36
+    },
+    {
+     "type": "portal",
+     "responses": 3,
+     "answers": 36
+    }
+   ],
+   "domains": [
+    {
+     "domain": "shopping.google.com",
+     "type": "shopping",
+     "responses": 12,
+     "models": 2,
+     "top_url": {
+      "url": "https://www.google.com/search?ibp=oshop&prds=pvt%3Ahg%2Cpvo%3A29%2Cproductid%3A18421453549764894071%2Ccatalogid%3A15996756852499782911%2Cgpcid%3A10768587764241170040%2Cmid%3A576462918752400318&q=product",
+      "title": "ohsnap! Grip Stand with MagSafe in Overexposed Ohsnap Grip Stand"
+     }
+    },
+    {
+     "domain": "youtube.com",
+     "type": "social",
+     "responses": 10,
+     "models": 3,
+     "top_url": null
+    },
+    {
+     "domain": "reddit.com",
+     "type": "community",
+     "responses": 8,
+     "models": 3,
+     "top_url": {
+      "url": "https://www.reddit.com/r/iphone/comments/1hfxe14/best_screen_protectors/",
+      "title": "Best Screen protectors? : r/iphone - Reddit"
+     }
+    },
+    {
+     "domain": "wired.com",
+     "type": "media",
+     "responses": 6,
+     "models": 2,
+     "top_url": {
+      "url": "https://www.wired.com/gallery/best-magsafe-grips/",
+      "title": "The Best MagSafe Phone Grips"
+     }
+    },
+    {
+     "domain": "smartish.com",
+     "type": "other",
+     "responses": 6,
+     "models": 3,
+     "top_url": {
+      "url": "https://smartish.com/blogs/news/best-phone-grips",
+      "title": "Best Phone Grips of 2026: Top Picks Reviewed – Smartish"
+     }
+    },
+    {
+     "domain": "findthisbest.com",
+     "type": "other",
+     "responses": 5,
+     "models": 2,
+     "top_url": {
+      "url": "https://www.findthisbest.com/best-phone-cases",
+      "title": "The 10 Best Phone Cases of 2026 (Reviews) - FindThisBest"
+     }
+    },
+    {
+     "domain": "casebrands.org",
+     "type": "other",
+     "responses": 5,
+     "models": 4,
+     "top_url": {
+      "url": "https://www.casebrands.org/best-cell-phone-case-for-drop-protection/",
+      "title": "🛡️ The 12 Best Cell Phone Cases for Drop Protection (2026) — Tested & Tough! - Case Brands"
+     }
+    },
+    {
+     "domain": "techgearlab.com",
+     "type": "other",
+     "responses": 5,
+     "models": 4,
+     "top_url": {
+      "url": "https://www.techgearlab.com/topics/electronics/best-iphone-case",
+      "title": "The Best iPhone Cases | Tested & Ranked - GearLab"
+     }
+    }
+   ]
+  },
+  "focus": {
+   "slug": "spigen",
+   "name": "Spigen",
+   "korean": true,
+   "window": {
+    "to_week": "2026-11-29",
+    "weeks": 4
+   },
+   "sources": [
+    {
+     "domain": "ringly.io",
+     "type": "other",
+     "answers": 9,
+     "questions": 1,
+     "surfaces": 6
+    },
+    {
+     "domain": "techgearlab.com",
+     "type": "other",
+     "answers": 9,
+     "questions": 2,
+     "surfaces": 5
+    },
+    {
+     "domain": "reddit.com",
+     "type": "community",
+     "answers": 6,
+     "questions": 3,
+     "surfaces": 4
+    },
+    {
+     "domain": "shopping.google.com",
+     "type": "shopping",
+     "answers": 4,
+     "questions": 2,
+     "surfaces": 2
+    },
+    {
+     "domain": "slashgear.com",
+     "type": "other",
+     "answers": 4,
+     "questions": 2,
+     "surfaces": 1
+    },
+    {
+     "domain": "youtube.com",
+     "type": "social",
+     "answers": 4,
+     "questions": 4,
+     "surfaces": 2
+    }
+   ],
+   "co_mentions": [
+    {
+     "name": "Otterbox",
+     "slug": "otterbox",
+     "answers": 15
+    },
+    {
+     "name": "CASETiFY",
+     "slug": "casetify",
+     "answers": 12
+    },
+    {
+     "name": "Mous",
+     "slug": "mous",
+     "answers": 10
+    },
+    {
+     "name": "UAG",
+     "slug": "uag-2",
+     "answers": 10
+    },
+    {
+     "name": "Nomad Goods",
+     "slug": "nomad-goods",
+     "answers": 8
+    },
+    {
+     "name": "Casely",
+     "slug": "casely-2",
+     "answers": 7
+    }
+   ]
+  }
+ },
+ "kr": {
+  "edition": {
+   "week_start": "2026-12-20",
+   "previous_week": "2026-12-13",
+   "methodology_version": "7.2",
+   "total": 310
+  },
+  "top": [
+   {
+    "rank": 1,
+    "previous_rank": 1,
+    "name": "케이스티파이",
+    "slug": "케이스티파이"
+   },
+   {
+    "rank": 2,
+    "previous_rank": 2,
+    "name": "UAG",
+    "slug": "uag"
+   },
+   {
+    "rank": 3,
+    "previous_rank": 3,
+    "name": "슈피겐",
+    "slug": "슈피겐"
+   },
+   {
+    "rank": 4,
+    "previous_rank": 4,
+    "name": "아터박스",
+    "slug": "아터박스"
+   },
+   {
+    "rank": 5,
+    "previous_rank": 6,
+    "name": "라이노쉴드 Clear 케이스",
+    "slug": "라이노쉴드-clear-케이스"
+   },
+   {
+    "rank": 6,
+    "previous_rank": 5,
+    "name": "슈피겐 글라스tR 이지핏 시리즈",
+    "slug": "슈피겐-글라스tr-이지핏-시리즈"
+   },
+   {
+    "rank": 7,
+    "previous_rank": 7,
+    "name": "링케 이지 슬라이드 강화유리 보호필름",
+    "slug": "링케-이지-슬라이드-강화유리-보호필름"
+   },
+   {
+    "rank": 8,
+    "previous_rank": 8,
+    "name": "그래그",
+    "slug": "그래그"
+   },
+   {
+    "rank": 9,
+    "previous_rank": 9,
+    "name": "슈피겐 울트라하이브리드 맥핏",
+    "slug": "슈피겐-울트라하이브리드-맥핏"
+   },
+   {
+    "rank": 10,
+    "previous_rank": 13,
+    "name": "어프어프",
+    "slug": "어프어프"
+   }
+  ],
+  "citations": {
+   "week_start": "2026-12-20",
+   "types": [
+    {
+     "type": "other",
+     "responses": 21,
+     "answers": 30
+    },
+    {
+     "type": "portal",
+     "responses": 11,
+     "answers": 30
+    },
+    {
+     "type": "shopping",
+     "responses": 11,
+     "answers": 30
+    },
+    {
+     "type": "social",
+     "responses": 8,
+     "answers": 30
+    },
+    {
+     "type": "community",
+     "responses": 1,
+     "answers": 30
+    }
+   ],
+   "domains": [
+    {
+     "domain": "youtube.com",
+     "type": "social",
+     "responses": 8
+    },
+    {
+     "domain": "blog.naver.com",
+     "type": "portal",
+     "responses": 7
+    },
+    {
+     "domain": "nosearch.com",
+     "type": "other",
+     "responses": 7
+    },
+    {
+     "domain": "product.shopping.naver.com",
+     "type": "shopping",
+     "responses": 5
+    },
+    {
+     "domain": "genrank.com",
+     "type": "other",
+     "responses": 3
+    },
+    {
+     "domain": "note.com",
+     "type": "portal",
+     "responses": 3
+    }
+   ]
+  }
+ },
+ "fetched_at": "2026-12-20T21:58:17.414Z"
+}

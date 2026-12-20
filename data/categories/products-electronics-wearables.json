@@ -1,0 +1,744 @@
+{
+ "key": "products-electronics-wearables",
+ "group": "electronics",
+ "name_ko": "웨어러블 및 스마트워치",
+ "name_en": "Wearables & Smartwatches",
+ "na": {
+  "edition": {
+   "week_start": "2026-11-29",
+   "previous_week": null,
+   "methodology_version": "5.1",
+   "total": 150
+  },
+  "top": [
+   {
+    "rank": 1,
+    "previous_rank": null,
+    "name": "Oura Ring 5",
+    "slug": "oura-ring-5",
+    "korean": false,
+    "evidence": null,
+    "description": "A future iteration of the Oura Ring, a smart ring designed for health tracking, including sleep, activity, and heart rate."
+   },
+   {
+    "rank": 2,
+    "previous_rank": null,
+    "name": "Garmin Venu 4",
+    "slug": "garmin-venu-4",
+    "korean": false,
+    "evidence": null,
+    "description": "A GPS smartwatch from Garmin, recognized for its AMOLED display, extensive health monitoring, and advanced fitness tracking."
+   },
+   {
+    "rank": 3,
+    "previous_rank": null,
+    "name": "Samsung Galaxy Watch 9",
+    "slug": "samsung-galaxy-watch-9-2",
+    "korean": true,
+    "evidence": "Samsung 브랜드 제품 — South Korean multinational electronics cor…",
+    "description": "A forthcoming smartwatch from Samsung, expected to be the successor to the Galaxy Watch 7 series with enhanced features."
+   },
+   {
+    "rank": 4,
+    "previous_rank": null,
+    "name": "Google Pixel Watch 5",
+    "slug": "google-pixel-watch-5-2",
+    "korean": false,
+    "evidence": null,
+    "description": "A hypothetical future smartwatch model from Google, expected to run Wear OS and integrate with Google's ecosystem."
+   },
+   {
+    "rank": 5,
+    "previous_rank": null,
+    "name": "Apple Watch SE (3rd generation)",
+    "slug": "apple-watch-se-3rd-generation",
+    "korean": false,
+    "evidence": null,
+    "description": "A smartwatch developed by Apple Inc., known for its integration with the Apple ecosystem and essential fitness tracking features."
+   },
+   {
+    "rank": 6,
+    "previous_rank": null,
+    "name": "Apple Watch Series 11",
+    "slug": "apple-watch-series-11",
+    "korean": false,
+    "evidence": null,
+    "description": "A future iteration of Apple's smartwatch series, expected to offer advancements in health monitoring, performance, and user experience."
+   },
+   {
+    "rank": 7,
+    "previous_rank": null,
+    "name": "Fitbit Air",
+    "slug": "fitbit-air",
+    "korean": false,
+    "evidence": null,
+    "description": "A hypothetical or unreleased wearable device from Fitbit, a company known for fitness trackers and smartwatches."
+   },
+   {
+    "rank": 8,
+    "previous_rank": null,
+    "name": "WHOOP 5.0",
+    "slug": "whoop-5-0",
+    "korean": false,
+    "evidence": null,
+    "description": "A future iteration of the screenless health and fitness tracker from WHOOP, expected to enhance physiological data collection and analysis."
+   },
+   {
+    "rank": 9,
+    "previous_rank": null,
+    "name": "Apple Watch Series 12",
+    "slug": "apple-watch-series-12-2",
+    "korean": false,
+    "evidence": null,
+    "description": "A hypothetical future model of the Apple Watch, a line of smartwatches produced by Apple Inc. known for their integration with the iOS ecosystem."
+   },
+   {
+    "rank": 10,
+    "previous_rank": null,
+    "name": "Oura Gen 4",
+    "slug": "oura-gen-4",
+    "korean": false,
+    "evidence": null,
+    "description": "The fourth-generation smart ring developed by Oura Health, building upon previous models with enhanced health tracking capabilities."
+   },
+   {
+    "rank": 11,
+    "previous_rank": null,
+    "name": "Google Pixel Watch 4",
+    "slug": "google-pixel-watch-4",
+    "korean": false,
+    "evidence": null,
+    "description": "A smartwatch developed by Google, featuring Wear OS and Google's health tracking capabilities."
+   },
+   {
+    "rank": 12,
+    "previous_rank": null,
+    "name": "Fitbit Charge 6",
+    "slug": "fitbit-charge-6",
+    "korean": false,
+    "evidence": null,
+    "description": "A popular fitness tracker from Fitbit, released in 2023, offering comprehensive activity tracking, heart rate monitoring, and smart features."
+   },
+   {
+    "rank": 13,
+    "previous_rank": null,
+    "name": "Apple Watch",
+    "slug": "apple-watch",
+    "korean": false,
+    "evidence": null,
+    "description": "A line of smartwatches produced by Apple Inc. First released in 2015, it tracks fitness and health."
+   },
+   {
+    "rank": 14,
+    "previous_rank": null,
+    "name": "Samsung Galaxy Ring",
+    "slug": "samsung-galaxy-ring",
+    "korean": true,
+    "evidence": "Samsung 브랜드 제품 — South Korean multinational electronics cor…",
+    "description": "A smart ring under development by Samsung, expected to offer health and fitness tracking capabilities in a compact wearable form factor."
+   },
+   {
+    "rank": 15,
+    "previous_rank": null,
+    "name": "TickTalk 6",
+    "slug": "ticktalk-6",
+    "korean": false,
+    "evidence": null,
+    "description": "A 4G LTE smartwatch for kids, offering calling, messaging, GPS, and a camera, designed for parental peace of mind."
+   }
+  ],
+  "signal": "open",
+  "surfaces": [
+   {
+    "model_id": "serpapi/google-ai-overview",
+    "name": "Google AI Overviews",
+    "role": "scored",
+    "weight": 28
+   },
+   {
+    "model_id": "openai/gpt-6-luna",
+    "name": "GPT-6 Luna",
+    "role": "scored",
+    "weight": 20
+   },
+   {
+    "model_id": "anthropic/claude-haiku-5.5",
+    "name": "Claude Haiku 5.5",
+    "role": "scored",
+    "weight": 17
+   },
+   {
+    "model_id": "google/gemini-3.5-flash-lite",
+    "name": "Gemini 3.5 Flash-Lite",
+    "role": "scored",
+    "weight": 16
+   },
+   {
+    "model_id": "serpapi/google-ai-mode",
+    "name": "Google AI Mode",
+    "role": "scored",
+    "weight": 11
+   },
+   {
+    "model_id": "serpapi/bing-copilot",
+    "name": "Microsoft Copilot",
+    "role": "scored",
+    "weight": 8
+   }
+  ],
+  "window": {
+   "from_week": "2026-11-29",
+   "to_week": "2026-11-29"
+  },
+  "korean_by_surface": [
+   {
+    "model_id": "serpapi/google-ai-overview",
+    "name": "Google AI Overviews",
+    "weight": 28,
+    "mentions": 4,
+    "trials": 9
+   },
+   {
+    "model_id": "openai/gpt-6-luna",
+    "name": "GPT-6 Luna",
+    "weight": 20,
+    "mentions": 5,
+    "trials": 9
+   },
+   {
+    "model_id": "anthropic/claude-haiku-5.5",
+    "name": "Claude Haiku 5.5",
+    "weight": 17,
+    "mentions": 4,
+    "trials": 9
+   },
+   {
+    "model_id": "google/gemini-3.5-flash-lite",
+    "name": "Gemini 3.5 Flash-Lite",
+    "weight": 16,
+    "mentions": 2,
+    "trials": 9
+   },
+   {
+    "model_id": "serpapi/google-ai-mode",
+    "name": "Google AI Mode",
+    "weight": 11,
+    "mentions": 2,
+    "trials": 9
+   },
+   {
+    "model_id": "serpapi/bing-copilot",
+    "name": "Microsoft Copilot",
+    "weight": 8,
+    "mentions": 2,
+    "trials": 9
+   }
+  ],
+  "korean_rows": [
+   {
+    "name": "Samsung Galaxy Watch 9",
+    "slug": "samsung-galaxy-watch-9-2",
+    "rank": 3,
+    "cells": [
+     {
+      "model_id": "serpapi/google-ai-overview",
+      "trials": 9,
+      "mentions": 3
+     },
+     {
+      "model_id": "openai/gpt-6-luna",
+      "trials": 9,
+      "mentions": 4
+     },
+     {
+      "model_id": "anthropic/claude-haiku-5.5",
+      "trials": 9,
+      "mentions": 1
+     },
+     {
+      "model_id": "google/gemini-3.5-flash-lite",
+      "trials": 9,
+      "mentions": 1
+     },
+     {
+      "model_id": "serpapi/google-ai-mode",
+      "trials": 9,
+      "mentions": 1
+     },
+     {
+      "model_id": "serpapi/bing-copilot",
+      "trials": 9,
+      "mentions": 1
+     }
+    ],
+    "total": {
+     "trials": 54,
+     "mentions": 11
+    }
+   },
+   {
+    "name": "Samsung Galaxy Ring",
+    "slug": "samsung-galaxy-ring",
+    "rank": 14,
+    "cells": [
+     {
+      "model_id": "serpapi/google-ai-overview",
+      "trials": 9,
+      "mentions": 1
+     },
+     {
+      "model_id": "openai/gpt-6-luna",
+      "trials": 9,
+      "mentions": 1
+     },
+     {
+      "model_id": "anthropic/claude-haiku-5.5",
+      "trials": 9,
+      "mentions": 3
+     },
+     {
+      "model_id": "google/gemini-3.5-flash-lite",
+      "trials": 9,
+      "mentions": 1
+     },
+     {
+      "model_id": "serpapi/google-ai-mode",
+      "trials": 9,
+      "mentions": 1
+     },
+     {
+      "model_id": "serpapi/bing-copilot",
+      "trials": 9,
+      "mentions": 1
+     }
+    ],
+    "total": {
+     "trials": 54,
+     "mentions": 8
+    }
+   }
+  ],
+  "leader_row": {
+   "name": "Oura Ring 5",
+   "slug": "oura-ring-5",
+   "cells": [
+    {
+     "model_id": "serpapi/google-ai-overview",
+     "trials": 9,
+     "mentions": 4
+    },
+    {
+     "model_id": "openai/gpt-6-luna",
+     "trials": 9,
+     "mentions": 3
+    },
+    {
+     "model_id": "anthropic/claude-haiku-5.5",
+     "trials": 9,
+     "mentions": 2
+    },
+    {
+     "model_id": "google/gemini-3.5-flash-lite",
+     "trials": 9,
+     "mentions": 3
+    },
+    {
+     "model_id": "serpapi/google-ai-mode",
+     "trials": 9,
+     "mentions": 4
+    },
+    {
+     "model_id": "serpapi/bing-copilot",
+     "trials": 9,
+     "mentions": 2
+    }
+   ],
+   "total": {
+    "trials": 54,
+    "mentions": 18
+   }
+  },
+  "citations": {
+   "week_start": "2026-11-29",
+   "answers": [
+    {
+     "model_id": "serpapi/google-ai-overview",
+     "asked": 9,
+     "answers": 9,
+     "cited_answers": 9
+    },
+    {
+     "model_id": "openai/gpt-6-luna",
+     "asked": 9,
+     "answers": 9,
+     "cited_answers": 9
+    },
+    {
+     "model_id": "anthropic/claude-haiku-5.5",
+     "asked": 9,
+     "answers": 9,
+     "cited_answers": 9
+    },
+    {
+     "model_id": "google/gemini-3.5-flash-lite",
+     "asked": 9,
+     "answers": 9,
+     "cited_answers": 9
+    },
+    {
+     "model_id": "serpapi/google-ai-mode",
+     "asked": 9,
+     "answers": 9,
+     "cited_answers": 9
+    },
+    {
+     "model_id": "serpapi/bing-copilot",
+     "asked": 9,
+     "answers": 9,
+     "cited_answers": 9
+    }
+   ],
+   "types": [
+    {
+     "type": "other",
+     "responses": 52,
+     "answers": 54
+    },
+    {
+     "type": "media",
+     "responses": 33,
+     "answers": 54
+    },
+    {
+     "type": "shopping",
+     "responses": 16,
+     "answers": 54
+    },
+    {
+     "type": "social",
+     "responses": 7,
+     "answers": 54
+    },
+    {
+     "type": "community",
+     "responses": 5,
+     "answers": 54
+    },
+    {
+     "type": "reference",
+     "responses": 2,
+     "answers": 54
+    },
+    {
+     "type": "portal",
+     "responses": 1,
+     "answers": 54
+    }
+   ],
+   "domains": [
+    {
+     "domain": "wareable.com",
+     "type": "other",
+     "responses": 23,
+     "models": 6,
+     "top_url": {
+      "url": "https://www.wareable.com/fitness-trackers/the-best-fitness-tracker",
+      "title": "Best fitness tracker 2026: Reviewed, tested, and compared - Wareable"
+     }
+    },
+    {
+     "domain": "shopping.google.com",
+     "type": "shopping",
+     "responses": 16,
+     "models": 2,
+     "top_url": {
+      "url": "https://www.google.com/search?ibp=oshop&prds=pvt:a,pvo:29,mid:576462842102583864,imageDocid:1714610834196475991,gpcid:16735761553179325730,headlineOfferDocid:460274504845807407,catalogid:1340656770131145121,productDocid:7598141581610159941,rds:PC_16735761553179325730%7CPROD_PC_16735761553179325730&q=product",
+      "title": "Google Pixel Watch 4 (Best for Pure Wear OS)"
+     }
+    },
+    {
+     "domain": "forbes.com",
+     "type": "media",
+     "responses": 15,
+     "models": 5,
+     "top_url": {
+      "url": "https://www.forbes.com/sites/forbes-personal-shopper/article/best-smart-ring/",
+      "title": "Best Smart Rings 2026 - Forbes Vetted"
+     }
+    },
+    {
+     "domain": "youtube.com",
+     "type": "social",
+     "responses": 7,
+     "models": 3,
+     "top_url": null
+    },
+    {
+     "domain": "pcmag.com",
+     "type": "media",
+     "responses": 6,
+     "models": 3,
+     "top_url": {
+      "url": "https://www.pcmag.com/picks/the-best-fitness-trackers",
+      "title": "The Best Fitness Trackers We've Tested for 2026 | PCMag"
+     }
+    },
+    {
+     "domain": "reddit.com",
+     "type": "community",
+     "responses": 5,
+     "models": 1,
+     "top_url": {
+      "url": "https://www.reddit.com/r/AndroidWear/comments/1oyj015/best_android_smartwatches_what_should_i_buy/",
+      "title": "Best Android smartwatches — what should I buy? : r/AndroidWear - Reddit"
+     }
+    },
+    {
+     "domain": "tomsguide.com",
+     "type": "media",
+     "responses": 5,
+     "models": 4,
+     "top_url": null
+    },
+    {
+     "domain": "techradar.com",
+     "type": "media",
+     "responses": 5,
+     "models": 2,
+     "top_url": {
+      "url": "https://www.techradar.com/best/best-fitness-trackers",
+      "title": "The best fitness trackers 2026: From Fitbit-style bands to smartwatches and screen-free trackers"
+     }
+    }
+   ]
+  },
+  "focus": {
+   "slug": "samsung-galaxy-watch-9-2",
+   "name": "Samsung Galaxy Watch 9",
+   "korean": true,
+   "window": {
+    "to_week": "2026-11-29",
+    "weeks": 4
+   },
+   "sources": [
+    {
+     "domain": "wareable.com",
+     "type": "other",
+     "answers": 11,
+     "questions": 3,
+     "surfaces": 5
+    },
+    {
+     "domain": "shopping.google.com",
+     "type": "shopping",
+     "answers": 5,
+     "questions": 3,
+     "surfaces": 2
+    },
+    {
+     "domain": "tomsguide.com",
+     "type": "media",
+     "answers": 5,
+     "questions": 3,
+     "surfaces": 2
+    },
+    {
+     "domain": "androidcentral.com",
+     "type": "other",
+     "answers": 4,
+     "questions": 1,
+     "surfaces": 3
+    },
+    {
+     "domain": "wired.com",
+     "type": "media",
+     "answers": 4,
+     "questions": 2,
+     "surfaces": 2
+    },
+    {
+     "domain": "youtube.com",
+     "type": "social",
+     "answers": 3,
+     "questions": 2,
+     "surfaces": 1
+    }
+   ],
+   "co_mentions": [
+    {
+     "name": "Google Pixel Watch 5",
+     "slug": "google-pixel-watch-5-2",
+     "answers": 12
+    },
+    {
+     "name": "Garmin Venu 4",
+     "slug": "garmin-venu-4",
+     "answers": 11
+    },
+    {
+     "name": "Google Pixel Watch 4",
+     "slug": "google-pixel-watch-4",
+     "answers": 6
+    },
+    {
+     "name": "OnePlus Watch 3",
+     "slug": "oneplus-watch-3",
+     "answers": 6
+    },
+    {
+     "name": "Apple Watch Series 12",
+     "slug": "apple-watch-series-12-2",
+     "answers": 5
+    },
+    {
+     "name": "Samsung Galaxy Watch Ultra 2",
+     "slug": "samsung-galaxy-watch-ultra-2",
+     "answers": 5
+    }
+   ]
+  }
+ },
+ "kr": {
+  "edition": {
+   "week_start": "2026-12-20",
+   "previous_week": "2026-12-13",
+   "methodology_version": "7.2",
+   "total": 198
+  },
+  "top": [
+   {
+    "rank": 1,
+    "previous_rank": 1,
+    "name": "Samsung Galaxy Ring",
+    "slug": "samsung-galaxy-ring-2"
+   },
+   {
+    "rank": 2,
+    "previous_rank": 2,
+    "name": "삼성 갤럭시핏 3 (Galaxy Fit 3)",
+    "slug": "삼성-갤럭시핏-3-galaxy-fit-3"
+   },
+   {
+    "rank": 3,
+    "previous_rank": 4,
+    "name": "가민 포러너 (Garmin Forerunner 165)",
+    "slug": "가민-포러너-garmin-forerunner-165"
+   },
+   {
+    "rank": 4,
+    "previous_rank": 3,
+    "name": "가민 어프로치 S50",
+    "slug": "가민-어프로치-s50"
+   },
+   {
+    "rank": 5,
+    "previous_rank": 5,
+    "name": "Garmin Forerunner 265",
+    "slug": "garmin-forerunner-265-2"
+   },
+   {
+    "rank": 6,
+    "previous_rank": 6,
+    "name": "Xiaomi Smart Band 11",
+    "slug": "xiaomi-smart-band-11-regular-model"
+   },
+   {
+    "rank": 7,
+    "previous_rank": 12,
+    "name": "오우라링",
+    "slug": "오우라링"
+   },
+   {
+    "rank": 8,
+    "previous_rank": 8,
+    "name": "Garmin Approach S72",
+    "slug": "garmin-approach-s72"
+   },
+   {
+    "rank": 9,
+    "previous_rank": 7,
+    "name": "Samsung Galaxy Watch9",
+    "slug": "samsung-galaxy-watch9"
+   },
+   {
+    "rank": 10,
+    "previous_rank": 9,
+    "name": "Apple Watch SE 3",
+    "slug": "apple-watch-se-3"
+   }
+  ],
+  "citations": {
+   "week_start": "2026-12-20",
+   "types": [
+    {
+     "type": "other",
+     "responses": 18,
+     "answers": 30
+    },
+    {
+     "type": "portal",
+     "responses": 12,
+     "answers": 30
+    },
+    {
+     "type": "shopping",
+     "responses": 8,
+     "answers": 30
+    },
+    {
+     "type": "social",
+     "responses": 7,
+     "answers": 30
+    },
+    {
+     "type": "media",
+     "responses": 5,
+     "answers": 30
+    },
+    {
+     "type": "community",
+     "responses": 3,
+     "answers": 30
+    },
+    {
+     "type": "reference",
+     "responses": 1,
+     "answers": 30
+    }
+   ],
+   "domains": [
+    {
+     "domain": "blog.naver.com",
+     "type": "portal",
+     "responses": 7
+    },
+    {
+     "domain": "youtube.com",
+     "type": "social",
+     "responses": 7
+    },
+    {
+     "domain": "product.shopping.naver.com",
+     "type": "shopping",
+     "responses": 5
+    },
+    {
+     "domain": "garmin.com",
+     "type": "other",
+     "responses": 4
+    },
+    {
+     "domain": "note.com",
+     "type": "portal",
+     "responses": 3
+    },
+    {
+     "domain": "samsung.com",
+     "type": "other",
+     "responses": 3
+    }
+   ]
+  }
+ },
+ "fetched_at": "2026-12-20T21:58:13.111Z"
+}

@@ -1,0 +1,667 @@
+{
+ "key": "products-home-vacuums",
+ "group": "home",
+ "name_ko": "청소기 및 로봇청소기",
+ "name_en": "Vacuums & Floor Care",
+ "na": {
+  "edition": {
+   "week_start": "2026-11-29",
+   "previous_week": null,
+   "methodology_version": "5.1",
+   "total": 268
+  },
+  "top": [
+   {
+    "rank": 1,
+    "previous_rank": null,
+    "name": "Dyson V15 Detect",
+    "slug": "dyson-v15-detect-2",
+    "korean": false,
+    "evidence": null,
+    "description": "A Dyson cordless stick vacuum cleaner known for its illuminated cleaner head to reveal microscopic dust and an LCD screen."
+   },
+   {
+    "rank": 2,
+    "previous_rank": null,
+    "name": "Roborock Qrevo Edge 3 Pro",
+    "slug": "roborock-qrevo-edge-3-pro",
+    "korean": false,
+    "evidence": null,
+    "description": "A robot vacuum cleaner from Roborock, an advanced model in the Qrevo Edge series with enhanced features."
+   },
+   {
+    "rank": 3,
+    "previous_rank": null,
+    "name": "Shark Stratos Upright Vacuum",
+    "slug": "shark-stratos-upright-vacuum",
+    "korean": false,
+    "evidence": null,
+    "description": "High-performance upright vacuum cleaner from SharkNinja, featuring advanced suction technologies and specialized brushrolls for deep cleaning."
+   },
+   {
+    "rank": 4,
+    "previous_rank": null,
+    "name": "Dreame X60 Max Ultra Complete",
+    "slug": "dreame-x60-max-ultra-complete-2",
+    "korean": false,
+    "evidence": null,
+    "description": "A premium robot vacuum and mop from Dreame Technology, featuring comprehensive automation and cleaning capabilities."
+   },
+   {
+    "rank": 5,
+    "previous_rank": null,
+    "name": "SEBO",
+    "slug": "sebo-2",
+    "korean": false,
+    "evidence": null,
+    "description": "A German manufacturer of high-quality vacuum cleaners for domestic and commercial use, founded in 1978."
+   },
+   {
+    "rank": 6,
+    "previous_rank": null,
+    "name": "Roborock Saros 20",
+    "slug": "roborock-saros-20",
+    "korean": false,
+    "evidence": null,
+    "description": "A robot vacuum cleaner model from Roborock, designed for automated floor cleaning in homes."
+   },
+   {
+    "rank": 7,
+    "previous_rank": null,
+    "name": "Miele",
+    "slug": "miele",
+    "korean": false,
+    "evidence": null,
+    "description": "A German manufacturer of high-end domestic appliances and commercial equipment, founded in 1899."
+   },
+   {
+    "rank": 8,
+    "previous_rank": null,
+    "name": "Shark Navigator Lift-Away (NV352)",
+    "slug": "shark-navigator-lift-away-nv352",
+    "korean": false,
+    "evidence": null,
+    "description": "A specific model of Shark Navigator upright vacuum cleaner, featuring the Lift-Away design for versatile cleaning."
+   },
+   {
+    "rank": 9,
+    "previous_rank": null,
+    "name": "Shark UltraCyclone Pet Pro+",
+    "slug": "shark-ultracyclone-pet-pro-2",
+    "korean": false,
+    "evidence": null,
+    "description": "A handheld vacuum cleaner by Shark, designed for pet hair and quick cleanups, featuring UltraCyclone technology."
+   },
+   {
+    "rank": 10,
+    "previous_rank": null,
+    "name": "Dyson V12 Detect Slim",
+    "slug": "dyson-v12-detect-slim",
+    "korean": false,
+    "evidence": null,
+    "description": "A lightweight cordless stick vacuum cleaner by British technology company Dyson, featuring laser detection for microscopic dust."
+   },
+   {
+    "rank": 11,
+    "previous_rank": null,
+    "name": "Roborock Q10 S5+",
+    "slug": "roborock-q10-s5",
+    "korean": false,
+    "evidence": null,
+    "description": "A Roborock robot vacuum and mop combo, offering automated floor cleaning with both dry and wet capabilities."
+   },
+   {
+    "rank": 12,
+    "previous_rank": null,
+    "name": "Miele Classic C1 Pure Suction",
+    "slug": "miele-classic-c1-pure-suction",
+    "korean": false,
+    "evidence": null,
+    "description": "A bagged canister vacuum cleaner by German manufacturer Miele, known for its durable design and strong suction on hard floors."
+   },
+   {
+    "rank": 13,
+    "previous_rank": null,
+    "name": "Dyson",
+    "slug": "dyson",
+    "korean": false,
+    "evidence": null,
+    "description": "A British technology company founded in 1991 by James Dyson, known for designing and manufacturing household appliances such as vacuum cleaners and air purifiers."
+   },
+   {
+    "rank": 14,
+    "previous_rank": null,
+    "name": "Shark PowerDetect Clean & Empty",
+    "slug": "shark-powerdetect-clean-empty",
+    "korean": false,
+    "evidence": null,
+    "description": "A Shark upright vacuum cleaner model featuring PowerDetect technology and a self-emptying base."
+   },
+   {
+    "rank": 15,
+    "previous_rank": null,
+    "name": "Bissell ProHeat 2X Revolution Pet Pro Plus",
+    "slug": "bissell-proheat-2x-revolution-pet-pro-plus",
+    "korean": false,
+    "evidence": null,
+    "description": "An upright carpet cleaner from Bissell, designed with HeatWave Technology and specialized tools for pet messes."
+   }
+  ],
+  "signal": "blank",
+  "surfaces": [
+   {
+    "model_id": "serpapi/google-ai-overview",
+    "name": "Google AI Overviews",
+    "role": "scored",
+    "weight": 28
+   },
+   {
+    "model_id": "openai/gpt-6-luna",
+    "name": "GPT-6 Luna",
+    "role": "scored",
+    "weight": 20
+   },
+   {
+    "model_id": "anthropic/claude-haiku-5.5",
+    "name": "Claude Haiku 5.5",
+    "role": "scored",
+    "weight": 17
+   },
+   {
+    "model_id": "google/gemini-3.5-flash-lite",
+    "name": "Gemini 3.5 Flash-Lite",
+    "role": "scored",
+    "weight": 16
+   },
+   {
+    "model_id": "serpapi/google-ai-mode",
+    "name": "Google AI Mode",
+    "role": "scored",
+    "weight": 11
+   },
+   {
+    "model_id": "serpapi/bing-copilot",
+    "name": "Microsoft Copilot",
+    "role": "scored",
+    "weight": 8
+   }
+  ],
+  "window": {
+   "from_week": "2026-11-29",
+   "to_week": "2026-11-29"
+  },
+  "korean_by_surface": [
+   {
+    "model_id": "serpapi/google-ai-overview",
+    "name": "Google AI Overviews",
+    "weight": 28,
+    "mentions": 0,
+    "trials": 0
+   },
+   {
+    "model_id": "openai/gpt-6-luna",
+    "name": "GPT-6 Luna",
+    "weight": 20,
+    "mentions": 0,
+    "trials": 0
+   },
+   {
+    "model_id": "anthropic/claude-haiku-5.5",
+    "name": "Claude Haiku 5.5",
+    "weight": 17,
+    "mentions": 0,
+    "trials": 0
+   },
+   {
+    "model_id": "google/gemini-3.5-flash-lite",
+    "name": "Gemini 3.5 Flash-Lite",
+    "weight": 16,
+    "mentions": 0,
+    "trials": 0
+   },
+   {
+    "model_id": "serpapi/google-ai-mode",
+    "name": "Google AI Mode",
+    "weight": 11,
+    "mentions": 0,
+    "trials": 0
+   },
+   {
+    "model_id": "serpapi/bing-copilot",
+    "name": "Microsoft Copilot",
+    "weight": 8,
+    "mentions": 0,
+    "trials": 0
+   }
+  ],
+  "korean_rows": [],
+  "leader_row": {
+   "name": "Dyson V15 Detect",
+   "slug": "dyson-v15-detect-2",
+   "cells": [
+    {
+     "model_id": "serpapi/google-ai-overview",
+     "trials": 11,
+     "mentions": 2
+    },
+    {
+     "model_id": "openai/gpt-6-luna",
+     "trials": 11,
+     "mentions": 3
+    },
+    {
+     "model_id": "anthropic/claude-haiku-5.5",
+     "trials": 11,
+     "mentions": 3
+    },
+    {
+     "model_id": "google/gemini-3.5-flash-lite",
+     "trials": 11,
+     "mentions": 4
+    },
+    {
+     "model_id": "serpapi/google-ai-mode",
+     "trials": 11,
+     "mentions": 4
+    },
+    {
+     "model_id": "serpapi/bing-copilot",
+     "trials": 11,
+     "mentions": 4
+    }
+   ],
+   "total": {
+    "trials": 66,
+    "mentions": 20
+   }
+  },
+  "citations": {
+   "week_start": "2026-11-29",
+   "answers": [
+    {
+     "model_id": "serpapi/google-ai-overview",
+     "asked": 11,
+     "answers": 11,
+     "cited_answers": 11
+    },
+    {
+     "model_id": "openai/gpt-6-luna",
+     "asked": 11,
+     "answers": 11,
+     "cited_answers": 11
+    },
+    {
+     "model_id": "anthropic/claude-haiku-5.5",
+     "asked": 11,
+     "answers": 11,
+     "cited_answers": 11
+    },
+    {
+     "model_id": "google/gemini-3.5-flash-lite",
+     "asked": 11,
+     "answers": 11,
+     "cited_answers": 11
+    },
+    {
+     "model_id": "serpapi/google-ai-mode",
+     "asked": 11,
+     "answers": 11,
+     "cited_answers": 11
+    },
+    {
+     "model_id": "serpapi/bing-copilot",
+     "asked": 11,
+     "answers": 11,
+     "cited_answers": 11
+    }
+   ],
+   "types": [
+    {
+     "type": "other",
+     "responses": 63,
+     "answers": 66
+    },
+    {
+     "type": "media",
+     "responses": 40,
+     "answers": 66
+    },
+    {
+     "type": "shopping",
+     "responses": 19,
+     "answers": 66
+    },
+    {
+     "type": "social",
+     "responses": 13,
+     "answers": 66
+    },
+    {
+     "type": "portal",
+     "responses": 8,
+     "answers": 66
+    },
+    {
+     "type": "community",
+     "responses": 5,
+     "answers": 66
+    },
+    {
+     "type": "directory",
+     "responses": 2,
+     "answers": 66
+    }
+   ],
+   "domains": [
+    {
+     "domain": "vacuumwars.com",
+     "type": "other",
+     "responses": 26,
+     "models": 6,
+     "top_url": {
+      "url": "https://vacuumwars.com/vacuum-wars-best-robot-vacuums/",
+      "title": "Best Robot Vacuum and Mop 2026: Top 20 of 205+ Tested | Vacuum Wars"
+     }
+    },
+    {
+     "domain": "rtings.com",
+     "type": "other",
+     "responses": 26,
+     "models": 6,
+     "top_url": {
+      "url": "https://www.rtings.com/vacuum/reviews/best/vacuum-cleaners",
+      "title": "The 6 Best Vacuum Cleaners - Black Friday 2026 - RTINGS.com"
+     }
+    },
+    {
+     "domain": "techgearlab.com",
+     "type": "other",
+     "responses": 21,
+     "models": 5,
+     "top_url": {
+      "url": "https://www.techgearlab.com/topics/floor-cleaning/best-vacuum-cleaner",
+      "title": "10 Best Vacuum Cleaners of 2026"
+     }
+    },
+    {
+     "domain": "shopping.google.com",
+     "type": "shopping",
+     "responses": 18,
+     "models": 2,
+     "top_url": {
+      "url": "https://www.google.com/search?ibp=oshop&prds=pvt:hg,pvo:29,mid:576462575319486542,imageDocid:5284082230357929080,gpcid:789416118452502675,headlineOfferDocid:17779413656524716558,catalogid:13961417149308250361,productDocid:15813871829619503142,rds:PC_789416118452502675%7CPROD_PC_789416118452502675&q=product",
+      "title": "Dreame X60 Max Ultra Complete"
+     }
+    },
+    {
+     "domain": "youtube.com",
+     "type": "social",
+     "responses": 13,
+     "models": 3,
+     "top_url": {
+      "url": "https://www.youtube.com/watch?v=Lc2UAyywPlo",
+      "title": null
+     }
+    },
+    {
+     "domain": "forbes.com",
+     "type": "media",
+     "responses": 11,
+     "models": 3,
+     "top_url": {
+      "url": "https://www.forbes.com/sites/forbes-personal-shopper/article/best-vacuum-cleaner/",
+      "title": "Best Vacuum Cleaners 2026 - Forbes Vetted"
+     }
+    },
+    {
+     "domain": "nytimes.com",
+     "type": "media",
+     "responses": 10,
+     "models": 2,
+     "top_url": {
+      "url": "https://www.nytimes.com/wirecutter/reviews/best-cordless-stick-vacuum/",
+      "title": "The Best Cordless Stick Vacuum"
+     }
+    },
+    {
+     "domain": "consumerreports.org",
+     "type": "other",
+     "responses": 10,
+     "models": 5,
+     "top_url": {
+      "url": "https://www.consumerreports.org/appliances/vacuum-cleaners/best-upright-vacuum-cleaners-consumer-reports-tests-a4196942563",
+      "title": "Your membership has expired"
+     }
+    }
+   ]
+  },
+  "focus": {
+   "slug": "dyson-v15-detect-2",
+   "name": "Dyson V15 Detect",
+   "korean": false,
+   "window": {
+    "to_week": "2026-11-29",
+    "weeks": 4
+   },
+   "sources": [
+    {
+     "domain": "rtings.com",
+     "type": "other",
+     "answers": 24,
+     "questions": 4,
+     "surfaces": 7
+    },
+    {
+     "domain": "techgearlab.com",
+     "type": "other",
+     "answers": 12,
+     "questions": 3,
+     "surfaces": 6
+    },
+    {
+     "domain": "forbes.com",
+     "type": "media",
+     "answers": 10,
+     "questions": 3,
+     "surfaces": 4
+    },
+    {
+     "domain": "vacuumwars.com",
+     "type": "other",
+     "answers": 9,
+     "questions": 4,
+     "surfaces": 5
+    },
+    {
+     "domain": "youtube.com",
+     "type": "social",
+     "answers": 9,
+     "questions": 4,
+     "surfaces": 4
+    },
+    {
+     "domain": "shopping.google.com",
+     "type": "shopping",
+     "answers": 7,
+     "questions": 4,
+     "surfaces": 2
+    }
+   ],
+   "co_mentions": [
+    {
+     "name": "Shark Stratos Upright Vacuum",
+     "slug": "shark-stratos-upright-vacuum",
+     "answers": 12
+    },
+    {
+     "name": "SEBO Airbelt D4",
+     "slug": "sebo-airbelt-d4",
+     "answers": 9
+    },
+    {
+     "name": "Shark PowerDetect / Rotator Lift-Away TruePet",
+     "slug": "shark-powerdetect-rotator-lift-away-truepet",
+     "answers": 8
+    },
+    {
+     "name": "Dyson V12 Detect Slim",
+     "slug": "dyson-v12-detect-slim",
+     "answers": 7
+    },
+    {
+     "name": "Miele Classic C1 Pure Suction",
+     "slug": "miele-classic-c1-pure-suction",
+     "answers": 6
+    },
+    {
+     "name": "Shark Navigator Lift-Away (NV352)",
+     "slug": "shark-navigator-lift-away-nv352",
+     "answers": 6
+    }
+   ]
+  }
+ },
+ "kr": {
+  "edition": {
+   "week_start": "2026-12-20",
+   "previous_week": "2026-12-13",
+   "methodology_version": "7.2",
+   "total": 427
+  },
+  "top": [
+   {
+    "rank": 1,
+    "previous_rank": 1,
+    "name": "로보락 S10 MaxV Ultra",
+    "slug": "로보락-s10-maxv-ultra"
+   },
+   {
+    "rank": 2,
+    "previous_rank": 2,
+    "name": "LG전자",
+    "slug": "lg전자"
+   },
+   {
+    "rank": 3,
+    "previous_rank": 4,
+    "name": "Dyson",
+    "slug": "dyson-2"
+   },
+   {
+    "rank": 4,
+    "previous_rank": 5,
+    "name": "Samsung Electronics",
+    "slug": "samsung-electronics-2"
+   },
+   {
+    "rank": 5,
+    "previous_rank": 3,
+    "name": "LG전자 코드제로 A5",
+    "slug": "lg전자-코드제로-a5"
+   },
+   {
+    "rank": 6,
+    "previous_rank": 11,
+    "name": "삼성 비스포크 AI 스팀 울트라",
+    "slug": "삼성-비스포크-ai-스팀-울트라"
+   },
+   {
+    "rank": 7,
+    "previous_rank": 6,
+    "name": "파나소닉 MC-DC10W",
+    "slug": "파나소닉-mc-dc10w"
+   },
+   {
+    "rank": 8,
+    "previous_rank": 8,
+    "name": "삼성 비스포크 AI 제트 시리즈",
+    "slug": "삼성-비스포크-ai-제트-시리즈"
+   },
+   {
+    "rank": 9,
+    "previous_rank": 7,
+    "name": "샤오미 미지아 무선 핸디 청소기",
+    "slug": "샤오미-미지아-무선-핸디-청소기"
+   },
+   {
+    "rank": 10,
+    "previous_rank": 9,
+    "name": "로보락 F25 Ultra",
+    "slug": "로보락-f25-ultra"
+   }
+  ],
+  "citations": {
+   "week_start": "2026-12-20",
+   "types": [
+    {
+     "type": "other",
+     "responses": 29,
+     "answers": 48
+    },
+    {
+     "type": "shopping",
+     "responses": 20,
+     "answers": 48
+    },
+    {
+     "type": "portal",
+     "responses": 16,
+     "answers": 48
+    },
+    {
+     "type": "social",
+     "responses": 10,
+     "answers": 48
+    },
+    {
+     "type": "media",
+     "responses": 7,
+     "answers": 48
+    },
+    {
+     "type": "community",
+     "responses": 3,
+     "answers": 48
+    },
+    {
+     "type": "public",
+     "responses": 1,
+     "answers": 48
+    }
+   ],
+   "domains": [
+    {
+     "domain": "nosearch.com",
+     "type": "other",
+     "responses": 13
+    },
+    {
+     "domain": "blog.naver.com",
+     "type": "portal",
+     "responses": 11
+    },
+    {
+     "domain": "youtube.com",
+     "type": "social",
+     "responses": 10
+    },
+    {
+     "domain": "product.shopping.naver.com",
+     "type": "shopping",
+     "responses": 8
+    },
+    {
+     "domain": "news.jkn.co.kr",
+     "type": "media",
+     "responses": 6
+    },
+    {
+     "domain": "ajd.co.kr",
+     "type": "other",
+     "responses": 3
+    }
+   ]
+  }
+ },
+ "fetched_at": "2026-12-20T21:58:50.412Z"
+}

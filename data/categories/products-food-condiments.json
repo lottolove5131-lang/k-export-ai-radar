@@ -1,0 +1,672 @@
+{
+ "key": "products-food-condiments",
+ "group": "food",
+ "name_ko": "소스 및 조미료",
+ "name_en": "Sauces & Condiments",
+ "na": {
+  "edition": {
+   "week_start": "2026-11-29",
+   "previous_week": null,
+   "methodology_version": "5.1",
+   "total": 329
+  },
+  "top": [
+   {
+    "rank": 1,
+    "previous_rank": null,
+    "name": "Cholula",
+    "slug": "cholula",
+    "korean": false,
+    "evidence": null,
+    "description": "Mexican hot sauce brand named after the city of Cholula, Puebla, known for its distinctive wooden cap."
+   },
+   {
+    "rank": 2,
+    "previous_rank": null,
+    "name": "Heinz",
+    "slug": "heinz",
+    "korean": false,
+    "evidence": null,
+    "description": "An American food company, renowned for its ketchup, founded in 1869."
+   },
+   {
+    "rank": 3,
+    "previous_rank": null,
+    "name": "Burlap & Barrel",
+    "slug": "burlap-barrel-2",
+    "korean": false,
+    "evidence": null,
+    "description": "American spice company selling single-origin spices sourced directly from farmers."
+   },
+   {
+    "rank": 4,
+    "previous_rank": null,
+    "name": "Hellmann’s",
+    "slug": "hellmann-s",
+    "korean": false,
+    "evidence": null,
+    "description": "American food brand founded in 1913, widely recognized for its mayonnaise and other condiments."
+   },
+   {
+    "rank": 5,
+    "previous_rank": null,
+    "name": "Stubb's Original Legendary Bar-B-Q Sauce",
+    "slug": "stubb-s-original-legendary-bar-b-q-sauce",
+    "korean": false,
+    "evidence": null,
+    "description": "An American barbecue sauce brand, founded by C.B. Stubblefield in Texas, known for its authentic, smoky flavor."
+   },
+   {
+    "rank": 6,
+    "previous_rank": null,
+    "name": "Rao's Homemade Marinara Sauce",
+    "slug": "rao-s-homemade-marinara-sauce",
+    "korean": false,
+    "evidence": null,
+    "description": "A popular Italian-American pasta sauce brand, known for its premium marinara made with simple ingredients."
+   },
+   {
+    "rank": 7,
+    "previous_rank": null,
+    "name": "French’s",
+    "slug": "french-s",
+    "korean": false,
+    "evidence": null,
+    "description": "American food brand established in 1904, best known for its classic yellow mustard and crispy fried onions."
+   },
+   {
+    "rank": 8,
+    "previous_rank": null,
+    "name": "Walmart Great Value",
+    "slug": "walmart-great-value",
+    "korean": false,
+    "evidence": null,
+    "description": "The private label brand for Walmart, offering a wide range of affordable grocery and household products."
+   },
+   {
+    "rank": 9,
+    "previous_rank": null,
+    "name": "Penzeys",
+    "slug": "penzeys-2",
+    "korean": false,
+    "evidence": null,
+    "description": "American spice company founded in 1986, known for its wide selection of high-quality spices and seasonings."
+   },
+   {
+    "rank": 10,
+    "previous_rank": null,
+    "name": "Frank’s RedHot",
+    "slug": "frank-s-redhot",
+    "korean": false,
+    "evidence": null,
+    "description": "American hot sauce brand established in 1920, widely known as the original ingredient for Buffalo wings."
+   },
+   {
+    "rank": 11,
+    "previous_rank": null,
+    "name": "Kroger",
+    "slug": "kroger",
+    "korean": false,
+    "evidence": null,
+    "description": "Kroger is an American retail company founded in 1883, operating a large chain of supermarkets and multi-department stores across the United States."
+   },
+   {
+    "rank": 12,
+    "previous_rank": null,
+    "name": "Sweet Baby Ray’s Original Barbecue Sauce",
+    "slug": "sweet-baby-ray-s-original-barbecue-sauce",
+    "korean": false,
+    "evidence": null,
+    "description": "A popular American barbecue sauce, founded in 1985, known for its sweet and tangy flavor."
+   },
+   {
+    "rank": 13,
+    "previous_rank": null,
+    "name": "Simply Organic",
+    "slug": "simply-organic-2",
+    "korean": false,
+    "evidence": null,
+    "description": "American brand of organic spices, seasonings, and baking flavors, founded in 2001 as part of Frontier Co-op."
+   },
+   {
+    "rank": 14,
+    "previous_rank": null,
+    "name": "Kikkoman",
+    "slug": "kikkoman",
+    "korean": false,
+    "evidence": null,
+    "description": "Japanese food brand founded in 1917, globally recognized for its naturally brewed soy sauce and other Asian sauces."
+   },
+   {
+    "rank": 15,
+    "previous_rank": null,
+    "name": "Duke’s",
+    "slug": "duke-s",
+    "korean": false,
+    "evidence": null,
+    "description": "American food brand founded in 1917, famous for its mayonnaise that contains no sugar."
+   }
+  ],
+  "signal": "blank",
+  "surfaces": [
+   {
+    "model_id": "serpapi/google-ai-overview",
+    "name": "Google AI Overviews",
+    "role": "scored",
+    "weight": 28
+   },
+   {
+    "model_id": "openai/gpt-6-luna",
+    "name": "GPT-6 Luna",
+    "role": "scored",
+    "weight": 20
+   },
+   {
+    "model_id": "anthropic/claude-haiku-5.5",
+    "name": "Claude Haiku 5.5",
+    "role": "scored",
+    "weight": 17
+   },
+   {
+    "model_id": "google/gemini-3.5-flash-lite",
+    "name": "Gemini 3.5 Flash-Lite",
+    "role": "scored",
+    "weight": 16
+   },
+   {
+    "model_id": "serpapi/google-ai-mode",
+    "name": "Google AI Mode",
+    "role": "scored",
+    "weight": 11
+   },
+   {
+    "model_id": "serpapi/bing-copilot",
+    "name": "Microsoft Copilot",
+    "role": "scored",
+    "weight": 8
+   }
+  ],
+  "window": {
+   "from_week": "2026-11-29",
+   "to_week": "2026-11-29"
+  },
+  "korean_by_surface": [
+   {
+    "model_id": "serpapi/google-ai-overview",
+    "name": "Google AI Overviews",
+    "weight": 28,
+    "mentions": 0,
+    "trials": 0
+   },
+   {
+    "model_id": "openai/gpt-6-luna",
+    "name": "GPT-6 Luna",
+    "weight": 20,
+    "mentions": 0,
+    "trials": 0
+   },
+   {
+    "model_id": "anthropic/claude-haiku-5.5",
+    "name": "Claude Haiku 5.5",
+    "weight": 17,
+    "mentions": 0,
+    "trials": 0
+   },
+   {
+    "model_id": "google/gemini-3.5-flash-lite",
+    "name": "Gemini 3.5 Flash-Lite",
+    "weight": 16,
+    "mentions": 0,
+    "trials": 0
+   },
+   {
+    "model_id": "serpapi/google-ai-mode",
+    "name": "Google AI Mode",
+    "weight": 11,
+    "mentions": 0,
+    "trials": 0
+   },
+   {
+    "model_id": "serpapi/bing-copilot",
+    "name": "Microsoft Copilot",
+    "weight": 8,
+    "mentions": 0,
+    "trials": 0
+   }
+  ],
+  "korean_rows": [],
+  "leader_row": {
+   "name": "Cholula",
+   "slug": "cholula",
+   "cells": [
+    {
+     "model_id": "serpapi/google-ai-overview",
+     "trials": 10,
+     "mentions": 2
+    },
+    {
+     "model_id": "openai/gpt-6-luna",
+     "trials": 10,
+     "mentions": 2
+    },
+    {
+     "model_id": "anthropic/claude-haiku-5.5",
+     "trials": 10,
+     "mentions": 2
+    },
+    {
+     "model_id": "google/gemini-3.5-flash-lite",
+     "trials": 10,
+     "mentions": 1
+    },
+    {
+     "model_id": "serpapi/google-ai-mode",
+     "trials": 10,
+     "mentions": 2
+    },
+    {
+     "model_id": "serpapi/bing-copilot",
+     "trials": 10,
+     "mentions": 1
+    }
+   ],
+   "total": {
+    "trials": 60,
+    "mentions": 10
+   }
+  },
+  "citations": {
+   "week_start": "2026-11-29",
+   "answers": [
+    {
+     "model_id": "serpapi/google-ai-overview",
+     "asked": 10,
+     "answers": 9,
+     "cited_answers": 9
+    },
+    {
+     "model_id": "openai/gpt-6-luna",
+     "asked": 10,
+     "answers": 10,
+     "cited_answers": 10
+    },
+    {
+     "model_id": "anthropic/claude-haiku-5.5",
+     "asked": 10,
+     "answers": 10,
+     "cited_answers": 10
+    },
+    {
+     "model_id": "google/gemini-3.5-flash-lite",
+     "asked": 10,
+     "answers": 10,
+     "cited_answers": 10
+    },
+    {
+     "model_id": "serpapi/google-ai-mode",
+     "asked": 10,
+     "answers": 10,
+     "cited_answers": 10
+    },
+    {
+     "model_id": "serpapi/bing-copilot",
+     "asked": 10,
+     "answers": 10,
+     "cited_answers": 10
+    }
+   ],
+   "types": [
+    {
+     "type": "other",
+     "responses": 57,
+     "answers": 59
+    },
+    {
+     "type": "shopping",
+     "responses": 18,
+     "answers": 59
+    },
+    {
+     "type": "community",
+     "responses": 14,
+     "answers": 59
+    },
+    {
+     "type": "media",
+     "responses": 14,
+     "answers": 59
+    },
+    {
+     "type": "social",
+     "responses": 13,
+     "answers": 59
+    },
+    {
+     "type": "portal",
+     "responses": 12,
+     "answers": 59
+    },
+    {
+     "type": "reference",
+     "responses": 2,
+     "answers": 59
+    }
+   ],
+   "domains": [
+    {
+     "domain": "sporked.com",
+     "type": "other",
+     "responses": 22,
+     "models": 6,
+     "top_url": {
+      "url": "https://sporked.com/article/best-condiments/",
+      "title": "24 Best Condiments, According to Pro Taste Testers | Sporked"
+     }
+    },
+    {
+     "domain": "thekitchn.com",
+     "type": "other",
+     "responses": 21,
+     "models": 6,
+     "top_url": {
+      "url": "https://www.thekitchn.com/best-places-to-buy-spices-23085982",
+      "title": "10 Best Spice Brands, According to Chefs | The Kitchn"
+     }
+    },
+    {
+     "domain": "shopping.google.com",
+     "type": "shopping",
+     "responses": 17,
+     "models": 2,
+     "top_url": {
+      "url": "https://www.google.com/search?ibp=oshop&prds=pvt%3Ahg%2Cpvo%3A29%2Cproductid%3A10774787299349706281%2Ccatalogid%3A9918113125274883035%2Cgpcid%3A2968331287669505557%2Cmid%3A576462912347246042&q=product",
+      "title": "Kosterina Original Extra Virgin Olive Oil"
+     }
+    },
+    {
+     "domain": "tastingtable.com",
+     "type": "other",
+     "responses": 16,
+     "models": 5,
+     "top_url": {
+      "url": "https://www.tastingtable.com/1565845/popular-soy-sauce-brands-ranked/",
+      "title": "21 Popular Soy Sauce Brands, Ranked Worst To Best"
+     }
+    },
+    {
+     "domain": "reddit.com",
+     "type": "community",
+     "responses": 14,
+     "models": 3,
+     "top_url": {
+      "url": "https://www.reddit.com/r/Cooking/comments/1vcne43/whats_the_best_olive_oil_have_you_ever_had/",
+      "title": "What's the best olive oil have you ever had? : r/Cooking - Reddit"
+     }
+    },
+    {
+     "domain": "foodnetwork.com",
+     "type": "other",
+     "responses": 11,
+     "models": 4,
+     "top_url": {
+      "url": "https://www.foodnetwork.com/how-to/packages/shopping/product-reviews/best-jarred-pasta-sauce",
+      "title": "Best Jarred Red Sauce 2026 Reviewed | Food Network"
+     }
+    },
+    {
+     "domain": "youtube.com",
+     "type": "social",
+     "responses": 10,
+     "models": 3,
+     "top_url": {
+      "url": "https://www.youtube.com/watch?v=pcIqfXmsoE4&vl=en",
+      "title": "We Tried Every Olive Oil—Here's the Best | Food & Wine"
+     }
+    },
+    {
+     "domain": "tasteofhome.com",
+     "type": "other",
+     "responses": 8,
+     "models": 4,
+     "top_url": {
+      "url": "https://www.tasteofhome.com/article/best-soy-sauce/",
+      "title": "The Best Soy Sauce Brands You Can Buy, According to Experts"
+     }
+    }
+   ]
+  },
+  "focus": {
+   "slug": "cholula",
+   "name": "Cholula",
+   "korean": false,
+   "window": {
+    "to_week": "2026-11-29",
+    "weeks": 4
+   },
+   "sources": [
+    {
+     "domain": "sporked.com",
+     "type": "other",
+     "answers": 10,
+     "questions": 2,
+     "surfaces": 5
+    },
+    {
+     "domain": "shopping.google.com",
+     "type": "shopping",
+     "answers": 5,
+     "questions": 3,
+     "surfaces": 2
+    },
+    {
+     "domain": "shopping.yahoo.com",
+     "type": "portal",
+     "answers": 4,
+     "questions": 2,
+     "surfaces": 2
+    },
+    {
+     "domain": "tastingtable.com",
+     "type": "other",
+     "answers": 4,
+     "questions": 2,
+     "surfaces": 2
+    },
+    {
+     "domain": "thirstybear.com",
+     "type": "other",
+     "answers": 4,
+     "questions": 2,
+     "surfaces": 2
+    },
+    {
+     "domain": "nbcnews.com",
+     "type": "other",
+     "answers": 3,
+     "questions": 2,
+     "surfaces": 1
+    }
+   ],
+   "co_mentions": [
+    {
+     "name": "Valentina",
+     "slug": "valentina",
+     "answers": 9
+    },
+    {
+     "name": "Hellmann’s",
+     "slug": "hellmann-s",
+     "answers": 8
+    },
+    {
+     "name": "Frank’s RedHot",
+     "slug": "frank-s-redhot",
+     "answers": 7
+    },
+    {
+     "name": "French’s",
+     "slug": "french-s",
+     "answers": 7
+    },
+    {
+     "name": "Secret Aardvark",
+     "slug": "secret-aardvark",
+     "answers": 7
+    },
+    {
+     "name": "Yellowbird",
+     "slug": "yellowbird",
+     "answers": 7
+    }
+   ]
+  }
+ },
+ "kr": {
+  "edition": {
+   "week_start": "2026-12-20",
+   "previous_week": "2026-12-13",
+   "methodology_version": "7.2",
+   "total": 394
+  },
+  "top": [
+   {
+    "rank": 1,
+    "previous_rank": 3,
+    "name": "청정원",
+    "slug": "청정원"
+   },
+   {
+    "rank": 2,
+    "previous_rank": 1,
+    "name": "샘표",
+    "slug": "샘표"
+   },
+   {
+    "rank": 3,
+    "previous_rank": 2,
+    "name": "참소스",
+    "slug": "참소스"
+   },
+   {
+    "rank": 4,
+    "previous_rank": 4,
+    "name": "샘표 701",
+    "slug": "샘표-701"
+   },
+   {
+    "rank": 5,
+    "previous_rank": 5,
+    "name": "곰곰 한알 육수",
+    "slug": "곰곰-한알-육수"
+   },
+   {
+    "rank": 6,
+    "previous_rank": 6,
+    "name": "삼양 불닭소스",
+    "slug": "삼양-불닭소스"
+   },
+   {
+    "rank": 7,
+    "previous_rank": 10,
+    "name": "이금기",
+    "slug": "이금기"
+   },
+   {
+    "rank": 8,
+    "previous_rank": 9,
+    "name": "오뚜기",
+    "slug": "오뚜기"
+   },
+   {
+    "rank": 9,
+    "previous_rank": 8,
+    "name": "타바스코 치폴레",
+    "slug": "타바스코-치폴레"
+   },
+   {
+    "rank": 10,
+    "previous_rank": 7,
+    "name": "오뚜기 라이트앤조이 저칼로리 드레싱 오리엔탈",
+    "slug": "오뚜기-라이트앤조이-저칼로리-드레싱-오리엔탈"
+   }
+  ],
+  "citations": {
+   "week_start": "2026-12-20",
+   "types": [
+    {
+     "type": "other",
+     "responses": 28,
+     "answers": 47
+    },
+    {
+     "type": "shopping",
+     "responses": 21,
+     "answers": 47
+    },
+    {
+     "type": "portal",
+     "responses": 17,
+     "answers": 47
+    },
+    {
+     "type": "social",
+     "responses": 15,
+     "answers": 47
+    },
+    {
+     "type": "community",
+     "responses": 15,
+     "answers": 47
+    },
+    {
+     "type": "media",
+     "responses": 4,
+     "answers": 47
+    },
+    {
+     "type": "directory",
+     "responses": 2,
+     "answers": 47
+    },
+    {
+     "type": "reference",
+     "responses": 1,
+     "answers": 47
+    }
+   ],
+   "domains": [
+    {
+     "domain": "youtube.com",
+     "type": "social",
+     "responses": 15
+    },
+    {
+     "domain": "blog.naver.com",
+     "type": "portal",
+     "responses": 14
+    },
+    {
+     "domain": "product.shopping.naver.com",
+     "type": "shopping",
+     "responses": 8
+    },
+    {
+     "domain": "a-ha.io",
+     "type": "community",
+     "responses": 8
+    },
+    {
+     "domain": "arca.live",
+     "type": "community",
+     "responses": 4
+    },
+    {
+     "domain": "reddit.com",
+     "type": "community",
+     "responses": 4
+    }
+   ]
+  }
+ },
+ "fetched_at": "2026-12-20T21:56:31.823Z"
+}

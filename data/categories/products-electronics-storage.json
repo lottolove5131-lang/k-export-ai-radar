@@ -1,0 +1,827 @@
+{
+ "key": "products-electronics-storage",
+ "group": "electronics",
+ "name_ko": "저장장치 및 메모리",
+ "name_en": "Storage & Memory",
+ "na": {
+  "edition": {
+   "week_start": "2026-11-29",
+   "previous_week": null,
+   "methodology_version": "5.1",
+   "total": 190
+  },
+  "top": [
+   {
+    "rank": 1,
+    "previous_rank": null,
+    "name": "WD My Passport",
+    "slug": "wd-my-passport",
+    "korean": false,
+    "evidence": null,
+    "description": "WD My Passport is a popular line of portable hard drives from Western Digital, offering compact and secure external storage."
+   },
+   {
+    "rank": 2,
+    "previous_rank": null,
+    "name": "Samsung T7",
+    "slug": "samsung-t7",
+    "korean": true,
+    "evidence": "Samsung 브랜드 제품 — South Korean multinational electronics cor…",
+    "description": "A series of portable solid-state drives (SSDs) manufactured by Samsung Electronics, known for their compact size and fast data transfer speeds."
+   },
+   {
+    "rank": 3,
+    "previous_rank": null,
+    "name": "Seagate Expansion Desktop",
+    "slug": "seagate-expansion-desktop-2",
+    "korean": false,
+    "evidence": null,
+    "description": "A desktop external hard drive from Seagate, offering high-capacity storage for computers."
+   },
+   {
+    "rank": 4,
+    "previous_rank": null,
+    "name": "Samsung T7 Shield",
+    "slug": "samsung-t7-shield",
+    "korean": true,
+    "evidence": "Samsung 브랜드 제품 — South Korean multinational electronics cor…",
+    "description": "A rugged, portable solid-state drive (SSD) from Samsung, featuring enhanced durability and fast data transfer speeds."
+   },
+   {
+    "rank": 5,
+    "previous_rank": null,
+    "name": "Synology DS925+",
+    "slug": "synology-ds925-2",
+    "korean": false,
+    "evidence": null,
+    "description": "A 4-bay network-attached storage (NAS) device from Synology, offering scalable storage and data management for small businesses."
+   },
+   {
+    "rank": 6,
+    "previous_rank": null,
+    "name": "WD My Book",
+    "slug": "wd-my-book",
+    "korean": false,
+    "evidence": null,
+    "description": "WD My Book is a series of external desktop hard drives from Western Digital, offering high-capacity storage for backups and archiving."
+   },
+   {
+    "rank": 7,
+    "previous_rank": null,
+    "name": "Best Buy",
+    "slug": "best-buy",
+    "korean": false,
+    "evidence": null,
+    "description": "An American multinational retailer of consumer electronics, founded in 1966, operating stores and an online presence."
+   },
+   {
+    "rank": 8,
+    "previous_rank": null,
+    "name": "SanDisk Extreme PRO (product)",
+    "slug": "sandisk-extreme-pro-product",
+    "korean": false,
+    "evidence": null,
+    "description": "SanDisk high-performance USB flash drive in the Extreme PRO product line, designed for portable file storage."
+   },
+   {
+    "rank": 9,
+    "previous_rank": null,
+    "name": "Samsung T9",
+    "slug": "samsung-t9",
+    "korean": true,
+    "evidence": "Samsung 브랜드 제품 — South Korean multinational electronics cor…",
+    "description": "The Samsung T9 is a high-speed portable solid-state drive (SSD), delivering exceptional performance for professional users and large file transfers."
+   },
+   {
+    "rank": 10,
+    "previous_rank": null,
+    "name": "Crucial BX500 1TB",
+    "slug": "crucial-bx500-1tb",
+    "korean": false,
+    "evidence": null,
+    "description": "The Crucial BX500 1TB is a 2.5-inch SATA III solid-state drive (SSD), offering an affordable upgrade for laptops and desktops."
+   },
+   {
+    "rank": 11,
+    "previous_rank": null,
+    "name": "SanDisk Extreme Pro Dual Drive",
+    "slug": "sandisk-extreme-pro-dual-drive",
+    "korean": false,
+    "evidence": null,
+    "description": "SanDisk dual-connector USB flash drive designed for transferring files between USB-C and USB-A devices."
+   },
+   {
+    "rank": 12,
+    "previous_rank": null,
+    "name": "Synology DS225+",
+    "slug": "synology-ds225-2",
+    "korean": false,
+    "evidence": null,
+    "description": "A 2-bay network-attached storage (NAS) device from Synology, designed for home and small office users."
+   },
+   {
+    "rank": 13,
+    "previous_rank": null,
+    "name": "Samsung BAR Plus",
+    "slug": "samsung-bar-plus",
+    "korean": true,
+    "evidence": "Samsung 브랜드 제품 — South Korean multinational electronics cor…",
+    "description": "Samsung metal-cased USB flash drive designed for portable data storage and everyday file transfers."
+   },
+   {
+    "rank": 14,
+    "previous_rank": null,
+    "name": "WD Elements Portable",
+    "slug": "wd-elements-portable",
+    "korean": false,
+    "evidence": null,
+    "description": "WD Elements Portable is a compact external hard drive from Western Digital, providing convenient, no-frills storage on the go."
+   },
+   {
+    "rank": 15,
+    "previous_rank": null,
+    "name": "Crucial X10 series",
+    "slug": "crucial-x10-series",
+    "korean": false,
+    "evidence": null,
+    "description": "The Crucial X10 series encompasses high-performance portable solid-state drives (SSDs), offering fast and reliable external storage solutions."
+   }
+  ],
+  "signal": "open",
+  "surfaces": [
+   {
+    "model_id": "serpapi/google-ai-overview",
+    "name": "Google AI Overviews",
+    "role": "scored",
+    "weight": 28
+   },
+   {
+    "model_id": "openai/gpt-6-luna",
+    "name": "GPT-6 Luna",
+    "role": "scored",
+    "weight": 20
+   },
+   {
+    "model_id": "anthropic/claude-haiku-5.5",
+    "name": "Claude Haiku 5.5",
+    "role": "scored",
+    "weight": 17
+   },
+   {
+    "model_id": "google/gemini-3.5-flash-lite",
+    "name": "Gemini 3.5 Flash-Lite",
+    "role": "scored",
+    "weight": 16
+   },
+   {
+    "model_id": "serpapi/google-ai-mode",
+    "name": "Google AI Mode",
+    "role": "scored",
+    "weight": 11
+   },
+   {
+    "model_id": "serpapi/bing-copilot",
+    "name": "Microsoft Copilot",
+    "role": "scored",
+    "weight": 8
+   }
+  ],
+  "window": {
+   "from_week": "2026-11-29",
+   "to_week": "2026-11-29"
+  },
+  "korean_by_surface": [
+   {
+    "model_id": "serpapi/google-ai-overview",
+    "name": "Google AI Overviews",
+    "weight": 28,
+    "mentions": 2,
+    "trials": 6
+   },
+   {
+    "model_id": "openai/gpt-6-luna",
+    "name": "GPT-6 Luna",
+    "weight": 20,
+    "mentions": 2,
+    "trials": 6
+   },
+   {
+    "model_id": "anthropic/claude-haiku-5.5",
+    "name": "Claude Haiku 5.5",
+    "weight": 17,
+    "mentions": 5,
+    "trials": 6
+   },
+   {
+    "model_id": "google/gemini-3.5-flash-lite",
+    "name": "Gemini 3.5 Flash-Lite",
+    "weight": 16,
+    "mentions": 4,
+    "trials": 6
+   },
+   {
+    "model_id": "serpapi/google-ai-mode",
+    "name": "Google AI Mode",
+    "weight": 11,
+    "mentions": 2,
+    "trials": 6
+   },
+   {
+    "model_id": "serpapi/bing-copilot",
+    "name": "Microsoft Copilot",
+    "weight": 8,
+    "mentions": 3,
+    "trials": 6
+   }
+  ],
+  "korean_rows": [
+   {
+    "name": "Samsung T7",
+    "slug": "samsung-t7",
+    "rank": 2,
+    "cells": [
+     {
+      "model_id": "serpapi/google-ai-overview",
+      "trials": 6,
+      "mentions": 1
+     },
+     {
+      "model_id": "openai/gpt-6-luna",
+      "trials": 6,
+      "mentions": 0
+     },
+     {
+      "model_id": "anthropic/claude-haiku-5.5",
+      "trials": 6,
+      "mentions": 2
+     },
+     {
+      "model_id": "google/gemini-3.5-flash-lite",
+      "trials": 6,
+      "mentions": 1
+     },
+     {
+      "model_id": "serpapi/google-ai-mode",
+      "trials": 6,
+      "mentions": 1
+     },
+     {
+      "model_id": "serpapi/bing-copilot",
+      "trials": 6,
+      "mentions": 1
+     }
+    ],
+    "total": {
+     "trials": 36,
+     "mentions": 6
+    }
+   },
+   {
+    "name": "Samsung T7 Shield",
+    "slug": "samsung-t7-shield",
+    "rank": 4,
+    "cells": [
+     {
+      "model_id": "serpapi/google-ai-overview",
+      "trials": 6,
+      "mentions": 0
+     },
+     {
+      "model_id": "openai/gpt-6-luna",
+      "trials": 6,
+      "mentions": 1
+     },
+     {
+      "model_id": "anthropic/claude-haiku-5.5",
+      "trials": 6,
+      "mentions": 1
+     },
+     {
+      "model_id": "google/gemini-3.5-flash-lite",
+      "trials": 6,
+      "mentions": 1
+     },
+     {
+      "model_id": "serpapi/google-ai-mode",
+      "trials": 6,
+      "mentions": 1
+     },
+     {
+      "model_id": "serpapi/bing-copilot",
+      "trials": 6,
+      "mentions": 1
+     }
+    ],
+    "total": {
+     "trials": 36,
+     "mentions": 5
+    }
+   },
+   {
+    "name": "Samsung T9",
+    "slug": "samsung-t9",
+    "rank": 9,
+    "cells": [
+     {
+      "model_id": "serpapi/google-ai-overview",
+      "trials": 6,
+      "mentions": 1
+     },
+     {
+      "model_id": "openai/gpt-6-luna",
+      "trials": 6,
+      "mentions": 0
+     },
+     {
+      "model_id": "anthropic/claude-haiku-5.5",
+      "trials": 6,
+      "mentions": 1
+     },
+     {
+      "model_id": "google/gemini-3.5-flash-lite",
+      "trials": 6,
+      "mentions": 1
+     },
+     {
+      "model_id": "serpapi/google-ai-mode",
+      "trials": 6,
+      "mentions": 0
+     },
+     {
+      "model_id": "serpapi/bing-copilot",
+      "trials": 6,
+      "mentions": 0
+     }
+    ],
+    "total": {
+     "trials": 36,
+     "mentions": 3
+    }
+   },
+   {
+    "name": "Samsung BAR Plus",
+    "slug": "samsung-bar-plus",
+    "rank": 13,
+    "cells": [
+     {
+      "model_id": "serpapi/google-ai-overview",
+      "trials": 6,
+      "mentions": 0
+     },
+     {
+      "model_id": "openai/gpt-6-luna",
+      "trials": 6,
+      "mentions": 1
+     },
+     {
+      "model_id": "anthropic/claude-haiku-5.5",
+      "trials": 6,
+      "mentions": 1
+     },
+     {
+      "model_id": "google/gemini-3.5-flash-lite",
+      "trials": 6,
+      "mentions": 1
+     },
+     {
+      "model_id": "serpapi/google-ai-mode",
+      "trials": 6,
+      "mentions": 0
+     },
+     {
+      "model_id": "serpapi/bing-copilot",
+      "trials": 6,
+      "mentions": 1
+     }
+    ],
+    "total": {
+     "trials": 36,
+     "mentions": 4
+    }
+   }
+  ],
+  "leader_row": {
+   "name": "WD My Passport",
+   "slug": "wd-my-passport",
+   "cells": [
+    {
+     "model_id": "serpapi/google-ai-overview",
+     "trials": 6,
+     "mentions": 1
+    },
+    {
+     "model_id": "openai/gpt-6-luna",
+     "trials": 6,
+     "mentions": 2
+    },
+    {
+     "model_id": "anthropic/claude-haiku-5.5",
+     "trials": 6,
+     "mentions": 2
+    },
+    {
+     "model_id": "google/gemini-3.5-flash-lite",
+     "trials": 6,
+     "mentions": 2
+    },
+    {
+     "model_id": "serpapi/google-ai-mode",
+     "trials": 6,
+     "mentions": 2
+    },
+    {
+     "model_id": "serpapi/bing-copilot",
+     "trials": 6,
+     "mentions": 2
+    }
+   ],
+   "total": {
+    "trials": 36,
+    "mentions": 11
+   }
+  },
+  "citations": {
+   "week_start": "2026-11-29",
+   "answers": [
+    {
+     "model_id": "serpapi/google-ai-overview",
+     "asked": 6,
+     "answers": 6,
+     "cited_answers": 6
+    },
+    {
+     "model_id": "openai/gpt-6-luna",
+     "asked": 6,
+     "answers": 6,
+     "cited_answers": 6
+    },
+    {
+     "model_id": "anthropic/claude-haiku-5.5",
+     "asked": 6,
+     "answers": 6,
+     "cited_answers": 6
+    },
+    {
+     "model_id": "google/gemini-3.5-flash-lite",
+     "asked": 6,
+     "answers": 6,
+     "cited_answers": 6
+    },
+    {
+     "model_id": "serpapi/google-ai-mode",
+     "asked": 6,
+     "answers": 6,
+     "cited_answers": 6
+    },
+    {
+     "model_id": "serpapi/bing-copilot",
+     "asked": 6,
+     "answers": 6,
+     "cited_answers": 6
+    }
+   ],
+   "types": [
+    {
+     "type": "other",
+     "responses": 34,
+     "answers": 36
+    },
+    {
+     "type": "media",
+     "responses": 18,
+     "answers": 36
+    },
+    {
+     "type": "shopping",
+     "responses": 12,
+     "answers": 36
+    },
+    {
+     "type": "community",
+     "responses": 5,
+     "answers": 36
+    },
+    {
+     "type": "social",
+     "responses": 4,
+     "answers": 36
+    },
+    {
+     "type": "portal",
+     "responses": 2,
+     "answers": 36
+    }
+   ],
+   "domains": [
+    {
+     "domain": "shopping.google.com",
+     "type": "shopping",
+     "responses": 12,
+     "models": 2,
+     "top_url": {
+      "url": "https://www.google.com/search?ibp=oshop&prds=pvt%3Ahg%2Cpvo%3A29%2Cproductid%3A9345547786485543971%2Ccatalogid%3A13032810612250726954%2Cgpcid%3A6128180798969377481%2Cmid%3A576462499265805977&q=product",
+      "title": "Lexar SL300 Portable SSD"
+     }
+    },
+    {
+     "domain": "tomshardware.com",
+     "type": "other",
+     "responses": 11,
+     "models": 5,
+     "top_url": {
+      "url": "https://www.tomshardware.com/best-picks/best-flash-drives",
+      "title": "Best Flash Drives 2026: Fast, Spacious, Pocketable USB Storage | Tom's Hardware"
+     }
+    },
+    {
+     "domain": "pcworld.com",
+     "type": "other",
+     "responses": 8,
+     "models": 4,
+     "top_url": {
+      "url": "https://www.pcworld.com/article/406861/best-external-drives.html",
+      "title": "Best external drives 2026: Fast SSDs and roomy hard drives"
+     }
+    },
+    {
+     "domain": "techradar.com",
+     "type": "media",
+     "responses": 7,
+     "models": 3,
+     "top_url": {
+      "url": "https://www.techradar.com/news/best-external-desktop-and-portable-hard-disk-drives",
+      "title": "Best external hard drive: Expert picks based on real-world testing"
+     }
+    },
+    {
+     "domain": "pcmag.com",
+     "type": "media",
+     "responses": 6,
+     "models": 4,
+     "top_url": {
+      "url": "https://www.pcmag.com/picks/the-best-external-hard-drives",
+      "title": "The Best External Hard Drives We've Tested for 2026 - PCMag"
+     }
+    },
+    {
+     "domain": "reddit.com",
+     "type": "community",
+     "responses": 5,
+     "models": 1,
+     "top_url": {
+      "url": "https://www.reddit.com/r/AskTechnology/comments/1fb45hz/a_good_external_ssd/",
+      "title": "A good external SSD? : r/AskTechnology - Reddit"
+     }
+    },
+    {
+     "domain": "storagereview.com",
+     "type": "other",
+     "responses": 5,
+     "models": 4,
+     "top_url": {
+      "url": "https://www.storagereview.com/best/portable-ssds",
+      "title": "Best External SSDs 2026: Portable SSDs, Lab-Tested and Ranked"
+     }
+    },
+    {
+     "domain": "nytimes.com",
+     "type": "media",
+     "responses": 4,
+     "models": 2,
+     "top_url": {
+      "url": "https://www.nytimes.com/wirecutter/reviews/best-external-hard-drives/",
+      "title": "The Best External Hard Drive of 2026 | Reviews by Wirecutter"
+     }
+    }
+   ]
+  },
+  "focus": {
+   "slug": "samsung-t7",
+   "name": "Samsung T7",
+   "korean": true,
+   "window": {
+    "to_week": "2026-11-29",
+    "weeks": 4
+   },
+   "sources": [
+    {
+     "domain": "techradar.com",
+     "type": "media",
+     "answers": 5,
+     "questions": 3,
+     "surfaces": 3
+    },
+    {
+     "domain": "shopping.google.com",
+     "type": "shopping",
+     "answers": 4,
+     "questions": 3,
+     "surfaces": 2
+    },
+    {
+     "domain": "thirstybear.com",
+     "type": "other",
+     "answers": 4,
+     "questions": 2,
+     "surfaces": 2
+    },
+    {
+     "domain": "techgearlab.com",
+     "type": "other",
+     "answers": 3,
+     "questions": 2,
+     "surfaces": 3
+    },
+    {
+     "domain": "techsifted.com",
+     "type": "other",
+     "answers": 3,
+     "questions": 2,
+     "surfaces": 1
+    },
+    {
+     "domain": "tomshardware.com",
+     "type": "other",
+     "answers": 3,
+     "questions": 3,
+     "surfaces": 3
+    }
+   ],
+   "co_mentions": [
+    {
+     "name": "WD My Passport",
+     "slug": "wd-my-passport",
+     "answers": 9
+    },
+    {
+     "name": "Seagate Expansion Desktop",
+     "slug": "seagate-expansion-desktop-2",
+     "answers": 7
+    },
+    {
+     "name": "Samsung T7 Shield",
+     "slug": "samsung-t7-shield",
+     "answers": 6
+    },
+    {
+     "name": "WD My Book",
+     "slug": "wd-my-book",
+     "answers": 5
+    },
+    {
+     "name": "SanDisk Extreme (product)",
+     "slug": "sandisk-extreme-product",
+     "answers": 4
+    },
+    {
+     "name": "Crucial X10 Pro",
+     "slug": "crucial-x10-pro-2",
+     "answers": 3
+    }
+   ]
+  }
+ },
+ "kr": {
+  "edition": {
+   "week_start": "2026-12-20",
+   "previous_week": "2026-12-13",
+   "methodology_version": "7.2",
+   "total": 234
+  },
+  "top": [
+   {
+    "rank": 1,
+    "previous_rank": 1,
+    "name": "Synology DS225+",
+    "slug": "synology-ds225"
+   },
+   {
+    "rank": 2,
+    "previous_rank": 2,
+    "name": "삼성 T9",
+    "slug": "삼성-t9"
+   },
+   {
+    "rank": 3,
+    "previous_rank": 3,
+    "name": "삼성 T7 Shield",
+    "slug": "삼성-t7-shield"
+   },
+   {
+    "rank": 4,
+    "previous_rank": 6,
+    "name": "샌디스크 익스트림 프로 SD카드",
+    "slug": "샌디스크-익스트림-프로-sd카드"
+   },
+   {
+    "rank": 5,
+    "previous_rank": 7,
+    "name": "Synology DS223j",
+    "slug": "synology-ds223j-2"
+   },
+   {
+    "rank": 6,
+    "previous_rank": 5,
+    "name": "삼성전자 T7 시리즈",
+    "slug": "삼성전자-t7-시리즈"
+   },
+   {
+    "rank": 7,
+    "previous_rank": 4,
+    "name": "Samsung 990 EVO Plus",
+    "slug": "samsung-990-evo-plus"
+   },
+   {
+    "rank": 8,
+    "previous_rank": 9,
+    "name": "Lexar Silver Plus",
+    "slug": "lexar-silver-plus"
+   },
+   {
+    "rank": 9,
+    "previous_rank": 8,
+    "name": "Synology DS925+",
+    "slug": "synology-ds925"
+   },
+   {
+    "rank": 10,
+    "previous_rank": 12,
+    "name": "WD Black SN850X",
+    "slug": "wd-black-sn850x"
+   }
+  ],
+  "citations": {
+   "week_start": "2026-12-20",
+   "types": [
+    {
+     "type": "other",
+     "responses": 18,
+     "answers": 24
+    },
+    {
+     "type": "portal",
+     "responses": 9,
+     "answers": 24
+    },
+    {
+     "type": "social",
+     "responses": 5,
+     "answers": 24
+    },
+    {
+     "type": "community",
+     "responses": 5,
+     "answers": 24
+    },
+    {
+     "type": "shopping",
+     "responses": 5,
+     "answers": 24
+    },
+    {
+     "type": "media",
+     "responses": 2,
+     "answers": 24
+    },
+    {
+     "type": "reference",
+     "responses": 2,
+     "answers": 24
+    }
+   ],
+   "domains": [
+    {
+     "domain": "blog.naver.com",
+     "type": "portal",
+     "responses": 6
+    },
+    {
+     "domain": "youtube.com",
+     "type": "social",
+     "responses": 5
+    },
+    {
+     "domain": "product.shopping.naver.com",
+     "type": "shopping",
+     "responses": 4
+    },
+    {
+     "domain": "reddit.com",
+     "type": "community",
+     "responses": 3
+    },
+    {
+     "domain": "storagereview.com",
+     "type": "other",
+     "responses": 3
+    },
+    {
+     "domain": "wisegetter.com",
+     "type": "other",
+     "responses": 3
+    }
+   ]
+  }
+ },
+ "fetched_at": "2026-12-20T21:58:15.295Z"
+}

@@ -1,0 +1,676 @@
+{
+ "key": "products-food-frozen",
+ "group": "food",
+ "name_ko": "아이스크림 및 빙과",
+ "name_en": "Ice Cream & Frozen Desserts",
+ "na": {
+  "edition": {
+   "week_start": "2026-11-29",
+   "previous_week": null,
+   "methodology_version": "5.1",
+   "total": 298
+  },
+  "top": [
+   {
+    "rank": 1,
+    "previous_rank": null,
+    "name": "Häagen-Dazs",
+    "slug": "häagen-dazs-2",
+    "korean": false,
+    "evidence": null,
+    "description": "An American ice cream brand, established in 1960. Recognised for its high-quality, premium ice cream."
+   },
+   {
+    "rank": 2,
+    "previous_rank": null,
+    "name": "Tillamook",
+    "slug": "tillamook",
+    "korean": false,
+    "evidence": null,
+    "description": "American dairy cooperative based in Tillamook County, Oregon, founded in 1909. It is known for its cheese, ice cream, and yogurt."
+   },
+   {
+    "rank": 3,
+    "previous_rank": null,
+    "name": "Jeni’s Splendid Ice Creams",
+    "slug": "jeni-s-splendid-ice-creams",
+    "korean": false,
+    "evidence": null,
+    "description": "An American artisan ice cream company, founded by Jeni Britton Bauer in 2002. Known for creative, unique flavors using whole ingredients."
+   },
+   {
+    "rank": 4,
+    "previous_rank": null,
+    "name": "Van Leeuwen",
+    "slug": "van-leeuwen",
+    "korean": false,
+    "evidence": null,
+    "description": "An American ice cream company established in New York City in 2008. Known for its classic and vegan ice cream made with simple, natural ingredients."
+   },
+   {
+    "rank": 5,
+    "previous_rank": null,
+    "name": "Ben & Jerry’s",
+    "slug": "ben-jerry-s",
+    "korean": false,
+    "evidence": null,
+    "description": "An American ice cream company founded in 1978. Known for its unique flavors, chunk-filled ice cream, and social activism."
+   },
+   {
+    "rank": 6,
+    "previous_rank": null,
+    "name": "Talenti",
+    "slug": "talenti",
+    "korean": false,
+    "evidence": null,
+    "description": "An American brand of gelato and sorbet, founded in 2002. Known for its transparent pint containers and extensive range of flavors."
+   },
+   {
+    "rank": 7,
+    "previous_rank": null,
+    "name": "McConnell’s Fine Ice Creams",
+    "slug": "mcconnell-s-fine-ice-creams",
+    "korean": false,
+    "evidence": null,
+    "description": "An American ice cream company founded in Santa Barbara, California in 1949. Known for its small-batch, handcrafted ice cream using local, organic ingredients."
+   },
+   {
+    "rank": 8,
+    "previous_rank": null,
+    "name": "Graeter’s",
+    "slug": "graeter-s",
+    "korean": false,
+    "evidence": null,
+    "description": "An American ice cream manufacturer founded in 1870 in Cincinnati, Ohio. Famous for its French Pot process and large chocolate chips."
+   },
+   {
+    "rank": 9,
+    "previous_rank": null,
+    "name": "Trader Joe’s Sublime Ice Cream Sandwiches",
+    "slug": "trader-joe-s-sublime-ice-cream-sandwiches",
+    "korean": false,
+    "evidence": null,
+    "description": "An ice cream sandwich from Trader Joe's, featuring vanilla ice cream between two chocolate chip cookies, often with a chocolate coating."
+   },
+   {
+    "rank": 10,
+    "previous_rank": null,
+    "name": "Talenti Roman Raspberry Sorbetto",
+    "slug": "talenti-roman-raspberry-sorbetto-2",
+    "korean": false,
+    "evidence": null,
+    "description": "A Roman Raspberry flavored sorbetto product from the American gelato and sorbetto brand Talenti."
+   },
+   {
+    "rank": 11,
+    "previous_rank": null,
+    "name": "FatBoy Ice Cream Sandwiches",
+    "slug": "fatboy-ice-cream-sandwiches",
+    "korean": false,
+    "evidence": null,
+    "description": "A brand of ice cream sandwiches known for their generous size, produced by Casper's Ice Cream."
+   },
+   {
+    "rank": 12,
+    "previous_rank": null,
+    "name": "Yasso (Mint Chocolate Chip)",
+    "slug": "yasso-mint-chocolate-chip",
+    "korean": false,
+    "evidence": null,
+    "description": "A frozen yogurt bar from Yasso, known for its Greek yogurt-based frozen treats, featuring mint chocolate chip flavor."
+   },
+   {
+    "rank": 13,
+    "previous_rank": null,
+    "name": "Walmart Great Value",
+    "slug": "walmart-great-value",
+    "korean": false,
+    "evidence": null,
+    "description": "The private label brand for Walmart, offering a wide range of affordable grocery and household products."
+   },
+   {
+    "rank": 14,
+    "previous_rank": null,
+    "name": "Halo Top",
+    "slug": "halo-top",
+    "korean": false,
+    "evidence": null,
+    "description": "An American ice cream brand founded in 2011, known for its low-calorie, high-protein ice cream."
+   },
+   {
+    "rank": 15,
+    "previous_rank": null,
+    "name": "Ben & Jerry’s Non-Dairy Line",
+    "slug": "ben-jerry-s-non-dairy-line",
+    "korean": false,
+    "evidence": null,
+    "description": "A line of plant-based frozen desserts from the American ice cream company Ben & Jerry's, founded in 1978, offering dairy-free versions of popular flavors."
+   }
+  ],
+  "signal": "blank",
+  "surfaces": [
+   {
+    "model_id": "serpapi/google-ai-overview",
+    "name": "Google AI Overviews",
+    "role": "scored",
+    "weight": 28
+   },
+   {
+    "model_id": "openai/gpt-6-luna",
+    "name": "GPT-6 Luna",
+    "role": "scored",
+    "weight": 20
+   },
+   {
+    "model_id": "anthropic/claude-haiku-5.5",
+    "name": "Claude Haiku 5.5",
+    "role": "scored",
+    "weight": 17
+   },
+   {
+    "model_id": "google/gemini-3.5-flash-lite",
+    "name": "Gemini 3.5 Flash-Lite",
+    "role": "scored",
+    "weight": 16
+   },
+   {
+    "model_id": "serpapi/google-ai-mode",
+    "name": "Google AI Mode",
+    "role": "scored",
+    "weight": 11
+   },
+   {
+    "model_id": "serpapi/bing-copilot",
+    "name": "Microsoft Copilot",
+    "role": "scored",
+    "weight": 8
+   }
+  ],
+  "window": {
+   "from_week": "2026-11-29",
+   "to_week": "2026-11-29"
+  },
+  "korean_by_surface": [
+   {
+    "model_id": "serpapi/google-ai-overview",
+    "name": "Google AI Overviews",
+    "weight": 28,
+    "mentions": 0,
+    "trials": 0
+   },
+   {
+    "model_id": "openai/gpt-6-luna",
+    "name": "GPT-6 Luna",
+    "weight": 20,
+    "mentions": 0,
+    "trials": 0
+   },
+   {
+    "model_id": "anthropic/claude-haiku-5.5",
+    "name": "Claude Haiku 5.5",
+    "weight": 17,
+    "mentions": 0,
+    "trials": 0
+   },
+   {
+    "model_id": "google/gemini-3.5-flash-lite",
+    "name": "Gemini 3.5 Flash-Lite",
+    "weight": 16,
+    "mentions": 0,
+    "trials": 0
+   },
+   {
+    "model_id": "serpapi/google-ai-mode",
+    "name": "Google AI Mode",
+    "weight": 11,
+    "mentions": 0,
+    "trials": 0
+   },
+   {
+    "model_id": "serpapi/bing-copilot",
+    "name": "Microsoft Copilot",
+    "weight": 8,
+    "mentions": 0,
+    "trials": 0
+   }
+  ],
+  "korean_rows": [],
+  "leader_row": {
+   "name": "Häagen-Dazs",
+   "slug": "häagen-dazs-2",
+   "cells": [
+    {
+     "model_id": "serpapi/google-ai-overview",
+     "trials": 8,
+     "mentions": 2
+    },
+    {
+     "model_id": "openai/gpt-6-luna",
+     "trials": 8,
+     "mentions": 2
+    },
+    {
+     "model_id": "anthropic/claude-haiku-5.5",
+     "trials": 8,
+     "mentions": 3
+    },
+    {
+     "model_id": "google/gemini-3.5-flash-lite",
+     "trials": 8,
+     "mentions": 2
+    },
+    {
+     "model_id": "serpapi/google-ai-mode",
+     "trials": 8,
+     "mentions": 3
+    },
+    {
+     "model_id": "serpapi/bing-copilot",
+     "trials": 8,
+     "mentions": 2
+    }
+   ],
+   "total": {
+    "trials": 48,
+    "mentions": 14
+   }
+  },
+  "citations": {
+   "week_start": "2026-11-29",
+   "answers": [
+    {
+     "model_id": "serpapi/google-ai-overview",
+     "asked": 8,
+     "answers": 8,
+     "cited_answers": 8
+    },
+    {
+     "model_id": "openai/gpt-6-luna",
+     "asked": 8,
+     "answers": 8,
+     "cited_answers": 8
+    },
+    {
+     "model_id": "anthropic/claude-haiku-5.5",
+     "asked": 8,
+     "answers": 8,
+     "cited_answers": 8
+    },
+    {
+     "model_id": "google/gemini-3.5-flash-lite",
+     "asked": 8,
+     "answers": 8,
+     "cited_answers": 8
+    },
+    {
+     "model_id": "serpapi/google-ai-mode",
+     "asked": 8,
+     "answers": 8,
+     "cited_answers": 8
+    },
+    {
+     "model_id": "serpapi/bing-copilot",
+     "asked": 8,
+     "answers": 8,
+     "cited_answers": 8
+    }
+   ],
+   "types": [
+    {
+     "type": "other",
+     "responses": 47,
+     "answers": 48
+    },
+    {
+     "type": "social",
+     "responses": 10,
+     "answers": 48
+    },
+    {
+     "type": "shopping",
+     "responses": 10,
+     "answers": 48
+    },
+    {
+     "type": "community",
+     "responses": 8,
+     "answers": 48
+    },
+    {
+     "type": "portal",
+     "responses": 6,
+     "answers": 48
+    },
+    {
+     "type": "media",
+     "responses": 5,
+     "answers": 48
+    },
+    {
+     "type": "reference",
+     "responses": 3,
+     "answers": 48
+    },
+    {
+     "type": "public",
+     "responses": 1,
+     "answers": 48
+    }
+   ],
+   "domains": [
+    {
+     "domain": "sporked.com",
+     "type": "other",
+     "responses": 21,
+     "models": 6,
+     "top_url": {
+      "url": "https://sporked.com/article/best-frozen-yogurt/",
+      "title": "We Found the Best Frozen Yogurt Flavors You Can Buy"
+     }
+    },
+    {
+     "domain": "tastingtable.com",
+     "type": "other",
+     "responses": 13,
+     "models": 5,
+     "top_url": {
+      "url": "https://www.tastingtable.com/2291251/best-new-store-bought-ice-cream-2026/",
+      "title": "10 Of The Best New Store-Bought Ice Creams Of 2026 So Far"
+     }
+    },
+    {
+     "domain": "eatthis.com",
+     "type": "other",
+     "responses": 12,
+     "models": 3,
+     "top_url": {
+      "url": "https://www.eatthis.com/low-calorie-frozen-desserts/",
+      "title": "15 Healthy, Low-Calorie Frozen Desserts for Weight Loss"
+     }
+    },
+    {
+     "domain": "shopping.google.com",
+     "type": "shopping",
+     "responses": 9,
+     "models": 2,
+     "top_url": null
+    },
+    {
+     "domain": "chowhound.com",
+     "type": "other",
+     "responses": 9,
+     "models": 4,
+     "top_url": {
+      "url": "https://www.chowhound.com/1931469/premium-ice-cream-brands/",
+      "title": "9 Premium Ice Cream Brands, Ranked Worst To Best"
+     }
+    },
+    {
+     "domain": "reddit.com",
+     "type": "community",
+     "responses": 8,
+     "models": 3,
+     "top_url": {
+      "url": "https://www.reddit.com/r/Frugal/comments/vwahso/cheap_and_good_ice_cream/",
+      "title": "Cheap and good ice cream : r/Frugal - Reddit"
+     }
+    },
+    {
+     "domain": "thedailymeal.com",
+     "type": "other",
+     "responses": 7,
+     "models": 2,
+     "top_url": {
+      "url": "https://www.thedailymeal.com/1906984/grocery-store-brand-ice-cream-ranked/",
+      "title": "Ranking Popular Grocery Store Brand Ice Creams - Daily Meal"
+     }
+    },
+    {
+     "domain": "facebook.com",
+     "type": "social",
+     "responses": 6,
+     "models": 1,
+     "top_url": null
+    }
+   ]
+  },
+  "focus": {
+   "slug": "häagen-dazs-2",
+   "name": "Häagen-Dazs",
+   "korean": false,
+   "window": {
+    "to_week": "2026-11-29",
+    "weeks": 4
+   },
+   "sources": [
+    {
+     "domain": "sporked.com",
+     "type": "other",
+     "answers": 11,
+     "questions": 3,
+     "surfaces": 6
+    },
+    {
+     "domain": "tastingtable.com",
+     "type": "other",
+     "answers": 10,
+     "questions": 5,
+     "surfaces": 5
+    },
+    {
+     "domain": "chowhound.com",
+     "type": "other",
+     "answers": 6,
+     "questions": 4,
+     "surfaces": 3
+    },
+    {
+     "domain": "reddit.com",
+     "type": "community",
+     "answers": 6,
+     "questions": 4,
+     "surfaces": 3
+    },
+    {
+     "domain": "smarterranking.com",
+     "type": "other",
+     "answers": 6,
+     "questions": 3,
+     "surfaces": 2
+    },
+    {
+     "domain": "eatthis.com",
+     "type": "other",
+     "answers": 5,
+     "questions": 3,
+     "surfaces": 1
+    }
+   ],
+   "co_mentions": [
+    {
+     "name": "Ben & Jerry’s",
+     "slug": "ben-jerry-s",
+     "answers": 21
+    },
+    {
+     "name": "Van Leeuwen",
+     "slug": "van-leeuwen",
+     "answers": 20
+    },
+    {
+     "name": "Jeni’s Splendid Ice Creams",
+     "slug": "jeni-s-splendid-ice-creams",
+     "answers": 19
+    },
+    {
+     "name": "Tillamook",
+     "slug": "tillamook",
+     "answers": 18
+    },
+    {
+     "name": "Graeter’s",
+     "slug": "graeter-s",
+     "answers": 14
+    },
+    {
+     "name": "Talenti",
+     "slug": "talenti",
+     "answers": 12
+    }
+   ]
+  }
+ },
+ "kr": {
+  "edition": {
+   "week_start": "2026-12-20",
+   "previous_week": "2026-12-13",
+   "methodology_version": "7.2",
+   "total": 528
+  },
+  "top": [
+   {
+    "rank": 1,
+    "previous_rank": 1,
+    "name": "Häagen-Dazs",
+    "slug": "häagen-dazs"
+   },
+   {
+    "rank": 2,
+    "previous_rank": 2,
+    "name": "라라스윗",
+    "slug": "라라스윗"
+   },
+   {
+    "rank": 3,
+    "previous_rank": 3,
+    "name": "벤앤제리스",
+    "slug": "벤앤제리스"
+   },
+   {
+    "rank": 4,
+    "previous_rank": 4,
+    "name": "메로나",
+    "slug": "메로나"
+   },
+   {
+    "rank": 5,
+    "previous_rank": 7,
+    "name": "나뚜루",
+    "slug": "나뚜루"
+   },
+   {
+    "rank": 6,
+    "previous_rank": 11,
+    "name": "돼지바 저당",
+    "slug": "돼지바-저당"
+   },
+   {
+    "rank": 7,
+    "previous_rank": 5,
+    "name": "빙그레 투게더",
+    "slug": "빙그레-투게더"
+   },
+   {
+    "rank": 8,
+    "previous_rank": 10,
+    "name": "스키니피그",
+    "slug": "스키니피그"
+   },
+   {
+    "rank": 9,
+    "previous_rank": 15,
+    "name": "노브랜드 × 복순도가 쌀젤라또",
+    "slug": "노브랜드-복순도가-쌀젤라또"
+   },
+   {
+    "rank": 10,
+    "previous_rank": 14,
+    "name": "빙그레 딥앤로우",
+    "slug": "빙그레-딥앤로우"
+   }
+  ],
+  "citations": {
+   "week_start": "2026-12-20",
+   "types": [
+    {
+     "type": "other",
+     "responses": 25,
+     "answers": 48
+    },
+    {
+     "type": "shopping",
+     "responses": 19,
+     "answers": 48
+    },
+    {
+     "type": "portal",
+     "responses": 16,
+     "answers": 48
+    },
+    {
+     "type": "social",
+     "responses": 9,
+     "answers": 48
+    },
+    {
+     "type": "media",
+     "responses": 7,
+     "answers": 48
+    },
+    {
+     "type": "community",
+     "responses": 5,
+     "answers": 48
+    },
+    {
+     "type": "public",
+     "responses": 2,
+     "answers": 48
+    },
+    {
+     "type": "directory",
+     "responses": 1,
+     "answers": 48
+    },
+    {
+     "type": "reference",
+     "responses": 1,
+     "answers": 48
+    }
+   ],
+   "domains": [
+    {
+     "domain": "blog.naver.com",
+     "type": "portal",
+     "responses": 13
+    },
+    {
+     "domain": "youtube.com",
+     "type": "social",
+     "responses": 7
+    },
+    {
+     "domain": "product.shopping.naver.com",
+     "type": "shopping",
+     "responses": 6
+    },
+    {
+     "domain": "instagram.com",
+     "type": "social",
+     "responses": 4
+    },
+    {
+     "domain": "a-ha.io",
+     "type": "community",
+     "responses": 4
+    },
+    {
+     "domain": "food.daily.co.kr",
+     "type": "other",
+     "responses": 4
+    }
+   ]
+  }
+ },
+ "fetched_at": "2026-12-20T21:57:35.624Z"
+}

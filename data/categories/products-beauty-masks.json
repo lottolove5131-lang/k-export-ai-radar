@@ -1,0 +1,873 @@
+{
+ "key": "products-beauty-masks",
+ "group": "beauty",
+ "name_ko": "마스크팩",
+ "name_en": "Sheet Masks & Packs",
+ "na": {
+  "edition": {
+   "week_start": "2026-11-29",
+   "previous_week": null,
+   "methodology_version": "5.1",
+   "total": 105
+  },
+  "top": [
+   {
+    "rank": 1,
+    "previous_rank": null,
+    "name": "Kiehl’s Ultra Facial Overnight Hydrating Mask with 10.5% Squalane",
+    "slug": "kiehl-s-ultra-facial-overnight-hydrating-mask-with-10-5-squalane",
+    "korean": false,
+    "evidence": null,
+    "description": "An American overnight face mask by Kiehl's, featuring 10.5% squalane for intense hydration."
+   },
+   {
+    "rank": 2,
+    "previous_rank": null,
+    "name": "BIODANCE Bio-Collagen Real Deep Mask",
+    "slug": "biodance-bio-collagen-real-deep-mask",
+    "korean": true,
+    "evidence": "A Korean hydrogel sheet mask by BIODAN…",
+    "description": "A Korean hydrogel sheet mask by BIODANCE, known for its deep hydration and collagen-boosting effects."
+   },
+   {
+    "rank": 3,
+    "previous_rank": null,
+    "name": "Laneige Water Sleeping Mask",
+    "slug": "laneige-water-sleeping-mask",
+    "korean": true,
+    "evidence": "A popular Korean overnight face mask by Laneig…",
+    "description": "A popular Korean overnight face mask by Laneige, known for its hydrating and brightening properties."
+   },
+   {
+    "rank": 4,
+    "previous_rank": null,
+    "name": "Summer Fridays Jet Lag Mask",
+    "slug": "summer-fridays-jet-lag-mask",
+    "korean": false,
+    "evidence": null,
+    "description": "An American hydrating cream face mask by Summer Fridays, designed to soothe and nourish stressed skin."
+   },
+   {
+    "rank": 5,
+    "previous_rank": null,
+    "name": "Kiehl's Rare Earth Deep Pore Cleansing Mask",
+    "slug": "kiehl-s-rare-earth-deep-pore-cleansing-mask",
+    "korean": false,
+    "evidence": null,
+    "description": "A deep pore cleansing mask by Kiehl's, formulated with Amazonian white clay to purify and minimize pores."
+   },
+   {
+    "rank": 6,
+    "previous_rank": null,
+    "name": "Aztec Secret Indian Healing Clay",
+    "slug": "aztec-secret-indian-healing-clay",
+    "korean": false,
+    "evidence": null,
+    "description": "A popular bentonite clay powder used as a facial mask, known for its deep pore cleansing properties."
+   },
+   {
+    "rank": 7,
+    "previous_rank": null,
+    "name": "Clinique Moisture Surge Overnight Mask",
+    "slug": "clinique-moisture-surge-overnight-mask",
+    "korean": false,
+    "evidence": null,
+    "description": "An American skincare brand's overnight mask, designed to deeply hydrate and replenish skin's moisture barrier."
+   },
+   {
+    "rank": 8,
+    "previous_rank": null,
+    "name": "Innisfree Super Volcanic Pore Clay Mask",
+    "slug": "innisfree-super-volcanic-pore-clay-mask",
+    "korean": true,
+    "evidence": "A Korean skincare mask from Innisfree,…",
+    "description": "A Korean skincare mask from Innisfree, featuring Jeju volcanic clusters for powerful pore care and sebum absorption."
+   },
+   {
+    "rank": 9,
+    "previous_rank": null,
+    "name": "Medicube Collagen Night Wrapping Mask",
+    "slug": "medicube-collagen-night-wrapping-mask",
+    "korean": true,
+    "evidence": "A Korean overnight face mask by Medicu…",
+    "description": "A Korean overnight face mask by Medicube, formulated with collagen to improve skin elasticity and firmness."
+   },
+   {
+    "rank": 10,
+    "previous_rank": null,
+    "name": "Neutrogena Hydro Boost Hydrogel Mask",
+    "slug": "neutrogena-hydro-boost-hydrogel-mask",
+    "korean": false,
+    "evidence": null,
+    "description": "An American skincare brand's hydrogel sheet mask, infused with hyaluronic acid for intense hydration."
+   },
+   {
+    "rank": 11,
+    "previous_rank": null,
+    "name": "Origins Drink Up Intensive Overnight Hydrating Mask",
+    "slug": "origins-drink-up-intensive-overnight-hydrating-mask",
+    "korean": false,
+    "evidence": null,
+    "description": "An American skincare brand's overnight face mask, formulated to deeply hydrate and replenish skin while sleeping."
+   },
+   {
+    "rank": 12,
+    "previous_rank": null,
+    "name": "Patchology FlashMasque Hydrate 5 Minute Sheet Mask",
+    "slug": "patchology-flashmasque-hydrate-5-minute-sheet-mask",
+    "korean": false,
+    "evidence": null,
+    "description": "Hydrating sheet mask by Patchology, designed for a five-minute application and formulated with hyaluronic acid."
+   },
+   {
+    "rank": 13,
+    "previous_rank": null,
+    "name": "MediHeal N.M.F. Ampoule Mask",
+    "slug": "mediheal-n-m-f-ampoule-mask",
+    "korean": true,
+    "evidence": "A popular South Korean sheet mask from Mediheal, fea…",
+    "description": "A popular South Korean sheet mask from Mediheal, featuring Natural Moisturizing Factor (N.M.F.) to provide intense hydration."
+   },
+   {
+    "rank": 14,
+    "previous_rank": null,
+    "name": "Youth to the People Superberry Hydrate + Glow Dream Mask",
+    "slug": "youth-to-the-people-superberry-hydrate-glow-dream-mask",
+    "korean": false,
+    "evidence": null,
+    "description": "An American overnight face mask by Youth to the People, featuring superberries for hydration and glow."
+   },
+   {
+    "rank": 15,
+    "previous_rank": null,
+    "name": "VT Cosmetics Cica Daily Soothing Mask",
+    "slug": "vt-cosmetics-cica-daily-soothing-mask",
+    "korean": false,
+    "evidence": null,
+    "description": "VT Cosmetics daily-use sheet mask featuring cica, a common name for centella asiatica in skincare."
+   }
+  ],
+  "signal": "open",
+  "surfaces": [
+   {
+    "model_id": "serpapi/google-ai-overview",
+    "name": "Google AI Overviews",
+    "role": "scored",
+    "weight": 28
+   },
+   {
+    "model_id": "openai/gpt-6-luna",
+    "name": "GPT-6 Luna",
+    "role": "scored",
+    "weight": 20
+   },
+   {
+    "model_id": "anthropic/claude-haiku-5.5",
+    "name": "Claude Haiku 5.5",
+    "role": "scored",
+    "weight": 17
+   },
+   {
+    "model_id": "google/gemini-3.5-flash-lite",
+    "name": "Gemini 3.5 Flash-Lite",
+    "role": "scored",
+    "weight": 16
+   },
+   {
+    "model_id": "serpapi/google-ai-mode",
+    "name": "Google AI Mode",
+    "role": "scored",
+    "weight": 11
+   },
+   {
+    "model_id": "serpapi/bing-copilot",
+    "name": "Microsoft Copilot",
+    "role": "scored",
+    "weight": 8
+   }
+  ],
+  "window": {
+   "from_week": "2026-11-29",
+   "to_week": "2026-11-29"
+  },
+  "korean_by_surface": [
+   {
+    "model_id": "serpapi/google-ai-overview",
+    "name": "Google AI Overviews",
+    "weight": 28,
+    "mentions": 3,
+    "trials": 4
+   },
+   {
+    "model_id": "openai/gpt-6-luna",
+    "name": "GPT-6 Luna",
+    "weight": 20,
+    "mentions": 4,
+    "trials": 4
+   },
+   {
+    "model_id": "anthropic/claude-haiku-5.5",
+    "name": "Claude Haiku 5.5",
+    "weight": 17,
+    "mentions": 7,
+    "trials": 4
+   },
+   {
+    "model_id": "google/gemini-3.5-flash-lite",
+    "name": "Gemini 3.5 Flash-Lite",
+    "weight": 16,
+    "mentions": 4,
+    "trials": 4
+   },
+   {
+    "model_id": "serpapi/google-ai-mode",
+    "name": "Google AI Mode",
+    "weight": 11,
+    "mentions": 4,
+    "trials": 4
+   },
+   {
+    "model_id": "serpapi/bing-copilot",
+    "name": "Microsoft Copilot",
+    "weight": 8,
+    "mentions": 2,
+    "trials": 4
+   }
+  ],
+  "korean_rows": [
+   {
+    "name": "BIODANCE Bio-Collagen Real Deep Mask",
+    "slug": "biodance-bio-collagen-real-deep-mask",
+    "rank": 2,
+    "cells": [
+     {
+      "model_id": "serpapi/google-ai-overview",
+      "trials": 4,
+      "mentions": 1
+     },
+     {
+      "model_id": "openai/gpt-6-luna",
+      "trials": 4,
+      "mentions": 1
+     },
+     {
+      "model_id": "anthropic/claude-haiku-5.5",
+      "trials": 4,
+      "mentions": 2
+     },
+     {
+      "model_id": "google/gemini-3.5-flash-lite",
+      "trials": 4,
+      "mentions": 2
+     },
+     {
+      "model_id": "serpapi/google-ai-mode",
+      "trials": 4,
+      "mentions": 2
+     },
+     {
+      "model_id": "serpapi/bing-copilot",
+      "trials": 4,
+      "mentions": 1
+     }
+    ],
+    "total": {
+     "trials": 24,
+     "mentions": 9
+    }
+   },
+   {
+    "name": "Laneige Water Sleeping Mask",
+    "slug": "laneige-water-sleeping-mask",
+    "rank": 3,
+    "cells": [
+     {
+      "model_id": "serpapi/google-ai-overview",
+      "trials": 4,
+      "mentions": 0
+     },
+     {
+      "model_id": "openai/gpt-6-luna",
+      "trials": 4,
+      "mentions": 2
+     },
+     {
+      "model_id": "anthropic/claude-haiku-5.5",
+      "trials": 4,
+      "mentions": 2
+     },
+     {
+      "model_id": "google/gemini-3.5-flash-lite",
+      "trials": 4,
+      "mentions": 1
+     },
+     {
+      "model_id": "serpapi/google-ai-mode",
+      "trials": 4,
+      "mentions": 2
+     },
+     {
+      "model_id": "serpapi/bing-copilot",
+      "trials": 4,
+      "mentions": 1
+     }
+    ],
+    "total": {
+     "trials": 24,
+     "mentions": 8
+    }
+   },
+   {
+    "name": "Innisfree Super Volcanic Pore Clay Mask",
+    "slug": "innisfree-super-volcanic-pore-clay-mask",
+    "rank": 8,
+    "cells": [
+     {
+      "model_id": "serpapi/google-ai-overview",
+      "trials": 4,
+      "mentions": 1
+     },
+     {
+      "model_id": "openai/gpt-6-luna",
+      "trials": 4,
+      "mentions": 0
+     },
+     {
+      "model_id": "anthropic/claude-haiku-5.5",
+      "trials": 4,
+      "mentions": 1
+     },
+     {
+      "model_id": "google/gemini-3.5-flash-lite",
+      "trials": 4,
+      "mentions": 0
+     },
+     {
+      "model_id": "serpapi/google-ai-mode",
+      "trials": 4,
+      "mentions": 0
+     },
+     {
+      "model_id": "serpapi/bing-copilot",
+      "trials": 4,
+      "mentions": 0
+     }
+    ],
+    "total": {
+     "trials": 24,
+     "mentions": 2
+    }
+   },
+   {
+    "name": "Medicube Collagen Night Wrapping Mask",
+    "slug": "medicube-collagen-night-wrapping-mask",
+    "rank": 9,
+    "cells": [
+     {
+      "model_id": "serpapi/google-ai-overview",
+      "trials": 4,
+      "mentions": 1
+     },
+     {
+      "model_id": "openai/gpt-6-luna",
+      "trials": 4,
+      "mentions": 0
+     },
+     {
+      "model_id": "anthropic/claude-haiku-5.5",
+      "trials": 4,
+      "mentions": 1
+     },
+     {
+      "model_id": "google/gemini-3.5-flash-lite",
+      "trials": 4,
+      "mentions": 1
+     },
+     {
+      "model_id": "serpapi/google-ai-mode",
+      "trials": 4,
+      "mentions": 0
+     },
+     {
+      "model_id": "serpapi/bing-copilot",
+      "trials": 4,
+      "mentions": 0
+     }
+    ],
+    "total": {
+     "trials": 24,
+     "mentions": 3
+    }
+   },
+   {
+    "name": "MediHeal N.M.F. Ampoule Mask",
+    "slug": "mediheal-n-m-f-ampoule-mask",
+    "rank": 13,
+    "cells": [
+     {
+      "model_id": "serpapi/google-ai-overview",
+      "trials": 4,
+      "mentions": 0
+     },
+     {
+      "model_id": "openai/gpt-6-luna",
+      "trials": 4,
+      "mentions": 1
+     },
+     {
+      "model_id": "anthropic/claude-haiku-5.5",
+      "trials": 4,
+      "mentions": 1
+     },
+     {
+      "model_id": "google/gemini-3.5-flash-lite",
+      "trials": 4,
+      "mentions": 0
+     },
+     {
+      "model_id": "serpapi/google-ai-mode",
+      "trials": 4,
+      "mentions": 0
+     },
+     {
+      "model_id": "serpapi/bing-copilot",
+      "trials": 4,
+      "mentions": 0
+     }
+    ],
+    "total": {
+     "trials": 24,
+     "mentions": 2
+    }
+   }
+  ],
+  "leader_row": {
+   "name": "Kiehl’s Ultra Facial Overnight Hydrating Mask with 10.5% Squalane",
+   "slug": "kiehl-s-ultra-facial-overnight-hydrating-mask-with-10-5-squalane",
+   "cells": [
+    {
+     "model_id": "serpapi/google-ai-overview",
+     "trials": 4,
+     "mentions": 2
+    },
+    {
+     "model_id": "openai/gpt-6-luna",
+     "trials": 4,
+     "mentions": 2
+    },
+    {
+     "model_id": "anthropic/claude-haiku-5.5",
+     "trials": 4,
+     "mentions": 2
+    },
+    {
+     "model_id": "google/gemini-3.5-flash-lite",
+     "trials": 4,
+     "mentions": 1
+    },
+    {
+     "model_id": "serpapi/google-ai-mode",
+     "trials": 4,
+     "mentions": 1
+    },
+    {
+     "model_id": "serpapi/bing-copilot",
+     "trials": 4,
+     "mentions": 0
+    }
+   ],
+   "total": {
+    "trials": 24,
+    "mentions": 8
+   }
+  },
+  "citations": {
+   "week_start": "2026-11-29",
+   "answers": [
+    {
+     "model_id": "serpapi/google-ai-overview",
+     "asked": 4,
+     "answers": 4,
+     "cited_answers": 4
+    },
+    {
+     "model_id": "openai/gpt-6-luna",
+     "asked": 4,
+     "answers": 4,
+     "cited_answers": 4
+    },
+    {
+     "model_id": "anthropic/claude-haiku-5.5",
+     "asked": 4,
+     "answers": 4,
+     "cited_answers": 4
+    },
+    {
+     "model_id": "google/gemini-3.5-flash-lite",
+     "asked": 4,
+     "answers": 4,
+     "cited_answers": 4
+    },
+    {
+     "model_id": "serpapi/google-ai-mode",
+     "asked": 4,
+     "answers": 4,
+     "cited_answers": 4
+    },
+    {
+     "model_id": "serpapi/bing-copilot",
+     "asked": 4,
+     "answers": 4,
+     "cited_answers": 4
+    }
+   ],
+   "types": [
+    {
+     "type": "other",
+     "responses": 24,
+     "answers": 24
+    },
+    {
+     "type": "shopping",
+     "responses": 8,
+     "answers": 24
+    },
+    {
+     "type": "media",
+     "responses": 2,
+     "answers": 24
+    },
+    {
+     "type": "social",
+     "responses": 1,
+     "answers": 24
+    },
+    {
+     "type": "community",
+     "responses": 1,
+     "answers": 24
+    },
+    {
+     "type": "reference",
+     "responses": 1,
+     "answers": 24
+    }
+   ],
+   "domains": [
+    {
+     "domain": "shopping.google.com",
+     "type": "shopping",
+     "responses": 8,
+     "models": 2,
+     "top_url": {
+      "url": "https://www.google.com/search?ibp=oshop&prds=pvt:hg,pvo:29,imageDocid:5055683412765748586,gpcid:18287714886410152076,headlineOfferDocid:3891351479469023959,catalogid:7901911198318354921,productDocid:10943717396101457527,rds:PC_4166974665612356465%7CPROD_PC_4166974665612356465&q=product",
+      "title": "Laneige Water Sleeping Mask"
+     }
+    },
+    {
+     "domain": "allure.com",
+     "type": "other",
+     "responses": 6,
+     "models": 3,
+     "top_url": {
+      "url": "https://www.allure.com/story/best-korean-face-masks",
+      "title": "12 Best Korean Face Masks for Glowing, Hydrated Skin | Allure"
+     }
+    },
+    {
+     "domain": "byrdie.com",
+     "type": "other",
+     "responses": 6,
+     "models": 3,
+     "top_url": {
+      "url": "https://www.byrdie.com/best-clay-masks-4586530",
+      "title": "The 8 Best Clay Masks for Clear Pores and Smooth Skin - Byrdie"
+     }
+    },
+    {
+     "domain": "thedermdetective.com",
+     "type": "other",
+     "responses": 5,
+     "models": 3,
+     "top_url": {
+      "url": "https://www.thedermdetective.com/best-over-night-face-mask/",
+      "title": "7 Best Over Night Face Masks of 2026 (Ranked & Reviewed)"
+     }
+    },
+    {
+     "domain": "nbcnews.com",
+     "type": "other",
+     "responses": 4,
+     "models": 3,
+     "top_url": {
+      "url": "https://www.nbcnews.com/select/shopping/best-sheet-masks-rcna101072",
+      "title": "13 Best Hydrating Sheet Masks of 2026, According to Derms"
+     }
+    },
+    {
+     "domain": "dermington.com",
+     "type": "other",
+     "responses": 3,
+     "models": 2,
+     "top_url": {
+      "url": "https://dermington.com/categories/mask/",
+      "title": null
+     }
+    },
+    {
+     "domain": "independent.co.uk",
+     "type": "other",
+     "responses": 3,
+     "models": 2,
+     "top_url": {
+      "url": "https://www.independent.co.uk/extras/indybest/fashion-beauty/best-sheet-mask-korea-hydrating-benefits-b1779820.html",
+      "title": "Best sheet masks for 2026, tested by a beauty editor | The Independent"
+     }
+    },
+    {
+     "domain": "thirstybear.com",
+     "type": "other",
+     "responses": 3,
+     "models": 2,
+     "top_url": {
+      "url": "https://www.thirstybear.com/best-clay-face-masks/",
+      "title": "12 Best Clay Face Masks (December 2026) Expert Tested"
+     }
+    }
+   ]
+  },
+  "focus": {
+   "slug": "biodance-bio-collagen-real-deep-mask",
+   "name": "BIODANCE Bio-Collagen Real Deep Mask",
+   "korean": true,
+   "window": {
+    "to_week": "2026-11-29",
+    "weeks": 4
+   },
+   "sources": [
+    {
+     "domain": "allure.com",
+     "type": "other",
+     "answers": 6,
+     "questions": 2,
+     "surfaces": 3
+    },
+    {
+     "domain": "nbcnews.com",
+     "type": "other",
+     "answers": 6,
+     "questions": 2,
+     "surfaces": 4
+    },
+    {
+     "domain": "shopping.google.com",
+     "type": "shopping",
+     "answers": 6,
+     "questions": 3,
+     "surfaces": 2
+    },
+    {
+     "domain": "voguescandinavia.com",
+     "type": "other",
+     "answers": 5,
+     "questions": 2,
+     "surfaces": 3
+    },
+    {
+     "domain": "whowhatwear.com",
+     "type": "other",
+     "answers": 5,
+     "questions": 3,
+     "surfaces": 3
+    },
+    {
+     "domain": "dermstore.com",
+     "type": "other",
+     "answers": 3,
+     "questions": 2,
+     "surfaces": 2
+    }
+   ],
+   "co_mentions": [
+    {
+     "name": "Summer Fridays Jet Lag Mask",
+     "slug": "summer-fridays-jet-lag-mask",
+     "answers": 6
+    },
+    {
+     "name": "Laneige Water Sleeping Mask",
+     "slug": "laneige-water-sleeping-mask",
+     "answers": 5
+    },
+    {
+     "name": "MediHeal N.M.F. Ampoule Mask",
+     "slug": "mediheal-n-m-f-ampoule-mask",
+     "answers": 5
+    },
+    {
+     "name": "COSRX Ultimate Nourishing Rice Overnight Spa Mask",
+     "slug": "cosrx-ultimate-nourishing-rice-overnight-spa-mask",
+     "answers": 4
+    },
+    {
+     "name": "Dr. Jart+ Cryo Rubber Mask with Hyaluronic Acid",
+     "slug": "dr-jart-cryo-rubber-mask-with-hyaluronic-acid",
+     "answers": 4
+    },
+    {
+     "name": "Sulwhasoo Overnight Vitalizing Mask",
+     "slug": "sulwhasoo-overnight-vitalizing-mask",
+     "answers": 3
+    }
+   ]
+  }
+ },
+ "kr": {
+  "edition": {
+   "week_start": "2026-12-20",
+   "previous_week": "2026-12-13",
+   "methodology_version": "7.2",
+   "total": 299
+  },
+  "top": [
+   {
+    "rank": 1,
+    "previous_rank": 1,
+    "name": "비플레인 녹두 모공 클레이 팩",
+    "slug": "비플레인-녹두-모공-클레이-팩"
+   },
+   {
+    "rank": 2,
+    "previous_rank": 4,
+    "name": "라네즈 워터 슬리핑 마스크",
+    "slug": "라네즈-워터-슬리핑-마스크"
+   },
+   {
+    "rank": 3,
+    "previous_rank": 3,
+    "name": "이니스프리 수퍼 화산송이 모공 마스크",
+    "slug": "이니스프리-수퍼-화산송이-모공-마스크"
+   },
+   {
+    "rank": 4,
+    "previous_rank": 2,
+    "name": "메디힐 티트리 에센셜 마스크",
+    "slug": "메디힐-티트리-에센셜-마스크"
+   },
+   {
+    "rank": 5,
+    "previous_rank": 5,
+    "name": "토리든 다이브인 저분자 히알루론산 뽑아쓰는 마스크",
+    "slug": "토리든-다이브인-저분자-히알루론산-뽑아쓰는-마스크"
+   },
+   {
+    "rank": 6,
+    "previous_rank": 6,
+    "name": "라네즈 시카 슬리핑 마스크",
+    "slug": "라네즈-시카-슬리핑-마스크"
+   },
+   {
+    "rank": 7,
+    "previous_rank": 11,
+    "name": "아비브 약산성 pH 시트 마스크 어성초 핏",
+    "slug": "아비브-약산성-ph-시트-마스크-어성초-핏"
+   },
+   {
+    "rank": 8,
+    "previous_rank": 7,
+    "name": "달빛유자 수면팩",
+    "slug": "달빛유자-수면팩"
+   },
+   {
+    "rank": 9,
+    "previous_rank": 8,
+    "name": "스파 릴리프 비 프로즌 빙하토 모공팩",
+    "slug": "스파-릴리프-비-프로즌-빙하토-모공팩"
+   },
+   {
+    "rank": 10,
+    "previous_rank": 41,
+    "name": "메디힐 마데카소사이드 에센셜 마스크",
+    "slug": "메디힐-마데카소사이드-에센셜-마스크"
+   }
+  ],
+  "citations": {
+   "week_start": "2026-12-20",
+   "types": [
+    {
+     "type": "other",
+     "responses": 13,
+     "answers": 30
+    },
+    {
+     "type": "shopping",
+     "responses": 12,
+     "answers": 30
+    },
+    {
+     "type": "directory",
+     "responses": 11,
+     "answers": 30
+    },
+    {
+     "type": "portal",
+     "responses": 10,
+     "answers": 30
+    },
+    {
+     "type": "social",
+     "responses": 5,
+     "answers": 30
+    },
+    {
+     "type": "media",
+     "responses": 2,
+     "answers": 30
+    },
+    {
+     "type": "public",
+     "responses": 2,
+     "answers": 30
+    },
+    {
+     "type": "community",
+     "responses": 1,
+     "answers": 30
+    }
+   ],
+   "domains": [
+    {
+     "domain": "hwahae.co.kr",
+     "type": "directory",
+     "responses": 9
+    },
+    {
+     "domain": "blog.naver.com",
+     "type": "portal",
+     "responses": 8
+    },
+    {
+     "domain": "product.shopping.naver.com",
+     "type": "shopping",
+     "responses": 5
+    },
+    {
+     "domain": "youtube.com",
+     "type": "social",
+     "responses": 5
+    },
+    {
+     "domain": "glowpick.com",
+     "type": "directory",
+     "responses": 5
+    },
+    {
+     "domain": "oliveyoung.co.kr",
+     "type": "shopping",
+     "responses": 4
+    }
+   ]
+  }
+ },
+ "fetched_at": "2026-12-20T21:55:17.093Z"
+}

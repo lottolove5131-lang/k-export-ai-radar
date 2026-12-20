@@ -1,0 +1,865 @@
+{
+ "key": "products-electronics-tvs",
+ "group": "electronics",
+ "name_ko": "TV 및 디스플레이",
+ "name_en": "TVs & Displays",
+ "na": {
+  "edition": {
+   "week_start": "2026-11-29",
+   "previous_week": null,
+   "methodology_version": "5.1",
+   "total": 172
+  },
+  "top": [
+   {
+    "rank": 1,
+    "previous_rank": null,
+    "name": "Samsung S95H",
+    "slug": "samsung-s95h",
+    "korean": true,
+    "evidence": "Samsung 브랜드 제품 — South Korean multinational electronics cor…",
+    "description": "A 2024 model QD-OLED television from Samsung, featuring advanced brightness and color technology."
+   },
+   {
+    "rank": 2,
+    "previous_rank": null,
+    "name": "LG C6 (2026)",
+    "slug": "lg-c6-2026",
+    "korean": true,
+    "evidence": "LG 브랜드 제품 — South Korean multinational electronics com…",
+    "description": "2026 model-year OLED television identified as the C6 in LG's C-series TV line."
+   },
+   {
+    "rank": 3,
+    "previous_rank": null,
+    "name": "LG G6 OLED",
+    "slug": "lg-g6-oled",
+    "korean": true,
+    "evidence": "LG 브랜드 제품 — South Korean multinational electronics com…",
+    "description": "A premium 4K OLED television model from LG, released in 2016, known for its picture-on-glass design."
+   },
+   {
+    "rank": 4,
+    "previous_rank": null,
+    "name": "Hisense U6SF Pro",
+    "slug": "hisense-u6sf-pro",
+    "korean": false,
+    "evidence": null,
+    "description": "A Pro series Hisense smart television, likely featuring enhanced display technologies and smart features."
+   },
+   {
+    "rank": 5,
+    "previous_rank": null,
+    "name": "Sony Group Corporation",
+    "slug": "sony-group-corporation",
+    "korean": false,
+    "evidence": null,
+    "description": "Japanese multinational conglomerate corporation founded in 1946, known for its electronics, entertainment, and financial services."
+   },
+   {
+    "rank": 6,
+    "previous_rank": null,
+    "name": "TCL QM8L",
+    "slug": "tcl-qm8l",
+    "korean": false,
+    "evidence": null,
+    "description": "A 2024 TCL Mini LED television model, known for its high brightness and local dimming zones."
+   },
+   {
+    "rank": 7,
+    "previous_rank": null,
+    "name": "LG C-Series OLED",
+    "slug": "lg-c-series-oled",
+    "korean": true,
+    "evidence": "LG 브랜드 제품 — South Korean multinational electronics com…",
+    "description": "A popular line of LG OLED TVs, known for balancing premium features with a competitive price point."
+   },
+   {
+    "rank": 8,
+    "previous_rank": null,
+    "name": "LG",
+    "slug": "lg-2",
+    "korean": true,
+    "evidence": "South Korean multinational electronics com…",
+    "description": "South Korean multinational electronics company founded in 1958, producing a wide range of products including home appliances and HVAC systems."
+   },
+   {
+    "rank": 9,
+    "previous_rank": null,
+    "name": "Sony Bravia 9 II",
+    "slug": "sony-bravia-9-ii",
+    "korean": false,
+    "evidence": null,
+    "description": "A 2024 model Mini-LED television from Sony, positioned as a flagship offering with advanced processing and display technology."
+   },
+   {
+    "rank": 10,
+    "previous_rank": null,
+    "name": "Sony Bravia 8 II OLED",
+    "slug": "sony-bravia-8-ii-oled",
+    "korean": false,
+    "evidence": null,
+    "description": "A 2024 Sony OLED television model, known for its picture processing and immersive audio features."
+   },
+   {
+    "rank": 11,
+    "previous_rank": null,
+    "name": "LG C6 OLED 2026",
+    "slug": "lg-c6-oled-2026-2",
+    "korean": true,
+    "evidence": "LG 브랜드 제품 — South Korean multinational electronics com…",
+    "description": "A hypothetical 2026 LG OLED television model, part of LG's premium C-series lineup."
+   },
+   {
+    "rank": 12,
+    "previous_rank": null,
+    "name": "Hisense U7SG",
+    "slug": "hisense-u7sg",
+    "korean": false,
+    "evidence": null,
+    "description": "A Hisense ULED 4K television model, known for its Quantum Dot color and full array local dimming, offering a premium viewing experience."
+   },
+   {
+    "rank": 13,
+    "previous_rank": null,
+    "name": "Apple TV 4K",
+    "slug": "apple-tv-4k",
+    "korean": false,
+    "evidence": null,
+    "description": "A digital media player from Apple, offering streaming services and apps in 4K HDR resolution."
+   },
+   {
+    "rank": 14,
+    "previous_rank": null,
+    "name": "Samsung",
+    "slug": "samsung",
+    "korean": true,
+    "evidence": "South Korean multinational electronics cor…",
+    "description": "South Korean multinational electronics corporation founded in 1938, known for its smartphones, TVs, and appliances."
+   },
+   {
+    "rank": 15,
+    "previous_rank": null,
+    "name": "TCL QM6K",
+    "slug": "tcl-qm6k",
+    "korean": false,
+    "evidence": null,
+    "description": "A specific model of television manufactured by the Chinese electronics company TCL."
+   }
+  ],
+  "signal": "open",
+  "surfaces": [
+   {
+    "model_id": "serpapi/google-ai-overview",
+    "name": "Google AI Overviews",
+    "role": "scored",
+    "weight": 28
+   },
+   {
+    "model_id": "openai/gpt-6-luna",
+    "name": "GPT-6 Luna",
+    "role": "scored",
+    "weight": 20
+   },
+   {
+    "model_id": "anthropic/claude-haiku-5.5",
+    "name": "Claude Haiku 5.5",
+    "role": "scored",
+    "weight": 17
+   },
+   {
+    "model_id": "google/gemini-3.5-flash-lite",
+    "name": "Gemini 3.5 Flash-Lite",
+    "role": "scored",
+    "weight": 16
+   },
+   {
+    "model_id": "serpapi/google-ai-mode",
+    "name": "Google AI Mode",
+    "role": "scored",
+    "weight": 11
+   },
+   {
+    "model_id": "serpapi/bing-copilot",
+    "name": "Microsoft Copilot",
+    "role": "scored",
+    "weight": 8
+   }
+  ],
+  "window": {
+   "from_week": "2026-11-29",
+   "to_week": "2026-11-29"
+  },
+  "korean_by_surface": [
+   {
+    "model_id": "serpapi/google-ai-overview",
+    "name": "Google AI Overviews",
+    "weight": 28,
+    "mentions": 12,
+    "trials": 10
+   },
+   {
+    "model_id": "openai/gpt-6-luna",
+    "name": "GPT-6 Luna",
+    "weight": 20,
+    "mentions": 10,
+    "trials": 10
+   },
+   {
+    "model_id": "anthropic/claude-haiku-5.5",
+    "name": "Claude Haiku 5.5",
+    "weight": 17,
+    "mentions": 11,
+    "trials": 10
+   },
+   {
+    "model_id": "google/gemini-3.5-flash-lite",
+    "name": "Gemini 3.5 Flash-Lite",
+    "weight": 16,
+    "mentions": 18,
+    "trials": 10
+   },
+   {
+    "model_id": "serpapi/google-ai-mode",
+    "name": "Google AI Mode",
+    "weight": 11,
+    "mentions": 12,
+    "trials": 10
+   },
+   {
+    "model_id": "serpapi/bing-copilot",
+    "name": "Microsoft Copilot",
+    "weight": 8,
+    "mentions": 8,
+    "trials": 10
+   }
+  ],
+  "korean_rows": [
+   {
+    "name": "Samsung S95H",
+    "slug": "samsung-s95h",
+    "rank": 1,
+    "cells": [
+     {
+      "model_id": "serpapi/google-ai-overview",
+      "trials": 10,
+      "mentions": 5
+     },
+     {
+      "model_id": "openai/gpt-6-luna",
+      "trials": 10,
+      "mentions": 5
+     },
+     {
+      "model_id": "anthropic/claude-haiku-5.5",
+      "trials": 10,
+      "mentions": 4
+     },
+     {
+      "model_id": "google/gemini-3.5-flash-lite",
+      "trials": 10,
+      "mentions": 5
+     },
+     {
+      "model_id": "serpapi/google-ai-mode",
+      "trials": 10,
+      "mentions": 5
+     },
+     {
+      "model_id": "serpapi/bing-copilot",
+      "trials": 10,
+      "mentions": 5
+     }
+    ],
+    "total": {
+     "trials": 60,
+     "mentions": 29
+    }
+   },
+   {
+    "name": "LG C6 (2026)",
+    "slug": "lg-c6-2026",
+    "rank": 2,
+    "cells": [
+     {
+      "model_id": "serpapi/google-ai-overview",
+      "trials": 10,
+      "mentions": 3
+     },
+     {
+      "model_id": "openai/gpt-6-luna",
+      "trials": 10,
+      "mentions": 2
+     },
+     {
+      "model_id": "anthropic/claude-haiku-5.5",
+      "trials": 10,
+      "mentions": 4
+     },
+     {
+      "model_id": "google/gemini-3.5-flash-lite",
+      "trials": 10,
+      "mentions": 4
+     },
+     {
+      "model_id": "serpapi/google-ai-mode",
+      "trials": 10,
+      "mentions": 3
+     },
+     {
+      "model_id": "serpapi/bing-copilot",
+      "trials": 10,
+      "mentions": 2
+     }
+    ],
+    "total": {
+     "trials": 60,
+     "mentions": 18
+    }
+   },
+   {
+    "name": "LG G6 OLED",
+    "slug": "lg-g6-oled",
+    "rank": 3,
+    "cells": [
+     {
+      "model_id": "serpapi/google-ai-overview",
+      "trials": 10,
+      "mentions": 3
+     },
+     {
+      "model_id": "openai/gpt-6-luna",
+      "trials": 10,
+      "mentions": 2
+     },
+     {
+      "model_id": "anthropic/claude-haiku-5.5",
+      "trials": 10,
+      "mentions": 1
+     },
+     {
+      "model_id": "google/gemini-3.5-flash-lite",
+      "trials": 10,
+      "mentions": 1
+     },
+     {
+      "model_id": "serpapi/google-ai-mode",
+      "trials": 10,
+      "mentions": 2
+     },
+     {
+      "model_id": "serpapi/bing-copilot",
+      "trials": 10,
+      "mentions": 0
+     }
+    ],
+    "total": {
+     "trials": 60,
+     "mentions": 9
+    }
+   },
+   {
+    "name": "LG C-Series OLED",
+    "slug": "lg-c-series-oled",
+    "rank": 7,
+    "cells": [
+     {
+      "model_id": "serpapi/google-ai-overview",
+      "trials": 10,
+      "mentions": 0
+     },
+     {
+      "model_id": "openai/gpt-6-luna",
+      "trials": 10,
+      "mentions": 0
+     },
+     {
+      "model_id": "anthropic/claude-haiku-5.5",
+      "trials": 10,
+      "mentions": 1
+     },
+     {
+      "model_id": "google/gemini-3.5-flash-lite",
+      "trials": 10,
+      "mentions": 6
+     },
+     {
+      "model_id": "serpapi/google-ai-mode",
+      "trials": 10,
+      "mentions": 1
+     },
+     {
+      "model_id": "serpapi/bing-copilot",
+      "trials": 10,
+      "mentions": 0
+     }
+    ],
+    "total": {
+     "trials": 60,
+     "mentions": 8
+    }
+   },
+   {
+    "name": "LG",
+    "slug": "lg-2",
+    "rank": 8,
+    "cells": [
+     {
+      "model_id": "serpapi/google-ai-overview",
+      "trials": 10,
+      "mentions": 1
+     },
+     {
+      "model_id": "openai/gpt-6-luna",
+      "trials": 10,
+      "mentions": 1
+     },
+     {
+      "model_id": "anthropic/claude-haiku-5.5",
+      "trials": 10,
+      "mentions": 1
+     },
+     {
+      "model_id": "google/gemini-3.5-flash-lite",
+      "trials": 10,
+      "mentions": 2
+     },
+     {
+      "model_id": "serpapi/google-ai-mode",
+      "trials": 10,
+      "mentions": 1
+     },
+     {
+      "model_id": "serpapi/bing-copilot",
+      "trials": 10,
+      "mentions": 1
+     }
+    ],
+    "total": {
+     "trials": 60,
+     "mentions": 7
+    }
+   }
+  ],
+  "leader_row": {
+   "name": "Samsung S95H",
+   "slug": "samsung-s95h",
+   "cells": [
+    {
+     "model_id": "serpapi/google-ai-overview",
+     "trials": 10,
+     "mentions": 5
+    },
+    {
+     "model_id": "openai/gpt-6-luna",
+     "trials": 10,
+     "mentions": 5
+    },
+    {
+     "model_id": "anthropic/claude-haiku-5.5",
+     "trials": 10,
+     "mentions": 4
+    },
+    {
+     "model_id": "google/gemini-3.5-flash-lite",
+     "trials": 10,
+     "mentions": 5
+    },
+    {
+     "model_id": "serpapi/google-ai-mode",
+     "trials": 10,
+     "mentions": 5
+    },
+    {
+     "model_id": "serpapi/bing-copilot",
+     "trials": 10,
+     "mentions": 5
+    }
+   ],
+   "total": {
+    "trials": 60,
+    "mentions": 29
+   }
+  },
+  "citations": {
+   "week_start": "2026-11-29",
+   "answers": [
+    {
+     "model_id": "serpapi/google-ai-overview",
+     "asked": 10,
+     "answers": 10,
+     "cited_answers": 10
+    },
+    {
+     "model_id": "openai/gpt-6-luna",
+     "asked": 10,
+     "answers": 10,
+     "cited_answers": 10
+    },
+    {
+     "model_id": "anthropic/claude-haiku-5.5",
+     "asked": 10,
+     "answers": 10,
+     "cited_answers": 10
+    },
+    {
+     "model_id": "google/gemini-3.5-flash-lite",
+     "asked": 10,
+     "answers": 10,
+     "cited_answers": 10
+    },
+    {
+     "model_id": "serpapi/google-ai-mode",
+     "asked": 10,
+     "answers": 10,
+     "cited_answers": 10
+    },
+    {
+     "model_id": "serpapi/bing-copilot",
+     "asked": 10,
+     "answers": 10,
+     "cited_answers": 10
+    }
+   ],
+   "types": [
+    {
+     "type": "other",
+     "responses": 58,
+     "answers": 60
+    },
+    {
+     "type": "media",
+     "responses": 35,
+     "answers": 60
+    },
+    {
+     "type": "shopping",
+     "responses": 19,
+     "answers": 60
+    },
+    {
+     "type": "social",
+     "responses": 16,
+     "answers": 60
+    },
+    {
+     "type": "portal",
+     "responses": 7,
+     "answers": 60
+    },
+    {
+     "type": "community",
+     "responses": 7,
+     "answers": 60
+    }
+   ],
+   "domains": [
+    {
+     "domain": "rtings.com",
+     "type": "other",
+     "responses": 43,
+     "models": 6,
+     "top_url": {
+      "url": "https://www.rtings.com/tv/reviews/best/by-type/oled",
+      "title": "The 3 Best OLED TVs of 2026"
+     }
+    },
+    {
+     "domain": "shopping.google.com",
+     "type": "shopping",
+     "responses": 17,
+     "models": 2,
+     "top_url": {
+      "url": "https://www.google.com/search?ibp=oshop&prds=pvt%3Ahg%2Cpvo%3A29%2Cproductid%3A16064389844954964480%2Ccatalogid%3A157143269649397836%2Cgpcid%3A4543766132909802916%2Cmid%3A576462567979881584&q=product",
+      "title": "LG C6 OLED evo AI Smart 4K TV"
+     }
+    },
+    {
+     "domain": "youtube.com",
+     "type": "social",
+     "responses": 15,
+     "models": 3,
+     "top_url": {
+      "url": "https://www.youtube.com/watch?t=153&v=wBhvynyBf3E",
+      "title": "Top TV of The Year - The Choice Is Obvious"
+     }
+    },
+    {
+     "domain": "techradar.com",
+     "type": "media",
+     "responses": 13,
+     "models": 4,
+     "top_url": {
+      "url": "https://www.techradar.com/televisions/the-best-oled-tvs",
+      "title": "The best OLED TVs for all budgets, as reviewed by our experts | TechRadar"
+     }
+    },
+    {
+     "domain": "tomsguide.com",
+     "type": "media",
+     "responses": 9,
+     "models": 4,
+     "top_url": {
+      "url": "https://www.tomsguide.com/best-picks/best-budget-tvs",
+      "title": "Best budget TV of 2026: Cheap sets tested for movies, gaming and sports | Tom's Guide"
+     }
+    },
+    {
+     "domain": "whathifi.com",
+     "type": "other",
+     "responses": 9,
+     "models": 4,
+     "top_url": {
+      "url": "https://www.whathifi.com/best-buys/best-tv",
+      "title": "Best TV 2026: flagship OLEDs and budget Mini LED sets tried ..."
+     }
+    },
+    {
+     "domain": "pcmag.com",
+     "type": "media",
+     "responses": 7,
+     "models": 4,
+     "top_url": {
+      "url": "https://www.pcmag.com/picks/the-best-media-streaming-devices",
+      "title": "The Best Media Streaming Devices We've Tested for 2026 | PCMag"
+     }
+    },
+    {
+     "domain": "reddit.com",
+     "type": "community",
+     "responses": 6,
+     "models": 1,
+     "top_url": null
+    }
+   ]
+  },
+  "focus": {
+   "slug": "samsung-s95h",
+   "name": "Samsung S95H",
+   "korean": true,
+   "window": {
+    "to_week": "2026-11-29",
+    "weeks": 4
+   },
+   "sources": [
+    {
+     "domain": "rtings.com",
+     "type": "other",
+     "answers": 53,
+     "questions": 6,
+     "surfaces": 7
+    },
+    {
+     "domain": "shopping.google.com",
+     "type": "shopping",
+     "answers": 17,
+     "questions": 5,
+     "surfaces": 2
+    },
+    {
+     "domain": "techradar.com",
+     "type": "media",
+     "answers": 17,
+     "questions": 6,
+     "surfaces": 4
+    },
+    {
+     "domain": "youtube.com",
+     "type": "social",
+     "answers": 16,
+     "questions": 5,
+     "surfaces": 4
+    },
+    {
+     "domain": "whathifi.com",
+     "type": "other",
+     "answers": 10,
+     "questions": 4,
+     "surfaces": 5
+    },
+    {
+     "domain": "forbes.com",
+     "type": "media",
+     "answers": 9,
+     "questions": 3,
+     "surfaces": 3
+    }
+   ],
+   "co_mentions": [
+    {
+     "name": "Sony Bravia 8 II OLED",
+     "slug": "sony-bravia-8-ii-oled",
+     "answers": 18
+    },
+    {
+     "name": "Hisense U7SG",
+     "slug": "hisense-u7sg",
+     "answers": 17
+    },
+    {
+     "name": "LG C6 OLED",
+     "slug": "lg-c6-oled",
+     "answers": 17
+    },
+    {
+     "name": "Sony Bravia 9 II",
+     "slug": "sony-bravia-9-ii",
+     "answers": 16
+    },
+    {
+     "name": "LG G6 OLED",
+     "slug": "lg-g6-oled",
+     "answers": 15
+    },
+    {
+     "name": "LG C6 (2026)",
+     "slug": "lg-c6-2026",
+     "answers": 14
+    }
+   ]
+  }
+ },
+ "kr": {
+  "edition": {
+   "week_start": "2026-12-20",
+   "previous_week": "2026-12-13",
+   "methodology_version": "7.2",
+   "total": 479
+  },
+  "top": [
+   {
+    "rank": 1,
+    "previous_rank": 1,
+    "name": "Samsung S95H OLED",
+    "slug": "samsung-s95h-oled"
+   },
+   {
+    "rank": 2,
+    "previous_rank": 2,
+    "name": "ASUS ProArt PA279CRV",
+    "slug": "asus-proart-pa279crv-2"
+   },
+   {
+    "rank": 3,
+    "previous_rank": 3,
+    "name": "LG 스탠바이미 2",
+    "slug": "lg-스탠바이미-2"
+   },
+   {
+    "rank": 4,
+    "previous_rank": 6,
+    "name": "LG OLED evo G6 (2026년형)",
+    "slug": "lg-oled-evo-g6-2026년형"
+   },
+   {
+    "rank": 5,
+    "previous_rank": 7,
+    "name": "LG 스탠바이미 2 Max 32형",
+    "slug": "lg-스탠바이미-2-max-32형"
+   },
+   {
+    "rank": 6,
+    "previous_rank": 16,
+    "name": "Hisense U8QG",
+    "slug": "hisense-u8qg-2"
+   },
+   {
+    "rank": 7,
+    "previous_rank": 32,
+    "name": "Dell UltraSharp U2725QE",
+    "slug": "dell-ultrasharp-u2725qe"
+   },
+   {
+    "rank": 8,
+    "previous_rank": 12,
+    "name": "삼성 75인치 미니 LED KU75MH75AFXKR",
+    "slug": "삼성-75인치-미니-led-ku75mh75afxkr"
+   },
+   {
+    "rank": 9,
+    "previous_rank": 5,
+    "name": "Dell UltraSharp",
+    "slug": "dell-ultrasharp"
+   },
+   {
+    "rank": 10,
+    "previous_rank": 30,
+    "name": "Sony BRAVIA 8 II",
+    "slug": "sony-bravia-8-ii"
+   }
+  ],
+  "citations": {
+   "week_start": "2026-12-20",
+   "types": [
+    {
+     "type": "other",
+     "responses": 26,
+     "answers": 36
+    },
+    {
+     "type": "shopping",
+     "responses": 12,
+     "answers": 36
+    },
+    {
+     "type": "portal",
+     "responses": 11,
+     "answers": 36
+    },
+    {
+     "type": "social",
+     "responses": 10,
+     "answers": 36
+    },
+    {
+     "type": "media",
+     "responses": 7,
+     "answers": 36
+    },
+    {
+     "type": "community",
+     "responses": 4,
+     "answers": 36
+    },
+    {
+     "type": "reference",
+     "responses": 2,
+     "answers": 36
+    }
+   ],
+   "domains": [
+    {
+     "domain": "blog.naver.com",
+     "type": "portal",
+     "responses": 10
+    },
+    {
+     "domain": "youtube.com",
+     "type": "social",
+     "responses": 10
+    },
+    {
+     "domain": "product.shopping.naver.com",
+     "type": "shopping",
+     "responses": 6
+    },
+    {
+     "domain": "nosearch.com",
+     "type": "other",
+     "responses": 6
+    },
+    {
+     "domain": "samsung.com",
+     "type": "other",
+     "responses": 5
+    },
+    {
+     "domain": "lge.co.kr",
+     "type": "other",
+     "responses": 4
+    }
+   ]
+  }
+ },
+ "fetched_at": "2026-12-20T21:57:40.085Z"
+}

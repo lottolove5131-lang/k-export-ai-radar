@@ -1,0 +1,677 @@
+{
+ "key": "products-food-snacks",
+ "group": "food",
+ "name_ko": "스낵 및 과자",
+ "name_en": "Snacks & Chips",
+ "na": {
+  "edition": {
+   "week_start": "2026-11-29",
+   "previous_week": null,
+   "methodology_version": "5.1",
+   "total": 332
+  },
+  "top": [
+   {
+    "rank": 1,
+    "previous_rank": null,
+    "name": "Lay’s Classic",
+    "slug": "lay-s-classic",
+    "korean": false,
+    "evidence": null,
+    "description": "Classic salted potato chips from Lay’s, a Frito-Lay brand owned by PepsiCo."
+   },
+   {
+    "rank": 2,
+    "previous_rank": null,
+    "name": "Kirkland Signature",
+    "slug": "kirkland-signature",
+    "korean": false,
+    "evidence": null,
+    "description": "Kirkland Signature is the private label brand of Costco Wholesale Corporation, an American multinational corporation. It offers a wide range of products, known for value and quality."
+   },
+   {
+    "rank": 3,
+    "previous_rank": null,
+    "name": "Cape Cod Kettle Cooked Original Sea Salt",
+    "slug": "cape-cod-kettle-cooked-original-sea-salt",
+    "korean": false,
+    "evidence": null,
+    "description": "Kettle-cooked potato chips from Cape Cod, seasoned with sea salt."
+   },
+   {
+    "rank": 4,
+    "previous_rank": null,
+    "name": "Orville Redenbacher's",
+    "slug": "orville-redenbacher-s",
+    "korean": false,
+    "evidence": null,
+    "description": "American brand of popcorn products, founded in 1965 by Orville Redenbacher. It is owned by Conagra Brands."
+   },
+   {
+    "rank": 5,
+    "previous_rank": null,
+    "name": "Walmart Great Value",
+    "slug": "walmart-great-value",
+    "korean": false,
+    "evidence": null,
+    "description": "The private label brand for Walmart, offering a wide range of affordable grocery and household products."
+   },
+   {
+    "rank": 6,
+    "previous_rank": null,
+    "name": "Trader Joe's",
+    "slug": "trader-joe-s",
+    "korean": false,
+    "evidence": null,
+    "description": "American chain of grocery stores headquartered in California, known for unique and private-label products."
+   },
+   {
+    "rank": 7,
+    "previous_rank": null,
+    "name": "Jack Link’s",
+    "slug": "jack-link-s",
+    "korean": false,
+    "evidence": null,
+    "description": "An American company known for its beef jerky and other meat snacks, founded in 1986."
+   },
+   {
+    "rank": 8,
+    "previous_rank": null,
+    "name": "Kettle Brand Sea Salt",
+    "slug": "kettle-brand-sea-salt",
+    "korean": false,
+    "evidence": null,
+    "description": "Kettle-cooked potato chips from Kettle Brand seasoned with sea salt."
+   },
+   {
+    "rank": 9,
+    "previous_rank": null,
+    "name": "RxBar",
+    "slug": "rxbar",
+    "korean": false,
+    "evidence": null,
+    "description": "A brand of protein bars known for listing a short list of whole food ingredients on the front of its packaging, founded in 2013 and acquired by Kellogg's."
+   },
+   {
+    "rank": 10,
+    "previous_rank": null,
+    "name": "Trader Joe’s Ode to the Classic",
+    "slug": "trader-joe-s-ode-to-the-classic",
+    "korean": false,
+    "evidence": null,
+    "description": "Classic-style potato chips sold under Trader Joe’s private label."
+   },
+   {
+    "rank": 11,
+    "previous_rank": null,
+    "name": "Costco",
+    "slug": "costco",
+    "korean": false,
+    "evidence": null,
+    "description": "An American multinational corporation operating a chain of membership-only warehouse clubs that sell a wide variety of products in bulk."
+   },
+   {
+    "rank": 12,
+    "previous_rank": null,
+    "name": "Country Archer",
+    "slug": "country-archer",
+    "korean": false,
+    "evidence": null,
+    "description": "American snack brand founded in 1977, specializing in gourmet jerky and meat sticks made with premium ingredients."
+   },
+   {
+    "rank": 13,
+    "previous_rank": null,
+    "name": "Walmart",
+    "slug": "walmart",
+    "korean": false,
+    "evidence": null,
+    "description": "American multinational retail corporation founded in 1962, operating a chain of hypermarkets, discount department stores, and grocery stores."
+   },
+   {
+    "rank": 14,
+    "previous_rank": null,
+    "name": "Barebells",
+    "slug": "barebells",
+    "korean": false,
+    "evidence": null,
+    "description": "Swedish functional food brand established in 2016, specializing in protein bars and puddings with no added sugar."
+   },
+   {
+    "rank": 15,
+    "previous_rank": null,
+    "name": "Chomps",
+    "slug": "chomps",
+    "korean": false,
+    "evidence": null,
+    "description": "American snack brand founded in 2012, offering meat sticks made from grass-fed beef and other natural ingredients."
+   }
+  ],
+  "signal": "blank",
+  "surfaces": [
+   {
+    "model_id": "serpapi/google-ai-overview",
+    "name": "Google AI Overviews",
+    "role": "scored",
+    "weight": 28
+   },
+   {
+    "model_id": "openai/gpt-6-luna",
+    "name": "GPT-6 Luna",
+    "role": "scored",
+    "weight": 20
+   },
+   {
+    "model_id": "anthropic/claude-haiku-5.5",
+    "name": "Claude Haiku 5.5",
+    "role": "scored",
+    "weight": 17
+   },
+   {
+    "model_id": "google/gemini-3.5-flash-lite",
+    "name": "Gemini 3.5 Flash-Lite",
+    "role": "scored",
+    "weight": 16
+   },
+   {
+    "model_id": "serpapi/google-ai-mode",
+    "name": "Google AI Mode",
+    "role": "scored",
+    "weight": 11
+   },
+   {
+    "model_id": "serpapi/bing-copilot",
+    "name": "Microsoft Copilot",
+    "role": "scored",
+    "weight": 8
+   }
+  ],
+  "window": {
+   "from_week": "2026-11-29",
+   "to_week": "2026-11-29"
+  },
+  "korean_by_surface": [
+   {
+    "model_id": "serpapi/google-ai-overview",
+    "name": "Google AI Overviews",
+    "weight": 28,
+    "mentions": 0,
+    "trials": 0
+   },
+   {
+    "model_id": "openai/gpt-6-luna",
+    "name": "GPT-6 Luna",
+    "weight": 20,
+    "mentions": 0,
+    "trials": 0
+   },
+   {
+    "model_id": "anthropic/claude-haiku-5.5",
+    "name": "Claude Haiku 5.5",
+    "weight": 17,
+    "mentions": 0,
+    "trials": 0
+   },
+   {
+    "model_id": "google/gemini-3.5-flash-lite",
+    "name": "Gemini 3.5 Flash-Lite",
+    "weight": 16,
+    "mentions": 0,
+    "trials": 0
+   },
+   {
+    "model_id": "serpapi/google-ai-mode",
+    "name": "Google AI Mode",
+    "weight": 11,
+    "mentions": 0,
+    "trials": 0
+   },
+   {
+    "model_id": "serpapi/bing-copilot",
+    "name": "Microsoft Copilot",
+    "weight": 8,
+    "mentions": 0,
+    "trials": 0
+   }
+  ],
+  "korean_rows": [],
+  "leader_row": {
+   "name": "Lay’s Classic",
+   "slug": "lay-s-classic",
+   "cells": [
+    {
+     "model_id": "serpapi/google-ai-overview",
+     "trials": 10,
+     "mentions": 2
+    },
+    {
+     "model_id": "openai/gpt-6-luna",
+     "trials": 10,
+     "mentions": 2
+    },
+    {
+     "model_id": "anthropic/claude-haiku-5.5",
+     "trials": 10,
+     "mentions": 1
+    },
+    {
+     "model_id": "google/gemini-3.5-flash-lite",
+     "trials": 10,
+     "mentions": 2
+    },
+    {
+     "model_id": "serpapi/google-ai-mode",
+     "trials": 10,
+     "mentions": 1
+    },
+    {
+     "model_id": "serpapi/bing-copilot",
+     "trials": 10,
+     "mentions": 0
+    }
+   ],
+   "total": {
+    "trials": 60,
+    "mentions": 8
+   }
+  },
+  "citations": {
+   "week_start": "2026-11-29",
+   "answers": [
+    {
+     "model_id": "serpapi/google-ai-overview",
+     "asked": 10,
+     "answers": 10,
+     "cited_answers": 10
+    },
+    {
+     "model_id": "openai/gpt-6-luna",
+     "asked": 10,
+     "answers": 10,
+     "cited_answers": 8
+    },
+    {
+     "model_id": "anthropic/claude-haiku-5.5",
+     "asked": 10,
+     "answers": 10,
+     "cited_answers": 9
+    },
+    {
+     "model_id": "google/gemini-3.5-flash-lite",
+     "asked": 10,
+     "answers": 10,
+     "cited_answers": 10
+    },
+    {
+     "model_id": "serpapi/google-ai-mode",
+     "asked": 10,
+     "answers": 10,
+     "cited_answers": 10
+    },
+    {
+     "model_id": "serpapi/bing-copilot",
+     "asked": 10,
+     "answers": 10,
+     "cited_answers": 10
+    }
+   ],
+   "types": [
+    {
+     "type": "other",
+     "responses": 55,
+     "answers": 60
+    },
+    {
+     "type": "shopping",
+     "responses": 16,
+     "answers": 60
+    },
+    {
+     "type": "social",
+     "responses": 14,
+     "answers": 60
+    },
+    {
+     "type": "portal",
+     "responses": 13,
+     "answers": 60
+    },
+    {
+     "type": "community",
+     "responses": 10,
+     "answers": 60
+    },
+    {
+     "type": "media",
+     "responses": 9,
+     "answers": 60
+    },
+    {
+     "type": "reference",
+     "responses": 4,
+     "answers": 60
+    },
+    {
+     "type": "public",
+     "responses": 1,
+     "answers": 60
+    }
+   ],
+   "domains": [
+    {
+     "domain": "shopping.google.com",
+     "type": "shopping",
+     "responses": 15,
+     "models": 2,
+     "top_url": {
+      "url": "https://www.google.com/search?ibp=oshop&prds=pvt%3Ahg%2Cpvo%3A29%2Cproductid%3A10303489274683021760%2Ccatalogid%3A8977716908534255796%2Cgpcid%3A8575390732361893036%2Cmid%3A576462606801710522&q=product",
+      "title": "People's Choice Beef Jerky Old Fashioned"
+     }
+    },
+    {
+     "domain": "sporked.com",
+     "type": "other",
+     "responses": 15,
+     "models": 6,
+     "top_url": {
+      "url": "https://sporked.com/article/best-crackers/",
+      "title": "Sporked"
+     }
+    },
+    {
+     "domain": "tastingtable.com",
+     "type": "other",
+     "responses": 14,
+     "models": 6,
+     "top_url": {
+      "url": "https://www.tastingtable.com/1813705/cracker-brands-ranked-worst-best/",
+      "title": "Tasting Table"
+     }
+    },
+    {
+     "domain": "reddit.com",
+     "type": "community",
+     "responses": 9,
+     "models": 3,
+     "top_url": {
+      "url": "https://www.reddit.com/r/popcorn/comments/19ey9ld/what_is_the_best_microwave_popcorn/",
+      "title": "What is the best microwave popcorn? - Reddit"
+     }
+    },
+    {
+     "domain": "youtube.com",
+     "type": "social",
+     "responses": 8,
+     "models": 2,
+     "top_url": {
+      "url": "https://m.youtube.com/watch?v=fAPfF4Z6zdg",
+      "title": null
+     }
+    },
+    {
+     "domain": "ringly.io",
+     "type": "other",
+     "responses": 8,
+     "models": 3,
+     "top_url": {
+      "url": "https://www.ringly.io/discover/best-snack-brands",
+      "title": "12 Best Snack Brands in 2026 - ringly.io"
+     }
+    },
+    {
+     "domain": "facebook.com",
+     "type": "social",
+     "responses": 7,
+     "models": 2,
+     "top_url": {
+      "url": "https://www.facebook.com/61593481437819/posts/i-mean-nothing-beats-an-original-ruffles-chip-perfectly-salty-to-eat-alone-or-st/122115596187449381/",
+      "title": "Facebook"
+     }
+    },
+    {
+     "domain": "thekitchn.com",
+     "type": "other",
+     "responses": 7,
+     "models": 4,
+     "top_url": {
+      "url": "https://www.thekitchn.com/best-beef-jerky-2-23723008",
+      "title": "5 Best Beef Jerky Brands of 2025 (We Tried 7!) | The Kitchn"
+     }
+    }
+   ]
+  },
+  "focus": {
+   "slug": "lay-s-classic",
+   "name": "Lay’s Classic",
+   "korean": false,
+   "window": {
+    "to_week": "2026-11-29",
+    "weeks": 4
+   },
+   "sources": [
+    {
+     "domain": "shopping.google.com",
+     "type": "shopping",
+     "answers": 6,
+     "questions": 2,
+     "surfaces": 2
+    },
+    {
+     "domain": "allrecipes.com",
+     "type": "other",
+     "answers": 5,
+     "questions": 2,
+     "surfaces": 2
+    },
+    {
+     "domain": "tastingtable.com",
+     "type": "other",
+     "answers": 5,
+     "questions": 2,
+     "surfaces": 4
+    },
+    {
+     "domain": "facebook.com",
+     "type": "social",
+     "answers": 3,
+     "questions": 2,
+     "surfaces": 2
+    },
+    {
+     "domain": "sporked.com",
+     "type": "other",
+     "answers": 3,
+     "questions": 2,
+     "surfaces": 3
+    },
+    {
+     "domain": "2foodtrippers.com",
+     "type": "other",
+     "answers": 2,
+     "questions": 1,
+     "surfaces": 2
+    }
+   ],
+   "co_mentions": [
+    {
+     "name": "Cape Cod Kettle Cooked Original Sea Salt",
+     "slug": "cape-cod-kettle-cooked-original-sea-salt",
+     "answers": 8
+    },
+    {
+     "name": "Kettle Brand Sea Salt",
+     "slug": "kettle-brand-sea-salt",
+     "answers": 6
+    },
+    {
+     "name": "Takis Fuego",
+     "slug": "takis-fuego",
+     "answers": 6
+    },
+    {
+     "name": "Zapp’s Voodoo",
+     "slug": "zapp-s-voodoo",
+     "answers": 6
+    },
+    {
+     "name": "Ruffles",
+     "slug": "ruffles-2",
+     "answers": 5
+    },
+    {
+     "name": "Kettle Brand",
+     "slug": "kettle-brand",
+     "answers": 4
+    }
+   ]
+  }
+ },
+ "kr": {
+  "edition": {
+   "week_start": "2026-12-20",
+   "previous_week": "2026-12-13",
+   "methodology_version": "7.2",
+   "total": 721
+  },
+  "top": [
+   {
+    "rank": 1,
+    "previous_rank": 1,
+    "name": "빈츠",
+    "slug": "빈츠"
+   },
+   {
+    "rank": 2,
+    "previous_rank": 2,
+    "name": "새우깡",
+    "slug": "새우깡"
+   },
+   {
+    "rank": 3,
+    "previous_rank": 7,
+    "name": "포카칩",
+    "slug": "포카칩"
+   },
+   {
+    "rank": 4,
+    "previous_rank": 5,
+    "name": "Orion Pocachip Original",
+    "slug": "orion-pocachip-original"
+   },
+   {
+    "rank": 5,
+    "previous_rank": 4,
+    "name": "프롬잇 프로틴칩",
+    "slug": "프롬잇-프로틴칩"
+   },
+   {
+    "rank": 6,
+    "previous_rank": 3,
+    "name": "초코하임",
+    "slug": "초코하임"
+   },
+   {
+    "rank": 7,
+    "previous_rank": 6,
+    "name": "허니버터칩",
+    "slug": "허니버터칩"
+   },
+   {
+    "rank": 8,
+    "previous_rank": 8,
+    "name": "쿠크다스",
+    "slug": "쿠크다스"
+   },
+   {
+    "rank": 9,
+    "previous_rank": 13,
+    "name": "포테이토 크리스프",
+    "slug": "포테이토-크리스프"
+   },
+   {
+    "rank": 10,
+    "previous_rank": 9,
+    "name": "오징어땅콩",
+    "slug": "오징어땅콩"
+   }
+  ],
+  "citations": {
+   "week_start": "2026-12-20",
+   "types": [
+    {
+     "type": "other",
+     "responses": 30,
+     "answers": 48
+    },
+    {
+     "type": "portal",
+     "responses": 17,
+     "answers": 48
+    },
+    {
+     "type": "shopping",
+     "responses": 13,
+     "answers": 48
+    },
+    {
+     "type": "community",
+     "responses": 12,
+     "answers": 48
+    },
+    {
+     "type": "social",
+     "responses": 8,
+     "answers": 48
+    },
+    {
+     "type": "media",
+     "responses": 7,
+     "answers": 48
+    },
+    {
+     "type": "reference",
+     "responses": 2,
+     "answers": 48
+    },
+    {
+     "type": "directory",
+     "responses": 1,
+     "answers": 48
+    }
+   ],
+   "domains": [
+    {
+     "domain": "blog.naver.com",
+     "type": "portal",
+     "responses": 12
+    },
+    {
+     "domain": "a-ha.io",
+     "type": "community",
+     "responses": 10
+    },
+    {
+     "domain": "product.shopping.naver.com",
+     "type": "shopping",
+     "responses": 8
+    },
+    {
+     "domain": "youtube.com",
+     "type": "social",
+     "responses": 7
+    },
+    {
+     "domain": "food.daily.co.kr",
+     "type": "other",
+     "responses": 5
+    },
+    {
+     "domain": "genrank.com",
+     "type": "other",
+     "responses": 3
+    }
+   ]
+  }
+ },
+ "fetched_at": "2026-12-20T21:56:27.603Z"
+}
