@@ -136,7 +136,7 @@ h1 .stamp { font-size: 1rem; margin-left: 6px; }
 mark { background: var(--korean); padding: 0 3px; }
 
 .bars { list-style: none; padding: 0; margin: 8px 0; }
-.bars li { display: grid; grid-template-columns: 8.2em 1fr 6.2em; gap: 8px; align-items: center; padding: 5px 0; }
+.bars li { display: grid; grid-template-columns: 8.2em 1fr 7.4em; gap: 8px; align-items: center; padding: 5px 0; }
 .bars.thin li { grid-template-columns: 7.6em 1fr 3em; }
 .sname { font-weight: 700; font-size: 0.9rem; }
 .sname small { display: block; font-weight: 400; color: var(--ink-2); font-size: 0.72rem; }
@@ -169,7 +169,7 @@ mark { background: var(--korean); padding: 0 3px; }
   :root { font-size: 16px; }
   main { padding: 12px; }
   .hero, .verdict, .block, .pick { padding: 14px; }
-  .bars li { grid-template-columns: 6.6em 1fr 5.4em; }
+  .bars li { grid-template-columns: 6.4em 1fr 6.6em; }
   .why { margin-left: 0; }
 }
 .kbadge { font-size: 0.7rem; font-weight: 800; color: #7a4b00; border: 1px solid #d9a400; border-radius: 4px; padding: 0 5px; background: #fff; }

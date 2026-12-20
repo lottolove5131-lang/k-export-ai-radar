@@ -135,12 +135,13 @@ function surfaceBlock(na, korean) {
     mentions: na.leader_row.cells[i]?.mentions ?? 0, trials: na.leader_row.cells[i]?.trials ?? 0,
   })) : []);
   if (!base.length) return '';
-  const max = Math.max(1, ...base.map((b) => b.trials));
+  const max = Math.max(1, ...base.map((b) => b.mentions));
+  const answers = Math.max(0, ...base.map((b) => b.trials));
   const best = [...base].sort((a, b) => b.mentions - a.mentions)[0];
-  const zero = base.filter((b) => b.mentions === 0).map((b) => surfaceName(b));
+  const zero = base.filter((b) => b.trials > 0 && b.mentions === 0).map((b) => surfaceName(b));
   const who = rows ? '한국 브랜드' : `1위 ${esc(na.leader_row.name)}`;
   const summary = rows
-    ? `한국 브랜드를 가장 자주 꺼낸 AI는 <b>${esc(surfaceName(best))}</b>입니다(${best.trials}번 답 중 ${best.mentions}회).${zero.length ? ` ${esc(zero.join('·'))}는 한 번도 꺼내지 않았습니다.` : ''}`
+    ? `한국 브랜드를 가장 자주 꺼낸 AI는 <b>${esc(surfaceName(best))}</b>입니다(답 ${best.trials}개에서 ${best.mentions}회 언급).${zero.length ? ` ${esc(zero.join('·'))}는 한 번도 꺼내지 않았습니다.` : ''}`
     : `한국 브랜드가 없어 대신 1위 브랜드가 AI별로 얼마나 나왔는지 보여 드립니다.`;
   return `<section class="block">
     <h2>3. 어느 AI가 한국 브랜드를 말하나</h2>
@@ -149,12 +150,12 @@ function surfaceBlock(na, korean) {
       ${base.map((b) => `<li>
         <span class="sname">${esc(surfaceName(b))}<small> 가중치 ${Math.round(b.weight)}</small></span>
         <span class="bar"><i style="width:${Math.min(100, (b.mentions / max) * 100)}%"></i></span>
-        <span class="num">${b.trials}번 중 ${b.mentions}회</span></li>`).join('')}
+        <span class="num">${b.trials ? `답 ${b.trials}개에서 ${b.mentions}회` : '이번 측정 없음'}</span></li>`).join('')}
     </ul>
     ${rows && na.korean_rows.length > 1 ? `<details class="more"><summary>브랜드별로 나눠 보기</summary>
       <div class="scroll"><table class="grid"><thead><tr><th>브랜드</th>${na.surfaces.map((s) => `<th>${esc(surfaceName(s))}</th>`).join('')}</tr></thead>
       <tbody>${na.korean_rows.map((r) => `<tr><th>${esc(r.name)}</th>${r.cells.map((c) => `<td>${c.mentions}/${c.trials}</td>`).join('')}</tr>`).join('')}</tbody></table></div></details>` : ''}
-    <p class="hint">GenRank가 북미 ${esc(formatMonthEdition(na.window?.to_week))} 측정에서 AI마다 이 카테고리 질문을 ${max}번 물은 결과입니다. 답 하나에 한국 브랜드가 여럿 나오면 각각 셉니다. 표본이 작으니 「경향」으로 읽으세요.</p>
+    <p class="hint">GenRank가 북미 ${esc(formatMonthEdition(na.window?.to_week))} 측정에서 AI마다 이 카테고리에서 받은 답 ${answers}개를 센 결과입니다. 답 하나에 한국 브랜드가 여럿 나오면 브랜드마다 1회씩 셉니다. 표본이 작으니 「경향」으로 읽으세요.</p>
   </section>`;
 }
 
@@ -208,7 +209,7 @@ export function memoText(c) {
   ];
   if (korean.length) {
     const best = [...na.korean_by_surface].sort((a, b) => b.mentions - a.mentions)[0];
-    lines.push(`한국 브랜드를 가장 자주 말한 AI: ${surfaceName(best)} (${best.trials}번 중 ${best.mentions}회)`);
+    lines.push(`한국 브랜드를 가장 자주 말한 AI: ${surfaceName(best)} (답 ${best.trials}개에서 ${best.mentions}회 언급)`);
   }
   if (na.citations.domains.length) {
     lines.push(`북미 AI가 근거로 쓴 사이트: ${na.citations.domains.slice(0, 5).map((d) => d.domain).join(', ')}`);
