@@ -1,3 +1,4 @@
+import { KR_BRANDS } from './kr_brands.js';
 export function percentages(values) {
   const total = values.reduce((a, b) => a + b, 0);
   if (!total) return values.map(() => 0);
@@ -49,4 +50,36 @@ export function matchedBrand(category, query) {
   const q = norm(query);
   if (!q || norm(category.name_ko).includes(q) || norm(category.name_en).includes(q)) return null;
   return [...(category.brands_na || []), ...(category.brands_kr || [])].find((b) => norm(b).includes(q)) || null;
+}
+
+const hasWord = (name, word) => {
+  const w = word.toLowerCase().replace(/[.*+?^${}()|[\]\\]/g, '\\$&');
+  return new RegExp(`(^|[^a-z0-9])${w}($|[^a-z0-9])`, 'i').test(name);
+};
+
+export function krBrandOf(name) {
+  return KR_BRANDS.find((b) => b.ko.some((k) => name.startsWith(k.trimEnd()) && (k.endsWith(' ') ? name.startsWith(k) || name === k.trim() : true))
+    || b.en.some((e) => hasWord(name, e))) || null;
+}
+
+export function bridgeRows(krRows, naRows, limit = 10) {
+  const seen = new Set();
+  const rows = [];
+  for (const k of krRows.slice(0, limit)) {
+    const b = krBrandOf(k.name);
+    if (!b || seen.has(b.en[0])) continue;
+    seen.add(b.en[0]);
+    const hit = naRows.find((n) => b.en.some((e) => hasWord(n.name, e)));
+    rows.push({ kr_rank: k.rank, kr_name: k.name, brand: b.en[0], na_rank: hit ? hit.rank : null, na_name: hit ? hit.name : null });
+  }
+  return rows;
+}
+
+const asRows = (names = []) => names.map((name, i) => ({ rank: i + 1, name }));
+
+export function homeGap(index) {
+  return index.categories
+    .map((c) => ({ c, row: bridgeRows(asRows(c.brands_kr), asRows(c.brands_na), 3)[0] }))
+    .filter(({ row }) => row && row.kr_rank === 1 && row.na_rank == null)
+    .sort((a, b) => a.row.kr_rank - b.row.kr_rank);
 }

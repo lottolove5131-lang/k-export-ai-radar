@@ -1,7 +1,7 @@
 import {
   SIGNAL, SIGNAL_ORDER, SOURCE_TYPE, surfaceName, genrankCategory, genrankEntity, formatWeek, formatMonthEdition,
 } from './labels.js';
-import { typeRows, topSurfaces, leaderPhrase, matchesQuery, matchedBrand } from './calc.js';
+import { typeRows, topSurfaces, leaderPhrase, matchesQuery, matchedBrand, bridgeRows, homeGap } from './calc.js';
 
 export const esc = (v) =>
   String(v ?? '').replace(/[&<>"']/g, (c) => ({ '&': '&amp;', '<': '&lt;', '>': '&gt;', '"': '&quot;', "'": '&#39;' })[c]);
@@ -53,6 +53,8 @@ export function homeView(index, { query, group, watch, fresh }) {
     <p class="measure">북미 ${esc(formatMonthEdition(index.na_week))}(매달 측정) · 한국 ${esc(formatWeek(index.kr_week))}(매주 측정) · 출처: GenRank.com</p>
   </section>
 
+  ${gapBand(index)}
+
   ${watched.length ? `<section class="band watch"><h3>내가 지켜보는 카테고리</h3><ul class="cards">${watched.map(cardView).join('')}</ul></section>` : ''}
 
   <section class="pick">
@@ -64,6 +66,20 @@ export function homeView(index, { query, group, watch, fresh }) {
         `<button type="button" class="chip${g.id === group ? ' on' : ''}" data-group="${esc(g.id)}" aria-pressed="${g.id === group}">${esc(g.name)}</button>`).join('')}
     </div>
     <div id="results">${resultsView(index, { query, group })}</div>
+  </section>`;
+}
+
+const gapItem = ({ c, row }) => `<li><a href="#c/${esc(c.key)}"><b>${esc(c.name_ko)}</b>
+      <span>한국 AI 1위 ${esc(row.kr_name)}</span><span class="miss">북미 AI 15위 밖</span></a></li>`;
+
+function gapBand(index) {
+  const gap = homeGap(index);
+  if (!gap.length) return '';
+  return `<section class="band gap">
+    <h2>한국 1위, 미국 AI는 아직 모른다 · ${gap.length}개</h2>
+    <p class="hint">한국 AI가 1위로 꼽은 한국 브랜드가 북미 AI 추천 15위 안에 없는 카테고리입니다. 국내에서 이긴 브랜드도 북미 AI 답에는 아직 안 나온다는 뜻이라, 진출 전에 북미 AI가 근거로 쓰는 사이트(상세 4번)부터 채워야 합니다.</p>
+    <ul class="gaplist">${gap.slice(0, 4).map(gapItem).join('')}</ul>
+    ${gap.length > 4 ? `<details class="more"><summary>나머지 ${gap.length - 4}개 더 보기</summary><ul class="gaplist">${gap.slice(4).map(gapItem).join('')}</ul></details>` : ''}
   </section>`;
 }
 
@@ -108,8 +124,29 @@ export function detailView(c, { watching }) {
     </div>
   </section>
 
+  ${bridgeBlock(c)}
+
   ${surfaceBlock(na, korean)}
   ${sourceBlock(c, korean)}`;
+}
+
+function bridgeBlock(c) {
+  const rows = bridgeRows(c.kr.top, c.na.top);
+  if (!rows.length) return '';
+  const missing = rows.filter((r) => r.na_rank == null);
+  const say = missing.length === rows.length
+    ? `한국 AI가 꼽은 한국 브랜드 ${rows.length}곳이 <b>모두</b> 북미 AI 추천 ${c.na.top.length}위 안에 없습니다. 국내 인지도가 북미 AI 답으로 이어지지 않는 카테고리입니다.`
+    : missing.length
+      ? `한국 AI가 꼽은 한국 브랜드 ${rows.length}곳 중 <b>${rows.length - missing.length}곳</b>만 북미 AI 추천에도 나옵니다.`
+      : `한국 AI가 꼽은 한국 브랜드 ${rows.length}곳이 북미 AI 추천에도 <b>모두</b> 나옵니다.`;
+  return `<section class="block">
+    <h2>2-1. 한국에서 통하는 한국 브랜드, 북미 AI도 알까</h2>
+    <p class="say">${say}</p>
+    <table class="bridge"><thead><tr><th>한국 AI 추천</th><th>북미 AI 추천</th></tr></thead>
+    <tbody>${rows.map((r) => `<tr class="${r.na_rank == null ? 'miss' : 'hit'}"><th>${r.kr_rank}위 ${esc(r.kr_name)}<small>${esc(r.brand)}</small></th>
+      <td>${r.na_rank == null ? `${c.na.top.length}위 밖` : `${r.na_rank}위 <small>${esc(r.na_name)}</small>`}</td></tr>`).join('')}</tbody></table>
+    <p class="hint">한국 AI 추천 10위 안의 한국 브랜드를 영문 브랜드 이름(js/kr_brands.js 대응표)으로 북미 AI 추천 목록과 맞춰 본 결과입니다. 대응표에 없는 브랜드는 빠집니다. 출처: GenRank.com</p>
+  </section>`;
 }
 
 function rankTable(title, rows, lang, key, showOrigin) {
