@@ -8,6 +8,20 @@
 
 **배포 주소**: https://lottolove5131-lang.github.io/k-export-ai-radar/ · **준비표 목록**: https://lottolove5131-lang.github.io/k-export-ai-radar/prep/
 
+**실행 방법**(Node.js 20 이상, 키 없이 저장된 데이터로 바로 열림):
+
+```bash
+git clone https://github.com/lottolove5131-lang/k-export-ai-radar.git && cd k-export-ai-radar
+npm test                                   # 시험 21개(계산·브랜드 대응·미리 그린 HTML·준비표 86쪽)
+npm start                                  # http://localhost:8080
+GENRANK_API_KEY=grk_... npm run fetch      # (선택) 새 측정 받기 — 키는 환경변수로만
+npm run prerender                          # 첫 화면·카테고리 36쪽·준비표 87쪽 HTML 다시 그리기
+```
+
+**쓴 GenRank.com API(v2)**: `GET /categories/{key}/rankings?language=en|ko` · `GET /categories/{key}/matrix?language=en&pin=…` · `GET /categories/{key}/citations?language=en|ko` · `GET /entities/{slug}?language=en` · `GET /entities/{slug}/graph?language=en` · `GET /runs?language=en|ko` (화면별 쓰임은 아래 「GenRank.com 데이터를 어떻게 쓰나」 표)
+
+**휴대폰 화면 설계**(`style.css`): 390px 이하에서 상단 띠를 고정하지 않고 측정 주 줄을 숨겨 본문을 넓힘, 준비표 5줄 결론은 항목 이름을 한 줄 위로, 체크 칸 26px·링크 줄 높이 44px 이상, 표는 넘치면 가로 스크롤 안에서만, `@media print`는 A4 한 장(`@page size: A4`). 전 페이지 390px 가로 넘침 0을 Playwright로 확인했습니다.
+
 ## 이번에 새로 바뀐 것 (2026-12-22)
 
 1. **준비표 86쪽** — 한국 AI 추천 10위 안, 북미 AI 추천 15위 밖인 한국 브랜드 86개(24개 카테고리)마다 정적 한 쪽(`prep/<카테고리>--<브랜드>.html`). 첫 화면 맨 위가 브랜드 고르기입니다. 항목은 전부 저장된 GenRank API 응답에서 계산합니다.
