@@ -83,3 +83,63 @@ export function homeGap(index) {
     .filter(({ row }) => row && row.kr_rank === 1 && row.na_rank == null)
     .sort((a, b) => a.row.kr_rank - b.row.kr_rank);
 }
+
+export const brandSlug = (en) => String(en).toLowerCase().replace(/[^a-z0-9]+/g, '-').replace(/^-|-$/g, '');
+
+export const prepPath = (key, brand) => `prep/${key}--${brandSlug(brand)}.html`;
+
+export function prepRows(c) {
+  return bridgeRows(c.kr.top, c.na.top).filter((r) => r.na_rank == null);
+}
+
+export function prepSheet(c, row, siteCount = 5) {
+  const na = c.na;
+  const b = krBrandOf(row.kr_name);
+  const names = b ? b.en : [row.brand];
+  const inText = (text) => names.some((e) => hasWord(String(text || ''), e));
+  const sites = (na.citations.domains || []).slice(0, siteCount).map((d) => ({
+    domain: d.domain, type: d.type, responses: d.responses, models: d.models,
+    title: d.top_url?.title || '', url: d.top_url?.url || '', title_has_brand: inText(d.top_url?.title),
+  }));
+  const focus = na.focus && na.focus.sources?.length ? {
+    name: na.focus.name, korean: !!na.focus.korean, weeks: na.focus.window?.weeks || null,
+    rank: na.top.find((t) => t.slug === na.focus.slug)?.rank ?? null,
+    sources: na.focus.sources.slice(0, siteCount).map((s) => ({ domain: s.domain, answers: s.answers, surfaces: s.surfaces })),
+    overlap: na.focus.sources.filter((s) => sites.some((x) => x.domain === s.domain)).map((s) => s.domain),
+  } : null;
+  const co = (na.focus?.co_mentions || []).find((m) => inText(m.name)) || null;
+  const lr = na.leader_row && na.leader_row.slug === na.top[0]?.slug ? na.leader_row : null;
+  const answersBy = new Map((na.citations.answers || []).map((a) => [a.model_id, a]));
+  const krBy = new Map((na.korean_by_surface || []).map((k) => [k.model_id, k]));
+  const hasKorean = na.top.some((t) => t.korean);
+  const ai = na.surfaces.map((s, i) => {
+    const cell = lr?.cells[i];
+    const ans = answersBy.get(s.model_id);
+    const kr = hasKorean ? krBy.get(s.model_id) : null;
+    return {
+      model_id: s.model_id, name: s.name, weight: s.weight,
+      leader_mentions: cell?.mentions ?? null, leader_trials: cell?.trials ?? null,
+      korean_mentions: kr ? kr.mentions : null, korean_trials: kr ? kr.trials : null,
+      cited: ans ? ans.cited_answers : null, answers: ans ? ans.answers : null,
+    };
+  });
+  const measured = ai.filter((a) => a.leader_trials);
+  const leaderMax = Math.max(0, ...measured.map((a) => a.leader_mentions));
+  const krDomains = (c.kr.citations.domains || []).map((d) => d.domain);
+  const naDomains = (na.citations.domains || []).map((d) => d.domain);
+  return {
+    key: c.key, name_ko: c.name_ko, name_en: c.name_en,
+    brand: row.brand, kr_rank: row.kr_rank, kr_name: row.kr_name,
+    na_size: na.top.length, na_last: na.top[na.top.length - 1]?.name || null,
+    top3: na.top.slice(0, 3).map((t) => ({ rank: t.rank, name: t.name, korean: t.korean })),
+    leader: lr ? { name: lr.name, mentions: lr.total.mentions, trials: lr.total.trials } : null,
+    korean_in_na: (na.korean_rows || []).map((r) => ({ name: r.name, rank: r.rank, mentions: r.total.mentions, trials: r.total.trials })),
+    sites, focus, co_mention: co ? { name: co.name, answers: co.answers, with: na.focus.name } : null,
+    ai,
+    ai_leader_top: measured.filter((a) => a.leader_mentions === leaderMax && leaderMax > 0).map((a) => a.model_id),
+    ai_korean_zero: hasKorean ? ai.filter((a) => a.korean_trials > 0 && a.korean_mentions === 0).map((a) => a.model_id) : [],
+    kr_domains: krDomains, na_domains: naDomains,
+    shared_domains: krDomains.filter((d) => naDomains.includes(d)),
+    weeks: { na: na.edition.week_start, kr: c.kr.edition.week_start, cit: na.citations.week_start },
+  };
+}

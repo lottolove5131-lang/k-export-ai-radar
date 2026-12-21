@@ -188,3 +188,8 @@ table.bridge { border-collapse: collapse; table-layout: fixed; font-size: .88rem
 table.bridge th, table.bridge td { border-bottom: 1px solid #e7e2d6; padding: .45rem .4rem; text-align: left; vertical-align: top; word-break: keep-all; overflow-wrap: anywhere; }
 table.bridge thead th { font-size: .78rem; color: #555; }
 .band.gap { min-width: 0; overflow-wrap: anywhere; }
+.grl { display: block; margin: .25rem .2rem 0; font-size: .74rem; color: #6b6b6b; word-break: keep-all; }
+.grl a { color: #1d4ed8; text-decoration: none; }
+.cards li { display: flex; flex-direction: column; }
+.cards li > .card { flex: 1; }
+.gaplist .grl a, .cards .grl a { display: inline; padding: 0; border: 0; background: none; border-radius: 0; color: #1d4ed8; }
