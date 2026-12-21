@@ -8,6 +8,7 @@
   2. **오늘 할 일 한 가지** — 데이터 규칙으로 정합니다: 미국 AI 목록에 이름이 없으면 「북미 AI가 이 품목에서 인용한 리뷰·기사 매체」, 도장이 일부면 「가중치가 가장 큰 빠진 AI」를 이유로 적고, 그 매체의 실제 인용 글 링크와 **영문 소개 메일 초안**(브랜드·품목·한국 순위·북미 목록 순위·도장 수·측정 주가 채워진 글, 보내는 사람 칸만 비움)·복사 단추·「보냈음」 체크(브라우저에 저장)
   3. **미팅 메모** — 여권 뒷장의 준비표: 5줄 결론, 국문·영문 메모 복사, A4 한 장 인쇄
 - **다시 올 이유**: 한국 순위는 매주 월요일, 북미 도장은 매달 GitHub Actions가 GenRank에서 새로 받아 다시 그립니다. 여권을 다시 열면 지난 방문 때와 달라진 도장·순위를 맨 위에 보여 줍니다.
+- **서로 다른 두 데이터를 엮었습니다**: [UN Comtrade](https://comtradeplus.un.org/)의 2024년 한국→미국 수출액(HS 품목 전체, 키 없는 공개 API)과 [GenRank.com](https://genrank.com)의 미국 AI 측정을, HS가 분명히 대응하는 25/36개 품목에서 붙였습니다. 그래서 「대미 수출은 큰데 미국 AI 입국 도장은 없는 품목」이 보입니다. 대응표와 근거는 `data/hs_map.json`, 받은 값은 `data/trade_us.json`(받은 날·URL 포함).
 - 로그인·설치 없이 링크만 열면 됩니다. 여권·할 일·메일 초안은 정적 HTML·SVG로 미리 그려 자바스크립트 없이 보이고, 브랜드마다 여권 그림(PNG)을 저장 단추와 공유 미리보기(og:image)로 붙였습니다.
 
 **배포 주소**: https://lottolove5131-lang.github.io/k-export-ai-radar/ · **여권 86개 목록**: https://lottolove5131-lang.github.io/k-export-ai-radar/prep/
@@ -19,6 +20,7 @@ git clone https://github.com/lottolove5131-lang/k-export-ai-radar.git && cd k-ex
 npm test                                   # 시험 23개(계산·브랜드 대응·미리 그린 HTML·준비표 86쪽·여권 도장=측정값·오늘 할 일 메일 초안)
 npm start                                  # http://localhost:8080
 GENRANK_API_KEY=grk_... npm run fetch      # (선택) 새 측정 받기 — 키는 환경변수로만
+node scripts/fetch-trade.mjs   # (선택) UN Comtrade 대미 수출액(키 없음) → data/trade_us.json
 GENRANK_API_KEY=grk_... node scripts/fetch-passport.mjs   # (선택) 여권 도장: 품목별 북미 측정 목록 전체 + 브랜드별 AI 언급
 PLAYWRIGHT_DIR=… node scripts/passport-png.mjs              # (선택) 여권 그림 86장 다시 찍기
 npm run prerender                          # 첫 화면(여권)·카테고리 36쪽·여권+준비표 87쪽 HTML 다시 그리기
@@ -35,6 +37,12 @@ npm run prerender                          # 첫 화면(여권)·카테고리 36
 - **69곳 / 86곳**은 미국 AI 측정 목록에 이름조차 없음 — 한국 AI 1위 17곳 중 14곳 포함
 - **17곳**은 목록에 있지만 15위 밖 — 모두 도장 1개 이상, 6곳 전부에서 받은 브랜드는 0곳(최다 4개: Torriden·Round Lab·Sulwhasoo 스킨케어, Banila Co 클렌징)
 - **구글 AI 개요 4곳** — GenRank 가중치가 가장 큰 AI(28%)가 도장은 가장 적게 찍음(Copilot도 4곳). 가장 많이 찍은 AI는 Claude 9곳
+
+### 대미 수출액과 엮어 보면 (UN Comtrade 2024 × GenRank)
+
+- **기초 화장품(HS 3304.99) 13.1억 달러** — 여권이 있는 품목 중 대미 수출이 가장 큼. 한국 AI 상위 브랜드 31곳 중 미국 AI 목록에 있는 곳 10곳
+- **4개 HS 품목·2.5억 달러는 0곳** — 정수기(1.3억 달러, 0/4)·헤어(8,297만 달러, 0/7)·아이스크림(3,072만 달러, 0/2)·차(425만 달러, 0/3): 대미 수출은 있는데 한국 AI 상위 브랜드가 미국 AI 목록에 한 곳도 없음
+- 수출액은 품목(HS) 전체이며 브랜드 수출액이 아닙니다. HS가 애매한 11개 품목(스낵·베이비케어 등)은 「대응 HS 없음」으로 두고 엮지 않았습니다. 첫 화면 표(390px): <a href="docs/shots/q2b_home_trade.png">캡처</a> · 원자료: [UN Comtrade 응답](https://comtradeapi.un.org/public/v1/preview/C/A/HS?reporterCode=410&partnerCode=842&cmdCode=3304&flowCode=X&period=2024) · 받는 법 `node scripts/fetch-trade.mjs`(키 불필요)
 
 | 도장 개수 | 0개 | 1개 | 2개 | 3개 | 4개 | 5개 | 6개 |
 |---|---|---|---|---|---|---|---|
@@ -180,6 +188,7 @@ index.html  style.css  js/        화면 (프레임워크 없음)
   js/passport.js  미국 AI 여권(신원면·사증면 도장 SVG·기계판독 줄·86개 집계·브랜드 고르기)
   js/prep.js      여권 뒷장 = 바이어 미팅 전 준비표(5줄 결론·매체 우선순위·AI별 빈틈·이번 주 오른 브랜드·메모 복사)
 scripts/fetch.mjs             GenRank API → data/categories/*.json
+scripts/fetch-trade.mjs       data/hs_map.json의 HS 코드로 UN Comtrade 한국→미국 수출액 → data/trade_us.json
 scripts/fetch-passport.mjs    품목별 북미 측정 목록 전체 + 브랜드별 AI 언급 → data/passport.json
 scripts/passport-png.mjs      여권 그림 86장 → passport/*.png (공유 미리보기·저장 단추)
 scripts/lib/genrank.mjs       API 클라이언트(간격·재시도·호출 예산)

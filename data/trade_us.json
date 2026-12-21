@@ -1,0 +1,256 @@
+{
+ "source": "UN Comtrade public preview API",
+ "url": "https://comtradeapi.un.org/public/v1/preview/C/A/HS?reporterCode=410&partnerCode=842&cmdCode=0902,1704,1806,1902,200599,2009,2103,2105,2202,2208,330410,330499,3305,340130,8418,842121,8450,8508,851713,851830,852351,852872&flowCode=X&period=2024",
+ "reporter": "Republic of Korea (410)",
+ "partner": "USA (842)",
+ "flow": "Export",
+ "year": 2024,
+ "classification": "H6",
+ "fetched_at": "2026-12-21T22:38:42.229Z",
+ "value_usd": {
+  "1704": 8046062,
+  "1806": 983015,
+  "1902": 303012145,
+  "2009": 2419921,
+  "2103": 87865389,
+  "2105": 30717846,
+  "2202": 103018659,
+  "2208": 50419390,
+  "3305": 82965211,
+  "8418": 1862708949,
+  "8450": 446118331,
+  "8508": 2983221,
+  "200599": 53252977,
+  "330410": 158111261,
+  "330499": 1308317379,
+  "340130": 76991592,
+  "842121": 133165082,
+  "851713": 311493983,
+  "851830": 10983054,
+  "852351": 5324912528,
+  "852872": 15321065,
+  "0902": 4251465
+ },
+ "raw": [
+  {
+   "cmdCode": "0902",
+   "refYear": 2024,
+   "flowCode": "X",
+   "reporterCode": 410,
+   "partnerCode": 842,
+   "primaryValue": 4251465,
+   "fobvalue": 4251465,
+   "netWgt": 149837.826
+  },
+  {
+   "cmdCode": "1704",
+   "refYear": 2024,
+   "flowCode": "X",
+   "reporterCode": 410,
+   "partnerCode": 842,
+   "primaryValue": 8046062,
+   "fobvalue": 8046062,
+   "netWgt": 1068722.698
+  },
+  {
+   "cmdCode": "1806",
+   "refYear": 2024,
+   "flowCode": "X",
+   "reporterCode": 410,
+   "partnerCode": 842,
+   "primaryValue": 983015,
+   "fobvalue": 983015,
+   "netWgt": 56387.091
+  },
+  {
+   "cmdCode": "1902",
+   "refYear": 2024,
+   "flowCode": "X",
+   "reporterCode": 410,
+   "partnerCode": 842,
+   "primaryValue": 303012145,
+   "fobvalue": 303012145,
+   "netWgt": 69671484.352
+  },
+  {
+   "cmdCode": "200599",
+   "refYear": 2024,
+   "flowCode": "X",
+   "reporterCode": 410,
+   "partnerCode": 842,
+   "primaryValue": 53252977,
+   "fobvalue": 53252977,
+   "netWgt": 14393639
+  },
+  {
+   "cmdCode": "2009",
+   "refYear": 2024,
+   "flowCode": "X",
+   "reporterCode": 410,
+   "partnerCode": 842,
+   "primaryValue": 2419921,
+   "fobvalue": 2419921,
+   "netWgt": 599909.997
+  },
+  {
+   "cmdCode": "2103",
+   "refYear": 2024,
+   "flowCode": "X",
+   "reporterCode": 410,
+   "partnerCode": 842,
+   "primaryValue": 87865389,
+   "fobvalue": 87865389,
+   "netWgt": 26691287.468
+  },
+  {
+   "cmdCode": "2105",
+   "refYear": 2024,
+   "flowCode": "X",
+   "reporterCode": 410,
+   "partnerCode": 842,
+   "primaryValue": 30717846,
+   "fobvalue": 30717846,
+   "netWgt": 9542571
+  },
+  {
+   "cmdCode": "2202",
+   "refYear": 2024,
+   "flowCode": "X",
+   "reporterCode": 410,
+   "partnerCode": 842,
+   "primaryValue": 103018659,
+   "fobvalue": 103018659,
+   "netWgt": 106894325.8
+  },
+  {
+   "cmdCode": "2208",
+   "refYear": 2024,
+   "flowCode": "X",
+   "reporterCode": 410,
+   "partnerCode": 842,
+   "primaryValue": 50419390,
+   "fobvalue": 50419390,
+   "netWgt": 19441311.65
+  },
+  {
+   "cmdCode": "330410",
+   "refYear": 2024,
+   "flowCode": "X",
+   "reporterCode": 410,
+   "partnerCode": 842,
+   "primaryValue": 158111261,
+   "fobvalue": 158111261,
+   "netWgt": 2709475.478
+  },
+  {
+   "cmdCode": "330499",
+   "refYear": 2024,
+   "flowCode": "X",
+   "reporterCode": 410,
+   "partnerCode": 842,
+   "primaryValue": 1308317379,
+   "fobvalue": 1308317379,
+   "netWgt": 46573779.217
+  },
+  {
+   "cmdCode": "3305",
+   "refYear": 2024,
+   "flowCode": "X",
+   "reporterCode": 410,
+   "partnerCode": 842,
+   "primaryValue": 82965211,
+   "fobvalue": 82965211,
+   "netWgt": 7507272.52
+  },
+  {
+   "cmdCode": "340130",
+   "refYear": 2024,
+   "flowCode": "X",
+   "reporterCode": 410,
+   "partnerCode": 842,
+   "primaryValue": 76991592,
+   "fobvalue": 76991592,
+   "netWgt": 6158620.234
+  },
+  {
+   "cmdCode": "8418",
+   "refYear": 2024,
+   "flowCode": "X",
+   "reporterCode": 410,
+   "partnerCode": 842,
+   "primaryValue": 1862708949,
+   "fobvalue": 1862708949,
+   "netWgt": 217980805.617
+  },
+  {
+   "cmdCode": "842121",
+   "refYear": 2024,
+   "flowCode": "X",
+   "reporterCode": 410,
+   "partnerCode": 842,
+   "primaryValue": 133165082,
+   "fobvalue": 133165082,
+   "netWgt": 7149558
+  },
+  {
+   "cmdCode": "8450",
+   "refYear": 2024,
+   "flowCode": "X",
+   "reporterCode": 410,
+   "partnerCode": 842,
+   "primaryValue": 446118331,
+   "fobvalue": 446118331,
+   "netWgt": 69026146.131
+  },
+  {
+   "cmdCode": "8508",
+   "refYear": 2024,
+   "flowCode": "X",
+   "reporterCode": 410,
+   "partnerCode": 842,
+   "primaryValue": 2983221,
+   "fobvalue": 2983221,
+   "netWgt": 92138.433
+  },
+  {
+   "cmdCode": "851713",
+   "refYear": 2024,
+   "flowCode": "X",
+   "reporterCode": 410,
+   "partnerCode": 842,
+   "primaryValue": 311493983,
+   "fobvalue": 311493983,
+   "netWgt": 134122.584
+  },
+  {
+   "cmdCode": "851830",
+   "refYear": 2024,
+   "flowCode": "X",
+   "reporterCode": 410,
+   "partnerCode": 842,
+   "primaryValue": 10983054,
+   "fobvalue": 10983054,
+   "netWgt": 99005.15
+  },
+  {
+   "cmdCode": "852351",
+   "refYear": 2024,
+   "flowCode": "X",
+   "reporterCode": 410,
+   "partnerCode": 842,
+   "primaryValue": 5324912528,
+   "fobvalue": 5324912528,
+   "netWgt": 856021.5
+  },
+  {
+   "cmdCode": "852872",
+   "refYear": 2024,
+   "flowCode": "X",
+   "reporterCode": 410,
+   "partnerCode": 842,
+   "primaryValue": 15321065,
+   "fobvalue": 15321065,
+   "netWgt": 312958.1
+  }
+ ]
+}

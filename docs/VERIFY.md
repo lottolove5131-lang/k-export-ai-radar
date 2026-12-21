@@ -46,3 +46,5 @@
 | 정수기 | 일치 | 일치 | 일치 | 북미 2026-11-29 / 2026-11-29 · 한국 2026-12-20 / 2026-12-20 |
 
 다시 돌리는 법: `GENRANK_API_KEY=... node scripts/verify.mjs` (키는 환경변수로만 받고 저장소에 두지 않습니다). 「다름」이 나오면 새 측정이 나온 것이므로 `node scripts/fetch.mjs`로 다시 받습니다.
+
+대미 수출액 대조: `node scripts/fetch-trade.mjs`를 다시 돌려 `data/trade_us.json`의 `value_usd`가 UN Comtrade 응답의 `primaryValue`와 같은지 비교합니다(2024년 값은 바뀌지 않아야 정상, 예: HS 330499 = 1,308,317,379달러).

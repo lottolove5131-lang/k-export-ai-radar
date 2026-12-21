@@ -1,0 +1,235 @@
+{
+ "note": "GenRank 카테고리 ↔ HS 코드(HS 2022, UN Comtrade H6) 대응표. HS는 품목 전체라 브랜드 수출액이 아니다. 대응이 애매한 카테고리는 hs: [] 로 둔다.",
+ "categories": {
+  "products-beauty-skincare": {
+   "hs": [
+    "330499"
+   ],
+   "desc": "Beauty or make-up preparations and preparations for the care of the skin (other than medicaments), including sunscreen or sun tan preparations: other",
+   "why": "기초 스킨케어 제품(크림·세럼·토너·마스크·선크림)이 HS 3304.99에 분류됨",
+   "shared": "기초 화장품 6개 품목 공유"
+  },
+  "products-beauty-moisturizer": {
+   "hs": [
+    "330499"
+   ],
+   "desc": "Beauty or make-up preparations ... care of the skin ...: other",
+   "why": "크림·로션 = 3304.99",
+   "shared": "기초 화장품 6개 품목 공유"
+  },
+  "products-beauty-serum": {
+   "hs": [
+    "330499"
+   ],
+   "desc": "Beauty or make-up preparations ... care of the skin ...: other",
+   "why": "세럼·앰플 = 3304.99",
+   "shared": "기초 화장품 6개 품목 공유"
+  },
+  "products-beauty-toner": {
+   "hs": [
+    "330499"
+   ],
+   "desc": "Beauty or make-up preparations ... care of the skin ...: other",
+   "why": "토너·패드 = 3304.99",
+   "shared": "기초 화장품 6개 품목 공유"
+  },
+  "products-beauty-masks": {
+   "hs": [
+    "330499"
+   ],
+   "desc": "Beauty or make-up preparations ... care of the skin ...: other",
+   "why": "시트마스크·팩 = 3304.99",
+   "shared": "기초 화장품 6개 품목 공유"
+  },
+  "products-beauty-suncare": {
+   "hs": [
+    "330499"
+   ],
+   "desc": "Beauty or make-up preparations ... including sunscreen or sun tan preparations: other",
+   "why": "자외선 차단제는 3304.99 품명에 명시",
+   "shared": "기초 화장품 6개 품목 공유"
+  },
+  "products-beauty-lip": {
+   "hs": [
+    "330410"
+   ],
+   "desc": "Lip make-up preparations",
+   "why": "품명 그대로 입술 화장품"
+  },
+  "products-beauty-cleansing": {
+   "hs": [
+    "340130"
+   ],
+   "desc": "Organic surface-active products and preparations for washing the skin, in the form of liquid or cream",
+   "why": "폼·젤 클렌저 = 피부 세정용 액체·크림"
+  },
+  "products-beauty-haircare": {
+   "hs": [
+    "3305"
+   ],
+   "desc": "Preparations for use on the hair",
+   "why": "샴푸·컨디셔너·헤어 제품",
+   "shared": "헤어 2개 품목 공유"
+  },
+  "products-beauty-scalp": {
+   "hs": [
+    "3305"
+   ],
+   "desc": "Preparations for use on the hair",
+   "why": "두피 샴푸·토닉 = 모발용 조제품",
+   "shared": "헤어 2개 품목 공유"
+  },
+  "products-electronics-audio": {
+   "hs": [
+    "851830"
+   ],
+   "desc": "Headphones and earphones, whether or not combined with a microphone",
+   "why": "헤드폰·이어폰 품명 그대로(스피커 제외)"
+  },
+  "products-electronics-phones": {
+   "hs": [
+    "851713"
+   ],
+   "desc": "Smartphones",
+   "why": "스마트폰 품명 그대로(태블릿은 노트북과 같은 8471.30이라 제외)"
+  },
+  "products-electronics-storage": {
+   "hs": [
+    "852351"
+   ],
+   "desc": "Semiconductor media: solid-state non-volatile storage devices",
+   "why": "SSD·메모리카드·USB 메모리"
+  },
+  "products-electronics-tvs": {
+   "hs": [
+    "852872"
+   ],
+   "desc": "Reception apparatus for television, colour, not designed to incorporate a video display device ... (colour TV)",
+   "why": "컬러 TV 수신기(모니터 제외)"
+  },
+  "products-food-chocolate": {
+   "hs": [
+    "1704",
+    "1806"
+   ],
+   "desc": "Sugar confectionery not containing cocoa + Chocolate and other food preparations containing cocoa",
+   "why": "캔디 = 1704, 초콜릿 = 1806, 두 값을 더함"
+  },
+  "products-food-condiments": {
+   "hs": [
+    "2103"
+   ],
+   "desc": "Sauces and preparations therefor; mixed condiments and mixed seasonings; mustard",
+   "why": "고추장·간장 소스·양념"
+  },
+  "products-food-frozen": {
+   "hs": [
+    "2105"
+   ],
+   "desc": "Ice cream and other edible ice",
+   "why": "품명 그대로"
+  },
+  "products-food-instant": {
+   "hs": [
+    "1902"
+   ],
+   "desc": "Pasta, whether or not cooked or stuffed ...; couscous",
+   "why": "라면·면류(즉석밥 1904는 제외)"
+  },
+  "products-food-kimchi": {
+   "hs": [
+    "200599"
+   ],
+   "desc": "Other vegetables prepared or preserved otherwise than by vinegar, not frozen: other",
+   "why": "김치 = 2005.99(한국 세번 2005.99-1000), 다른 채소 가공품도 포함"
+  },
+  "products-food-softdrinks": {
+   "hs": [
+    "2202",
+    "2009"
+   ],
+   "desc": "Waters incl. sweetened/flavoured and other non-alcoholic beverages + Fruit and vegetable juices",
+   "why": "탄산음료 = 2202, 주스 = 2009, 두 값을 더함(에너지 음료도 2202에 섞임)"
+  },
+  "products-food-spirits": {
+   "hs": [
+    "2208"
+   ],
+   "desc": "Undenatured ethyl alcohol < 80% vol; spirits, liqueurs and other spirituous beverages",
+   "why": "소주·위스키 등 증류주"
+  },
+  "products-food-tea": {
+   "hs": [
+    "0902"
+   ],
+   "desc": "Tea, whether or not flavoured",
+   "why": "녹차·홍차(대추차·유자차 같은 대용차 제외)"
+  },
+  "products-home-appliances-major": {
+   "hs": [
+    "8418",
+    "8450"
+   ],
+   "desc": "Refrigerators, freezers and other refrigerating or freezing equipment; heat pumps; parts (8418) + Household or laundry-type washing machines; parts (8450)",
+   "why": "냉장고·냉동고 + 세탁기, 두 값을 더함(두 HS 모두 부분품·업소용 냉동장비 포함)"
+  },
+  "products-home-vacuums": {
+   "hs": [
+    "8508"
+   ],
+   "desc": "Vacuum cleaners",
+   "why": "품명 그대로(로봇청소기 포함)"
+  },
+  "products-home-water-purifiers": {
+   "hs": [
+    "842121"
+   ],
+   "desc": "Filtering or purifying machinery and apparatus for water",
+   "why": "정수기 품명 그대로"
+  },
+  "products-baby-care": {
+   "hs": [],
+   "why": "로션·샴푸·물티슈가 여러 HS에 흩어짐"
+  },
+  "products-baby-feeding": {
+   "hs": [],
+   "why": "젖병·이유식·유축기가 플라스틱·식품·기계로 흩어짐"
+  },
+  "products-beauty-base-makeup": {
+   "hs": [],
+   "why": "파우더(3304.91)와 파운데이션(3304.99, 기초와 공유)이 갈림"
+  },
+  "products-beauty-bath": {
+   "hs": [],
+   "why": "바디워시(3401)·바디로션(3304)·입욕제(3307)로 갈림"
+  },
+  "products-electronics-phone-accessories": {
+   "hs": [],
+   "why": "케이스·충전기·필름이 여러 HS"
+  },
+  "products-electronics-wearables": {
+   "hs": [],
+   "why": "스마트워치가 통신기기(8517.62)에 다른 장비와 섞임"
+  },
+  "products-food-energy-drinks": {
+   "hs": [],
+   "why": "2202.99에 다른 음료와 섞여 분리 안 됨"
+  },
+  "products-food-snacks": {
+   "hs": [],
+   "why": "과자(1905)·감자칩(2005.20)·견과로 갈림"
+  },
+  "products-home-air": {
+   "hs": [],
+   "why": "공기청정기(8421.39)와 냉난방기(8415)가 갈림"
+  },
+  "products-home-appliances-small": {
+   "hs": [],
+   "why": "전기밥솥·믹서·에어프라이어가 8516·8509로 갈림"
+  },
+  "products-home-cookware": {
+   "hs": [],
+   "why": "철강·알루미늄·유리 제품으로 갈림"
+  }
+ }
+}

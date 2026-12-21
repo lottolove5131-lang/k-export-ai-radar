@@ -1,5 +1,6 @@
 import { surfaceName, genrankCategory, genrankEntity, formatWeek, formatMonthEdition, SOURCE_TYPE } from './labels.js';
 import { prepPath, prepFile, brandSlug } from './prep.js';
+import { tradeLine } from './trade.js';
 
 const esc = (v) =>
   String(v ?? '').replace(/[&<>"']/g, (c) => ({ '&': '&amp;', '<': '&lt;', '>': '&gt;', '"': '&quot;', "'": '&#39;' })[c]);
@@ -73,6 +74,7 @@ export function todayOf(p) {
   if (!p.listed) why = `미국 AI 측정 목록 ${p.na_total}개에 이름이 없음 — 먼저 북미 AI가 이 품목에서 인용하는 글에 실려야 함`;
   else if (gap) why = `도장 ${p.stamps}/6 — 빠진 AI 중 가중치가 가장 큰 ${gap.label}(${gap.share}%)에 도장 없음`;
   else why = `도장 ${p.stamps}/6 — 언급 횟수를 늘릴 차례`;
+  if (p.trade) why += `. ${tradeLine(p.trade)}`;
   return { target, why, gap };
 }
 
@@ -225,7 +227,7 @@ function featured(items) {
 
 const FINDER = `<script>(function(){var q=document.getElementById('finder-q'),o=document.getElementById('finder-out');if(!q)return;var L=[].slice.call(document.querySelectorAll('#pick a')).map(function(a){return{h:a.getAttribute('href'),t:a.firstChild.textContent+' · '+a.dataset.c,k:(a.dataset.k||'')+' '+a.textContent}});q.addEventListener('input',function(){var v=q.value.trim().toLowerCase();o.innerHTML='';if(!v)return;L.filter(function(x){return x.k.toLowerCase().indexOf(v)>=0}).slice(0,8).forEach(function(x){var li=document.createElement('li'),a=document.createElement('a');a.href=x.h;a.textContent=x.t;li.appendChild(a);o.appendChild(li)});if(!o.children.length)o.innerHTML='<li>86개 안에 없습니다</li>'})})()</script>`;
 
-export function passportBand(items, sample, { base = '' } = {}) {
+export function passportBand(items, sample, { base = '', tradeHtml = '' } = {}) {
   const st = passportStats(items);
   const stingy = st.surfaces[0];
   const generous = st.surfaces.at(-1);
@@ -260,6 +262,7 @@ export function passportBand(items, sample, { base = '' } = {}) {
       ${st.surfaces.map((x) => `<tr><th>${esc(x.label)} <small>비중 ${x.share}%</small></th><td><span class="hb" style="--w:${Math.round((x.stamped / st.n) * 100)}"></span>${x.stamped}곳</td></tr>`).join('')}
     </tbody></table>
   </section>
+  ${tradeHtml}
   <section id="pick" class="pp-pick">
     <h2>브랜드 고르기 <small>${st.n}개 여권 · 도장 많은 순</small></h2>
     ${[...cats].sort((x, y) => Math.max(...items.filter((p) => p.s.key === y).map((p) => p.stamps)) - Math.max(...items.filter((p) => p.s.key === x).map((p) => p.stamps))).map((key) => { const g = items.filter((p) => p.s.key === key).sort((a, b) => b.stamps - a.stamps || a.s.kr_rank - b.s.kr_rank); return `<div class="pick-row"><b>${esc(g[0].s.name_ko)}</b><span>${g.map((p) => `<a href="${base}${prepPath(p.s.key, p.s.brand)}" data-k="${esc(p.s.kr_name)} ${esc(p.s.name_ko)}" data-c="${esc(p.s.name_ko)} · 도장 ${p.stamps}/6">${esc(p.s.brand)}<i class="dots" aria-label="도장 ${p.stamps}개">${'●'.repeat(p.stamps)}${'○'.repeat(6 - p.stamps)}</i></a>`).join('')}</span></div>`; }).join('')}

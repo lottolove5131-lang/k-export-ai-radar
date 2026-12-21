@@ -459,3 +459,17 @@ body { font-family: "Pretendard Variable", "Pretendard", "Apple SD Gothic Neo", 
 .done input { width: 22px; height: 22px; }
 .pp-wrap > .since { background: #fff7d6; border-radius: 8px; padding: 8px 10px; font-size: .86rem; }
 @media (max-width: 420px) { .three li { font-size: .68rem; padding: 7px 6px; } .three b { font-size: .8rem; } }
+.pp-trade { margin: 16px 0 10px; background: var(--card); border: 1px solid var(--line); border-top: 4px solid var(--pp-gold); border-radius: 12px; padding: 16px 14px; }
+.pp-trade h2 { font-family: var(--pp-serif); font-size: 1.15rem; margin: 0 0 10px; color: var(--pp-navy); }
+.pp-trade h2 small { display: block; font-family: "Pretendard Variable", "Pretendard", sans-serif; font-size: .74rem; font-weight: 500; color: var(--ink-2); margin-top: 3px; line-height: 1.45; }
+.trade-t { width: 100%; border-collapse: collapse; font-size: .8rem; }
+.trade-t th, .trade-t td { padding: 5px 4px; border-bottom: 1px solid var(--line); text-align: left; vertical-align: top; }
+.trade-t thead th { font-size: .7rem; color: var(--ink-2); white-space: nowrap; }
+.trade-t tbody th { font-weight: 600; }
+.trade-t tbody th small { display: block; font-family: var(--pp-mono); font-size: .64rem; color: var(--ink-2); font-weight: 500; }
+.trade-t td { white-space: nowrap; font-variant-numeric: tabular-nums; }
+.trade-t tbody th small.mem { font-family: inherit; font-size: .66rem; line-height: 1.35; }
+.trade-t thead th:first-child { width: 36%; }
+.trade-t td .hb { max-width: 40px; width: calc(var(--w) * .4px); background: var(--pp-gold); }
+.trade-t tr.zero td:nth-child(4) { color: var(--pp-red); font-weight: 700; }
+.trade-line { font-size: .84rem; background: #fff7d6; border-radius: 8px; padding: 8px 10px; margin: 0 0 12px; }
