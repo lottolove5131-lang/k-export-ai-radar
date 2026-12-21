@@ -54,7 +54,7 @@ npm run prerender                          # 첫 화면(여권)·카테고리 36
 
 **여권 그림 예시**: [Torriden 스킨케어](passport/products-beauty-skincare--torriden.png) · [Orion 스낵(도장 0)](passport/products-food-snacks--orion.png)
 
-**시연 영상(1분 40초, 휴대폰 화면)**: https://youtu.be/SVP-ttmSZiE — 첫 화면 여권(Round Lab 4/6) → 사증면 도장 → 86개 모아 보니 → 도장 개수 분포·AI별 → 브랜드 고르기 → Torriden 여권 → 비자 구비서류·동행인 → 뒷장 준비표 → Orion(도장 0/6) → 여권 그림 PNG → API 대조 36/36
+**시연 영상(1분 35초, 휴대폰 화면)**: https://youtu.be/CJxWrNcb09c — 첫 화면(미팅 전날 상황·브랜드 고르기·고르면 나오는 3가지) → 「토리든」 검색 → Torriden 오늘 할 일(allure.com 에디터에게 영문 메일 초안·복사·보냈음 체크) → 여권 사증면 → 구비서류 → 뒷장 준비표 → Orion(목록에 이름 없음 → sporked.com) → 86개 모아 보니 → API 대조 36/36 (이전 여권 영상: https://youtu.be/SVP-ttmSZiE)
 
 ## 여권 뒷장: 바이어 미팅 전 준비표
 
