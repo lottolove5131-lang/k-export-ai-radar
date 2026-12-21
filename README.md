@@ -35,7 +35,7 @@
 |---|---|---|---|---|---|
 | <img src="docs/shots/p1_home_checklist.png" width="150"> | <img src="docs/shots/p2_pick_brand.png" width="150"> | <img src="docs/shots/p3_sheet_top.png" width="150"> | <img src="docs/shots/p4_sheet_sites.png" width="150"> | <img src="docs/shots/p5_sheet_gap_ai.png" width="150"> | <img src="docs/shots/p6_detail_link.png" width="150"> |
 
-**시연 영상(휴대폰 화면)**: https://youtu.be/5bxNqT_w22A
+**시연 영상(1분 40초, 휴대폰 화면)**: https://youtu.be/-ctl2WW4uwc — 첫 화면(이번 주 오른 브랜드·한국 1위 브랜드) → 브랜드 86개 중 Torriden → 5줄 결론·메모 복사·A4 인쇄 → 먼저 볼 매체(체크) → 1위와의 차이·AI별 → 햇반 준비표 → 카테고리 상세 2-1 → API 대조 36/36 (이전 영상: https://youtu.be/5bxNqT_w22A)
 
 ## 준비표의 근거 화면 — 「한국 1위, 미국 AI는 아직 모른다」
 
