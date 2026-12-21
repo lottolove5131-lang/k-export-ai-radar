@@ -1,28 +1,56 @@
-# 수출 AI 레이더 — 북미 바이어 미팅 전, 1장짜리 AI 노출 준비표
+# AI 입국심사 — 한국 브랜드의 미국 AI 여권
 
-**북미 바이어 미팅을 앞둔 한국 소비재 수출 담당자에게, 한국 AI 상위지만 북미 AI 추천에는 빠진 자사 브랜드의 「먼저 볼 매체·AI별 빈틈·1위 대비 격차」를 한 장의 인쇄·복사용 준비표로 뽑아 주는 도구입니다.**
+**한국 AI가 추천하는 한국 브랜드가 미국 AI 6곳(ChatGPT·구글 AI 개요·Claude·Gemini·구글 AI 모드·Copilot)에서 입국 도장을 받았는지, GenRank.com 측정값으로 찍은 브랜드별 여권 한 장.**
 
-- **지금은**: 담당자가 ChatGPT에 영어로 몇 번 물어보고 답을 캡처합니다. AI 하나, 한 번의 답이라 물을 때마다 달라지고, 다른 AI는 어떤지·어느 매체를 근거로 답하는지 남지 않습니다.
-- **이 서비스로**: GenRank.com의 북미 AI 6곳·한국 AI 측정치를 브랜드 단위로 교차해, 한국 10위권이지만 북미 15위 밖인 브랜드마다 **북미 AI 최다 인용 매체 순서·AI가 든 글·1위 대비 언급 격차·빠진 AI**를 한 장으로 정리합니다.
-- 로그인·설치 없이 링크만 열면 브랜드별 준비표가 뜨고, A4 한 장으로 인쇄하거나 국문·영문 메모를 복사해 팀원·바이어에게 보낼 수 있습니다(체크 기록은 브라우저에 저장).
+- 브랜드를 고르면 여권이 나옵니다. 발급국 도장 = 한국 AI 추천 순위, 입국 도장 6칸 = 북미 AI 서비스마다 이 브랜드를 답에 꺼낸 횟수(답 8개 중 몇 번), 칸마다 GenRank 가중치 비중, 맨 아래 한 줄 판정(예: `입국 도장 4/6 · 가중치 기준 64%`)과 기계판독 줄(브랜드·품목·순위·측정 주).
+- 여권 아래 **비자 구비서류**(북미 AI가 이 품목에서 가장 많이 인용한 매체 3곳과 매체 종류별 할 일)와 **동행인**(이미 북미 15위 안에 든 브랜드), 여권 **뒷장**은 바이어 미팅 전 준비표(5줄 결론·국문/영문 메모·A4 인쇄)입니다.
+- 여권은 정적 HTML·SVG로 미리 그려 자바스크립트 없이 보이고, 브랜드마다 여권 그림(PNG)을 저장 단추와 공유 미리보기(og:image)로 붙였습니다.
 
-**배포 주소**: https://lottolove5131-lang.github.io/k-export-ai-radar/ · **준비표 목록**: https://lottolove5131-lang.github.io/k-export-ai-radar/prep/
+**배포 주소**: https://lottolove5131-lang.github.io/k-export-ai-radar/ · **여권 86개 목록**: https://lottolove5131-lang.github.io/k-export-ai-radar/prep/
 
 **실행 방법**(Node.js 20 이상, 키 없이 저장된 데이터로 바로 열림):
 
 ```bash
 git clone https://github.com/lottolove5131-lang/k-export-ai-radar.git && cd k-export-ai-radar
-npm test                                   # 시험 21개(계산·브랜드 대응·미리 그린 HTML·준비표 86쪽)
+npm test                                   # 시험 22개(계산·브랜드 대응·미리 그린 HTML·준비표 86쪽·여권 도장=측정값)
 npm start                                  # http://localhost:8080
 GENRANK_API_KEY=grk_... npm run fetch      # (선택) 새 측정 받기 — 키는 환경변수로만
-npm run prerender                          # 첫 화면·카테고리 36쪽·준비표 87쪽 HTML 다시 그리기
+GENRANK_API_KEY=grk_... node scripts/fetch-passport.mjs   # (선택) 여권 도장: 품목별 북미 측정 목록 전체 + 브랜드별 AI 언급
+PLAYWRIGHT_DIR=… node scripts/passport-png.mjs              # (선택) 여권 그림 86장 다시 찍기
+npm run prerender                          # 첫 화면(여권)·카테고리 36쪽·여권+준비표 87쪽 HTML 다시 그리기
 ```
 
-**쓴 GenRank.com API(v2)**: `GET /categories/{key}/rankings?language=en|ko` · `GET /categories/{key}/matrix?language=en&pin=…` · `GET /categories/{key}/citations?language=en|ko` · `GET /entities/{slug}?language=en` · `GET /entities/{slug}/graph?language=en` · `GET /runs?language=en|ko` (화면별 쓰임은 아래 「GenRank.com 데이터를 어떻게 쓰나」 표)
+**쓴 GenRank.com API(v2)**: `GET /categories/{key}/rankings?language=en|ko` · `GET /categories/{key}/matrix?language=en&pin=…` · `GET /categories/{key}/citations?language=en|ko` · `GET /entities/{slug}?language=en` · `GET /entities/{slug}/graph?language=en` · `GET /categories/{key}/rankings?language=en&limit=100&offset=…`(여권: 측정 목록 전체) · `GET /runs?language=en|ko` (화면별 쓰임은 아래 「GenRank.com 데이터를 어떻게 쓰나」 표)
 
 **휴대폰 화면 설계**(`style.css`): 390px 이하에서 상단 띠를 고정하지 않고 측정 주 줄을 숨겨 본문을 넓힘, 준비표 5줄 결론은 항목 이름을 한 줄 위로, 체크 칸 26px·링크 줄 높이 44px 이상, 표는 넘치면 가로 스크롤 안에서만, `@media print`는 A4 한 장(`@page size: A4`). 전 페이지 390px 가로 넘침 0을 Playwright로 확인했습니다.
 
-## 이번에 새로 바뀐 것 (2026-12-22)
+## 86개 여권을 모아 보니 (북미 2026년 12월 판 측정)
+
+한국 AI 추천 10위 안인데 북미 AI 추천 15위 밖인 한국 브랜드 86개(24개 품목). 순위표 15위 밖은 GenRank 화면에서 잘 보이지 않아, 품목별 북미 측정 목록 전체(102~422개)를 받아 브랜드 영문명으로 찾고, 찾은 브랜드는 `matrix?pin=`으로 AI 서비스별 언급 횟수를 따로 받았습니다(`scripts/fetch-passport.mjs`, API 호출 82건).
+
+- **69곳 / 86곳**은 미국 AI 측정 목록에 이름조차 없음 — 한국 AI 1위 17곳 중 14곳 포함
+- **17곳**은 목록에 있지만 15위 밖 — 모두 도장 1개 이상, 6곳 전부에서 받은 브랜드는 0곳(최다 4개: Torriden·Round Lab·Sulwhasoo 스킨케어, Banila Co 클렌징)
+- **구글 AI 개요 4곳** — GenRank 가중치가 가장 큰 AI(28%)가 도장은 가장 적게 찍음(Copilot도 4곳). 가장 많이 찍은 AI는 Claude 9곳
+
+| 도장 개수 | 0개 | 1개 | 2개 | 3개 | 4개 | 5개 | 6개 |
+|---|---|---|---|---|---|---|---|
+| 브랜드 수 | 69 | 7 | 5 | 1 | 4 | 0 | 0 |
+
+**휴대폰 화면(390×844) 순서대로** — 여권 한 장이 화면 하나(높이 708px)에 들어가게 짰고, 첫 화면·카테고리 36쪽·여권 87쪽 전부 가로 넘침 0을 Playwright로 확인했습니다.
+
+| 1 첫 화면 여권 | 2 86개 모아 보니 | 3 브랜드 고르기 | 4 브랜드 여권 | 5 구비서류·동행인 | 6 뒷장 준비표 |
+|---|---|---|---|---|---|
+| <img src="docs/shots/q1_home_passport.png" width="150"> | <img src="docs/shots/q2_home_findings.png" width="150"> | <img src="docs/shots/q3_pick_brand.png" width="150"> | <img src="docs/shots/q4_brand_passport.png" width="150"> | <img src="docs/shots/q5_docs_mates.png" width="150"> | <img src="docs/shots/q6_back_sheet.png" width="150"> |
+
+데스크톱에서는 여권이 펼친 두 쪽(왼쪽 신원면·오른쪽 사증면)으로 보입니다.
+
+<img src="docs/shots/q0_desktop_home.png" width="720">
+
+**이 틀만의 시각 언어**(`style.css` 「passport」 절): 표지 짙은 남색 `#0d1b3e`·금색 테두리, 속지 미색에 물결 무늬, 도장 잉크 주홍 `#c8372d`(가중치 17% 이상 AI)·청록 `#0b7a75`(그 아래)·남색(발급국), 도장은 SVG 원형 테두리 글자(`textPath`)를 칸마다 다른 각도로 기울임, 기계판독 줄은 IBM Plex Mono, 제목·브랜드명은 나눔명조, 본문은 Pretendard. 한글은 `word-break: keep-all`.
+
+**여권 그림 예시**: [Torriden 스킨케어](passport/products-beauty-skincare--torriden.png) · [Orion 스낵(도장 0)](passport/products-food-snacks--orion.png)
+
+## 여권 뒷장: 바이어 미팅 전 준비표
 
 1. **준비표 86쪽** — 한국 AI 추천 10위 안, 북미 AI 추천 15위 밖인 한국 브랜드 86개(24개 카테고리)마다 정적 한 쪽(`prep/<카테고리>--<브랜드>.html`). 첫 화면 맨 위가 브랜드 고르기입니다. 항목은 전부 저장된 GenRank API 응답에서 계산합니다.
    - **5줄 결론**: 위치(한국 순위·지난주 대비) · 북미 1위 대비 언급 격차 · 먼저 볼 매체 3곳 · 빈 AI(GenRank 가중치 몇 %의 AI에서 빠졌나) · 공동언급 신호 또는 한국/북미 근거 사이트 겹침 — 국문·영문 메모 복사 단추
@@ -133,7 +161,7 @@ npm run fetch                     # 최신 측정이 아닌 카테고리만 받�
 
 ## 자동 갱신 (GitHub Actions)
 
-`.github/workflows/refresh.yml`이 매주 월요일 12:00(KST)과 매달 3일(북미 월간 판이 나온 뒤)에 실행되어 `data/`를 갱신하고 커밋합니다. 키는 저장소 **Settings → Secrets → `GENRANK_API_KEY`**에만 있습니다. GitHub Pages는 저장소 루트를 그대로 보여 줍니다.
+`.github/workflows/refresh.yml`이 매주 월요일 12:00(KST)과 매달 3일(북미 월간 판이 나온 뒤)에 실행되어 `data/`를 갱신하고 커밋합니다. 여권 도장(`fetch-passport.mjs`)은 북미 측정 주가 바뀐 품목만 다시 받습니다(여권 그림 PNG는 로컬에서 다시 찍음). 키는 저장소 **Settings → Secrets → `GENRANK_API_KEY`**에만 있습니다. GitHub Pages는 저장소 루트를 그대로 보여 줍니다.
 
 ## 폴더
 
@@ -143,8 +171,11 @@ index.html  style.css  js/        화면 (프레임워크 없음)
   js/views.js     화면 조각과 요약 메모
   js/data.js      JSON 불러오기·오류 문구, 새 측정 알림, 지켜보기 저장
   js/labels.js    진출 신호·AI 이름·출처 종류 한글 라벨, GenRank 링크
-  js/prep.js      바이어 미팅 전 준비표(5줄 결론·매체 우선순위·AI별 빈틈·이번 주 오른 브랜드·메모 복사)
+  js/passport.js  미국 AI 여권(신원면·사증면 도장 SVG·기계판독 줄·86개 집계·브랜드 고르기)
+  js/prep.js      여권 뒷장 = 바이어 미팅 전 준비표(5줄 결론·매체 우선순위·AI별 빈틈·이번 주 오른 브랜드·메모 복사)
 scripts/fetch.mjs             GenRank API → data/categories/*.json
+scripts/fetch-passport.mjs    품목별 북미 측정 목록 전체 + 브랜드별 AI 언급 → data/passport.json
+scripts/passport-png.mjs      여권 그림 86장 → passport/*.png (공유 미리보기·저장 단추)
 scripts/lib/genrank.mjs       API 클라이언트(간격·재시도·호출 예산)
 scripts/lib/origin.mjs        한국 브랜드 판별
 scripts/lib/signal.mjs        진출 신호·AI별·출처 종류 집계
