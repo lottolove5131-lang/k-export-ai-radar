@@ -2,6 +2,7 @@ import {
   SIGNAL, SIGNAL_ORDER, SOURCE_TYPE, surfaceName, genrankCategory, genrankEntity, formatWeek, formatMonthEdition,
 } from './labels.js';
 import { typeRows, topSurfaces, leaderPhrase, matchesQuery, matchedBrand, bridgeRows, homeGap } from './calc.js';
+import { prepBand, prepPath } from './prep.js';
 
 export const esc = (v) =>
   String(v ?? '').replace(/[&<>"']/g, (c) => ({ '&': '&amp;', '<': '&lt;', '>': '&gt;', '"': '&quot;', "'": '&#39;' })[c]);
@@ -39,9 +40,11 @@ export function homeView(index, { query, group, watch, fresh }) {
     : '';
 
   return `
+  ${prepBand(index)}
+
   <section class="hero">
     <p class="kicker">해외영업·수출 마케팅 담당자를 위한 화면</p>
-    <h1>미국 AI는 우리 카테고리에서<br>한국 브랜드를 추천할까?</h1>
+    <h2 class="hero-q">근거: 미국 AI는 우리 카테고리에서<br>한국 브랜드를 추천할까?</h2>
     <p class="lede">북미 소비자가 ChatGPT·구글 AI·Claude 등 6곳에 「추천해 줘」라고 물을 때 한국 브랜드가 답에 나오는지,
       나온다면 어느 AI가 어떤 사이트를 근거로 말하는지 카테고리별로 보여 드립니다. 진출 카테고리를 고르거나 바이어 미팅을 준비할 때 쓰세요.</p>
     ${freshNote}
@@ -147,7 +150,7 @@ function bridgeBlock(c) {
     <p class="say">${say}</p>
     <table class="bridge"><thead><tr><th>한국 AI 추천</th><th>북미 AI 추천</th></tr></thead>
     <tbody>${rows.map((r) => `<tr class="${r.na_rank == null ? 'miss' : 'hit'}"><th>${r.kr_rank}위 ${esc(r.kr_name)}<small>${esc(r.brand)}</small></th>
-      <td>${r.na_rank == null ? `${c.na.top.length}위 밖` : `${r.na_rank}위 <small>${esc(r.na_name)}</small>`}</td></tr>`).join('')}</tbody></table>
+      <td>${r.na_rank == null ? `${c.na.top.length}위 밖<small><a href="${prepPath(c.key, r.brand)}">수출 준비 체크리스트 →</a></small>` : `${r.na_rank}위 <small>${esc(r.na_name)}</small>`}</td></tr>`).join('')}</tbody></table>
     <p class="hint">한국 AI 추천 10위 안의 한국 브랜드를 영문 브랜드 이름(js/kr_brands.js 대응표)으로 북미 AI 추천 목록과 맞춰 본 결과입니다. 대응표에 없는 브랜드는 빠집니다. 출처: GenRank.com</p>
   </section>`;
 }
@@ -255,99 +258,4 @@ export function memoText(c) {
   lines.push(`자세히: ${genrankCategory('en', c.key)}`);
   lines.push('※ AI 추천 순서이며 판매·품질 순위가 아닙니다.');
   return lines.join('\n');
-}
-
-function prepBand(index) {
-  const list = index.prep || [];
-  if (!list.length) return '';
-  const cats = new Set(list.map((p) => p.key)).size;
-  const sample = list.filter((p) => p.kr_rank === 1).slice(0, 6);
-  return `<section class="band gap prep-band">
-    <h2>빈 땅 수출 준비 체크리스트 · 브랜드 ${list.length}개</h2>
-    <p class="hint">한국 AI 추천 10위 안인데 북미 AI 추천 15위 안에는 없는 한국 브랜드 ${list.length}개(${cats}개 카테고리)마다, 바이어 미팅 전에 할 일을 저장된 GenRank 측정값으로 한 쪽에 뽑았습니다 — 북미 AI가 가장 많이 근거로 쓴 사이트와 그 대표 기사, 북미 1위와의 언급 차이, AI 서비스별로 한국 브랜드가 빠진 곳. 인쇄해 미팅에 들고 가세요.</p>
-    <ul class="gaplist">${sample.map((p) => `<li><a href="${prepPath(p.key, p.brand)}"><b>${esc(p.brand)} · ${esc(p.name_ko)}</b>
-      <span>한국 AI ${p.kr_rank}위 · 먼저 올릴 곳 ${esc(p.first_site || '-')}</span><span class="miss">체크리스트 →</span></a></li>`).join('')}</ul>
-    <p><a class="btn ghost" href="prep/index.html">체크리스트 ${list.length}개 전부 보기</a></p>
-  </section>`;
-}
-
-const sname = (a) => surfaceName(a);
-
-export function prepView(s) {
-  const lead = s.leader;
-  const topSite = s.sites[0];
-  const leaderAi = s.ai.filter((a) => s.ai_leader_top.includes(a.model_id)).map(sname);
-  const zeroAi = s.ai.filter((a) => s.ai_korean_zero.includes(a.model_id)).map(sname);
-  return `
-  <nav class="crumb noprint"><a href="index.html">← 체크리스트 전체</a> · <a href="../c/${esc(s.key)}.html">${esc(s.name_ko)} 상세</a></nav>
-  <section class="verdict verdict-blank prep">
-    <p class="kicker">바이어 미팅 전 수출 준비 체크리스트 · ${esc(s.name_ko)} (${esc(s.name_en)})</p>
-    <h1>${esc(s.brand)} <small>${esc(s.kr_name)}</small></h1>
-    <p class="say">한국 AI 추천 <b>${s.kr_rank}위</b> → 북미 AI 추천 <b>${s.na_size}위 밖</b>. 북미 1위는 <b>${esc(s.top3[0]?.name || '-')}</b>${lead ? `(AI 답 ${lead.trials}개 중 ${lead.mentions}회 언급)` : ''}입니다.</p>
-    <p class="measure">북미 ${esc(formatMonthEdition(s.weeks.na))} · 한국 ${esc(formatWeek(s.weeks.kr))} · 인용 사이트 ${esc(formatWeek(s.weeks.cit))} · 출처: GenRank.com · 모든 숫자는 저장된 API 응답(data/categories/${esc(s.key)}.json)에서 계산</p>
-    <p class="noprint"><button type="button" class="btn" onclick="window.print()">인쇄·PDF 저장</button></p>
-  </section>
-
-  <section class="block check">
-    <h2>☐ 1. 먼저 올릴 곳 — 북미 AI가 이 카테고리에서 가장 많이 인용한 사이트 ${s.sites.length}곳</h2>
-    <p class="say">${topSite ? `1순위는 <b>${esc(topSite.domain)}</b>(북미 AI 답 ${topSite.responses}개, AI ${topSite.models}곳이 인용). ` : ''}아래 대표 기사는 북미 AI가 실제로 근거로 든 글이고, 제목에 ${esc(s.brand)}가 있는지 확인한 결과를 붙였습니다.</p>
-    <table class="bridge prep-t"><thead><tr><th>사이트 · 종류</th><th>북미 AI 인용</th><th>대표 기사(제목에 ${esc(s.brand)})</th></tr></thead><tbody>
-    ${s.sites.map((d, i) => `<tr><th>${i + 1}. ${esc(d.domain)}<small>${esc(SOURCE_TYPE[d.type] || d.type)}</small></th>
-      <td>답 ${d.responses}개 · AI ${d.models}곳</td>
-      <td>${d.url ? `<a href="${esc(d.url)}" target="_blank" rel="noopener">${esc(d.title || d.url)}</a>` : '-'}<small>${d.title_has_brand ? `제목에 ${esc(s.brand)} 있음` : `제목에 ${esc(s.brand)} 없음`}</small></td></tr>`).join('')}
-    </tbody></table>
-  </section>
-
-  ${s.focus ? `<section class="block check">
-    <h2>☐ 2. ${s.focus.korean ? '먼저 간 한국 브랜드가' : '북미 1위 브랜드가'} 실린 곳 — ${esc(s.focus.name)}${s.focus.rank ? `(북미 ${s.focus.rank}위)` : ''}</h2>
-    <p class="say">${esc(s.focus.name)}를 말한 북미 AI 답이 인용한 사이트입니다${s.focus.weeks ? `(최근 ${s.focus.weeks}주)` : ''}. ${s.focus.overlap.length ? `1번 목록과 겹치는 곳: <b>${esc(s.focus.overlap.join(', '))}</b>.` : '1번 목록과 겹치는 곳은 없습니다.'}</p>
-    <table class="bridge prep-t"><thead><tr><th>사이트</th><th>${esc(s.focus.name)}를 말한 답</th></tr></thead><tbody>
-    ${s.focus.sources.map((d) => `<tr><th>${esc(d.domain)}</th><td>${d.answers}개 · AI ${d.surfaces}곳</td></tr>`).join('')}
-    </tbody></table>
-  </section>` : ''}
-
-  <section class="block check">
-    <h2>☐ 3. 따라잡을 차이 — 북미 1~3위와 ${esc(s.brand)}</h2>
-    <table class="bridge prep-t"><thead><tr><th>브랜드</th><th>북미 AI 추천</th></tr></thead><tbody>
-    ${s.top3.map((t) => `<tr><th>${t.rank}위 ${esc(t.name)}${t.korean ? '<small>한국 브랜드</small>' : ''}</th><td>${t.rank === 1 && lead ? `AI 답 ${lead.trials}개 중 ${lead.mentions}회 언급` : `${t.rank}위`}</td></tr>`).join('')}
-    ${s.korean_in_na.map((k) => `<tr><th>${k.rank}위 ${esc(k.name)}<small>같은 카테고리 한국 브랜드</small></th><td>AI 답 ${k.trials}개 중 ${k.mentions}회 언급</td></tr>`).join('')}
-    <tr class="miss"><th>${esc(s.brand)}<small>한국 AI ${s.kr_rank}위</small></th><td>${s.na_size}위 밖${s.na_last ? ` (15위는 ${esc(s.na_last)})` : ''}</td></tr>
-    </tbody></table>
-    ${s.co_mention ? `<p class="say">북미 AI 답에서 ${esc(s.co_mention.with)}와 <b>같은 답에 ${s.co_mention.answers}회</b> 함께 나온 기록이 있습니다(${esc(s.co_mention.name)}). 이름은 이미 오르내리지만 순위 15위 안에는 들지 못한 상태입니다.</p>` : `<p class="hint">${esc(s.focus?.name || '1위 브랜드')}와 같은 답에 함께 나온 브랜드 목록(GenRank 브랜드 그래프)에도 ${esc(s.brand)}는 없습니다.</p>`}
-  </section>
-
-  <section class="block check">
-    <h2>☐ 4. AI 서비스별로 어디서 빠졌나</h2>
-    <p class="say">${leaderAi.length ? `북미 1위가 가장 자주 나온 AI: <b>${esc(leaderAi.join('·'))}</b>. ` : ''}${s.korean_in_na.length ? (zeroAi.length ? `이 카테고리 한국 브랜드를 한 번도 꺼내지 않은 AI: <b>${esc(zeroAi.join('·'))}</b>.` : '이 카테고리 한국 브랜드는 측정된 AI 모두에서 한 번 이상 나왔습니다.') : '이 카테고리는 북미 AI 15위 안에 한국 브랜드가 없어 모든 AI에서 빠져 있습니다.'}</p>
-    <div class="scroll"><table class="grid prep-ai"><thead><tr><th>AI (가중치)</th><th>북미 1위 언급</th>${s.korean_in_na.length ? '<th>한국 브랜드 언급</th>' : ''}<th>출처를 단 답</th></tr></thead><tbody>
-    ${s.ai.map((a) => `<tr><th>${esc(sname(a))} (${Math.round(a.weight)})</th><td>${a.leader_trials ? `${a.leader_mentions}/${a.leader_trials}` : '측정 없음'}</td>${s.korean_in_na.length ? `<td>${a.korean_trials ? `${a.korean_mentions}/${a.korean_trials}` : '측정 없음'}</td>` : ''}<td>${a.answers ? `${a.cited}/${a.answers}` : '-'}</td></tr>`).join('')}
-    </tbody></table></div>
-    <p class="hint">「m/n」은 그 AI가 받은 답 n개 중 언급(또는 출처 인용)이 있었던 횟수입니다. 가중치가 큰 AI일수록 GenRank 순위에 크게 반영됩니다.</p>
-  </section>
-
-  <section class="block check">
-    <h2>☐ 5. 한국에서 쓰던 근거 사이트가 북미에서도 통하나</h2>
-    <p class="say">한국 AI가 이 카테고리에서 인용한 상위 ${s.kr_domains.length}곳(${esc(s.kr_domains.slice(0, 4).join(', '))}${s.kr_domains.length > 4 ? ' 등' : ''}) 중 북미 AI 인용 상위 ${s.na_domains.length}곳과 겹치는 곳은 <b>${s.shared_domains.length}곳</b>${s.shared_domains.length ? `(${esc(s.shared_domains.join(', '))})` : ''}입니다.</p>
-  </section>
-  <p class="hint">AI 추천 순서는 판매·품질 순위가 아닙니다. 북미 표본은 AI 한 곳당 답 2~12개입니다. 출처: <a href="https://www.genrank.com/en-us/c/${esc(s.key)}" target="_blank" rel="noopener">GenRank.com</a></p>`;
-}
-
-export function prepHubView(list) {
-  const byCat = new Map();
-  for (const p of list) {
-    if (!byCat.has(p.key)) byCat.set(p.key, { name_ko: p.name_ko, items: [] });
-    byCat.get(p.key).items.push(p);
-  }
-  return `
-  <nav class="crumb"><a href="../index.html">← 첫 화면</a></nav>
-  <section class="hero">
-    <p class="kicker">바이어 미팅 전 수출 준비 체크리스트</p>
-    <h1>한국 AI는 아는데 북미 AI는 모르는 한국 브랜드 ${list.length}개</h1>
-    <p class="lede">한국 AI 추천 10위 안, 북미 AI 추천 15위 밖인 한국 브랜드마다 한 쪽짜리 체크리스트가 있습니다. 항목은 모두 GenRank 측정값(인용 사이트·대표 기사·AI별 언급 횟수)에서 계산했습니다.</p>
-  </section>
-  ${[...byCat.entries()].map(([key, g]) => `<section class="block">
-    <h2>${esc(g.name_ko)} <a class="ext" href="../c/${esc(key)}.html">카테고리 상세</a></h2>
-    <ul class="gaplist">${g.items.map((p) => `<li><a href="${prepPath(p.key, p.brand).slice(5)}"><b>${esc(p.brand)}</b>
-      <span>한국 AI ${p.kr_rank}위 ${esc(p.kr_name)} · 먼저 올릴 곳 ${esc(p.first_site || '-')}</span><span class="miss">북미 15위 밖</span></a></li>`).join('')}</ul>
-  </section>`).join('')}`;
 }

@@ -19,3 +19,19 @@ test('카테고리마다 미리 그린 쪽이 있고 자바스크립트 없이 �
     assert.ok(page.includes('../style.css'), k);
   }
 });
+
+test('빈 땅 체크리스트: 브랜드마다 정적 쪽이 있고 저장 데이터의 인용 사이트가 박혀 있다', async () => {
+  const { prepList, prepFile } = await import('../js/prep.js');
+  const index = JSON.parse(readFileSync('data/index.json', 'utf8'));
+  const list = prepList(index);
+  assert.ok(list.length > 0);
+  const home = readFileSync('index.html', 'utf8');
+  assert.ok(home.includes('href="prep/index.html"'));
+  for (const p of list) {
+    const page = readFileSync(`prep/${prepFile(p.key, p.brand)}`, 'utf8');
+    const c = JSON.parse(readFileSync(`data/categories/${p.key}.json`, 'utf8'));
+    for (const d of c.na.citations.domains.slice(0, 5)) assert.ok(page.includes(d.domain), `${p.key} ${d.domain}`);
+    assert.ok(page.includes('og:image'), p.brand);
+    assert.ok(page.includes(`genrank.com/en-us/c/${p.key}`), p.brand);
+  }
+});

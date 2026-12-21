@@ -39,7 +39,7 @@ jobs:
         run: |
           git config user.name "radar-bot"
           git config user.email "radar-bot@users.noreply.github.com"
-          git add data index.html c
+          git add data index.html c prep
           if git diff --cached --quiet; then
             echo "바뀐 데이터 없음"
           else
