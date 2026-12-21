@@ -27,6 +27,7 @@ async function renderDetail(key) {
   app.innerHTML = '<p class="state">카테고리 데이터를 불러오는 중…</p>';
   const c = await loadCategory(key);
   app.innerHTML = detailView(c, { watching: watchList().includes(key) });
+  document.getElementById('pp-home')?.setAttribute('hidden', '');
   document.title = `${c.name_ko} — 수출 AI 레이더`;
   app.dataset.key = key;
   app.focus({ preventScroll: true });
@@ -46,6 +47,7 @@ async function route() {
     else {
       document.title = '수출 AI 레이더 — 미국 AI는 한국 브랜드를 추천할까?';
       delete app.dataset.key;
+      document.getElementById('pp-home')?.removeAttribute('hidden');
       await renderHome(false);
     }
   } catch (e) {

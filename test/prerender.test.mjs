@@ -35,3 +35,24 @@ test('빈 땅 체크리스트: 브랜드마다 정적 쪽이 있고 저장 데�
     assert.ok(page.includes(`genrank.com/en-us/c/${p.key}`), p.brand);
   }
 });
+
+test('미국 AI 여권: 브랜드마다 정적 여권·도장 수·그림 파일이 있고 도장은 저장된 측정값과 같다', async () => {
+  const { existsSync } = await import('node:fs');
+  const pass = JSON.parse(readFileSync('data/passport.json', 'utf8'));
+  const sum = JSON.parse(readFileSync('data/passport_summary.json', 'utf8'));
+  for (const p of sum) {
+    const e = pass.categories[p.key].brands[p.brand];
+    const want = e && e.cells ? e.cells.filter((c) => c.mentions > 0).length : 0;
+    assert.equal(p.stamps, want, `${p.key} ${p.brand}`);
+    assert.equal(p.listed, !!e, p.brand);
+    const page = readFileSync(`prep/${p.png.slice('passport/'.length).replace(/\.png$/, '.html')}`, 'utf8');
+    assert.ok(page.includes('<article class="passport"'), p.brand);
+    assert.ok(page.includes(`입국 도장 <em>${p.stamps}/6</em>`), p.brand);
+    assert.ok(page.includes(`content="https://lottolove5131-lang.github.io/k-export-ai-radar/${p.png}"`), p.brand);
+    assert.ok(page.includes('id="sheet"'), p.brand);
+    assert.ok(existsSync(p.png), p.png);
+  }
+  const home = readFileSync('index.html', 'utf8');
+  assert.ok(home.includes('<article class="passport"'));
+  assert.ok(home.includes(`${sum.filter((p) => !p.listed).length}곳 / ${sum.length}곳`));
+});

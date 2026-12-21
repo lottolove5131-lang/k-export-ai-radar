@@ -195,7 +195,7 @@ export function prepBand(index) {
   const item = (p, note) => `<li><a href="${prepPath(p.key, p.brand)}"><b>${esc(p.brand)}</b> <span>${esc(p.name_ko)} · ${note}</span></a><a class="grl" href="${genrankCategory('ko', p.key)}" target="_blank" rel="noopener">GenRank 한국 순위 ↗</a></li>`;
   return `<section class="prep-band">
     <p class="prep-tag">해외영업·수출 담당자용 · 바이어 미팅 전 한 장</p>
-    <h1>브랜드를 고르면, 미국 AI 답에 실리기 위해 할 일이 한 장으로 나옵니다</h1>
+    <h2 class="prep-h1">브랜드를 고르면, 미국 AI 답에 실리기 위해 할 일이 한 장으로 나옵니다</h2>
     <p class="prep-lede">한국 AI는 추천하는데 북미 AI(ChatGPT·구글 AI·Claude 등 6곳)는 15위 안에 꺼내지 않는 한국 브랜드 <b>${list.length}개</b>(${cats.length}개 카테고리). 브랜드마다 5줄 결론, 북미 AI가 가장 많이 인용한 매체 순서, 북미 1위와의 언급 차이, 빠진 AI를 GenRank.com 측정값으로 뽑아 인쇄·복사용 한 쪽으로 만들었습니다.</p>
     ${risers.length ? `<h2 class="prep-h">이번 주 한국 AI에서 오른 브랜드 — 북미 AI는 아직 15위 밖 · ${esc(formatWeek(index.kr_week))}</h2>
     <ol class="prep-list">${risers.map((p) => item(p, `한국 AI ${p.kr_rank}위 ${p.jump == null ? '(새로 10위 안)' : `(▲${p.jump})`}`)).join('')}</ol>` : ''}
