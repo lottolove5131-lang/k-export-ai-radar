@@ -2,7 +2,7 @@
   "name": "k-export-ai-radar",
   "version": "1.0.0",
   "private": true,
-  "description": "미국 AI는 우리 카테고리에서 한국 브랜드를 추천할까? — GenRank.com 데이터로 보는 수출 판단 화면",
+  "description": "AI 입국심사 — 한국 브랜드의 미국 AI 여권: GenRank.com 측정값으로 미국 AI 6곳의 입국 도장을 찍은 브랜드별 여권",
   "type": "module",
   "engines": {
     "node": ">=20"

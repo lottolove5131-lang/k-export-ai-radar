@@ -50,6 +50,8 @@ npm run prerender                          # 첫 화면(여권)·카테고리 36
 
 **여권 그림 예시**: [Torriden 스킨케어](passport/products-beauty-skincare--torriden.png) · [Orion 스낵(도장 0)](passport/products-food-snacks--orion.png)
 
+**시연 영상(1분 40초, 휴대폰 화면)**: https://youtu.be/SVP-ttmSZiE — 첫 화면 여권(Round Lab 4/6) → 사증면 도장 → 86개 모아 보니 → 도장 개수 분포·AI별 → 브랜드 고르기 → Torriden 여권 → 비자 구비서류·동행인 → 뒷장 준비표 → Orion(도장 0/6) → 여권 그림 PNG → API 대조 36/36
+
 ## 여권 뒷장: 바이어 미팅 전 준비표
 
 1. **준비표 86쪽** — 한국 AI 추천 10위 안, 북미 AI 추천 15위 밖인 한국 브랜드 86개(24개 카테고리)마다 정적 한 쪽(`prep/<카테고리>--<브랜드>.html`). 첫 화면 맨 위가 브랜드 고르기입니다. 항목은 전부 저장된 GenRank API 응답에서 계산합니다.
@@ -77,7 +79,7 @@ npm run prerender                          # 첫 화면(여권)·카테고리 36
 |---|---|---|---|---|---|
 | <img src="docs/shots/p1_home_checklist.png" width="150"> | <img src="docs/shots/p2_pick_brand.png" width="150"> | <img src="docs/shots/p3_sheet_top.png" width="150"> | <img src="docs/shots/p4_sheet_sites.png" width="150"> | <img src="docs/shots/p5_sheet_gap_ai.png" width="150"> | <img src="docs/shots/p6_detail_link.png" width="150"> |
 
-**시연 영상(1분 40초, 휴대폰 화면)**: https://youtu.be/-ctl2WW4uwc — 첫 화면(이번 주 오른 브랜드·한국 1위 브랜드) → 브랜드 86개 중 Torriden → 5줄 결론·메모 복사·A4 인쇄 → 먼저 볼 매체(체크) → 1위와의 차이·AI별 → 햇반 준비표 → 카테고리 상세 2-1 → API 대조 36/36 (이전 영상: https://youtu.be/5bxNqT_w22A)
+**준비표 시연 영상(이전)**: https://youtu.be/-ctl2WW4uwc — 첫 화면(이번 주 오른 브랜드·한국 1위 브랜드) → 브랜드 86개 중 Torriden → 5줄 결론·메모 복사·A4 인쇄 → 먼저 볼 매체(체크) → 1위와의 차이·AI별 → 햇반 준비표 → 카테고리 상세 2-1 → API 대조 36/36 (이전 영상: https://youtu.be/5bxNqT_w22A)
 
 ## 준비표의 근거 화면 — 「한국 1위, 미국 AI는 아직 모른다」
 
