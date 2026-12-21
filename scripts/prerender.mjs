@@ -82,8 +82,8 @@ for (const f of readdirSync('data/categories')) {
   for (const row of prepRows(c)) {
     const sheet = prepSheet(c, row);
     const file = prepFile(c.key, row.brand);
-    let page = subShell(`${row.brand} 북미 AI 수출 준비 체크리스트 — ${c.name_ko} · 수출 AI 레이더`,
-      `${row.brand}(${row.kr_name})는 한국 AI ${row.kr_rank}위지만 북미 AI 추천 15위 밖. 먼저 올릴 사이트 ${sheet.sites.map((s) => s.domain).slice(0, 3).join(', ')} 등, 북미 1위와의 차이, 빠진 AI. 출처 GenRank.com`,
+    let page = subShell(`${row.brand} 북미 AI 노출 준비표 — ${c.name_ko} · 수출 AI 레이더`,
+      `${row.brand}(${row.kr_name}): 한국 AI ${row.kr_rank}위, 북미 AI 추천 15위 밖. 북미 AI가 가장 많이 인용한 매체 ${sheet.media.map((s) => s.domain).slice(0, 3).join(', ')}, 북미 1위와의 언급 차이, 빠진 AI를 담은 바이어 미팅 전 준비표. 출처 GenRank.com`,
       `prep/${file}`);
     page = fill(page, PRE_APP, `$1${prepView(sheet, { refresh })}$2`);
     page = fill(page, PRE_WEEKS, `$1${weeks}$2`);
@@ -97,5 +97,5 @@ hub = fill(hub, PRE_APP, `$1${prepHubView(plist, { refresh })}$2`);
 hub = fill(hub, PRE_WEEKS, `$1${weeks}$2`);
 writeFileSync('prep/index.html', hub);
 if (m !== plist.length) throw new Error(`체크리스트 수 불일치: ${m} vs ${plist.length}`);
-console.log(`수출 준비 체크리스트 ${m}쪽과 목록 쪽을 그렸습니다`);
+console.log(`준비표 ${m}쪽과 목록 쪽을 그렸습니다`);
 console.log(`첫 화면과 카테고리 ${n}쪽을 HTML로 미리 그렸습니다 (${weeks})`);

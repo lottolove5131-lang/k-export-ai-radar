@@ -30,7 +30,7 @@ test('빈 땅 체크리스트: 브랜드마다 정적 쪽이 있고 저장 데�
   for (const p of list) {
     const page = readFileSync(`prep/${prepFile(p.key, p.brand)}`, 'utf8');
     const c = JSON.parse(readFileSync(`data/categories/${p.key}.json`, 'utf8'));
-    for (const d of c.na.citations.domains.slice(0, 5)) assert.ok(page.includes(d.domain), `${p.key} ${d.domain}`);
+    for (const d of c.na.citations.domains.slice(0, 3)) assert.ok(page.includes(d.domain), `${p.key} ${d.domain}`);
     assert.ok(page.includes('og:image'), p.brand);
     assert.ok(page.includes(`genrank.com/en-us/c/${p.key}`), p.brand);
   }

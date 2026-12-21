@@ -265,5 +265,58 @@ table.bridge td small a { font-weight: 700; }
   .step { break-inside: avoid; }
   a { color: inherit; text-decoration: none; }
 }
-.todo .num, .todo .tag { white-space: nowrap; }
+.todo .tag { white-space: nowrap; }
 .verify-line { font-size: .82rem; color: #e6eaf3; border-top: 1px solid rgba(255,255,255,.25); padding-top: 10px; margin-top: 14px; } .verify-line a { color: #facc15; font-weight: 700; }
+
+/* 준비표 v2 — 5줄 결론·통합 매체표·터치 크기·A4 인쇄 */
+.prep-h { color: #facc15; font-size: .95rem; margin: 18px 0 4px; }
+.pb-row { display: grid; gap: 4px; margin: 10px 0; }
+.pb-row > span { display: flex; flex-wrap: wrap; gap: 6px; }
+.pb-row > span a { display: inline-flex; align-items: center; min-height: 40px; padding: 4px 12px; border: 1px solid rgba(255,255,255,.4); border-radius: 999px; color: #fff; text-decoration: none; font-size: .88rem; }
+.prep-list .grl { display: inline-flex; align-items: center; min-height: 36px; padding: 0 4px; }
+.five { list-style: none; padding: 12px 14px; margin: 12px 0 8px; background: var(--paper); border: 1px solid var(--line); border-radius: 4px; counter-reset: f; }
+.five li { padding: 4px 0 4px 6.2em; text-indent: -6.2em; font-size: .92rem; line-height: 1.5; }
+.five li b { display: inline-block; width: 6em; text-indent: 0; color: var(--ink-2); font-size: .8rem; }
+.badge-co { display: inline-block; vertical-align: middle; margin-left: 8px; font-size: .78rem; font-weight: 800; color: #fff; background: #c2410c; border-radius: 999px; padding: 2px 10px; letter-spacing: 0; }
+.both { font-size: .72rem; font-weight: 800; color: #7a4b00; background: var(--korean); border-radius: 4px; padding: 0 6px; }
+.task { font-size: .82rem; font-weight: 700; }
+.since { background: #e0ecff; border-radius: 6px; padding: 8px 10px; font-size: .88rem; }
+.sheet-t tr.zero th, .sheet-t tr.zero td { color: #c2410c; }
+.todo li { gap: 6px 10px; padding: 12px 0; }
+.tick { width: 26px; height: 26px; }
+.todo .art, .todo .go { display: inline-block; padding: 6px 0; }
+.actions .btn { min-height: 44px; }
+@media (max-width: 420px) {
+  .top { position: static; }
+  .weeks { display: none; }
+  .band.gap { padding: 14px; }
+  .bars.thin li { grid-template-columns: 6.8em 1fr 2.6em; }
+  .five li { padding-left: 0; text-indent: 0; }
+  .five li b { display: block; width: auto; }
+}
+@page { size: A4; margin: 10mm 11mm; }
+@media print {
+  :root { font-size: 10.5px; }
+  .sheet .hint, .since, .memo-src { display: none !important; }
+  .sheet h1 { font-size: 20px; }
+  .five { padding: 6px 10px; margin: 6px 0; }
+  .five li { padding-top: 1px; padding-bottom: 1px; }
+  .step { padding: 6px 0; }
+  .todo li { padding: 4px 0; grid-template-columns: 18px 1fr; }
+  .tick { width: 13px; height: 13px; }
+  .todo .art { padding: 0; }
+  .sheet-t th, .sheet-t td { padding: 2px 4px; }
+  .say { font-size: 10.5px; margin: 4px 0; }
+  .step h2 { margin: 0 0 3px; font-size: 12px; }
+}
+.todo .num { text-align: left; display: block; font-size: .8rem; color: var(--ink-2); }
+@media print {
+  .todo li { display: block; position: relative; padding: 3px 0 3px 20px; }
+  .todo .tick { position: absolute; left: 0; top: 4px; }
+  .todo label, .todo .num, .todo .task, .todo .art { display: inline; margin-right: 6px; }
+  .todo .num::before, .todo .task::before { content: "· "; }
+  .todo .art { font-size: 9.5px; color: #44506a; }
+  .badge-co { font-size: 9px; padding: 0 6px; }
+  .sheet-head { padding-bottom: 6px; }
+}
+.todo li { grid-template-columns: 34px minmax(0, 1fr); } .todo li > * { min-width: 0; } .todo .art { overflow-wrap: anywhere; word-break: normal; }

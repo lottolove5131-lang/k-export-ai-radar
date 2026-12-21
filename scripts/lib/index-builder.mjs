@@ -27,6 +27,7 @@ export async function buildIndex(root, config, run) {
         kr_leader: c.kr.top[0]?.name || null,
         brands_na: c.na.top.map((t) => t.name),
         brands_kr: c.kr.top.map((t) => t.name),
+        brands_kr_prev: c.kr.top.map((t) => t.previous_rank ?? null),
         na_week: c.na.edition.week_start,
         kr_week: c.kr.edition.week_start,
       });
