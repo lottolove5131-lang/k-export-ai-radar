@@ -335,7 +335,7 @@ body { font-family: "Pretendard Variable", "Pretendard", "Apple SD Gothic Neo", 
 .pp-page { position: relative; background-color: var(--pp-paper); background-image: repeating-radial-gradient(circle at 88% 6%, transparent 0 9px, rgba(11,122,117,.07) 9px 10px), repeating-linear-gradient(115deg, transparent 0 13px, rgba(200,55,45,.045) 13px 14px); padding: 12px 12px 10px; }
 .pp-id { border-radius: 10px 10px 0 0; border-bottom: 2px dashed rgba(13,27,62,.28); }
 .pp-visa { border-radius: 0 0 10px 10px; }
-@media (min-width: 860px) {
+@media (min-width: 860px) and (hover: hover) {
   .passport { grid-template-columns: 1fr 1fr; padding: 10px; }
   .pp-page { padding: 18px 18px 14px; }
   .pp-id { border-radius: 10px 0 0 10px; border-bottom: 0; box-shadow: inset -16px 0 18px -16px rgba(0,0,0,.35); }
@@ -384,7 +384,7 @@ body { font-family: "Pretendard Variable", "Pretendard", "Apple SD Gothic Neo", 
 .pp-actions { display: flex; flex-wrap: wrap; gap: 8px; margin: 14px 0 4px; }
 .pp-actions .btn { min-height: 44px; display: inline-flex; align-items: center; text-decoration: none; }
 .pp-extra { display: grid; gap: 14px; margin-top: 14px; }
-@media (min-width: 860px) { .pp-extra { grid-template-columns: 1fr 1fr; } }
+@media (min-width: 860px) and (hover: hover) { .pp-extra { grid-template-columns: 1fr 1fr; } }
 .pp-docs, .pp-mates { background: var(--card); border: 1px solid var(--line); border-top: 4px solid var(--pp-teal); border-radius: 10px; padding: 12px 14px; }
 .pp-mates { border-top-color: var(--pp-red); }
 .pp-docs h2, .pp-mates h2, .pp-find h2, .pp-pick h2 { font-family: var(--pp-serif); font-size: 1.15rem; margin: 0 0 8px; color: var(--pp-navy); }
@@ -398,7 +398,7 @@ body { font-family: "Pretendard Variable", "Pretendard", "Apple SD Gothic Neo", 
 .pp-back { margin-top: 26px; padding-top: 14px; border-top: 3px double var(--pp-navy); }
 .pp-find { margin: 22px 0 10px; background: var(--card); border: 1px solid var(--line); border-radius: 12px; padding: 16px 14px; }
 .facts { list-style: none; margin: 0 0 14px; padding: 0; display: grid; gap: 12px; }
-@media (min-width: 760px) { .facts { grid-template-columns: repeat(3, 1fr); } }
+@media (min-width: 760px) and (hover: hover) { .facts { grid-template-columns: repeat(3, 1fr); } }
 .facts li { border-top: 3px solid var(--pp-red); padding-top: 6px; }
 .facts li:nth-child(2) { border-color: var(--pp-navy); } .facts li:nth-child(3) { border-color: var(--pp-teal); }
 .facts b { display: block; font-family: var(--pp-serif); font-size: 1.5rem; line-height: 1.2; color: var(--pp-navy); }
