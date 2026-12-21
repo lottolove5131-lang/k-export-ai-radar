@@ -1,10 +1,14 @@
 # AI 입국심사 — 한국 브랜드의 미국 AI 여권
 
-**한국 AI가 추천하는 한국 브랜드가 미국 AI 6곳(ChatGPT·구글 AI 개요·Claude·Gemini·구글 AI 모드·Copilot)에서 입국 도장을 받았는지, GenRank.com 측정값으로 찍은 브랜드별 여권 한 장.**
+**북미 바이어 미팅 전날, 한국 소비재 수출 담당자가 자사 브랜드를 고르면 「미국 AI 6곳이 이 브랜드를 답에 꺼내는지」를 여권 한 장으로 받고, 그 자리에서 오늘 할 일 한 가지(인용 매체 에디터에게 보낼 영문 소개 메일)까지 끝내는 도구입니다.**
 
-- 브랜드를 고르면 여권이 나옵니다. 발급국 도장 = 한국 AI 추천 순위, 입국 도장 6칸 = 북미 AI 서비스마다 이 브랜드를 답에 꺼낸 횟수(답 8개 중 몇 번), 칸마다 GenRank 가중치 비중, 맨 아래 한 줄 판정(예: `입국 도장 4/6 · 가중치 기준 64%`)과 기계판독 줄(브랜드·품목·순위·측정 주).
-- 여권 아래 **비자 구비서류**(북미 AI가 이 품목에서 가장 많이 인용한 매체 3곳과 매체 종류별 할 일)와 **동행인**(이미 북미 15위 안에 든 브랜드), 여권 **뒷장**은 바이어 미팅 전 준비표(5줄 결론·국문/영문 메모·A4 인쇄)입니다.
-- 여권은 정적 HTML·SVG로 미리 그려 자바스크립트 없이 보이고, 브랜드마다 여권 그림(PNG)을 저장 단추와 공유 미리보기(og:image)로 붙였습니다.
+- **지금은**: 담당자가 ChatGPT에 영어로 몇 번 물어보고 답을 캡처합니다. AI 하나, 한 번의 답이라 물을 때마다 달라지고, 다른 AI는 어떤지·어느 매체를 근거로 답하는지 남지 않습니다. 무엇부터 할지는 다시 혼자 정해야 합니다.
+- **이 서비스로**: 첫 화면에서 브랜드를 고르면(86개, 영문·한글 검색) 고르는 즉시 세 가지가 나옵니다.
+  1. **여권 한 장** — 발급국 도장 = 한국 AI 추천 순위, 입국 도장 6칸 = ChatGPT·구글 AI 개요·Claude·Gemini·구글 AI 모드·Copilot이 이 브랜드를 답 8개 중 몇 번 꺼냈는지, 칸마다 GenRank 가중치, 판정 한 줄(예: `입국 도장 4/6 · 가중치 기준 64%`)
+  2. **오늘 할 일 한 가지** — 데이터 규칙으로 정합니다: 미국 AI 목록에 이름이 없으면 「북미 AI가 이 품목에서 인용한 리뷰·기사 매체」, 도장이 일부면 「가중치가 가장 큰 빠진 AI」를 이유로 적고, 그 매체의 실제 인용 글 링크와 **영문 소개 메일 초안**(브랜드·품목·한국 순위·북미 목록 순위·도장 수·측정 주가 채워진 글, 보내는 사람 칸만 비움)·복사 단추·「보냈음」 체크(브라우저에 저장)
+  3. **미팅 메모** — 여권 뒷장의 준비표: 5줄 결론, 국문·영문 메모 복사, A4 한 장 인쇄
+- **다시 올 이유**: 한국 순위는 매주 월요일, 북미 도장은 매달 GitHub Actions가 GenRank에서 새로 받아 다시 그립니다. 여권을 다시 열면 지난 방문 때와 달라진 도장·순위를 맨 위에 보여 줍니다.
+- 로그인·설치 없이 링크만 열면 됩니다. 여권·할 일·메일 초안은 정적 HTML·SVG로 미리 그려 자바스크립트 없이 보이고, 브랜드마다 여권 그림(PNG)을 저장 단추와 공유 미리보기(og:image)로 붙였습니다.
 
 **배포 주소**: https://lottolove5131-lang.github.io/k-export-ai-radar/ · **여권 86개 목록**: https://lottolove5131-lang.github.io/k-export-ai-radar/prep/
 
@@ -12,7 +16,7 @@
 
 ```bash
 git clone https://github.com/lottolove5131-lang/k-export-ai-radar.git && cd k-export-ai-radar
-npm test                                   # 시험 22개(계산·브랜드 대응·미리 그린 HTML·준비표 86쪽·여권 도장=측정값)
+npm test                                   # 시험 23개(계산·브랜드 대응·미리 그린 HTML·준비표 86쪽·여권 도장=측정값·오늘 할 일 메일 초안)
 npm start                                  # http://localhost:8080
 GENRANK_API_KEY=grk_... npm run fetch      # (선택) 새 측정 받기 — 키는 환경변수로만
 GENRANK_API_KEY=grk_... node scripts/fetch-passport.mjs   # (선택) 여권 도장: 품목별 북미 측정 목록 전체 + 브랜드별 AI 언급
@@ -38,9 +42,9 @@ npm run prerender                          # 첫 화면(여권)·카테고리 36
 
 **휴대폰 화면(390×844) 순서대로** — 여권 한 장이 화면 하나(높이 708px)에 들어가게 짰고, 첫 화면·카테고리 36쪽·여권 87쪽 전부 가로 넘침 0을 Playwright로 확인했습니다.
 
-| 1 첫 화면 여권 | 2 86개 모아 보니 | 3 브랜드 고르기 | 4 브랜드 여권 | 5 구비서류·동행인 | 6 뒷장 준비표 |
+| 1 첫 화면: 상황·브랜드 고르기 | 2 86개 모아 보니 | 3 브랜드 86개 | 4 오늘 할 일·메일 초안 | 5 구비서류·동행인 | 6 뒷장 준비표 |
 |---|---|---|---|---|---|
-| <img src="docs/shots/q1_home_passport.png" width="150"> | <img src="docs/shots/q2_home_findings.png" width="150"> | <img src="docs/shots/q3_pick_brand.png" width="150"> | <img src="docs/shots/q4_brand_passport.png" width="150"> | <img src="docs/shots/q5_docs_mates.png" width="150"> | <img src="docs/shots/q6_back_sheet.png" width="150"> |
+| <img src="docs/shots/q1_home_top.png" width="150"> | <img src="docs/shots/q2_home_findings.png" width="150"> | <img src="docs/shots/q3_pick_brand.png" width="150"> | <img src="docs/shots/q4_today.png" width="150"> | <img src="docs/shots/q5_docs_mates.png" width="150"> | <img src="docs/shots/q6_back_sheet.png" width="150"> |
 
 데스크톱에서는 여권이 펼친 두 쪽(왼쪽 신원면·오른쪽 사증면)으로 보입니다.
 
