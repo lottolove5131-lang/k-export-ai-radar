@@ -98,7 +98,7 @@ for (const f of readdirSync('data/categories')) {
     let page = subShell(`${row.brand}의 미국 AI 여권 — ${verdictLine(pp)} · ${c.name_ko} · AI 입국심사`,
       `${row.brand}(${row.kr_name}): 한국 AI ${row.kr_rank}위, 북미 AI 추천 15위 밖. 북미 AI가 가장 많이 인용한 매체 ${sheet.media.map((s) => s.domain).slice(0, 3).join(', ')}, 북미 1위와의 언급 차이, 빠진 AI를 담은 여권 한 장과 바이어 미팅 전 준비표. 출처 GenRank.com`,
       `prep/${file}`, passPath(c.key, row.brand));
-    const sheetHtml = prepView(sheet, { refresh }).replace(/<nav class="crumb noprint">[\s\S]*?<\/nav>/, '').replace(/<h1>([\s\S]*?)<\/h1>/, '<h2 class="as-h1">$1</h2>');
+    const sheetHtml = prepView(sheet, { refresh, stamps: pp.stamps }).replace(/<nav class="crumb noprint">[\s\S]*?<\/nav>/, '').replace(/<h1>([\s\S]*?)<\/h1>/, '<h2 class="as-h1">$1</h2>');
     page = fill(page, PRE_APP, `$1${passportPage(pp, sheetHtml)}$2`);
     page = fill(page, PRE_WEEKS, `$1${weeks}$2`);
     writeFileSync(`prep/${file}`, page);

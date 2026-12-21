@@ -56,3 +56,17 @@ test('미국 AI 여권: 브랜드마다 정적 여권·도장 수·그림 파일
   assert.ok(home.includes('<article class="passport"'));
   assert.ok(home.includes(`${sum.filter((p) => !p.listed).length}곳 / ${sum.length}곳`));
 });
+
+test('오늘 할 일: 여권마다 인용 매체 한 곳과 실제 값이 채워진 영문 메일 초안이 정적으로 있다', async () => {
+  const sum = JSON.parse(readFileSync('data/passport_summary.json', 'utf8'));
+  for (const p of sum) {
+    const page = readFileSync(`prep/${p.png.slice('passport/'.length).replace(/\.png$/, '.html')}`, 'utf8');
+    assert.ok(page.includes('오늘 할 일 한 가지'), p.brand);
+    const mail = page.match(/<pre id="today-[^"]+-mail">([\s\S]*?)<\/pre>/);
+    assert.ok(mail, p.brand);
+    assert.ok(mail[1].includes(`ranked #${p.kr_rank} in`), p.brand);
+    assert.ok(!/@[a-z]/i.test(mail[1].replace(/https?:\/\/\S+/g, '')), `${p.brand}: 지어낸 이메일 주소 없음`);
+  }
+  const home = readFileSync('index.html', 'utf8');
+  assert.ok(home.indexOf('id="finder-q"') < home.indexOf('<article class="passport"'));
+});

@@ -62,6 +62,65 @@ function slotHtml(x) {
   </li>`;
 }
 
+const EDITORIAL = ['media', 'other', 'reference'];
+
+export function todayOf(p) {
+  const s = p.s;
+  const target = s.media.find((m) => EDITORIAL.includes(m.type) && m.url) || s.media.find((m) => m.url) || s.media[0] || null;
+  const missing = p.slots.filter((x) => !x.stamped).sort((a, b) => b.share - a.share);
+  const gap = p.listed && missing.length ? missing[0] : null;
+  let why;
+  if (!p.listed) why = `미국 AI 측정 목록 ${p.na_total}개에 이름이 없음 — 먼저 북미 AI가 이 품목에서 인용하는 글에 실려야 함`;
+  else if (gap) why = `도장 ${p.stamps}/6 — 빠진 AI 중 가중치가 가장 큰 ${gap.label}(${gap.share}%)에 도장 없음`;
+  else why = `도장 ${p.stamps}/6 — 언급 횟수를 늘릴 차례`;
+  return { target, why, gap };
+}
+
+const monthEn = (week) => {
+  const d = new Date(`${week}T00:00:00+09:00`);
+  d.setDate(d.getDate() + 3);
+  return d.toLocaleString('en-US', { month: 'long', year: 'numeric', timeZone: 'Asia/Seoul' });
+};
+
+export function mailEn(p) {
+  const s = p.s;
+  const { target } = todayOf(p);
+  if (!target) return '';
+  const art = target.url ? `your article "${target.title || target.domain}" (${target.url})` : `your ${s.name_en} coverage on ${target.domain}`;
+  return [
+    `Subject: ${s.brand} — a Korean ${s.name_en} brand for your next update`,
+    '',
+    `Hello ${target.domain} editorial team,`,
+    '',
+    `I am writing about ${art}.`,
+    '',
+    `${s.brand} is ranked #${s.kr_rank} in ${s.name_en} by AI assistants in Korea (GenRank.com, week of ${s.weeks.kr}). In North America it is ${p.listed ? `#${p.na_rank} of ${p.na_total} brands and products measured for the same category, and is mentioned by ${p.stamps} of 6 AI services` : `not yet among the ${p.na_total} brands and products measured for the same category`} (GenRank.com, ${monthEn(s.weeks.na)} edition).`,
+    '',
+    `If you are planning an update to this piece, we would be glad to share product details and send samples for your review.`,
+    '',
+    'Best regards,',
+    '[Your name] / [Company] / [Email]',
+  ].join('\n');
+}
+
+export function todayBox(p, { base = '../', compact = false } = {}) {
+  const s = p.s;
+  const { target, why } = todayOf(p);
+  if (!target) return '';
+  const id = `today-${s.key}--${brandSlug(s.brand)}`;
+  const mail = mailEn(p);
+  return `<section class="today" aria-labelledby="${id}-h">
+    <p class="today-k">오늘 할 일 한 가지</p>
+    <h2 id="${id}-h"><b>${esc(target.domain)}</b> 에디터에게 ${esc(s.brand)} 소개 메일 보내기</h2>
+    <p class="today-why">${esc(why)}. 북미 AI가 이 품목 답에서 인용한 곳: <b>${esc(target.domain)}</b>${target.cat ? ` (답 ${target.cat.responses}개 · AI ${target.cat.models}곳)` : ''}.</p>
+    ${target.url ? `<p class="today-art">AI가 인용한 글: <a href="${esc(target.url)}" target="_blank" rel="noopener">${esc(target.title || target.domain)}</a></p>` : ''}
+    ${compact ? `<p class="today-go"><a class="btn" href="${base}${prepPath(s.key, s.brand)}#${id}">영문 메일 초안 보기·복사</a></p>` : `<details class="today-mail"><summary>영문 소개 메일 초안 <small>값은 GenRank 측정값, [ ] 칸만 채우면 됩니다</small></summary>
+      <pre id="${id}-mail">${esc(mail)}</pre>
+    </details>
+    <p class="today-go noprint"><button type="button" class="btn" data-copy-mail="${id}-mail">메일 초안 복사</button> <label class="done"><input type="checkbox" class="tick" id="${id}-done"> 보냈음</label></p>`}
+  </section>`;
+}
+
 export function verdictLine(p) {
   return `입국 도장 ${p.stamps}/6 · 가중치 기준 ${p.weight}%`;
 }
@@ -113,6 +172,8 @@ export function passportPage(p, sheetHtml) {
   <section class="pp-wrap">
     <p class="pp-kicker">AI 입국심사 · ${esc(s.name_ko)}</p>
     <h1 class="pp-title">${esc(s.brand)}의 미국 AI 여권 <span>${esc(verdictLine(p))}</span></h1>
+    <p class="since noprint" hidden></p>
+    ${todayBox(p)}
     ${passportCard(p)}
     <p class="pp-actions noprint"><a class="btn" href="${img}" download="${esc(passFile(s.key, s.brand))}">여권 그림 저장(PNG)</a> <a class="btn ghost" href="#sheet">뒷장: 미팅 전 준비표 ↓</a></p>
     <div class="pp-extra">
@@ -128,6 +189,7 @@ export function passportPage(p, sheetHtml) {
       </section>
     </div>
   </section>
+  <script>document.querySelectorAll('[data-copy-mail]').forEach(function(b){b.addEventListener('click',function(){var t=document.getElementById(b.dataset.copyMail).textContent,l=b.textContent;function ok(){b.textContent='복사했습니다 ✓';setTimeout(function(){b.textContent=l},1800)}if(navigator.clipboard)navigator.clipboard.writeText(t).then(ok,function(){prompt('복사하세요',t)});else prompt('복사하세요',t)})})</script>
   <div id="sheet" class="pp-back"><p class="pp-kicker">여권 뒷장 · 미팅 전 준비표</p>${sheetHtml}</div>`;
 }
 
@@ -155,6 +217,14 @@ export function passportStats(items) {
   return { n, all6, zero, unlisted, some, surfaces, dist, minTotal: Math.min(...totals), maxTotal: Math.max(...totals), top1Unlisted, top1, listedMax, listedZero: items.filter((p) => p.listed && p.stamps === 0).length };
 }
 
+function featured(items) {
+  const top = [...items].filter((p) => p.listed).sort((a, b) => b.stamps - a.stamps || a.s.kr_rank - b.s.kr_rank).slice(0, 3);
+  const zero = items.filter((p) => !p.listed && p.s.kr_rank === 1).slice(0, 3);
+  return [...top, ...zero];
+}
+
+const FINDER = `<script>(function(){var q=document.getElementById('finder-q'),o=document.getElementById('finder-out');if(!q)return;var L=[].slice.call(document.querySelectorAll('#pick a')).map(function(a){return{h:a.getAttribute('href'),t:a.firstChild.textContent+' · '+a.dataset.c,k:(a.dataset.k||'')+' '+a.textContent}});q.addEventListener('input',function(){var v=q.value.trim().toLowerCase();o.innerHTML='';if(!v)return;L.filter(function(x){return x.k.toLowerCase().indexOf(v)>=0}).slice(0,8).forEach(function(x){var li=document.createElement('li'),a=document.createElement('a');a.href=x.h;a.textContent=x.t;li.appendChild(a);o.appendChild(li)});if(!o.children.length)o.innerHTML='<li>86개 안에 없습니다</li>'})})()</script>`;
+
 export function passportBand(items, sample, { base = '' } = {}) {
   const st = passportStats(items);
   const stingy = st.surfaces[0];
@@ -163,10 +233,19 @@ export function passportBand(items, sample, { base = '' } = {}) {
   const cats = [...new Set(items.map((p) => p.s.key))];
   return `<section class="pp-home">
   <p class="pp-kicker">AI 입국심사 · 한국 브랜드의 미국 AI 여권</p>
-  <h1 class="pp-title">한국 AI가 추천하는 브랜드, 미국 AI 6곳은 입국 도장을 찍어 줬을까</h1>
-  <p class="pp-lede">한국 AI 추천 10위 안인데 북미 AI 추천 15위 밖인 한국 브랜드 ${st.n}개(${cats.length}개 품목). GenRank.com 북미 측정에서 ChatGPT·구글 AI 개요·Claude·Gemini·구글 AI 모드·Copilot이 각 브랜드를 답에 꺼냈는지를 도장으로 찍었습니다. 도장이 없는 칸이 미국 바이어가 AI에 물었을 때 이 브랜드가 나오지 않는 곳입니다.</p>
+  <h1 class="pp-title">북미 바이어 미팅 전날, 우리 브랜드를 고르면 미국 AI 여권 한 장</h1>
+  <p class="pp-lede pp-who">한국 소비재 수출 담당자용: 미국 AI 6곳이 우리 브랜드를 답에 꺼내는지와 오늘 할 일 한 가지. ChatGPT에 몇 번 물어 캡처하던 일을 GenRank.com 측정값 한 장으로.</p>
+  <form class="finder" role="search" onsubmit="return false">
+    <label for="finder-q">브랜드 고르기 <small>${st.n}개 · 영문·한글</small></label>
+    <input id="finder-q" type="search" placeholder="예: Torriden, 라운드랩, Orion" autocomplete="off">
+    <ul class="finder-out" id="finder-out" aria-live="polite"></ul>
+    <p class="finder-pick">${featured(items).map((p) => `<a href="${base}${prepPath(p.s.key, p.s.brand)}">${esc(p.s.brand)} <small>${esc(p.s.name_ko)}</small></a>`).join('')}<a class="all" href="#pick">${st.n}개 전부 ↓</a></p>
+  </form>
+  <ol class="three"><li><b>여권 한 장</b><span>AI 6곳 입국 도장·가중치·한국 순위</span></li><li><b>오늘 할 일 한 가지</b><span>인용 매체 에디터에게 보낼 영문 메일 초안까지</span></li><li><b>미팅 메모 복사</b><span>국문·영문 5줄, A4 한 장</span></li></ol>
+  <p class="again">다시 올 이유: 한국 순위는 매주 월요일, 북미 도장은 매달 GitHub Actions가 GenRank에서 새로 받아 다시 그립니다. 여권을 다시 열면 지난 방문 때와 달라진 도장·순위를 맨 위에 보여 줍니다.</p>
+  <p class="pp-kicker sample-k">예시 여권 · ${esc(sample.s.name_ko)} ${esc(sample.s.brand)}</p>
   ${passportCard(sample, { base })}
-  <p class="pp-actions"><a class="btn" href="${base}${prepPath(sample.s.key, sample.s.brand)}">이 여권 크게 보기·뒷장 준비표</a> <a class="btn ghost" href="${base}${passPath(sample.s.key, sample.s.brand)}" download>여권 그림 저장(PNG)</a> <a class="btn ghost" href="#pick">브랜드 고르기 ↓</a></p>
+  <p class="pp-actions"><a class="btn" href="${base}${prepPath(sample.s.key, sample.s.brand)}">이 여권의 오늘 할 일·메일 초안</a> <a class="btn ghost" href="${base}${passPath(sample.s.key, sample.s.brand)}" download>여권 그림 저장(PNG)</a></p>
   <section class="pp-find" aria-labelledby="find-h">
     <h2 id="find-h">${st.n}개 여권을 모아 보니 <small>북미 ${esc(formatMonthEdition(sample.s.weeks.na))} 측정 · 브랜드마다 AI 6곳 × 답 8개</small></h2>
     <ul class="facts">
@@ -183,8 +262,9 @@ export function passportBand(items, sample, { base = '' } = {}) {
   </section>
   <section id="pick" class="pp-pick">
     <h2>브랜드 고르기 <small>${st.n}개 여권 · 도장 많은 순</small></h2>
-    ${[...cats].sort((x, y) => Math.max(...items.filter((p) => p.s.key === y).map((p) => p.stamps)) - Math.max(...items.filter((p) => p.s.key === x).map((p) => p.stamps))).map((key) => { const g = items.filter((p) => p.s.key === key).sort((a, b) => b.stamps - a.stamps || a.s.kr_rank - b.s.kr_rank); return `<div class="pick-row"><b>${esc(g[0].s.name_ko)}</b><span>${g.map((p) => `<a href="${base}${prepPath(p.s.key, p.s.brand)}">${esc(p.s.brand)}<i class="dots" aria-label="도장 ${p.stamps}개">${'●'.repeat(p.stamps)}${'○'.repeat(6 - p.stamps)}</i></a>`).join('')}</span></div>`; }).join('')}
+    ${[...cats].sort((x, y) => Math.max(...items.filter((p) => p.s.key === y).map((p) => p.stamps)) - Math.max(...items.filter((p) => p.s.key === x).map((p) => p.stamps))).map((key) => { const g = items.filter((p) => p.s.key === key).sort((a, b) => b.stamps - a.stamps || a.s.kr_rank - b.s.kr_rank); return `<div class="pick-row"><b>${esc(g[0].s.name_ko)}</b><span>${g.map((p) => `<a href="${base}${prepPath(p.s.key, p.s.brand)}" data-k="${esc(p.s.kr_name)} ${esc(p.s.name_ko)}" data-c="${esc(p.s.name_ko)} · 도장 ${p.stamps}/6">${esc(p.s.brand)}<i class="dots" aria-label="도장 ${p.stamps}개">${'●'.repeat(p.stamps)}${'○'.repeat(6 - p.stamps)}</i></a>`).join('')}</span></div>`; }).join('')}
   </section>
+  ${FINDER}
   <p class="verify-line">숫자 출처: GenRank.com API(북미 순위·AI별 언급·인용 출처, 한국 순위). 화면 숫자와 API 응답 대조 36/36 — <a href="https://github.com/lottolove5131-lang/k-export-ai-radar/blob/main/docs/VERIFY.md" target="_blank" rel="noopener">docs/VERIFY.md</a> · AI 추천 순서이며 판매·품질 순위가 아닙니다.</p>
 </section>`;
 }

@@ -215,7 +215,7 @@ const snapshotOf = (s) => ({
   media: s.media.map((m) => m.domain), co: s.co_mention ? s.co_mention.answers : 0,
 });
 
-export function prepView(s, { refresh } = {}) {
+export function prepView(s, { refresh, stamps = null } = {}) {
   const lead = s.leader;
   const id = (n) => `${s.key}--${brandSlug(s.brand)}-${n}`;
   const ent = (lang, slug, name) => slug ? `<a href="${genrankEntity(lang, slug)}" target="_blank" rel="noopener">${esc(name)}</a>` : esc(name);
@@ -224,7 +224,7 @@ export function prepView(s, { refresh } = {}) {
   const label = ['위치', '격차', '먼저 볼 매체', '빈 AI', s.co_mention ? '신호' : '근거 겹침'];
   return `
   <nav class="crumb noprint"><a href="index.html">← 준비표 목록</a> · <a href="../c/${esc(s.key)}.html">${esc(s.name_ko)} 상세</a> · <a href="../index.html">첫 화면</a></nav>
-  <article class="sheet" data-snap='${esc(JSON.stringify(snapshotOf(s)))}' data-id="${esc(id('snap'))}">
+  <article class="sheet" data-snap='${esc(JSON.stringify({ ...snapshotOf(s), stamps }))}' data-id="${esc(id('snap'))}">
   <header class="sheet-head">
     <p class="prep-tag">바이어 미팅 전 북미 AI 노출 준비표 · ${esc(s.name_ko)} (${esc(s.name_en)})</p>
     <h1>${esc(s.brand)}<small>${esc(s.kr_name)}</small>${s.co_mention ? `<span class="badge-co">북미 AI 공동언급 ${s.co_mention.answers}회</span>` : ''}</h1>
@@ -273,7 +273,7 @@ export function prepView(s, { refresh } = {}) {
   </section>
   <p class="hint">AI 추천 순서는 판매·품질 순위가 아닙니다. 북미 표본은 AI 한 곳당 답 2~12개라 「경향」으로 읽으세요. 한국 브랜드는 영문 대응표에 등록된 브랜드만 잇습니다. 매주 월요일 새 측정으로 다시 그립니다.</p>
   </article>
-  <script>(function(){var a=document.querySelector('article.sheet');if(!a)return;try{document.querySelectorAll('input.tick').forEach(function(b){b.checked=localStorage.getItem('radar.tick.'+b.id)==='1';b.addEventListener('change',function(){localStorage.setItem('radar.tick.'+b.id,b.checked?'1':'0')})});var k='radar.snap.'+a.dataset.id,now=JSON.parse(a.dataset.snap),old=JSON.parse(localStorage.getItem(k)||'null'),out=[];if(old&&(old.na!==now.na||old.kr!==now.kr)){if(old.kr_rank!==now.kr_rank)out.push('한국 AI '+old.kr_rank+'위 → '+now.kr_rank+'위');if(old.leader!==now.leader)out.push('북미 1위 언급 '+old.leader+'회 → '+now.leader+'회');var nw=now.media.filter(function(d){return old.media.indexOf(d)<0}),gone=old.media.filter(function(d){return now.media.indexOf(d)<0});if(nw.length)out.push('새로 오른 매체 '+nw.join(', '));if(gone.length)out.push('빠진 매체 '+gone.join(', '));if(old.co!==now.co)out.push('공동언급 '+old.co+'회 → '+now.co+'회');var p=document.querySelector('.since');p.textContent='지난 방문('+old.kr+' 주 측정) 이후 바뀐 것: '+(out.length?out.join(' · '):'숫자 변화 없음');p.hidden=false}localStorage.setItem(k,JSON.stringify(now))}catch(e){}document.querySelectorAll('[data-memo]').forEach(function(b){b.addEventListener('click',function(){var t=document.getElementById('memo-'+b.dataset.memo).value,lab=b.textContent;function done(){b.textContent='복사했습니다 ✓';setTimeout(function(){b.textContent=lab},1800)}if(navigator.clipboard)navigator.clipboard.writeText(t).then(done,function(){prompt('복사하세요',t)});else prompt('복사하세요',t)})})})()</script>`;
+  <script>(function(){var a=document.querySelector('article.sheet');if(!a)return;try{document.querySelectorAll('input.tick').forEach(function(b){b.checked=localStorage.getItem('radar.tick.'+b.id)==='1';b.addEventListener('change',function(){localStorage.setItem('radar.tick.'+b.id,b.checked?'1':'0')})});var k='radar.snap.'+a.dataset.id,now=JSON.parse(a.dataset.snap),old=JSON.parse(localStorage.getItem(k)||'null'),out=[];if(old&&(old.na!==now.na||old.kr!==now.kr)){if(old.kr_rank!==now.kr_rank)out.push('한국 AI '+old.kr_rank+'위 → '+now.kr_rank+'위');if(old.leader!==now.leader)out.push('북미 1위 언급 '+old.leader+'회 → '+now.leader+'회');var nw=now.media.filter(function(d){return old.media.indexOf(d)<0}),gone=old.media.filter(function(d){return now.media.indexOf(d)<0});if(nw.length)out.push('새로 오른 매체 '+nw.join(', '));if(gone.length)out.push('빠진 매체 '+gone.join(', '));if(old.co!==now.co)out.push('공동언급 '+old.co+'회 → '+now.co+'회');if(old.stamps!=null&&old.stamps!==now.stamps)out.push('미국 AI 입국 도장 '+old.stamps+'/6 → '+now.stamps+'/6');var p=document.querySelector('.since');p.textContent='지난 방문('+old.kr+' 주 측정) 이후 바뀐 것: '+(out.length?out.join(' · '):'숫자 변화 없음');p.hidden=false}localStorage.setItem(k,JSON.stringify(now))}catch(e){}document.querySelectorAll('[data-memo]').forEach(function(b){b.addEventListener('click',function(){var t=document.getElementById('memo-'+b.dataset.memo).value,lab=b.textContent;function done(){b.textContent='복사했습니다 ✓';setTimeout(function(){b.textContent=lab},1800)}if(navigator.clipboard)navigator.clipboard.writeText(t).then(done,function(){prompt('복사하세요',t)});else prompt('복사하세요',t)})})})()</script>`;
 }
 
 export function prepHubView(list, { refresh } = {}) {
