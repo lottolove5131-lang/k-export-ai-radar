@@ -64,7 +64,7 @@ GenRank는 한국 지수와 북미 지수를 따로 보여 줍니다. 이 화면
 
 ## 화면 숫자가 API 응답과 맞는지
 
-`scripts/verify.mjs`가 저장된 36개 카테고리를 GenRank API v2에 다시 물어 북미 순위·한국 순위·인용 사이트·측정 주를 하나씩 대조하고, 결과를 [`docs/VERIFY.md`](docs/VERIFY.md)에 남깁니다. 시험(`npm test`, 20개)은 비율 계산·브랜드 대응·미리 그린 HTML을 확인합니다.
+`scripts/verify.mjs`가 저장된 36개 카테고리를 GenRank API v2에 다시 물어 북미 순위·한국 순위·인용 사이트·측정 주를 하나씩 대조하고, 결과를 [`docs/VERIFY.md`](docs/VERIFY.md)에 남깁니다. **2026-12-22 대조 결과: 36개 카테고리 전부, 네 항목 모두 API 응답과 일치(36/36).** 시험(`npm test`, 20개)은 비율 계산·브랜드 대응·미리 그린 HTML을 확인합니다.
 
 ## 직접 실행하기
 
