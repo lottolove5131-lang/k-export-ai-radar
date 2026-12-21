@@ -4,12 +4,15 @@
   "private": true,
   "description": "미국 AI는 우리 카테고리에서 한국 브랜드를 추천할까? — GenRank.com 데이터로 보는 수출 판단 화면",
   "type": "module",
-  "engines": { "node": ">=20" },
+  "engines": {
+    "node": ">=20"
+  },
   "scripts": {
     "fetch": "node scripts/fetch.mjs",
     "build-index": "node scripts/build-index.mjs",
     "test": "node --test test/*.test.mjs",
-    "start": "npx --yes serve -l 8080 ."
+    "start": "npx --yes serve -l 8080 .",
+    "prerender": "node scripts/prerender.mjs"
   },
   "license": "MIT"
 }
