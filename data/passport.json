@@ -1,0 +1,956 @@
+{
+ "categories": {
+  "products-beauty-skincare": {
+   "week_start": "2026-11-29",
+   "total": 245,
+   "listed": 245,
+   "brands": {
+    "Aestura": {
+     "slug": "aestura",
+     "name": "Aestura",
+     "rank": 36,
+     "entities": 2,
+     "cells": [
+      {
+       "model_id": "serpapi/google-ai-overview",
+       "trials": 8,
+       "mentions": 0
+      },
+      {
+       "model_id": "openai/gpt-6-luna",
+       "trials": 8,
+       "mentions": 1
+      },
+      {
+       "model_id": "anthropic/claude-haiku-5.5",
+       "trials": 8,
+       "mentions": 0
+      },
+      {
+       "model_id": "google/gemini-3.5-flash-lite",
+       "trials": 8,
+       "mentions": 1
+      },
+      {
+       "model_id": "serpapi/google-ai-mode",
+       "trials": 8,
+       "mentions": 2
+      },
+      {
+       "model_id": "serpapi/bing-copilot",
+       "trials": 8,
+       "mentions": 0
+      }
+     ],
+     "total": {
+      "trials": 48,
+      "mentions": 4
+     }
+    },
+    "Torriden": {
+     "slug": "torriden-2",
+     "name": "Torriden",
+     "rank": 38,
+     "entities": 1,
+     "cells": [
+      {
+       "model_id": "serpapi/google-ai-overview",
+       "trials": 8,
+       "mentions": 0
+      },
+      {
+       "model_id": "openai/gpt-6-luna",
+       "trials": 8,
+       "mentions": 0
+      },
+      {
+       "model_id": "anthropic/claude-haiku-5.5",
+       "trials": 8,
+       "mentions": 1
+      },
+      {
+       "model_id": "google/gemini-3.5-flash-lite",
+       "trials": 8,
+       "mentions": 1
+      },
+      {
+       "model_id": "serpapi/google-ai-mode",
+       "trials": 8,
+       "mentions": 1
+      },
+      {
+       "model_id": "serpapi/bing-copilot",
+       "trials": 8,
+       "mentions": 1
+      }
+     ],
+     "total": {
+      "trials": 48,
+      "mentions": 4
+     }
+    },
+    "Round Lab": {
+     "slug": "round-lab",
+     "name": "Round Lab",
+     "rank": 25,
+     "entities": 1,
+     "cells": [
+      {
+       "model_id": "serpapi/google-ai-overview",
+       "trials": 8,
+       "mentions": 0
+      },
+      {
+       "model_id": "openai/gpt-6-luna",
+       "trials": 8,
+       "mentions": 1
+      },
+      {
+       "model_id": "anthropic/claude-haiku-5.5",
+       "trials": 8,
+       "mentions": 1
+      },
+      {
+       "model_id": "google/gemini-3.5-flash-lite",
+       "trials": 8,
+       "mentions": 1
+      },
+      {
+       "model_id": "serpapi/google-ai-mode",
+       "trials": 8,
+       "mentions": 1
+      },
+      {
+       "model_id": "serpapi/bing-copilot",
+       "trials": 8,
+       "mentions": 0
+      }
+     ],
+     "total": {
+      "trials": 48,
+      "mentions": 4
+     }
+    },
+    "Dr.G": null,
+    "Sulwhasoo": {
+     "slug": "sulwhasoo",
+     "name": "Sulwhasoo",
+     "rank": 27,
+     "entities": 1,
+     "cells": [
+      {
+       "model_id": "serpapi/google-ai-overview",
+       "trials": 8,
+       "mentions": 1
+      },
+      {
+       "model_id": "openai/gpt-6-luna",
+       "trials": 8,
+       "mentions": 0
+      },
+      {
+       "model_id": "anthropic/claude-haiku-5.5",
+       "trials": 8,
+       "mentions": 2
+      },
+      {
+       "model_id": "google/gemini-3.5-flash-lite",
+       "trials": 8,
+       "mentions": 0
+      },
+      {
+       "model_id": "serpapi/google-ai-mode",
+       "trials": 8,
+       "mentions": 1
+      },
+      {
+       "model_id": "serpapi/bing-copilot",
+       "trials": 8,
+       "mentions": 1
+      }
+     ],
+     "total": {
+      "trials": 48,
+      "mentions": 5
+     }
+    },
+    "IOPE": null,
+    "Illiyoon": {
+     "slug": "illiyoon",
+     "name": "Illiyoon",
+     "rank": 108,
+     "entities": 1,
+     "cells": [
+      {
+       "model_id": "serpapi/google-ai-overview",
+       "trials": 8,
+       "mentions": 0
+      },
+      {
+       "model_id": "openai/gpt-6-luna",
+       "trials": 8,
+       "mentions": 1
+      },
+      {
+       "model_id": "anthropic/claude-haiku-5.5",
+       "trials": 8,
+       "mentions": 0
+      },
+      {
+       "model_id": "google/gemini-3.5-flash-lite",
+       "trials": 8,
+       "mentions": 0
+      },
+      {
+       "model_id": "serpapi/google-ai-mode",
+       "trials": 8,
+       "mentions": 0
+      },
+      {
+       "model_id": "serpapi/bing-copilot",
+       "trials": 8,
+       "mentions": 0
+      }
+     ],
+     "total": {
+      "trials": 48,
+      "mentions": 1
+     }
+    }
+   }
+  },
+  "products-beauty-cleansing": {
+   "week_start": "2026-11-29",
+   "total": 137,
+   "listed": 137,
+   "brands": {
+    "Beplain": null,
+    "Banila Co": {
+     "slug": "banila-co-clean-it-zero-balm",
+     "name": "Banila Co Clean It Zero Balm",
+     "rank": 18,
+     "entities": 1,
+     "cells": [
+      {
+       "model_id": "serpapi/google-ai-overview",
+       "trials": 6,
+       "mentions": 0
+      },
+      {
+       "model_id": "openai/gpt-6-luna",
+       "trials": 6,
+       "mentions": 1
+      },
+      {
+       "model_id": "anthropic/claude-haiku-5.5",
+       "trials": 6,
+       "mentions": 1
+      },
+      {
+       "model_id": "google/gemini-3.5-flash-lite",
+       "trials": 6,
+       "mentions": 0
+      },
+      {
+       "model_id": "serpapi/google-ai-mode",
+       "trials": 6,
+       "mentions": 1
+      },
+      {
+       "model_id": "serpapi/bing-copilot",
+       "trials": 6,
+       "mentions": 1
+      }
+     ],
+     "total": {
+      "trials": 36,
+      "mentions": 4
+     }
+    },
+    "Round Lab": null,
+    "Dr.G": null
+   }
+  },
+  "products-beauty-toner": {
+   "week_start": "2026-11-29",
+   "total": 102,
+   "listed": 102,
+   "brands": {
+    "Tonymoly": null,
+    "Beplain": null,
+    "Round Lab": {
+     "slug": "round-lab-dokdo-pads",
+     "name": "Round Lab Dokdo pads",
+     "rank": 39,
+     "entities": 1,
+     "cells": [
+      {
+       "model_id": "serpapi/google-ai-overview",
+       "trials": 4,
+       "mentions": 0
+      },
+      {
+       "model_id": "openai/gpt-6-luna",
+       "trials": 4,
+       "mentions": 0
+      },
+      {
+       "model_id": "anthropic/claude-haiku-5.5",
+       "trials": 4,
+       "mentions": 0
+      },
+      {
+       "model_id": "google/gemini-3.5-flash-lite",
+       "trials": 4,
+       "mentions": 1
+      },
+      {
+       "model_id": "serpapi/google-ai-mode",
+       "trials": 4,
+       "mentions": 1
+      },
+      {
+       "model_id": "serpapi/bing-copilot",
+       "trials": 4,
+       "mentions": 0
+      }
+     ],
+     "total": {
+      "trials": 24,
+      "mentions": 2
+     }
+    },
+    "Abib": {
+     "slug": "abib-yuja-probiotics-blemish-pad",
+     "name": "Abib Yuja Probiotics Blemish Pad",
+     "rank": 58,
+     "entities": 1,
+     "cells": [
+      {
+       "model_id": "serpapi/google-ai-overview",
+       "trials": 4,
+       "mentions": 0
+      },
+      {
+       "model_id": "openai/gpt-6-luna",
+       "trials": 4,
+       "mentions": 0
+      },
+      {
+       "model_id": "anthropic/claude-haiku-5.5",
+       "trials": 4,
+       "mentions": 1
+      },
+      {
+       "model_id": "google/gemini-3.5-flash-lite",
+       "trials": 4,
+       "mentions": 0
+      },
+      {
+       "model_id": "serpapi/google-ai-mode",
+       "trials": 4,
+       "mentions": 0
+      },
+      {
+       "model_id": "serpapi/bing-copilot",
+       "trials": 4,
+       "mentions": 0
+      }
+     ],
+     "total": {
+      "trials": 24,
+      "mentions": 1
+     }
+    },
+    "Torriden": {
+     "slug": "torriden-dive-in",
+     "name": "Torriden Dive-In",
+     "rank": 51,
+     "entities": 2,
+     "cells": [
+      {
+       "model_id": "serpapi/google-ai-overview",
+       "trials": 4,
+       "mentions": 0
+      },
+      {
+       "model_id": "openai/gpt-6-luna",
+       "trials": 4,
+       "mentions": 0
+      },
+      {
+       "model_id": "anthropic/claude-haiku-5.5",
+       "trials": 4,
+       "mentions": 1
+      },
+      {
+       "model_id": "google/gemini-3.5-flash-lite",
+       "trials": 4,
+       "mentions": 0
+      },
+      {
+       "model_id": "serpapi/google-ai-mode",
+       "trials": 4,
+       "mentions": 0
+      },
+      {
+       "model_id": "serpapi/bing-copilot",
+       "trials": 4,
+       "mentions": 0
+      }
+     ],
+     "total": {
+      "trials": 24,
+      "mentions": 1
+     }
+    }
+   }
+  },
+  "products-beauty-serum": {
+   "week_start": "2026-11-29",
+   "total": 159,
+   "listed": 159,
+   "brands": {
+    "IOPE": null,
+    "Torriden": null,
+    "Goodal": null,
+    "Innisfree": {
+     "slug": "innisfree-green-tea-hyaluronic-acid-serum",
+     "name": "Innisfree Green Tea Hyaluronic Acid Serum",
+     "rank": 62,
+     "entities": 1,
+     "cells": [
+      {
+       "model_id": "serpapi/google-ai-overview",
+       "trials": 6,
+       "mentions": 1
+      },
+      {
+       "model_id": "openai/gpt-6-luna",
+       "trials": 6,
+       "mentions": 0
+      },
+      {
+       "model_id": "anthropic/claude-haiku-5.5",
+       "trials": 6,
+       "mentions": 0
+      },
+      {
+       "model_id": "google/gemini-3.5-flash-lite",
+       "trials": 6,
+       "mentions": 0
+      },
+      {
+       "model_id": "serpapi/google-ai-mode",
+       "trials": 6,
+       "mentions": 0
+      },
+      {
+       "model_id": "serpapi/bing-copilot",
+       "trials": 6,
+       "mentions": 0
+      }
+     ],
+     "total": {
+      "trials": 36,
+      "mentions": 1
+     }
+    },
+    "Round Lab": null
+   }
+  },
+  "products-beauty-moisturizer": {
+   "week_start": "2026-11-29",
+   "total": 188,
+   "listed": 188,
+   "brands": {
+    "Aestura": null,
+    "Illiyoon": null,
+    "S.Nature": null,
+    "Torriden": null,
+    "Dr.G": null,
+    "Sulwhasoo": null,
+    "Tonymoly": null
+   }
+  },
+  "products-beauty-masks": {
+   "week_start": "2026-11-29",
+   "total": 105,
+   "listed": 105,
+   "brands": {
+    "Beplain": null,
+    "Torriden": null,
+    "Abib": null
+   }
+  },
+  "products-beauty-suncare": {
+   "week_start": "2026-11-29",
+   "total": 250,
+   "listed": 250,
+   "brands": {
+    "Round Lab": {
+     "slug": "round-lab-birch-juice",
+     "name": "Round Lab Birch Juice",
+     "rank": 50,
+     "entities": 2,
+     "cells": [
+      {
+       "model_id": "serpapi/google-ai-overview",
+       "trials": 9,
+       "mentions": 0
+      },
+      {
+       "model_id": "openai/gpt-6-luna",
+       "trials": 9,
+       "mentions": 1
+      },
+      {
+       "model_id": "anthropic/claude-haiku-5.5",
+       "trials": 9,
+       "mentions": 1
+      },
+      {
+       "model_id": "google/gemini-3.5-flash-lite",
+       "trials": 9,
+       "mentions": 0
+      },
+      {
+       "model_id": "serpapi/google-ai-mode",
+       "trials": 9,
+       "mentions": 0
+      },
+      {
+       "model_id": "serpapi/bing-copilot",
+       "trials": 9,
+       "mentions": 0
+      }
+     ],
+     "total": {
+      "trials": 54,
+      "mentions": 2
+     }
+    },
+    "Goodal": null,
+    "Dr.G": null,
+    "Aestura": null
+   }
+  },
+  "products-beauty-base-makeup": {
+   "week_start": "2026-11-29",
+   "total": 256,
+   "listed": 256,
+   "brands": {
+    "Jung Saem Mool": null,
+    "Hera": null,
+    "Clio": null
+   }
+  },
+  "products-beauty-lip": {
+   "week_start": "2026-11-29",
+   "total": 177,
+   "listed": 177,
+   "brands": {
+    "Tonymoly": null,
+    "Peripera": null,
+    "Etude": null,
+    "Romand": {
+     "slug": "rom-nd-juicy-lasting-tint",
+     "name": "Rom&nd Juicy Lasting Tint",
+     "rank": 128,
+     "entities": 1,
+     "cells": [
+      {
+       "model_id": "serpapi/google-ai-overview",
+       "trials": 5,
+       "mentions": 0
+      },
+      {
+       "model_id": "openai/gpt-6-luna",
+       "trials": 5,
+       "mentions": 0
+      },
+      {
+       "model_id": "anthropic/claude-haiku-5.5",
+       "trials": 5,
+       "mentions": 0
+      },
+      {
+       "model_id": "google/gemini-3.5-flash-lite",
+       "trials": 5,
+       "mentions": 0
+      },
+      {
+       "model_id": "serpapi/google-ai-mode",
+       "trials": 5,
+       "mentions": 1
+      },
+      {
+       "model_id": "serpapi/bing-copilot",
+       "trials": 5,
+       "mentions": 0
+      }
+     ],
+     "total": {
+      "trials": 30,
+      "mentions": 1
+     }
+    },
+    "Hera": null,
+    "Torriden": null
+   }
+  },
+  "products-beauty-haircare": {
+   "week_start": "2026-11-29",
+   "total": 422,
+   "listed": 422,
+   "brands": {
+    "Dashu": null,
+    "Mise en Scene": null
+   }
+  },
+  "products-beauty-scalp": {
+   "week_start": "2026-11-29",
+   "total": 126,
+   "listed": 126,
+   "brands": {
+    "Labo-H": null,
+    "Ryo": null,
+    "Dr.ForHair": null,
+    "Round Lab": null,
+    "Aromatica": null
+   }
+  },
+  "products-beauty-bath": {
+   "week_start": "2026-11-29",
+   "total": 309,
+   "listed": 309,
+   "brands": {
+    "Illiyoon": null,
+    "Kundal": null,
+    "Derma:B": null
+   }
+  },
+  "products-food-instant": {
+   "week_start": "2026-11-29",
+   "total": 358,
+   "listed": 358,
+   "brands": {
+    "Hetbahn": null,
+    "Ottogi": {
+     "slug": "ottogi",
+     "name": "Ottogi",
+     "rank": 107,
+     "entities": 2,
+     "cells": [
+      {
+       "model_id": "serpapi/google-ai-overview",
+       "trials": 10,
+       "mentions": 0
+      },
+      {
+       "model_id": "openai/gpt-6-luna",
+       "trials": 10,
+       "mentions": 0
+      },
+      {
+       "model_id": "anthropic/claude-haiku-5.5",
+       "trials": 10,
+       "mentions": 0
+      },
+      {
+       "model_id": "google/gemini-3.5-flash-lite",
+       "trials": 10,
+       "mentions": 2
+      },
+      {
+       "model_id": "serpapi/google-ai-mode",
+       "trials": 10,
+       "mentions": 0
+      },
+      {
+       "model_id": "serpapi/bing-copilot",
+       "trials": 10,
+       "mentions": 0
+      }
+     ],
+     "total": {
+      "trials": 60,
+      "mentions": 2
+     }
+    },
+    "CJ": null
+   }
+  },
+  "products-food-snacks": {
+   "week_start": "2026-11-29",
+   "total": 332,
+   "listed": 332,
+   "brands": {
+    "Lotte": null,
+    "Nongshim": null,
+    "Orion": null
+   }
+  },
+  "products-food-condiments": {
+   "week_start": "2026-11-29",
+   "total": 329,
+   "listed": 329,
+   "brands": {
+    "Chung Jung One": null,
+    "Sempio": {
+     "slug": "sempio-naturally-brewed",
+     "name": "Sempio Naturally Brewed",
+     "rank": 181,
+     "entities": 1,
+     "cells": [
+      {
+       "model_id": "serpapi/google-ai-overview",
+       "trials": 10,
+       "mentions": 0
+      },
+      {
+       "model_id": "openai/gpt-6-luna",
+       "trials": 10,
+       "mentions": 0
+      },
+      {
+       "model_id": "anthropic/claude-haiku-5.5",
+       "trials": 10,
+       "mentions": 1
+      },
+      {
+       "model_id": "google/gemini-3.5-flash-lite",
+       "trials": 10,
+       "mentions": 0
+      },
+      {
+       "model_id": "serpapi/google-ai-mode",
+       "trials": 10,
+       "mentions": 0
+      },
+      {
+       "model_id": "serpapi/bing-copilot",
+       "trials": 10,
+       "mentions": 0
+      }
+     ],
+     "total": {
+      "trials": 60,
+      "mentions": 1
+     }
+    },
+    "Buldak": null,
+    "Ottogi": null
+   }
+  },
+  "products-food-tea": {
+   "week_start": "2026-11-29",
+   "total": 287,
+   "listed": 287,
+   "brands": {
+    "Osulloc": null,
+    "Maxim": null,
+    "Teazen": null
+   }
+  },
+  "products-food-energy-drinks": {
+   "week_start": "2026-11-29",
+   "total": 207,
+   "listed": 207,
+   "brands": {
+    "Hot6": null,
+    "Bacchus": null
+   }
+  },
+  "products-food-frozen": {
+   "week_start": "2026-11-29",
+   "total": 298,
+   "listed": 298,
+   "brands": {
+    "Lalasweet": null,
+    "Melona": null
+   }
+  },
+  "products-home-appliances-small": {
+   "week_start": "2026-11-29",
+   "total": 348,
+   "listed": 348,
+   "brands": {
+    "Minix": null,
+    "Cuckoo": {
+     "slug": "cuckoo",
+     "name": "Cuckoo",
+     "rank": 67,
+     "entities": 5,
+     "cells": [
+      {
+       "model_id": "serpapi/google-ai-overview",
+       "trials": 12,
+       "mentions": 1
+      },
+      {
+       "model_id": "openai/gpt-6-luna",
+       "trials": 12,
+       "mentions": 0
+      },
+      {
+       "model_id": "anthropic/claude-haiku-5.5",
+       "trials": 12,
+       "mentions": 0
+      },
+      {
+       "model_id": "google/gemini-3.5-flash-lite",
+       "trials": 12,
+       "mentions": 1
+      },
+      {
+       "model_id": "serpapi/google-ai-mode",
+       "trials": 12,
+       "mentions": 0
+      },
+      {
+       "model_id": "serpapi/bing-copilot",
+       "trials": 12,
+       "mentions": 0
+      }
+     ],
+     "total": {
+      "trials": 72,
+      "mentions": 2
+     }
+    },
+    "Hurom": null
+   }
+  },
+  "products-home-vacuums": {
+   "week_start": "2026-11-29",
+   "total": 268,
+   "listed": 268,
+   "brands": {
+    "LG": null,
+    "Samsung": {
+     "slug": "samsung",
+     "name": "Samsung",
+     "rank": 89,
+     "entities": 4,
+     "cells": [
+      {
+       "model_id": "serpapi/google-ai-overview",
+       "trials": 11,
+       "mentions": 0
+      },
+      {
+       "model_id": "openai/gpt-6-luna",
+       "trials": 11,
+       "mentions": 0
+      },
+      {
+       "model_id": "anthropic/claude-haiku-5.5",
+       "trials": 11,
+       "mentions": 1
+      },
+      {
+       "model_id": "google/gemini-3.5-flash-lite",
+       "trials": 11,
+       "mentions": 0
+      },
+      {
+       "model_id": "serpapi/google-ai-mode",
+       "trials": 11,
+       "mentions": 0
+      },
+      {
+       "model_id": "serpapi/bing-copilot",
+       "trials": 11,
+       "mentions": 1
+      }
+     ],
+     "total": {
+      "trials": 66,
+      "mentions": 2
+     }
+    }
+   }
+  },
+  "products-home-air": {
+   "week_start": "2026-11-29",
+   "total": 281,
+   "listed": 281,
+   "brands": {
+    "LG": {
+     "slug": "lg-2",
+     "name": "LG",
+     "rank": 31,
+     "entities": 4,
+     "cells": [
+      {
+       "model_id": "serpapi/google-ai-overview",
+       "trials": 10,
+       "mentions": 1
+      },
+      {
+       "model_id": "openai/gpt-6-luna",
+       "trials": 10,
+       "mentions": 1
+      },
+      {
+       "model_id": "anthropic/claude-haiku-5.5",
+       "trials": 10,
+       "mentions": 0
+      },
+      {
+       "model_id": "google/gemini-3.5-flash-lite",
+       "trials": 10,
+       "mentions": 0
+      },
+      {
+       "model_id": "serpapi/google-ai-mode",
+       "trials": 10,
+       "mentions": 0
+      },
+      {
+       "model_id": "serpapi/bing-copilot",
+       "trials": 10,
+       "mentions": 0
+      }
+     ],
+     "total": {
+      "trials": 60,
+      "mentions": 2
+     }
+    },
+    "Samsung": null,
+    "Navien": null
+   }
+  },
+  "products-home-water-purifiers": {
+   "week_start": "2026-11-29",
+   "total": 118,
+   "listed": 118,
+   "brands": {
+    "Coway": null,
+    "SK Magic": null,
+    "LG": null,
+    "Cuckoo": null
+   }
+  },
+  "products-home-cookware": {
+   "week_start": "2026-11-29",
+   "total": 279,
+   "listed": 279,
+   "brands": {
+    "Hanil": null
+   }
+  },
+  "products-baby-care": {
+   "week_start": "2026-11-29",
+   "total": 248,
+   "listed": 248,
+   "brands": {
+    "Atopalm": null,
+    "Illiyoon": null
+   }
+  }
+ },
+ "fetched_at": "2026-12-21T21:51:00.655Z"
+}

@@ -33,13 +33,18 @@ jobs:
           GENRANK_API_KEY: ${{ secrets.GENRANK_API_KEY }}
           BUDGET: '600'
         run: node scripts/fetch.mjs ${{ inputs.force && '--force' || '' }}
+      - name: 여권 도장(브랜드별 AI 언급) 받기 — 북미 측정 주가 바뀐 품목만
+        env:
+          GENRANK_API_KEY: ${{ secrets.GENRANK_API_KEY }}
+          BUDGET: "200"
+        run: node scripts/fetch-passport.mjs
       - name: 첫 화면·카테고리 쪽 HTML 미리 그리기
         run: node scripts/prerender.mjs
       - name: 바뀐 데이터 커밋
         run: |
           git config user.name "radar-bot"
           git config user.email "radar-bot@users.noreply.github.com"
-          git add data index.html c prep
+          git add data index.html c prep passport
           if git diff --cached --quiet; then
             echo "바뀐 데이터 없음"
           else
