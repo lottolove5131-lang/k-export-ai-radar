@@ -1,6 +1,6 @@
 import { surfaceName, genrankCategory, genrankEntity, formatWeek, formatMonthEdition, SOURCE_TYPE } from './labels.js';
 import { prepPath, prepFile, brandSlug } from './prep.js';
-import { tradeLine } from './trade.js';
+import { tradeLine, uniqueBrands } from './trade.js';
 
 const esc = (v) =>
   String(v ?? '').replace(/[&<>"']/g, (c) => ({ '&': '&amp;', '<': '&lt;', '>': '&gt;', '"': '&quot;', "'": '&#39;' })[c]);
@@ -217,7 +217,8 @@ export function passportStats(items) {
   const top1Unlisted = items.filter((p) => !p.listed && p.s.kr_rank === 1).length;
   const top1 = items.filter((p) => p.s.kr_rank === 1).length;
   const listedMax = Math.max(0, ...items.filter((p) => p.listed).map((p) => p.stamps));
-  return { n, all6, zero, unlisted, some, surfaces, dist, minTotal: Math.min(...totals), maxTotal: Math.max(...totals), top1Unlisted, top1, listedMax, listedZero: items.filter((p) => p.listed && p.stamps === 0).length };
+  const uniq = uniqueBrands(items);
+  return { uniq, n, all6, zero, unlisted, some, surfaces, dist, minTotal: Math.min(...totals), maxTotal: Math.max(...totals), top1Unlisted, top1, listedMax, listedZero: items.filter((p) => p.listed && p.stamps === 0).length };
 }
 
 function featured(items) {
@@ -226,7 +227,7 @@ function featured(items) {
   return [...top, ...zero];
 }
 
-const FINDER = `<script>(function(){var q=document.getElementById('finder-q'),o=document.getElementById('finder-out');if(!q)return;var L=[].slice.call(document.querySelectorAll('#pick a')).map(function(a){return{h:a.getAttribute('href'),t:a.firstChild.textContent+' · '+a.dataset.c,k:(a.dataset.k||'')+' '+a.textContent}});q.addEventListener('input',function(){var v=q.value.trim().toLowerCase();o.innerHTML='';if(!v)return;L.filter(function(x){return x.k.toLowerCase().indexOf(v)>=0}).slice(0,8).forEach(function(x){var li=document.createElement('li'),a=document.createElement('a');a.href=x.h;a.textContent=x.t;li.appendChild(a);o.appendChild(li)});if(!o.children.length)o.innerHTML='<li>86개 안에 없습니다</li>'})})()</script>`;
+const FINDER = `<script>(function(){var q=document.getElementById('finder-q'),o=document.getElementById('finder-out');if(!q)return;var L=[].slice.call(document.querySelectorAll('#pick a')).map(function(a){return{h:a.getAttribute('href'),t:a.firstChild.textContent+' · '+a.dataset.c,k:(a.dataset.k||'')+' '+a.textContent}});q.addEventListener('input',function(){var v=q.value.trim().toLowerCase();o.innerHTML='';if(!v)return;L.filter(function(x){return x.k.toLowerCase().indexOf(v)>=0}).slice(0,8).forEach(function(x){var li=document.createElement('li'),a=document.createElement('a');a.href=x.h;a.textContent=x.t;li.appendChild(a);o.appendChild(li)});if(!o.children.length)o.innerHTML='<li>여권 86장 안에 없습니다</li>'})})()</script>`;
 
 export function passportBand(items, sample, { base = '', tradeHtml = '', callHtml = '', findHtml = '' } = {}) {
   const st = passportStats(items);
@@ -235,7 +236,7 @@ export function passportBand(items, sample, { base = '', tradeHtml = '', callHtm
   const max = Math.max(...st.dist, 1);
   const cats = [...new Set(items.map((p) => p.s.key))];
   return `<section class="pp-home">
-  <h1 class="svc">북미 바이어 미팅 전날 밤, 한국 소비재 수출 담당자가 바이어 전화를 미리 받아 보고 여권 한 장과 후속 영문 메일까지 받아 갑니다.</h1>
+  <h1 class="svc"><span class="svc-title">내일 만날 바이어가 오늘 밤 전화합니다</span>북미 바이어 미팅 전날 밤, 한국 소비재 수출 담당자가 바이어 전화를 미리 받아 보고 여권 한 장과 후속 영문 메일까지 받아 갑니다.</h1>
   ${findHtml}
   ${callHtml}
   <section class="again-box" data-again aria-label="지난 연습과 다음 측정">
@@ -248,10 +249,10 @@ export function passportBand(items, sample, { base = '', tradeHtml = '', callHtm
   <p class="pp-kicker">통화 뒤에 나오는 근거 · 브랜드 여권</p>
   <p class="pp-lede pp-who">전화에서 받은 질문의 숫자가 여기 있습니다. 미국 AI 6곳이 우리 브랜드를 답에 꺼냈는지 도장으로 찍고, 오늘 할 일 한 가지와 인용 매체에 보낼 영문 메일 초안까지 이어 줍니다.</p>
   <form class="finder" role="search" onsubmit="return false">
-    <label for="finder-q">브랜드 고르기 <small>${st.n}개 · 영문·한글</small></label>
+    <label for="finder-q">브랜드 고르기 <small>브랜드 ${st.uniq.total}곳 · 여권 ${st.n}장 · 영문·한글</small></label>
     <input id="finder-q" type="search" placeholder="예: Torriden, 라운드랩, Orion" autocomplete="off">
     <ul class="finder-out" id="finder-out" aria-live="polite"></ul>
-    <p class="finder-pick">${featured(items).map((p) => `<a href="${base}${prepPath(p.s.key, p.s.brand)}">${esc(p.s.brand)} <small>${esc(p.s.name_ko)}</small></a>`).join('')}<a class="all" href="#pick">${st.n}개 전부 ↓</a></p>
+    <p class="finder-pick">${featured(items).map((p) => `<a href="${base}${prepPath(p.s.key, p.s.brand)}">${esc(p.s.brand)} <small>${esc(p.s.name_ko)}</small></a>`).join('')}<a class="all" href="#pick">여권 ${st.n}장 전부 ↓</a></p>
   </form>
   <ol class="three"><li><b>전화 3번</b><span>바이어 질문에 답을 골라 리허설</span></li><li><b>여권 한 장</b><span>AI 6곳 입국 도장·가중치·한국 순위</span></li><li><b>후속 영문 메일</b><span>고른 답 그대로 초안, A4 한 장 메모까지</span></li></ol>
   <p class="again">한국 순위는 매주 월요일, 북미 도장은 매달 GitHub Actions가 GenRank에서 새로 받아 다시 그립니다. 다시 열면 지난 방문 뒤 바뀐 도장·순위를 맨 위에 보여 줍니다.</p>
@@ -259,22 +260,23 @@ export function passportBand(items, sample, { base = '', tradeHtml = '', callHtm
   ${passportCard(sample, { base })}
   <p class="pp-actions"><a class="btn" href="${base}${prepPath(sample.s.key, sample.s.brand)}">이 여권의 오늘 할 일·메일 초안</a> <a class="btn ghost" href="${base}${passPath(sample.s.key, sample.s.brand)}" download>여권 그림 저장(PNG)</a></p>
   <section class="pp-find" aria-labelledby="find-h">
-    <h2 id="find-h">${st.n}개 여권을 모아 보니 <small>북미 ${esc(formatMonthEdition(sample.s.weeks.na))} 측정 · 브랜드마다 AI 6곳 × 답 8개</small></h2>
+    <h2 id="find-h">여권 ${st.n}장을 모아 보니 <small>브랜드 ${st.uniq.total}곳(품목마다 따로 센 장 수) · 북미 ${esc(formatMonthEdition(sample.s.weeks.na))} 측정 · 브랜드마다 AI 6곳 × 답 8개</small></h2>
     <ul class="facts">
-      <li><b>${st.unlisted}곳 / ${st.n}곳</b><span>미국 AI 측정 목록(품목당 ${st.minTotal}~${st.maxTotal}개 브랜드·제품)에 이름조차 없음 — 한국 AI 1위 ${st.top1}곳 중 ${st.top1Unlisted}곳 포함</span></li>
-      <li><b>${st.n - st.unlisted}곳</b><span>목록에는 있지만 15위 밖 — 모두 도장 1개 이상, 6곳 전부에서 받은 브랜드는 ${st.all6}곳(최다 ${st.listedMax}개)</span></li>
-      <li><b>${esc(stingy.label)} ${stingy.stamped}곳</b><span>${stingy.share === Math.max(...st.surfaces.map((x) => x.share)) ? `비중 ${stingy.share}%로 가장 큰 AI가 도장은 가장 적게 찍음` : `도장을 가장 적게 찍은 AI(비중 ${stingy.share}%)`}${st.surfaces[1] && st.surfaces[1].stamped === stingy.stamped ? `(${esc(st.surfaces[1].label)}도 ${stingy.stamped}곳)` : ''} — 가장 많이 찍은 ${esc(generous.label)}는 ${generous.stamped}곳</span></li>
+      <li><b>브랜드 ${st.uniq.total}곳 중 ${st.uniq.unlisted}곳</b><span>이름으로 묶어 센 고유 브랜드 기준, 미국 AI 측정 목록(품목당 ${st.minTotal}~${st.maxTotal}개 브랜드·제품) 어디에도 이름이 없음. 한 품목이라도 나오면 「있음」으로 셈</span></li>
+      <li><b>여권 ${st.n}장 중 ${st.unlisted}장</b><span>자기 품목의 미국 AI 측정 목록에 이름조차 없음 — 한국 AI 1위 여권 ${st.top1}장 중 ${st.top1Unlisted}장 포함</span></li>
+      <li><b>여권 ${st.n - st.unlisted}장</b><span>목록에는 있지만 15위 밖 — 모두 도장 1개 이상, 6곳 전부에서 받은 여권은 ${st.all6}장(최다 ${st.listedMax}개)</span></li>
+      <li><b>${esc(stingy.label)} ${stingy.stamped}장</b><span>${stingy.share === Math.max(...st.surfaces.map((x) => x.share)) ? `비중 ${stingy.share}%로 가장 큰 AI가 도장은 가장 적게 찍음` : `도장을 가장 적게 찍은 AI(비중 ${stingy.share}%)`}${st.surfaces[1] && st.surfaces[1].stamped === stingy.stamped ? `(${esc(st.surfaces[1].label)}도 ${stingy.stamped}장)` : ''} — 가장 많이 찍은 ${esc(generous.label)}는 ${generous.stamped}장</span></li>
     </ul>
-    <figure class="dist"><figcaption>도장 개수별 브랜드 수</figcaption>
+    <figure class="dist"><figcaption>도장 개수별 여권 수</figcaption>
       <ol>${st.dist.map((v, k) => `<li style="--h:${Math.round((v / max) * 100)}"><span class="v">${v}</span><span class="bar"></span><span class="k">${k}개</span></li>`).join('')}</ol>
     </figure>
-    <table class="by-ai"><caption>AI 서비스별 도장 찍어 준 브랜드 수 (${st.n}곳 중)</caption><tbody>
-      ${st.surfaces.map((x) => `<tr><th>${esc(x.label)} <small>비중 ${x.share}%</small></th><td><span class="hb" style="--w:${Math.round((x.stamped / st.n) * 100)}"></span>${x.stamped}곳</td></tr>`).join('')}
+    <table class="by-ai"><caption>AI 서비스별 도장 찍어 준 여권 수 (${st.n}장 중)</caption><tbody>
+      ${st.surfaces.map((x) => `<tr><th>${esc(x.label)} <small>비중 ${x.share}%</small></th><td><span class="hb" style="--w:${Math.round((x.stamped / st.n) * 100)}"></span>${x.stamped}장</td></tr>`).join('')}
     </tbody></table>
   </section>
   ${tradeHtml}
   <section id="pick" class="pp-pick">
-    <h2>브랜드 고르기 <small>${st.n}개 여권 · 도장 많은 순</small></h2>
+    <h2>브랜드 고르기 <small>여권 ${st.n}장 · 도장 많은 순</small></h2>
     ${[...cats].sort((x, y) => Math.max(...items.filter((p) => p.s.key === y).map((p) => p.stamps)) - Math.max(...items.filter((p) => p.s.key === x).map((p) => p.stamps))).map((key) => { const g = items.filter((p) => p.s.key === key).sort((a, b) => b.stamps - a.stamps || a.s.kr_rank - b.s.kr_rank); return `<div class="pick-row"><b>${esc(g[0].s.name_ko)}</b><span>${g.map((p) => `<a href="${base}${prepPath(p.s.key, p.s.brand)}" data-k="${esc(p.s.kr_name)} ${esc(p.s.name_ko)}" data-c="${esc(p.s.name_ko)} · 도장 ${p.stamps}/6">${esc(p.s.brand)}<i class="dots" aria-label="도장 ${p.stamps}개">${'●'.repeat(p.stamps)}${'○'.repeat(6 - p.stamps)}</i></a>`).join('')}</span></div>`; }).join('')}
   </section>
   ${FINDER}
@@ -285,7 +287,7 @@ export function passportBand(items, sample, { base = '', tradeHtml = '', callHtm
 export function passportHub(items) {
   const cats = [...new Set(items.map((p) => p.s.key))];
   return `<nav class="crumb"><a href="../index.html">← 첫 화면</a></nav>
-  <section class="pp-wrap"><p class="pp-kicker">AI 입국심사</p><h1 class="pp-title">미국 AI 여권 ${items.length}개 <span>도장 많은 순</span></h1>
+  <section class="pp-wrap"><p class="pp-kicker">AI 입국심사</p><h1 class="pp-title">미국 AI 여권 ${items.length}장 <span>도장 많은 순</span></h1>
   ${cats.map((key) => { const g = items.filter((p) => p.s.key === key).sort((a, b) => b.stamps - a.stamps || a.s.kr_rank - b.s.kr_rank); return `<div class="pick-row"><b>${esc(g[0].s.name_ko)}</b><span>${g.map((p) => `<a href="${prepFile(p.s.key, p.s.brand)}">${esc(p.s.brand)}<i class="dots" aria-label="도장 ${p.stamps}개">${'●'.repeat(p.stamps)}${'○'.repeat(6 - p.stamps)}</i></a>`).join('')}</span></div>`; }).join('')}
   </section>`;
 }

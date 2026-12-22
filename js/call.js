@@ -27,6 +27,10 @@ const dn = (d) => DOM_EN[d] || d;
 
 const NUM = ['zero', 'one', 'two', 'three', 'four', 'five', 'six', 'seven', 'eight', 'nine', 'ten'];
 const w = (n) => (n >= 0 && n <= 10 ? NUM[n] : String(n));
+const TEENS = ['ten', 'eleven', 'twelve', 'thirteen', 'fourteen', 'fifteen', 'sixteen', 'seventeen', 'eighteen', 'nineteen'];
+const TENS = ['', '', 'twenty', 'thirty', 'forty', 'fifty', 'sixty', 'seventy', 'eighty', 'ninety'];
+const numEn = (n) => (n < 10 ? NUM[n] : n < 20 ? TEENS[n - 10] : n < 100 ? TENS[Math.floor(n / 10)] + (n % 10 ? `-${NUM[n % 10]}` : '') : String(n));
+const cap = (t) => t.charAt(0).toUpperCase() + t.slice(1);
 
 const PRODUCT_ALIAS = new Set(['포카칩', '빈츠', '새우깡', '신라면', '독도 토너', '독도 클렌저', '녹두모공', '녹두 ', '불닭', '갤럭시', '맥심', '카누', '삼양']);
 const BRAND_REST = /^(?:\s*(?:전자|식품|제일제당|Electronics)|\s*\([^)]*\))?$/;
@@ -186,8 +190,22 @@ const cardRivals = (f) => [
 
 function t1(f, v) {
   const gap = v.missing[0];
+  const u = f.uniq;
+  const wide = u && u.unlisted > 0;
   const buyer =
-    v.mode === 'gap'
+    wide && v.mode === 'gap'
+      ? { en: fit(`${cap(numEn(u.unlisted))} of ${numEn(u.total)} top Korean brands never show up on US AI lists. ${f.brand} does, but not in ${aiEn(gap.id)}. Why?`,
+          `${cap(numEn(u.unlisted))} of ${numEn(u.total)} top brands never show up on US AI lists. ${f.brand} does, but not in ${aiEn(gap.id)}. Why?`,
+          `${cap(numEn(u.unlisted))} of ${numEn(u.total)} brands never show up on US AI lists. ${f.brand} does, but not in ${aiEn(gap.id)}. Why?`,
+          `${cap(numEn(u.unlisted))} of ${numEn(u.total)} never show up on US AI lists. ${f.brand} does, but not in ${aiEn(gap.id)}. Why?`,
+          `Quick question before tomorrow. I checked ${aiEn(gap.id)} for ${v.cat} — ${f.brand} didn't show up. Why?`),
+          ko: `한국 AI 상위 브랜드 ${u.total}곳 중 ${u.unlisted}곳은 미국 AI 목록 어디에도 없더군요. ${josa(f.kr_name, '은는')} 나오긴 하는데 ${gap.ko}엔 없던데요. 왜죠?` }
+      : wide && v.mode === 'none'
+        ? { en: fit(`${cap(numEn(u.unlisted))} of ${numEn(u.total)} top Korean brands never show up on US AI lists, including ${f.brand}. Why bring you in?`,
+            `${cap(numEn(u.unlisted))} of ${numEn(u.total)} top brands never show up on US AI lists, including ${f.brand}. Why bring you in?`,
+            `I checked US AI answers for ${v.cat} and ${f.brand} isn't listed yet. Why bring you in?`),
+            ko: `한국 AI 상위 브랜드 ${u.total}곳 중 ${u.unlisted}곳이 미국 AI 목록에 없는데, ${f.name_ko}의 ${f.kr_name}도 아직 없더군요. 왜 들여와야 하죠?` }
+      : v.mode === 'gap'
       ? { en: fit(`Quick question before tomorrow. I checked ${aiEn(gap.id)} for ${v.cat} — ${f.brand} didn't show up. Why?`, `I checked ${aiEn(gap.id)} for ${v.cat} — ${f.brand} didn't show up. Why?`),
           ko: `내일 미팅 전에 하나만요. ${gap.ko}에서 ${f.name_ko} 찾아봤는데 ${f.kr_name}, 안 나오던데요. 왜죠?` }
       : v.mode === 'none'
@@ -454,7 +472,7 @@ function mailBullets(f, v, ids) {
 export function tradeFact(f) {
   const t = f.trade;
   if (!t) return null;
-  return `${t.group} 품목(HS ${hsLabel(t.hs)}) ${t.year}년 한국 대미 수출 ${usd(t.value)} · 한국 AI 상위 ${t.n}곳 중 미국 AI 측정 목록에 이름이 있는 곳 ${t.listed}곳 (UN Comtrade와 GenRank 미국 측정을 엮음, 품목 전체 수출액이며 브랜드 수출액이 아님)`;
+  return `${t.group} 품목(HS ${hsLabel(t.hs)}) ${t.year}년 한국 대미 수출 ${usd(t.value)} · 한국 AI 상위 브랜드 ${t.nb}곳 중 미국 AI 측정 목록에 한 번도 없는 곳 ${t.nb - t.nl}곳 (브랜드 이름으로 묶어 센 값, UN Comtrade와 GenRank 미국 측정을 엮음, 품목 전체 수출액이며 브랜드 수출액이 아님)`;
 }
 
 export function callEnd(f, picks) {
@@ -501,7 +519,9 @@ export const BUYER = { name: 'Mock Buyer', role: 'U.S. Retail Buyer', tag: 'Prac
 
 export function openingLine(f) {
   const t = callTurn(f, []);
-  return `<blockquote class="call-open"><p lang="en">${esc(t.buyer.en)}</p><p>${esc(t.buyer.ko)}</p></blockquote>`;
+  const u = f.uniq;
+  const cap2 = u ? `<p class="call-src">근거: 한국 AI 10위 안 브랜드 ${u.total}곳(여권 ${u.passports}장) 중 ${u.unlisted}곳은 미국 AI 측정 목록 어디에도 없음 · <a href="${genrankCategory('en', f.key)}" target="_blank" rel="noopener">GenRank 북미 원문</a> · <a href="${genrankCategory('ko', f.key)}" target="_blank" rel="noopener">한국 원문</a></p>` : '';
+  return `<blockquote class="call-open"><p lang="en">${esc(t.buyer.en)}</p><p>${esc(t.buyer.ko)}</p></blockquote>${cap2}`;
 }
 
 export function transcriptHtml(f) {

@@ -546,3 +546,5 @@ body { font-family: "Pretendard Variable", "Pretendard", "Apple SD Gothic Neo", 
 .call-open p + p { margin-top: 2px; font-size: .85rem; color: var(--ink-2); }
 .call-trade { margin: 8px 0 0; padding: 8px 10px; background: var(--paper); border-radius: 8px; font-size: .84rem; }
 .call-trade b { display: block; color: var(--pp-navy); }
+.svc-title { display: block; font-size: 1.18em; margin-bottom: 4px; }
+.call-src { margin: 4px 0 0; font-size: .74rem; color: var(--ink-2); }

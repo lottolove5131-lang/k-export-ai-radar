@@ -13,7 +13,7 @@ const everyPath = (f) => {
   return out;
 };
 
-test('전화 데이터: 브랜드 86개가 저장 데이터에서 만들어졌다', () => {
+test('전화 데이터: 여권 86장이 저장 데이터에서 만들어졌다', () => {
   assert.equal(FACTS.length, 86);
   const sum = JSON.parse(readFileSync('data/passport_summary.json', 'utf8'));
   for (const s of sum) {
@@ -111,9 +111,9 @@ test('저장 데이터에서 다시 만든 값과 data/call.json이 같다', asy
   const pass = JSON.parse(readFileSync('data/passport.json', 'utf8')).categories[key];
   for (const row of prepRows(c)) {
     const p = passportOf(prepSheet(c, row), pass.brands[row.brand], pass);
-    const { trade, ...rest } = FACTS.find((x) => x.key === key && x.brand === row.brand);
+    const { trade, uniq, ...rest } = FACTS.find((x) => x.key === key && x.brand === row.brand);
     assert.deepEqual(callFacts(c, p), rest);
-    assert.ok(trade && trade.value > 0 && trade.n >= trade.listed);
+    assert.ok(trade && trade.value > 0 && trade.nb >= trade.nl);
   }
 });
 
@@ -228,7 +228,8 @@ test('실수만 고르면 점수가 나빠지고 기본 통화는 실수가 아�
 test('통화 끝에 그 품목의 수출액·미국 AI 목록 수가 한 줄로 붙는다(데이터 있는 품목만)', () => {
   const f = byBrand('Round Lab', 'products-beauty-skincare');
   assert.match(callEnd(f).trade, /13\.1억 달러/);
-  assert.match(callEnd(f).trade, /31곳 중 .*10곳/);
+  assert.match(callEnd(f).trade, /13곳 중 .*6곳/);
+  assert.doesNotMatch(callEnd(f).trade, /31곳/);
   const none = FACTS.find((x) => !x.trade);
   if (none) assert.equal(callEnd(none).trade, null);
 });
@@ -247,8 +248,78 @@ test('첫 화면 맨 위: 서비스 한 줄, 발견 한 줄, 전화 카드, 지�
   assert.ok(i.every((x) => x > 0));
   assert.deepEqual([...i].sort((a, b) => a - b), i);
   assert.match(home, /바이어 전화를 미리 받아 보고 여권 한 장과 후속 영문 메일/);
-  assert.match(home, /13\.1억 달러<\/b>인데, 한국 AI 상위 31곳 중 미국 AI 목록에 이름이 있는 곳은 <b>10곳/);
+  assert.match(home, /한국 AI가 꼽은 54개 브랜드 중 <b>40곳<\/b>은 미국 AI 측정 목록 어디에도 없습니다/);
+  assert.match(home, /2024년 대미 수출 <b>13\.1억 달러<\/b>인 기초 화장품\(6개 품목\)에서도 한국 AI 상위 브랜드 13곳 중 <b>6곳<\/b>/);
+  assert.doesNotMatch(home, /상위 31곳|브랜드 86개|86개 브랜드|69곳 \/ 86곳/);
   assert.match(home, /다음 측정: 한국 순위 매주 월요일 · 북미 도장 매달/);
-  assert.ok(home.includes('<title>내일 만날 미국 바이어가 오늘 밤 전화합니다'));
+  assert.ok(home.includes('<title>내일 만날 바이어가 오늘 밤 전화합니다'));
   assert.ok(home.includes('data-call-open'));
+});
+
+const brandKeyT = (b) => b.toLowerCase().replace(/[^a-z0-9가-힣]/g, '');
+
+test('고유 브랜드 집계: 여권 86장 = 브랜드 54곳, 있음 14·없음 40, 같은 브랜드의 표기 흔들림 없음', () => {
+  const sum = JSON.parse(readFileSync('data/passport_summary.json', 'utf8'));
+  const by = new Map();
+  for (const p of sum) {
+    const k = brandKeyT(p.brand);
+    const e = by.get(k) || { names: new Set(), listed: false };
+    e.names.add(p.brand);
+    e.listed = e.listed || p.listed;
+    by.set(k, e);
+  }
+  for (const e of by.values()) assert.equal(e.names.size, 1, [...e.names].join('/'));
+  const total = by.size;
+  const listed = [...by.values()].filter((e) => e.listed).length;
+  assert.equal(sum.length, 86);
+  assert.equal(total, 54);
+  assert.equal(listed, 14);
+  assert.equal(total - listed, 40);
+  assert.equal(sum.filter((p) => !p.listed).length, 69);
+  for (const f of FACTS) assert.deepEqual(f.uniq, { total, listed, unlisted: total - listed, passports: 86 });
+});
+
+test('기초 화장품: 여권 31장은 브랜드 13곳, 미국 목록에 한 번이라도 나오는 곳 7·한 번도 없는 곳 6', () => {
+  const f = byBrand('Round Lab', 'products-beauty-skincare');
+  assert.equal(f.trade.n, 31);
+  assert.equal(f.trade.nb, 13);
+  assert.equal(f.trade.nl, 7);
+  const sum = JSON.parse(readFileSync('data/passport_summary.json', 'utf8'));
+  const cos = sum.filter((p) => /beauty-(skincare|moisturizer|serum|suncare|toner|masks)$/.test(p.key));
+  assert.equal(cos.length, 31);
+  const set = new Map();
+  for (const p of cos) set.set(brandKeyT(p.brand), (set.get(brandKeyT(p.brand)) || false) || p.listed);
+  assert.equal(set.size, 13);
+  assert.equal([...set.values()].filter(Boolean).length, 7);
+});
+
+test('4개 품목(정수기·헤어·아이스크림·차) 2.5억 달러: 각 품목 미국 목록에 오른 한국 상위 브랜드 0곳', () => {
+  const home = readFileSync('index.html', 'utf8');
+  assert.match(home, /정수기·헤어·아이스크림·차 4개 품목\(2024년 대미 수출 2\.5억 달러\)/);
+  const map = JSON.parse(readFileSync('data/hs_map.json', 'utf8')).categories;
+  const sum = JSON.parse(readFileSync('data/passport_summary.json', 'utf8'));
+  const trade = JSON.parse(readFileSync('data/trade_us.json', 'utf8'));
+  const groups = new Map();
+  for (const p of sum) {
+    const m = map[p.key];
+    if (!m || !m.hs.length) continue;
+    const g = groups.get(m.hs.join('+')) || { ps: [], hs: m.hs };
+    g.ps.push(p);
+    groups.set(m.hs.join('+'), g);
+  }
+  const zero = [...groups.values()].filter((g) => g.ps.every((p) => !p.listed));
+  assert.equal(zero.length, 4);
+  assert.equal(Math.round(zero.reduce((a, g) => a + g.hs.reduce((b, h) => b + trade.value_usd[h], 0), 0) / 1e7) / 10, 2.5);
+});
+
+test('영어 첫 마디: 고유 브랜드 수가 쓰이고 31·86이 브랜드 수로 나오지 않는다', () => {
+  const f = byBrand('Round Lab', 'products-beauty-skincare');
+  assert.match(callTurn(f, []).buyer.en, /^Forty of fifty-four .*never show up on US AI lists\. Round Lab does, but not in/);
+  const none = FACTS.find((x) => x.stamps === 0);
+  assert.match(callTurn(none, []).buyer.en, /never show up on US AI lists, including/);
+  for (const x of FACTS) {
+    for (const p of [[], ['A']]) {
+      assert.ok(!/\b(31|86) (top )?(Korean )?brands/.test(callTurn(x, p).buyer.en), x.brand);
+    }
+  }
 });

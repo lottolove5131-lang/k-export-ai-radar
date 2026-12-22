@@ -54,7 +54,7 @@ test('미국 AI 여권: 브랜드마다 정적 여권·도장 수·그림 파일
   }
   const home = readFileSync('index.html', 'utf8');
   assert.ok(home.includes('<article class="passport"'));
-  assert.ok(home.includes(`${sum.filter((p) => !p.listed).length}곳 / ${sum.length}곳`));
+  assert.ok(home.includes(`여권 ${sum.length}장 중 ${sum.filter((p) => !p.listed).length}장`));
 });
 
 test('오늘 할 일: 여권마다 인용 매체 한 곳과 실제 값이 채워진 영문 메일 초안이 정적으로 있다', async () => {

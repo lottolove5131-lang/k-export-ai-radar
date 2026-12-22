@@ -2,7 +2,7 @@ import { readFileSync, writeFileSync, mkdirSync, readdirSync, rmSync, existsSync
 import { homeView, detailView } from '../js/views.js';
 import { formatWeek, formatMonthEdition } from '../js/labels.js';
 import { prepList, prepRows, prepSheet, prepView, prepHubView, prepFile, nextRefresh } from '../js/prep.js';
-import { tradeOf, tradeRows, tradeSection, tradeLine, findingHtml, tradeForCall } from '../js/trade.js';
+import { tradeOf, tradeRows, tradeSection, tradeLine, findingHtml, tradeForCall, uniqueBrands } from '../js/trade.js';
 import { genrankCategory } from '../js/labels.js';
 import { callFacts, callCard } from '../js/call.js';
 import { passportOf, passportPage, passportBand, passportHub, passPath, verdictLine } from '../js/passport.js';
@@ -54,7 +54,8 @@ for (const c of Object.values(CATS)) for (const row of prepRows(c)) {
 }
 const TROWS = tradeRows(passports, CATS, HSMAP, TRADE);
 const TRADE_BY_KEY = tradeForCall(TROWS);
-const FACTS = passports.map((p) => ({ ...callFacts(CATS[p.s.key], p), trade: TRADE_BY_KEY.get(p.s.key) || null }));
+const UNIQ = { ...uniqueBrands(passports), passports: passports.length };
+const FACTS = passports.map((p) => ({ ...callFacts(CATS[p.s.key], p), uniq: UNIQ, trade: TRADE_BY_KEY.get(p.s.key) || null }));
 const factBy = new Map(FACTS.map((f) => [`${f.key}|${f.brand}`, f]));
 const BRANDS = FACTS.map((f) => ({ key: f.key, brand: f.brand, name_ko: f.name_ko }));
 writeFileSync('data/call.json', JSON.stringify(FACTS));
@@ -68,9 +69,9 @@ let out = fill(shell, PRE_APP, `$1${home}$2`);
 const bigRow = TROWS.find((r) => r.n > 0);
 const bigKey = [...bigRow.keys].sort((a, b) => passports.filter((x) => x.s.key === b).length - passports.filter((x) => x.s.key === a).length)[0];
 const MAPPED = Object.values(HSMAP.categories).filter((m) => m.hs.length).length;
-out = fill(out, PRE_PP, `$1${passportBand(passports, sampleP, { callHtml: callCard(factBy.get(`${sampleP.s.key}|${sampleP.s.brand}`), { brands: BRANDS }), tradeHtml: tradeSection(TROWS, { mapped: MAPPED, total: Object.keys(CATS).length }), findHtml: findingHtml(TROWS, { weeks, enUrl: genrankCategory('en', bigKey) }) })}$2`);
+out = fill(out, PRE_PP, `$1${passportBand(passports, sampleP, { callHtml: callCard(factBy.get(`${sampleP.s.key}|${sampleP.s.brand}`), { brands: BRANDS }), tradeHtml: tradeSection(TROWS, { mapped: MAPPED, total: Object.keys(CATS).length }), findHtml: findingHtml(TROWS, { weeks, enUrl: genrankCategory('en', bigKey), uniq: UNIQ }) })}$2`);
 const plist = prepList(index);
-out = meta(out, { title: '내일 만날 미국 바이어가 오늘 밤 전화합니다 · GenRank 바이어 모의 통화와 AI 여권', desc: `한국 소비재 ${FACTS.length}개 브랜드의 실제 GenRank.com 측정값으로 미국 바이어의 AI 압박 질문을 3턴 리허설하고, 고른 답 그대로 영문 후속 메일과 미국 AI 여권을 만듭니다.`, path: '', image: passPath(sampleP.s.key, sampleP.s.brand) });
+out = meta(out, { title: '내일 만날 바이어가 오늘 밤 전화합니다 · GenRank 바이어 모의 통화와 AI 입국심사 여권', desc: `한국 소비재 ${UNIQ.total}개 브랜드(여권 ${FACTS.length}장)의 실제 GenRank.com 측정값으로 미국 바이어의 AI 압박 질문을 3턴 리허설하고, 고른 답 그대로 영문 후속 메일과 미국 AI 여권을 만듭니다.`, path: '', image: passPath(sampleP.s.key, sampleP.s.brand) });
 out = fill(out, PRE_WEEKS, `$1${weeks}$2`);
 writeFileSync('index.html', out);
 
@@ -124,8 +125,8 @@ for (const f of readdirSync('data/categories')) {
     m++;
   }
 }
-let hub = subShell(`한국 AI는 알고 북미 AI는 모르는 한국 브랜드 ${plist.length}개 — 수출 준비 체크리스트`,
-  `한국 AI 추천 10위 안, 북미 AI 추천 15위 밖인 한국 브랜드 ${plist.length}개의 바이어 미팅 전 체크리스트 목록. 출처 GenRank.com`, 'prep/index.html');
+let hub = subShell(`한국 AI는 알고 북미 AI는 모르는 한국 브랜드 여권 ${plist.length}장 — 수출 준비 체크리스트`,
+  `한국 AI 추천 10위 안, 북미 AI 추천 15위 밖인 한국 브랜드 여권 ${plist.length}장의 바이어 미팅 전 체크리스트 목록. 출처 GenRank.com`, 'prep/index.html');
 hub = fill(hub, PRE_APP, `$1${passportHub(passports)}${prepHubView(plist, { refresh }).replace(/<nav class="crumb">[\s\S]*?<\/nav>/, '').replace(/<h1>/, '<h2 class="as-h1">').replace(/<\/h1>/, '</h2>')}$2`);
 hub = fill(hub, PRE_WEEKS, `$1${weeks}$2`);
 writeFileSync('prep/index.html', hub);

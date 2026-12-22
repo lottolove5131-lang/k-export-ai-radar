@@ -196,12 +196,12 @@ export function prepBand(index) {
   return `<section class="prep-band">
     <p class="prep-tag">해외영업·수출 담당자용 · 바이어 미팅 전 한 장</p>
     <h2 class="prep-h1">브랜드를 고르면, 미국 AI 답에 실리기 위해 할 일이 한 장으로 나옵니다</h2>
-    <p class="prep-lede">한국 AI는 추천하는데 북미 AI(ChatGPT·구글 AI·Claude 등 6곳)는 15위 안에 꺼내지 않는 한국 브랜드 <b>${list.length}개</b>(${cats.length}개 카테고리). 브랜드마다 5줄 결론, 북미 AI가 가장 많이 인용한 매체 순서, 북미 1위와의 언급 차이, 빠진 AI를 GenRank.com 측정값으로 뽑아 인쇄·복사용 한 쪽으로 만들었습니다.</p>
+    <p class="prep-lede">한국 AI는 추천하는데 북미 AI(ChatGPT·구글 AI·Claude 등 6곳)는 15위 안에 꺼내지 않는 한국 브랜드 여권 <b>${list.length}장</b>(${cats.length}개 카테고리, 이름으로 묶은 브랜드는 ${new Set(list.map((p) => String(p.brand).toLowerCase().replace(/[^a-z0-9가-힣]/g, ""))).size}곳). 브랜드마다 5줄 결론, 북미 AI가 가장 많이 인용한 매체 순서, 북미 1위와의 언급 차이, 빠진 AI를 GenRank.com 측정값으로 뽑아 인쇄·복사용 한 쪽으로 만들었습니다.</p>
     ${risers.length ? `<h2 class="prep-h">이번 주 한국 AI에서 오른 브랜드 — 북미 AI는 아직 15위 밖 · ${esc(formatWeek(index.kr_week))}</h2>
     <ol class="prep-list">${risers.map((p) => item(p, `한국 AI ${p.kr_rank}위 ${p.jump == null ? '(새로 10위 안)' : `(▲${p.jump})`}`)).join('')}</ol>` : ''}
     <h2 class="prep-h">한국 AI 1위인데 북미 AI는 모르는 브랜드</h2>
     <ol class="prep-list">${sample.map((p) => item(p, `한국 AI ${p.kr_rank}위 → 북미 15위 밖`)).join('')}</ol>
-    <details class="pick-brand"><summary>브랜드 ${list.length}개 전부에서 고르기</summary>
+    <details class="pick-brand"><summary>여권 ${list.length}장 전부에서 고르기</summary>
       ${cats.map((key) => { const g = list.filter((p) => p.key === key); return `<div class="pb-row"><b>${esc(g[0].name_ko)}</b><span>${g.map((p) => `<a href="${prepPath(p.key, p.brand)}">${esc(p.brand)}</a>`).join('')}</span></div>`; }).join('')}
     </details>
     <p><a class="prep-all" href="prep/index.html">준비표 목록 쪽으로 →</a></p>
@@ -286,7 +286,7 @@ export function prepHubView(list, { refresh } = {}) {
   <nav class="crumb"><a href="../index.html">← 첫 화면</a></nav>
   <section class="sheet sheet-hub">
     <p class="prep-tag">바이어 미팅 전 북미 AI 노출 준비표</p>
-    <h1>한국 AI는 아는데 북미 AI는 모르는 한국 브랜드 ${list.length}개</h1>
+    <h1>한국 AI는 아는데 북미 AI는 모르는 한국 브랜드 여권 ${list.length}장</h1>
     <p>한국 AI 추천 10위 안, 북미 AI 추천 15위 밖인 한국 브랜드마다 한 쪽짜리 준비표가 있습니다. 항목은 모두 GenRank 측정값(인용 사이트·대표 기사·AI별 언급 횟수·가중치)에서 계산했고, 매주 월요일 새 측정으로 다시 그립니다${refresh ? `(다음 ${esc(refresh)})` : ''}. 한국 브랜드는 영문 대응표(js/kr_brands.js)에 등록된 브랜드만 잇습니다.</p>
   </section>
   ${[...byCat.entries()].map(([key, g]) => `<section class="sheet sheet-hub">
