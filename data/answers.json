@@ -1,5 +1,5 @@
 {
- "fetched_at": "2026-12-22T20:10:01.234Z",
+ "fetched_at": "2026-12-22T20:36:45.268Z",
  "language": "en",
  "source": "GenRank.com API v2 /questions/results",
  "items": {
@@ -7,22 +7,22 @@
    "mode": "unnamed",
    "ai_id": "openai/gpt-6-luna",
    "ai": "ChatGPT",
-   "q": "Which baby care products offer the best value for money?",
-   "slug": "baby-care-products-offer-value-money",
+   "q": "What are the best baby lotions for sensitive skin?",
+   "slug": "baby-lotions-sensitive-skin",
    "week": "2026-11-29",
    "at": "2026-12-01",
-   "quote": "Diapers: Try Aldi Little Journey for a balance of price and tested performance; Good Housekeeping named them its best-value pick. Walmart Parent’s Choice was the cheapest in Babylist’s test, but its diapers were very thin and ran small.",
+   "quote": "CeraVe Baby Moisturizing Lotion — a lightweight, fragrance-free everyday option with ceramides.",
    "link": "https://www.genrank.com/en-us/c/products-baby-care"
   },
   "products-baby-care|Illiyoon": {
    "mode": "unnamed",
    "ai_id": "openai/gpt-6-luna",
    "ai": "ChatGPT",
-   "q": "Which baby care products offer the best value for money?",
-   "slug": "baby-care-products-offer-value-money",
+   "q": "What are the best baby lotions for sensitive skin?",
+   "slug": "baby-lotions-sensitive-skin",
    "week": "2026-11-29",
    "at": "2026-12-01",
-   "quote": "Diapers: Try Aldi Little Journey for a balance of price and tested performance; Good Housekeeping named them its best-value pick. Walmart Parent’s Choice was the cheapest in Babylist’s test, but its diapers were very thin and ran small.",
+   "quote": "CeraVe Baby Moisturizing Lotion — a lightweight, fragrance-free everyday option with ceramides.",
    "link": "https://www.genrank.com/en-us/c/products-baby-care"
   },
   "products-beauty-base-makeup|Jung Saem Mool": {
@@ -143,7 +143,7 @@
    "slug": "hair-care-brands-trusted",
    "week": "2026-11-29",
    "at": "2026-12-01",
-   "quote": "There isn’t one universal “most trusted” list—it depends on what the product is for.",
+   "quote": "Other widely regarded mainstream brands include Pantene, Herbal Essences, Garnier, TRESemmé, Paul Mitchell, and Redken—they also rank highly for positive consumer opinion, though that measure isn’t exactly the same as trust.",
    "link": "https://www.genrank.com/en-us/c/products-beauty-haircare"
   },
   "products-beauty-haircare|Mise en Scene": {
@@ -154,7 +154,7 @@
    "slug": "hair-care-brands-trusted",
    "week": "2026-11-29",
    "at": "2026-12-01",
-   "quote": "There isn’t one universal “most trusted” list—it depends on what the product is for.",
+   "quote": "Other widely regarded mainstream brands include Pantene, Herbal Essences, Garnier, TRESemmé, Paul Mitchell, and Redken—they also rank highly for positive consumer opinion, though that measure isn’t exactly the same as trust.",
    "link": "https://www.genrank.com/en-us/c/products-beauty-haircare"
   },
   "products-beauty-lip|Tonymoly": {
@@ -165,7 +165,7 @@
    "slug": "lip-balms",
    "week": "2026-11-29",
    "at": "2026-12-01",
-   "quote": "For badly chapped lips: Vaseline Original Petroleum Jelly — simple and protective; apply a thick layer before bed. Aquaphor Lip Repair is another popular option, though it contains lanolin, which can bother some people.",
+   "quote": "Aquaphor Lip Repair is another popular option, though it contains lanolin, which can bother some people.",
    "link": "https://www.genrank.com/en-us/c/products-beauty-lip"
   },
   "products-beauty-lip|Peripera": {
@@ -176,7 +176,7 @@
    "slug": "lip-balms",
    "week": "2026-11-29",
    "at": "2026-12-01",
-   "quote": "For badly chapped lips: Vaseline Original Petroleum Jelly — simple and protective; apply a thick layer before bed. Aquaphor Lip Repair is another popular option, though it contains lanolin, which can bother some people.",
+   "quote": "Aquaphor Lip Repair is another popular option, though it contains lanolin, which can bother some people.",
    "link": "https://www.genrank.com/en-us/c/products-beauty-lip"
   },
   "products-beauty-lip|Etude": {
@@ -187,7 +187,7 @@
    "slug": "lip-balms",
    "week": "2026-11-29",
    "at": "2026-12-01",
-   "quote": "For badly chapped lips: Vaseline Original Petroleum Jelly — simple and protective; apply a thick layer before bed. Aquaphor Lip Repair is another popular option, though it contains lanolin, which can bother some people.",
+   "quote": "Aquaphor Lip Repair is another popular option, though it contains lanolin, which can bother some people.",
    "link": "https://www.genrank.com/en-us/c/products-beauty-lip"
   },
   "products-beauty-lip|Romand": {
@@ -198,7 +198,7 @@
    "slug": "lip-balms",
    "week": "2026-11-29",
    "at": "2026-12-01",
-   "quote": "For badly chapped lips: Vaseline Original Petroleum Jelly — simple and protective; apply a thick layer before bed. Aquaphor Lip Repair is another popular option, though it contains lanolin, which can bother some people.",
+   "quote": "Aquaphor Lip Repair is another popular option, though it contains lanolin, which can bother some people.",
    "link": "https://www.genrank.com/en-us/c/products-beauty-lip"
   },
   "products-beauty-lip|Hera": {
@@ -209,7 +209,7 @@
    "slug": "lip-balms",
    "week": "2026-11-29",
    "at": "2026-12-01",
-   "quote": "For badly chapped lips: Vaseline Original Petroleum Jelly — simple and protective; apply a thick layer before bed. Aquaphor Lip Repair is another popular option, though it contains lanolin, which can bother some people.",
+   "quote": "Aquaphor Lip Repair is another popular option, though it contains lanolin, which can bother some people.",
    "link": "https://www.genrank.com/en-us/c/products-beauty-lip"
   },
   "products-beauty-lip|Torriden": {
@@ -220,7 +220,7 @@
    "slug": "lip-balms",
    "week": "2026-11-29",
    "at": "2026-12-01",
-   "quote": "For badly chapped lips: Vaseline Original Petroleum Jelly — simple and protective; apply a thick layer before bed. Aquaphor Lip Repair is another popular option, though it contains lanolin, which can bother some people.",
+   "quote": "Aquaphor Lip Repair is another popular option, though it contains lanolin, which can bother some people.",
    "link": "https://www.genrank.com/en-us/c/products-beauty-lip"
   },
   "products-beauty-masks|Beplain": {
@@ -231,7 +231,7 @@
    "slug": "clay-masks",
    "week": "2026-11-29",
    "at": "2026-12-01",
-   "quote": "Oily or bumpy skin: Ole Henriksen Cold Plunge Pore Clay Mask — includes salicylic acid, so it may suit skin that’s also prone to clogged pores.",
+   "quote": "The best all-around pick for most people is Origins Clear Improvement Active Charcoal Mask: it combines kaolin and bentonite clay with glycerin, and is a good fit for oily or combination skin without being as harsh as some clay masks.",
    "link": "https://www.genrank.com/en-us/c/products-beauty-masks"
   },
   "products-beauty-masks|Torriden": {
@@ -242,7 +242,7 @@
    "slug": "clay-masks",
    "week": "2026-11-29",
    "at": "2026-12-01",
-   "quote": "Oily or bumpy skin: Ole Henriksen Cold Plunge Pore Clay Mask — includes salicylic acid, so it may suit skin that’s also prone to clogged pores.",
+   "quote": "The best all-around pick for most people is Origins Clear Improvement Active Charcoal Mask: it combines kaolin and bentonite clay with glycerin, and is a good fit for oily or combination skin without being as harsh as some clay masks.",
    "link": "https://www.genrank.com/en-us/c/products-beauty-masks"
   },
   "products-beauty-masks|Abib": {
@@ -253,7 +253,7 @@
    "slug": "clay-masks",
    "week": "2026-11-29",
    "at": "2026-12-01",
-   "quote": "Oily or bumpy skin: Ole Henriksen Cold Plunge Pore Clay Mask — includes salicylic acid, so it may suit skin that’s also prone to clogged pores.",
+   "quote": "The best all-around pick for most people is Origins Clear Improvement Active Charcoal Mask: it combines kaolin and bentonite clay with glycerin, and is a good fit for oily or combination skin without being as harsh as some clay masks.",
    "link": "https://www.genrank.com/en-us/c/products-beauty-masks"
   },
   "products-beauty-moisturizer|Aestura": {
@@ -396,7 +396,7 @@
    "slug": "hyaluronic-acid-serums",
    "week": "2026-11-29",
    "at": "2026-12-01",
-   "quote": "CeraVe Hydrating Hyaluronic Acid Serum — a nice choice if you want a fragrance-free formula with ceramides and vitamin B5.",
+   "quote": "Best overall for most people: The Ordinary Hyaluronic Acid 2% + B5 with Ceramides—a good-value, fragrance-free option with multiple forms of hyaluronic acid plus ceramides and vitamin B5. Allure also picked it for combination skin.",
    "link": "https://www.genrank.com/en-us/c/products-beauty-serum"
   },
   "products-beauty-serum|Torriden": {
@@ -407,7 +407,7 @@
    "slug": "hyaluronic-acid-serums",
    "week": "2026-11-29",
    "at": "2026-12-01",
-   "quote": "CeraVe Hydrating Hyaluronic Acid Serum — a nice choice if you want a fragrance-free formula with ceramides and vitamin B5.",
+   "quote": "Best overall for most people: The Ordinary Hyaluronic Acid 2% + B5 with Ceramides—a good-value, fragrance-free option with multiple forms of hyaluronic acid plus ceramides and vitamin B5. Allure also picked it for combination skin.",
    "link": "https://www.genrank.com/en-us/c/products-beauty-serum"
   },
   "products-beauty-serum|Goodal": {
@@ -418,7 +418,7 @@
    "slug": "hyaluronic-acid-serums",
    "week": "2026-11-29",
    "at": "2026-12-01",
-   "quote": "CeraVe Hydrating Hyaluronic Acid Serum — a nice choice if you want a fragrance-free formula with ceramides and vitamin B5.",
+   "quote": "Best overall for most people: The Ordinary Hyaluronic Acid 2% + B5 with Ceramides—a good-value, fragrance-free option with multiple forms of hyaluronic acid plus ceramides and vitamin B5. Allure also picked it for combination skin.",
    "link": "https://www.genrank.com/en-us/c/products-beauty-serum"
   },
   "products-beauty-serum|Innisfree": {
@@ -429,7 +429,7 @@
    "slug": "hyaluronic-acid-serums",
    "week": "2026-11-29",
    "at": "2026-12-01",
-   "quote": "CeraVe Hydrating Hyaluronic Acid Serum — a nice choice if you want a fragrance-free formula with ceramides and vitamin B5.",
+   "quote": "Best overall for most people: The Ordinary Hyaluronic Acid 2% + B5 with Ceramides—a good-value, fragrance-free option with multiple forms of hyaluronic acid plus ceramides and vitamin B5. Allure also picked it for combination skin.",
    "link": "https://www.genrank.com/en-us/c/products-beauty-serum"
   },
   "products-beauty-serum|Round Lab": {
@@ -440,7 +440,7 @@
    "slug": "hyaluronic-acid-serums",
    "week": "2026-11-29",
    "at": "2026-12-01",
-   "quote": "CeraVe Hydrating Hyaluronic Acid Serum — a nice choice if you want a fragrance-free formula with ceramides and vitamin B5.",
+   "quote": "Best overall for most people: The Ordinary Hyaluronic Acid 2% + B5 with Ceramides—a good-value, fragrance-free option with multiple forms of hyaluronic acid plus ceramides and vitamin B5. Allure also picked it for combination skin.",
    "link": "https://www.genrank.com/en-us/c/products-beauty-serum"
   },
   "products-beauty-skincare|Aestura": {
@@ -484,7 +484,7 @@
    "slug": "skincare-brands-trusted",
    "week": "2026-11-29",
    "at": "2026-12-01",
-   "quote": "There isn’t one definitive “most trusted” skincare brand—trust can mean consumer popularity, dermatologist recommendations, or reliable basic products.",
+   "quote": "For dependable everyday skincare in the U.S., a practical shortlist is CeraVe, La Roche-Posay, Cetaphil, and Vanicream. Eucerin and Aquaphor are also familiar picks for dry or sensitive skin.",
    "link": "https://www.genrank.com/en-us/c/products-beauty-skincare"
   },
   "products-beauty-skincare|Sulwhasoo": {
@@ -506,7 +506,7 @@
    "slug": "skincare-brands-trusted",
    "week": "2026-11-29",
    "at": "2026-12-01",
-   "quote": "There isn’t one definitive “most trusted” skincare brand—trust can mean consumer popularity, dermatologist recommendations, or reliable basic products.",
+   "quote": "For dependable everyday skincare in the U.S., a practical shortlist is CeraVe, La Roche-Posay, Cetaphil, and Vanicream. Eucerin and Aquaphor are also familiar picks for dry or sensitive skin.",
    "link": "https://www.genrank.com/en-us/c/products-beauty-skincare"
   },
   "products-beauty-skincare|Illiyoon": {
@@ -539,7 +539,7 @@
    "slug": "sunscreens",
    "week": "2026-11-29",
    "at": "2026-12-01",
-   "quote": "For outdoors, face and body: La Roche-Posay Anthelios Melt-In Milk SPF 60 — broad-spectrum and water-resistant for up to 80 minutes.",
+   "quote": "For an everyday face-and-body lotion: CeraVe Hydrating Sheer SPF 30 — broad-spectrum, fragrance-free, and water-resistant for up to 80 minutes.",
    "link": "https://www.genrank.com/en-us/c/products-beauty-suncare"
   },
   "products-beauty-suncare|Dr.G": {
@@ -550,7 +550,7 @@
    "slug": "sunscreens",
    "week": "2026-11-29",
    "at": "2026-12-01",
-   "quote": "For outdoors, face and body: La Roche-Posay Anthelios Melt-In Milk SPF 60 — broad-spectrum and water-resistant for up to 80 minutes.",
+   "quote": "For an everyday face-and-body lotion: CeraVe Hydrating Sheer SPF 30 — broad-spectrum, fragrance-free, and water-resistant for up to 80 minutes.",
    "link": "https://www.genrank.com/en-us/c/products-beauty-suncare"
   },
   "products-beauty-suncare|Aestura": {
@@ -561,7 +561,7 @@
    "slug": "sunscreens",
    "week": "2026-11-29",
    "at": "2026-12-01",
-   "quote": "For outdoors, face and body: La Roche-Posay Anthelios Melt-In Milk SPF 60 — broad-spectrum and water-resistant for up to 80 minutes.",
+   "quote": "For an everyday face-and-body lotion: CeraVe Hydrating Sheer SPF 30 — broad-spectrum, fragrance-free, and water-resistant for up to 80 minutes.",
    "link": "https://www.genrank.com/en-us/c/products-beauty-suncare"
   },
   "products-beauty-toner|Tonymoly": {
@@ -572,7 +572,7 @@
    "slug": "exfoliating-toners",
    "week": "2026-11-29",
    "at": "2026-12-01",
-   "quote": "For clogged pores, blackheads, or oily skin: Paula’s Choice Skin Perfecting 2% BHA Liquid Exfoliant. Salicylic acid makes it a good fit for pore congestion; it’s a leave-on exfoliant, even though it’s often called a toner.",
+   "quote": "For dullness and rough texture: The Ordinary Glycolic Acid 7% Exfoliating Toner. It’s an affordable AHA option, but I’d skip it if your skin is easily irritated.",
    "link": "https://www.genrank.com/en-us/c/products-beauty-toner"
   },
   "products-beauty-toner|Beplain": {
@@ -583,7 +583,7 @@
    "slug": "exfoliating-toners",
    "week": "2026-11-29",
    "at": "2026-12-01",
-   "quote": "For clogged pores, blackheads, or oily skin: Paula’s Choice Skin Perfecting 2% BHA Liquid Exfoliant. Salicylic acid makes it a good fit for pore congestion; it’s a leave-on exfoliant, even though it’s often called a toner.",
+   "quote": "For dullness and rough texture: The Ordinary Glycolic Acid 7% Exfoliating Toner. It’s an affordable AHA option, but I’d skip it if your skin is easily irritated.",
    "link": "https://www.genrank.com/en-us/c/products-beauty-toner"
   },
   "products-beauty-toner|Round Lab": {
@@ -594,7 +594,7 @@
    "slug": "exfoliating-toners",
    "week": "2026-11-29",
    "at": "2026-12-01",
-   "quote": "For clogged pores, blackheads, or oily skin: Paula’s Choice Skin Perfecting 2% BHA Liquid Exfoliant. Salicylic acid makes it a good fit for pore congestion; it’s a leave-on exfoliant, even though it’s often called a toner.",
+   "quote": "For dullness and rough texture: The Ordinary Glycolic Acid 7% Exfoliating Toner. It’s an affordable AHA option, but I’d skip it if your skin is easily irritated.",
    "link": "https://www.genrank.com/en-us/c/products-beauty-toner"
   },
   "products-beauty-toner|Abib": {
@@ -671,7 +671,7 @@
    "slug": "energy-drinks-offer-value-money",
    "week": "2026-11-29",
    "at": "2026-12-01",
-   "quote": "Bottom line: If you have a Costco membership, Kirkland is the value winner. Otherwise, Celsius is a strong bulk buy; Monster is worth considering if you prefer a larger can or lower caffeine per can.",
+   "quote": "Otherwise, Celsius is a strong bulk buy; Monster is worth considering if you prefer a larger can or lower caffeine per can. Prices vary by location and sales, so compare the case price before buying.",
    "link": "https://www.genrank.com/en-us/c/products-food-energy-drinks"
   },
   "products-food-energy-drinks|Bacchus": {
@@ -682,7 +682,7 @@
    "slug": "energy-drinks-offer-value-money",
    "week": "2026-11-29",
    "at": "2026-12-01",
-   "quote": "Bottom line: If you have a Costco membership, Kirkland is the value winner. Otherwise, Celsius is a strong bulk buy; Monster is worth considering if you prefer a larger can or lower caffeine per can.",
+   "quote": "Otherwise, Celsius is a strong bulk buy; Monster is worth considering if you prefer a larger can or lower caffeine per can. Prices vary by location and sales, so compare the case price before buying.",
    "link": "https://www.genrank.com/en-us/c/products-food-energy-drinks"
   },
   "products-food-frozen|Lalasweet": {
@@ -711,11 +711,11 @@
    "mode": "unnamed",
    "ai_id": "openai/gpt-6-luna",
    "ai": "ChatGPT",
-   "q": "Which instant meals offer the best value for money?",
-   "slug": "instant-meals-offer-value-money",
+   "q": "What are the best instant noodles and ready meals?",
+   "slug": "instant-noodles-ready-meals",
    "week": "2026-11-29",
    "at": "2026-12-01",
-   "quote": "My overall pick: boxed mac and cheese for a cheap savory meal, or oatmeal for breakfast. Ramen wins on sticker price, but it’s a bare-bones meal unless you add something.",
+   "quote": "Best spicy soup: Nongshim Shin Ramyun — rich, beefy broth with a real kick; easy to find.",
    "link": "https://www.genrank.com/en-us/c/products-food-instant"
   },
   "products-food-instant|Ottogi": {
@@ -733,44 +733,44 @@
    "mode": "unnamed",
    "ai_id": "openai/gpt-6-luna",
    "ai": "ChatGPT",
-   "q": "Which instant meals offer the best value for money?",
-   "slug": "instant-meals-offer-value-money",
+   "q": "What are the best instant noodles and ready meals?",
+   "slug": "instant-noodles-ready-meals",
    "week": "2026-11-29",
    "at": "2026-12-01",
-   "quote": "My overall pick: boxed mac and cheese for a cheap savory meal, or oatmeal for breakfast. Ramen wins on sticker price, but it’s a bare-bones meal unless you add something.",
+   "quote": "Best spicy soup: Nongshim Shin Ramyun — rich, beefy broth with a real kick; easy to find.",
    "link": "https://www.genrank.com/en-us/c/products-food-instant"
   },
   "products-food-snacks|Lotte": {
    "mode": "unnamed",
    "ai_id": "openai/gpt-6-luna",
    "ai": "ChatGPT",
-   "q": "What are the best snacks and chips?",
-   "slug": "snacks-chips",
+   "q": "What are the best beef jerky brands?",
+   "slug": "beef-jerky-brands",
    "week": "2026-11-29",
    "at": "2026-12-01",
-   "quote": "My all-around snack combo: kettle chips + salsa + something sweet.",
+   "quote": "If I had to pick just one, Country Archer is a strong all-around choice: it did well in multiple taste tests, with savory flavor and a tender-but-chewy texture.",
    "link": "https://www.genrank.com/en-us/c/products-food-snacks"
   },
   "products-food-snacks|Nongshim": {
    "mode": "unnamed",
    "ai_id": "openai/gpt-6-luna",
    "ai": "ChatGPT",
-   "q": "What are the best snacks and chips?",
-   "slug": "snacks-chips",
+   "q": "What are the best beef jerky brands?",
+   "slug": "beef-jerky-brands",
    "week": "2026-11-29",
    "at": "2026-12-01",
-   "quote": "My all-around snack combo: kettle chips + salsa + something sweet.",
+   "quote": "If I had to pick just one, Country Archer is a strong all-around choice: it did well in multiple taste tests, with savory flavor and a tender-but-chewy texture.",
    "link": "https://www.genrank.com/en-us/c/products-food-snacks"
   },
   "products-food-snacks|Orion": {
    "mode": "unnamed",
    "ai_id": "openai/gpt-6-luna",
    "ai": "ChatGPT",
-   "q": "What are the best snacks and chips?",
-   "slug": "snacks-chips",
+   "q": "What are the best beef jerky brands?",
+   "slug": "beef-jerky-brands",
    "week": "2026-11-29",
    "at": "2026-12-01",
-   "quote": "My all-around snack combo: kettle chips + salsa + something sweet.",
+   "quote": "If I had to pick just one, Country Archer is a strong all-around choice: it did well in multiple taste tests, with savory flavor and a tender-but-chewy texture.",
    "link": "https://www.genrank.com/en-us/c/products-food-snacks"
   },
   "products-food-tea|Osulloc": {
@@ -876,11 +876,11 @@
    "mode": "unnamed",
    "ai_id": "openai/gpt-6-luna",
    "ai": "ChatGPT",
-   "q": "What is the best bakeware for home bakers?",
-   "slug": "bakeware-home-bakers",
+   "q": "Which cookware offers the best value for money?",
+   "slug": "cookware-offers-value-money",
    "week": "2026-11-29",
    "at": "2026-12-01",
-   "quote": "Half-sheet pan: Nordic Ware Naturals. It’s an excellent all-purpose choice for cookies, roasting, and sheet-pan bakes; recent testing found it heated evenly and resisted warping well.",
+   "quote": "Best value for most home cooks: the Tramontina Gourmet Tri-Ply Clad 8-piece stainless-steel set.",
    "link": "https://www.genrank.com/en-us/c/products-home-cookware"
   },
   "products-home-vacuums|LG": {
@@ -891,7 +891,7 @@
    "slug": "budget-friendly-vacuum-cleaners",
    "week": "2026-11-29",
    "at": "2026-12-01",
-   "quote": "For most homes, a corded upright is the best budget buy: it usually cleans carpet more reliably than a low-cost cordless model and doesn’t run out of battery. Prices below are approximate U.S. prices and can change.",
+   "quote": "Quick answer: I’d choose the Shark NV352 for a versatile corded vacuum, or the Kenmore Intuition if you prefer bags and dust containment. If you share your budget, floor type, and whether you have pets, I can narrow it to one.",
    "link": "https://www.genrank.com/en-us/c/products-home-vacuums"
   },
   "products-home-vacuums|Samsung": {
@@ -913,7 +913,7 @@
    "slug": "countertop-water-filters",
    "week": "2026-11-29",
    "at": "2026-12-01",
-   "quote": "Mostly want better taste and odor? A carbon filter may be enough.",
+   "quote": "Best overall for broader contaminant reduction: AquaTru Classic. It’s a plug-in reverse-osmosis unit: fill its reservoir, and it filters into a separate clean-water tank—no faucet connection needed.",
    "link": "https://www.genrank.com/en-us/c/products-home-water-purifiers"
   },
   "products-home-water-purifiers|SK Magic": {
@@ -924,7 +924,7 @@
    "slug": "countertop-water-filters",
    "week": "2026-11-29",
    "at": "2026-12-01",
-   "quote": "Mostly want better taste and odor? A carbon filter may be enough.",
+   "quote": "Best overall for broader contaminant reduction: AquaTru Classic. It’s a plug-in reverse-osmosis unit: fill its reservoir, and it filters into a separate clean-water tank—no faucet connection needed.",
    "link": "https://www.genrank.com/en-us/c/products-home-water-purifiers"
   },
   "products-home-water-purifiers|LG": {
@@ -935,7 +935,7 @@
    "slug": "countertop-water-filters",
    "week": "2026-11-29",
    "at": "2026-12-01",
-   "quote": "Mostly want better taste and odor? A carbon filter may be enough.",
+   "quote": "Best overall for broader contaminant reduction: AquaTru Classic. It’s a plug-in reverse-osmosis unit: fill its reservoir, and it filters into a separate clean-water tank—no faucet connection needed.",
    "link": "https://www.genrank.com/en-us/c/products-home-water-purifiers"
   },
   "products-home-water-purifiers|Cuckoo": {
@@ -946,7 +946,7 @@
    "slug": "countertop-water-filters",
    "week": "2026-11-29",
    "at": "2026-12-01",
-   "quote": "Mostly want better taste and odor? A carbon filter may be enough.",
+   "quote": "Best overall for broader contaminant reduction: AquaTru Classic. It’s a plug-in reverse-osmosis unit: fill its reservoir, and it filters into a separate clean-water tank—no faucet connection needed.",
    "link": "https://www.genrank.com/en-us/c/products-home-water-purifiers"
   }
  }

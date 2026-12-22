@@ -134,7 +134,7 @@ const MIS = {
       ko: '우리 팀은 입점 검토 전에 AI 검색부터 봅니다. 실제 근거 숫자 없으세요?',
     },
     coach: {
-      ko: '1번 답: AI 검색을 대수롭지 않게 넘기면 바이어가 미팅 전에 흥미를 잃습니다. 빈칸을 인정하고 측정된 숫자부터 꺼내야 합니다.',
+      ko: '첫째 답: AI 검색을 대수롭지 않게 넘기면 바이어가 미팅 전에 흥미를 잃습니다. 빈칸을 인정하고 측정된 숫자부터 꺼내야 합니다.',
       en: 'Turn 1: Dismissing AI search loses buyer trust fast. Acknowledge the gap honestly and lead with measured numbers.',
     },
   },
@@ -149,7 +149,7 @@ const MIS = {
       ko: '곧 오를 거란 기대는 계획이 아니에요. 내일 전까지 진짜 근거를 보내세요.',
     },
     coach: {
-      ko: '2번 답: 근거 없이 「곧 오를 것」이라 답하면 준비 부족으로 보입니다. 실제 순위·언급 수나 확인할 인용 도메인을 짚어야 합니다.',
+      ko: '둘째 답: 근거 없이 「곧 오를 것」이라 답하면 준비 부족으로 보입니다. 실제 순위·언급 수나 확인할 인용 도메인을 짚어야 합니다.',
       en: 'Turn 2: Vague optimism sounds unprepared. Cite measured AI coverage or name the exact US domains you plan to check.',
     },
   },
@@ -160,7 +160,7 @@ const MIS = {
     ko: '오늘 밤 일반 브랜드 소개서 보낼게요. 세부 내용은 나중에 얘기하죠.',
     card: '일반 브랜드 소개서 송부 (세부 일정 추후 협의)',
     coach: {
-      ko: '3번 답: 일반 소개서만 보낸다고 하면 바이어가 팀에 공유할 한 줄이 없습니다. GenRank 원문 링크·샘플·미팅 안건 중 하나를 못 박으세요.',
+      ko: '셋째 답: 일반 소개서만 보낸다고 하면 바이어가 팀에 공유할 한 줄이 없습니다. GenRank 원문 링크·샘플·미팅 안건 중 하나를 못 박으세요.',
       en: 'Turn 3: A generic brand deck gives the buyer nothing to forward. Lock in source links, samples, or a concrete meeting agenda.',
     },
   },
@@ -489,6 +489,7 @@ export function callEnd(f, picks, extra = {}) {
     { who: 'me', en: x.pick.en, ko: x.pick.ko },
   ]);
   const coaching = path.turns.map((x, i) => (x.pick.mistake ? MIS[`T${i + 1}`].coach : null)).filter(Boolean);
+  const confirmed = extra.answer && extra.confirm ? confirmLines(extra.answer, extra.confirm) : [];
   const mail = [
     `Subject: ${f.brand} — Pre-meeting AI visibility summary (GenRank.com)`,
     '',
@@ -497,7 +498,7 @@ export function callEnd(f, picks, extra = {}) {
     'Thank you for the quick call ahead of our meeting on [Meeting Date/Time]. Here is the one-page summary using measured GenRank.com data:',
     '',
     ...mailBullets(f, v, path.picks),
-    ...(extra.answer && extra.confirm ? ['', ...confirmLines(extra.answer, extra.confirm)] : []),
+    ...(confirmed.length ? ['', ...confirmed] : []),
     '',
     'Commercial details (to be confirmed during our call):',
     '- Hero SKUs & samples: [SKU list]',
@@ -513,18 +514,41 @@ export function callEnd(f, picks, extra = {}) {
   return { path, log, result, coaching, trade: tradeFact(f), mail, tags: [...tags] };
 }
 
+const THOUGHT = {
+  '111': '숫자를 아네. 출처까지 짚고 내일 일정도 잡았으니, 샘플부터 보자.',
+  '110': '숫자랑 출처는 맞는데, 그래서 내일 뭘 보여 준다는 거지?',
+  '101': '순위도 알고 약속도 잡았는데, 이 숫자를 어디서 가져왔는지는 못 들었네.',
+  '011': '출처는 짚고 약속도 잡았는데, 정작 순위는 한 번도 안 나왔네.',
+  '100': '순위는 말했는데, 어디서 나온 숫자인지도, 내일 뭘 보내는지도 없네.',
+  '010': '출처는 맞게 짚었는데, 순위도 내일 약속도 없네.',
+  '001': '내일 약속은 잡았는데, 믿고 볼 숫자가 하나도 없네.',
+  '000': '말은 잘하는데, 숫자도 출처도 내일 약속도 없네. 뭘 보고 판단하지?',
+};
+
 export function thoughtLine(f, e) {
-  const v = V(f);
   const tags = new Set(e.tags);
-  const parts = [];
-  parts.push(tags.has('rank_cited') ? '순위 사실은 확인' : '순위 숫자는 못 받음');
-  if (tags.has('source_named')) parts.push('인용 출처도 짚음');
-  else if (v.mode === 'gap') parts.push(`${v.missing[0].ko} 누락 설명은 부족`);
-  else if (v.mode === 'none') parts.push('미국 AI에 이름이 없는 이유 설명은 부족');
-  else parts.push('인용 출처는 짚지 않음');
-  parts.push(tags.has('next_step_locked') ? '다음 약속은 잡음' : '다음 약속은 없음');
-  if (e.coaching.length) parts.push('답 하나는 차갑게 받음');
-  return parts.join(', ');
+  const key = ['rank_cited', 'source_named', 'next_step_locked'].map((t) => (tags.has(t) ? '1' : '0')).join('');
+  const line = THOUGHT[key];
+  return e.coaching.length ? `${line} 답 하나는 좀 아쉬웠고.` : line;
+}
+
+const MAIL_URL_MAX = 1800;
+
+export function mailtoOf(mail, max = MAIL_URL_MAX) {
+  const lines = String(mail).split('\n');
+  const subject = lines[0].replace(/^Subject:\s*/, '');
+  const body = lines.slice(2);
+  const make = (arr) => `mailto:?subject=${encodeURIComponent(subject)}&body=${encodeURIComponent(arr.join('\r\n'))}`;
+  let href = make(body);
+  if (href.length <= max) return { href, cut: false };
+  const note = ['', '[Draft shortened here. The full text is in the app: use Copy and paste it.]'];
+  let keep = body.length;
+  while (keep > 1) {
+    keep -= 1;
+    href = make([...body.slice(0, keep), ...note]);
+    if (href.length <= max) break;
+  }
+  return { href, cut: true };
 }
 
 export function summaryLine(f) {
@@ -583,7 +607,7 @@ export function callCard(f, { base = '', brands = null, midHtml = '', exampleHtm
   <div data-call-open>${openingLine(f)}</div>
   <div class="call-live" data-call-live aria-live="polite" hidden></div>
   ${midHtml}
-  <p class="call-note">${BUYER.tag}. 미팅 전날 바이어 전화를 3번 받아 연습합니다.</p>
+  <p class="call-note">${BUYER.tag}. 미팅 전날 바이어 전화 한 통을 받아 서너 개 질문에 답해 연습합니다.</p>
   ${sel}
   <p class="call-sum" data-call-sum>${summaryLine(f)}</p>
   <details class="call-script"><summary>통화 대본 보기 <small>${esc(f.brand)} · 선택지를 첫 번째로 고른 한 편</small></summary><div data-call-script>${transcriptHtml(f)}</div></details>

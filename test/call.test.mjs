@@ -42,7 +42,7 @@ test('Round Lab 스킨케어 전화 숫자 = 저장 데이터', () => {
   assert.deepEqual(t1.options.filter((o) => !isMistake(o)).map((o) => o.id), ['A', 'B', 'C']);
 });
 
-test('모든 브랜드·모든 경로: 말은 20단어 이하·숫자 2개 이하, 질문 3턴, 선택지 2개 이상', () => {
+test('모든 브랜드·모든 경로: 말은 20단어 이하·숫자 2개 이하, 고르는 턴 3개, 선택지 2개 이상', () => {
   for (const f of FACTS) {
     const paths = everyPath(f);
     assert.ok(paths.length >= 4, `${f.brand} 경로 ${paths.length}`);

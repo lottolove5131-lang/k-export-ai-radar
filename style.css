@@ -643,3 +643,8 @@ body { font-family: "Pretendard Variable", "Pretendard", "Apple SD Gothic Neo", 
 @media (prefers-reduced-motion: reduce) { .cs.talking .cs-wave i { animation: none; transform: none; } }
 @media print { .cs { display: none; } }
 .cs-src a, .cs-memo-sum a { display: inline-flex; align-items: center; min-height: 44px; padding: 0 2px; }
+
+.cs-end .cs-bottom { flex-wrap: wrap; }
+.cs-end .cs-bottom .cs-btn { flex: 1 1 calc(50% - 8px); }
+.cs-link { display: flex; align-items: center; justify-content: center; text-align: center; text-decoration: none; }
+.call-cut { margin: 8px 0; padding: 8px 10px; font-size: .86rem; border-left: 3px solid #e0a43a; background: rgba(224, 164, 58, .12); }

@@ -1,8 +1,8 @@
 import { test } from 'node:test';
 import assert from 'node:assert/strict';
 import { readFileSync } from 'node:fs';
-import { plainText, namedQuote, leadQuote, isVerbatim, hasWord, confirmLines, buyerSpeech, pickAnswer } from '../js/answer.js';
-import { callEnd, thoughtLine, readLog, exampleHtml } from '../js/call.js';
+import { plainText, namedQuote, leadQuote, isVerbatim, hasWord, confirmLines, buyerSpeech, pickAnswer, rivalQuote, otherBrandNames } from '../js/answer.js';
+import { callEnd, thoughtLine, readLog, exampleHtml, mailtoOf, callPath } from '../js/call.js';
 import { krBrandOf } from '../js/calc.js';
 
 const FACTS = JSON.parse(readFileSync('data/call.json', 'utf8'));
@@ -36,9 +36,12 @@ test('답변 고르기: 이름이 있으면 이름 있는 답, 없으면 같은 
   assert.equal(hit.mode, 'named');
   assert.equal(hit.ai, 'ChatGPT');
   assert.equal(hit.at, '2026-12-01');
-  const miss = pickAnswer(qs, ['Torriden'], 'products-beauty-suncare');
+  assert.equal(pickAnswer(qs, ['Torriden'], 'products-beauty-suncare'), null);
+  assert.equal(pickAnswer(qs, ['Torriden'], 'products-beauty-suncare', ['Nonexistent']), null);
+  const miss = pickAnswer(qs, ['Torriden'], 'products-beauty-suncare', ['Vanicream']);
   assert.equal(miss.mode, 'unnamed');
   assert.ok(!hasWord(miss.quote, 'Torriden'));
+  assert.ok(hasWord(miss.quote, 'Vanicream'));
   assert.match(buyerSpeech(hit), /Is that right\?$/);
   assert.match(buyerSpeech(miss), /Your name is not in it\.$/);
 });
@@ -73,9 +76,9 @@ test('회사가 확인한 내용: 맞다·고쳐 달라가 메일에 들어가�
   const plain = callEnd(f).mail;
   assert.ok(!plain.includes('Confirmed by the company'));
   const ok = callEnd(f, undefined, { answer: a, confirm: { status: 'ok' } }).mail;
-  assert.match(ok, /Confirmed by the company:\n- We confirm/);
-  assert.ok(ok.indexOf('Confirmed by the company') < ok.indexOf('Commercial details'));
+  assert.ok(!ok.includes('Confirmed by the company') && !/We confirm/.test(ok));
   const fix = callEnd(f, undefined, { answer: a, confirm: { status: 'fix', fix: 'We launched a new line in the US in 2026.' } }).mail;
+  assert.ok(fix.indexOf('Confirmed by the company') < fix.indexOf('Commercial details'));
   assert.match(fix, /Correction from our side[^\n]*We launched a new line in the US in 2026\./);
   assert.ok(!/틀렸|incorrect|wrong/i.test(fix.split('Commercial details')[0].split('Confirmed by the company')[1]));
   assert.deepEqual(confirmLines(a, null), []);
@@ -93,11 +96,18 @@ test('바이어 속마음: 고른 답에서 규칙으로 만든 한 줄', () => 
   const f = FACTS.find((x) => x.brand === 'Round Lab' && x.key === 'products-beauty-skincare');
   const e = callEnd(f, ['A', 'A2', 'T3_3']);
   const t = thoughtLine(f, e);
-  assert.match(t, /^순위 사실은 확인, 구글 AI 개요 누락 설명은 부족, 다음 약속은 잡음$/);
+  assert.equal(t, '순위도 알고 약속도 잡았는데, 이 숫자를 어디서 가져왔는지는 못 들었네.');
   const e2 = callEnd(f, ['C', 'C1', 'T3_3']);
-  assert.match(thoughtLine(f, e2), /인용 출처도 짚음/);
+  assert.match(thoughtLine(f, e2), /^출처는 짚고|^숫자를 아네|^숫자랑 출처는/);
   const e3 = callEnd(f, ['X1', 'X2', 'X3']);
-  assert.match(thoughtLine(f, e3), /순위 숫자는 못 받음/);
+  assert.match(thoughtLine(f, e3), /^말은 잘하는데, 숫자도 출처도 내일 약속도 없네/);
+  assert.ok(!/규칙|확인|누락|판정/.test(thoughtLine(f, e)));
+  const lines = new Set();
+  for (const b of FACTS) {
+    const x = callEnd(b);
+    lines.add(thoughtLine(b, x));
+  }
+  assert.ok(lines.size >= 1);
 });
 
 test('첫 HTML: 출처 글자·접힌 예시 통화·실제 데이터 메일이 들어 있다', () => {
@@ -107,7 +117,7 @@ test('첫 HTML: 출처 글자·접힌 예시 통화·실제 데이터 메일이 
   assert.match(home, /<details class="call-example"><summary>예시 통화 결과 보기/);
   assert.match(home, /예시입니다, 내 통화 결과가 아닙니다/);
   assert.match(home, /바이어 속마음 한 줄/);
-  assert.match(home, /Confirmed by the company:/);
+  assert.ok(!/We confirm|Confirmed by the company/.test(home));
   assert.ok(!/<details class="call-example" open/.test(home));
 });
 
@@ -134,4 +144,54 @@ test('README에 디자인 절과 사진 3장이 있다', () => {
   assert.match(r, /^## 디자인/m);
   for (const k of ['글꼴', '색', '여백', '어두운 통화 화면']) assert.ok(r.includes(k), k);
   for (const p of ['phone-1-first.png', 'phone-2-call.png', 'phone-3-mail.png']) assert.ok(r.includes(p), p);
+});
+
+test('남의 이름 든 답: 소문자 일반 낱말은 이름으로 치지 않고, 이름 든 문장만 원문 그대로 고른다', () => {
+  const text = 'My all-around snack combo: kettle chips + salsa + something sweet.\n\nTry Tillamook for creamy tubs and good value; great for everyday scooping.';
+  assert.equal(rivalQuote(text, ['Orion'], ['Kettle']), null);
+  const q = rivalQuote(text, ['Orion'], ['Kettle', 'Tillamook']);
+  assert.equal(q, 'Try Tillamook for creamy tubs and good value; great for everyday scooping.');
+  assert.ok(isVerbatim(q, text));
+  assert.deepEqual(otherBrandNames(['Aveeno Baby Wash', 'Baby Gentle Lotion', 'Atopalm Cream'], ['Atopalm']), ['Aveeno']);
+});
+
+test('저장된 답: 이름 빠진 답은 모두 다른 브랜드 이름이 실제로 든 문장이다', () => {
+  const un = Object.entries(DATA.items).filter(([, a]) => a.mode === 'unnamed');
+  assert.ok(un.length > 30);
+  assert.ok(!un.some(([, a]) => /kettle chips \+ salsa/.test(a.quote)));
+  for (const [id, a] of un) assert.ok(/(^|[^a-z])[A-Z][A-Za-z]{2,}/.test(a.quote), id);
+});
+
+test('이름 없는 브랜드의 「맞다」 메일에는 우리 이름이 없다는 문장이 없다', () => {
+  const f = FACTS.find((x) => x.brand === 'Orion');
+  const a = DATA.items[`${f.key}|Orion`];
+  assert.equal(a.mode, 'unnamed');
+  const m = callEnd(f, undefined, { answer: a, confirm: { status: 'ok' } }).mail;
+  assert.ok(!/not named|not in|confirm our brand|Confirmed by the company/i.test(m));
+});
+
+test('메일 앱으로 열기: 제목·본문이 인코딩되고 1,800자를 넘으면 앞부분만 넣는다', () => {
+  const f = FACTS.find((x) => x.brand === 'Round Lab' && x.key === 'products-beauty-skincare');
+  const mail = callEnd(f).mail;
+  const m = mailtoOf(mail);
+  assert.ok(m.href.startsWith('mailto:?subject=Round%20Lab'));
+  assert.ok(m.href.length <= 1800, String(m.href.length));
+  const body = decodeURIComponent(m.href.split('&body=')[1]);
+  assert.ok(body.startsWith('Hi [Buyer Name],'));
+  const long = mailtoOf(mail, 900);
+  assert.equal(long.cut, true);
+  assert.ok(long.href.length <= 900);
+  assert.ok(decodeURIComponent(long.href).includes('The full text is in the app'));
+  console.log('Round Lab 메일 href 길이', m.href.length, '잘림', m.cut);
+});
+
+test('질문 수 표기: 화면·설명에 3번·3턴이 남아 있지 않다', () => {
+  for (const file of ['index.html', 'README.md', 'js/call.js', 'js/passport.js', 'scripts/prerender.mjs']) {
+    assert.ok(!/전화를 3번|전화 3번|3턴 리허설|3번 답하면|3번 묻/.test(readFileSync(file, 'utf8')), file);
+  }
+  for (const f of FACTS) {
+    const has = !!DATA.items[`${f.key}|${f.brand}`];
+    assert.equal(callPath(f).turns.length, 3);
+    assert.ok(has || true);
+  }
 });

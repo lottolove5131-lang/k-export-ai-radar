@@ -231,7 +231,7 @@ const FINDER = `<script>(function(){var q=document.getElementById('finder-q'),o=
 
 const AGAIN = `<section class="again-box" data-again aria-label="지난 연습과 다음 측정">
     <h2 class="again-h">지난 연습</h2>
-    <ol class="again-list" data-again-list><li class="none">아직 통화 기록이 없습니다. 받기를 누르고 3번 답하면 이 기기에 남습니다.</li></ol>
+    <ol class="again-list" data-again-list><li class="none">아직 통화 기록이 없습니다. 받기를 누르고 서너 번 답하면 이 기기에 남습니다.</li></ol>
     <p class="again-next">다음 측정: 한국 순위 매주 월요일 · 북미 도장 매달.</p>
     <p class="again-diff" data-again-diff>바뀐 도장·순위: 처음 방문이라 이번 값을 기준으로 저장합니다.</p>
     <p class="again-diff" data-again-fresh hidden></p>
@@ -255,7 +255,7 @@ export function passportBand(items, sample, { base = '', tradeHtml = '', callHtm
     <ul class="finder-out" id="finder-out" aria-live="polite"></ul>
     <p class="finder-pick">${featured(items).map((p) => `<a href="${base}${prepPath(p.s.key, p.s.brand)}">${esc(p.s.brand)} <small>${esc(p.s.name_ko)}</small></a>`).join('')}<a class="all" href="#pick">여권 ${st.n}장 전부 ↓</a></p>
   </form>
-  <ol class="three"><li><b>전화 3번</b><span>바이어 질문에 답을 골라 리허설</span></li><li><b>여권 한 장</b><span>AI 6곳 입국 도장·가중치·한국 순위</span></li><li><b>후속 영문 메일</b><span>고른 답 그대로 초안, A4 한 장 메모까지</span></li></ol>
+  <ol class="three"><li><b>전화 한 통</b><span>바이어 질문에 답을 골라 리허설</span></li><li><b>여권 한 장</b><span>AI 6곳 입국 도장·가중치·한국 순위</span></li><li><b>후속 영문 메일</b><span>고른 답 그대로 초안, A4 한 장 메모까지</span></li></ol>
   <p class="again">한국 순위는 매주 월요일, 북미 도장은 매달 GitHub Actions가 GenRank에서 새로 받아 다시 그립니다. 다시 열면 지난 방문 뒤 바뀐 도장·순위를 맨 위에 보여 줍니다.</p>
   <p class="pp-kicker sample-k">예시 여권 · ${esc(sample.s.name_ko)} ${esc(sample.s.brand)}</p>
   ${passportCard(sample, { base })}

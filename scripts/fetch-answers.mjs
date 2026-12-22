@@ -1,7 +1,8 @@
 import { readFileSync, writeFileSync, existsSync, mkdirSync } from 'node:fs';
 import { GenRankClient } from './lib/genrank.mjs';
 import { krBrandOf } from '../js/calc.js';
-import { pickAnswer, isVerbatim } from '../js/answer.js';
+import { pickAnswer, isVerbatim, otherBrandNames } from '../js/answer.js';
+import { KR_BRANDS } from '../js/kr_brands.js';
 
 const OUT = 'data/answers.json';
 const RAW = '.cache/answers';
@@ -34,10 +35,13 @@ const items = {};
 let named = 0;
 let unnamed = 0;
 let none = 0;
+const catData = (key) => JSON.parse(readFileSync(`data/categories/${key}.json`, 'utf8'));
 for (const f of facts) {
   const b = krBrandOf(f.kr_name);
   const names = b ? b.en : [f.brand];
-  const a = pickAnswer(cats[f.key].questions, names, f.key);
+  const top = (catData(f.key).na.top || []).map((x) => x.name);
+  const others = [...new Set([...otherBrandNames(top, names), ...KR_BRANDS.flatMap((x) => x.en).filter((n) => n.length >= 4 && !names.some((o) => o.toLowerCase() === n.toLowerCase()))])];
+  const a = pickAnswer(cats[f.key].questions, names, f.key, others);
   if (!a) {
     none++;
     continue;
@@ -49,4 +53,4 @@ for (const f of facts) {
   else unnamed++;
 }
 writeFileSync(OUT, JSON.stringify({ fetched_at: new Date().toISOString(), language: 'en', source: 'GenRank.com API v2 /questions/results', items }, null, 1) + '\n');
-console.log(`저장 ${OUT} · 이름 있는 답 ${named} · 이름 빠진 답 ${unnamed} · 없음 ${none} · 호출 ${client.used}건`);
+console.log(`저장 ${OUT} · 이름 있는 답 ${named} · 남의 이름 든 답 ${unnamed} · 건너뜀 ${none} · 호출 ${client.used}건`);

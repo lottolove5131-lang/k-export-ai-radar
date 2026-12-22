@@ -1,4 +1,4 @@
-import { callTurn, callEnd, summaryLine, transcriptHtml, openingLine, thoughtLine, readLog, esc, BUYER } from './call.js';
+import { callTurn, callEnd, summaryLine, transcriptHtml, openingLine, thoughtLine, readLog, mailtoOf, esc, BUYER } from './call.js';
 import { buyerSpeech } from './answer.js';
 
 const state = new WeakMap();
@@ -198,7 +198,7 @@ function renderTurn(root, st) {
       <p class="cs-q" lang="en">${esc(tail)}</p>
       <p class="cs-src">원문 발췌 · ${esc(a.ai)} · 질문 「${esc(a.q)}」 · 측정 ${esc(a.at)}<br><a href="${esc(a.link)}" target="_blank" rel="noopener">GenRank.com 원문</a><br>맞는지 틀린지는 우리가 정하지 않습니다. 회사가 직접 고릅니다.</p>
       <button type="button" class="cs-replay" data-call-replay>다시 듣기</button>
-      <ul class="cs-opts"><li><button type="button" class="cs-opt" data-call-yes><span class="cs-lab">A · 맞다</span><span>${a.mode === 'named' ? '이 소개는 맞습니다' : '이 답에 우리 이름이 없는 것이 맞습니다'}</span></button></li>
+      <ul class="cs-opts"><li><button type="button" class="cs-opt" data-call-yes><span class="cs-lab">${a.mode === 'named' ? 'A · 맞다' : 'A · 알겠다'}</span><span>${a.mode === 'named' ? '이 소개는 맞습니다' : '들었습니다. 이 답은 메일에 넣지 않습니다'}</span></button></li>
       <li><button type="button" class="cs-opt" data-call-fixopen><span class="cs-lab">B · 이렇게 고쳐 달라</span><span>짧게 직접 적어 후속 메일에 넣습니다</span></button></li></ul>
       <form class="cs-fix" data-call-fix hidden><label for="cs-fix-in">회사가 확인한 내용 (영어로 한두 문장)</label><textarea id="cs-fix-in" rows="3" maxlength="240" lang="en" placeholder="e.g. We launched a new line in the US in 2026."></textarea><button type="submit" class="cs-opt cs-go">이 내용으로 계속</button></form>`;
     memoList.innerHTML = `<li><b>읽어 준 원문</b> ${esc(a.ai)} · 질문 「${esc(a.q)}」 · 측정 ${esc(a.at)} · 이름 ${a.mode === 'named' ? '있음' : '없음'}</li>`;
@@ -230,7 +230,9 @@ function renderEnd(root, st) {
   st.endInfo = e;
   const ring = el.querySelector('[data-cs-time]');
   ring.textContent = `종료 ${mmss(st.sec)}`;
-  el.querySelector('[data-cs-bottom]').innerHTML = `<button type="button" class="cs-btn" data-call-copy>메일 복사</button><button type="button" class="cs-btn" data-call-again>다시 전화 받기</button><button type="button" class="cs-btn cs-close" data-call-hang>닫기</button>`;
+  const mt = mailtoOf(e.mail);
+  st.mailto = mt;
+  el.querySelector('[data-cs-bottom]').innerHTML = `<button type="button" class="cs-btn" data-call-copy>메일 복사</button><a class="cs-btn cs-link" data-call-mailto href="${esc(mt.href)}">메일 앱으로 열기</a><button type="button" class="cs-btn" data-call-again>다시 전화 받기</button><button type="button" class="cs-btn cs-close" data-call-hang>닫기</button>`;
   el.querySelector('[data-cs-memo]').hidden = true;
   const main = el.querySelector('[data-cs-main]');
   main.removeAttribute('aria-live');
@@ -242,6 +244,7 @@ function renderEnd(root, st) {
     <ul class="call-check">${e.coaching.map((c) => `<li class="no"><span>${esc(c.ko)}</span><small lang="en">${esc(c.en)}</small></li>`).join('')}</ul>` : ''}
     ${e.trade ? `<p class="call-trade"><b>이 품목의 수출과 미국 AI</b> ${esc(e.trade)}</p>` : ''}
     <h3 class="call-h">후속 영문 메일 <small>측정된 사실만 · [ ]는 직접 채울 칸</small></h3>
+    ${mt.cut ? '<p class="call-cut" data-call-cut>메일이 길어 메일 앱에는 앞부분만 들어갑니다. 전체는 「메일 복사」로 붙여 넣어 주세요.</p>' : ''}
     <pre class="call-mail" lang="en" id="call-mail-out">${esc(e.mail)}</pre>
     <details class="call-script"><summary>통화 기록 보기 <small>내가 고른 말 그대로</small></summary><ol class="call-log">${lines}</ol></details>`;
   main.scrollTop = 0;
