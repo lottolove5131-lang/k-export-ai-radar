@@ -114,7 +114,7 @@ const V = (f) => {
   const wkKo = formatWeek(f.kr_week);
   const naPhraseEn = f.na_rank != null ? `number ${f.na_rank}` : 'not yet listed';
   const prod = rankedAs(f);
-  const asEn = prod ? ` as ${prod}` : '';
+  const asEn = prod ? (/[가-힣]/.test(prod) ? ' with our top-ranked product' : ` as ${prod}`) : '';
   const krK = prod ? `${f.kr_rank}위(${prod})` : `${f.kr_rank}위`;
   return { missing, none, mode, rival, rname, cat, naDom, krDom, edKo, wkKo, naPhraseEn, prod, asEn, krK };
 };
@@ -195,6 +195,7 @@ function t1(f, v) {
   const buyer =
     wide && v.mode === 'gap'
       ? { en: fit(`${cap(numEn(u.unlisted))} of ${numEn(u.total)} top Korean brands never show up on US AI lists. ${f.brand} does, but not in ${aiEn(gap.id)}. Why?`,
+          `${cap(numEn(u.unlisted))} of ${numEn(u.total)} Korean brands miss US AI lists. ${f.brand} is listed, but not in ${aiEn(gap.id)}. Why?`,
           `${cap(numEn(u.unlisted))} of ${numEn(u.total)} top brands never show up on US AI lists. ${f.brand} does, but not in ${aiEn(gap.id)}. Why?`,
           `${cap(numEn(u.unlisted))} of ${numEn(u.total)} brands never show up on US AI lists. ${f.brand} does, but not in ${aiEn(gap.id)}. Why?`,
           `${cap(numEn(u.unlisted))} of ${numEn(u.total)} never show up on US AI lists. ${f.brand} does, but not in ${aiEn(gap.id)}. Why?`,
@@ -202,6 +203,7 @@ function t1(f, v) {
           ko: `한국 AI 상위 브랜드 ${u.total}곳 중 ${u.unlisted}곳은 미국 AI 목록 어디에도 없더군요. ${josa(f.kr_name, '은는')} 나오긴 하는데 ${gap.ko}엔 없던데요. 왜죠?` }
       : wide && v.mode === 'none'
         ? { en: fit(`${cap(numEn(u.unlisted))} of ${numEn(u.total)} top Korean brands never show up on US AI lists, including ${f.brand}. Why bring you in?`,
+            `${cap(numEn(u.unlisted))} of ${numEn(u.total)} Korean brands miss US AI lists, ${f.brand} included. Why bring you in?`,
             `${cap(numEn(u.unlisted))} of ${numEn(u.total)} top brands never show up on US AI lists, including ${f.brand}. Why bring you in?`,
             `I checked US AI answers for ${v.cat} and ${f.brand} isn't listed yet. Why bring you in?`),
             ko: `한국 AI 상위 브랜드 ${u.total}곳 중 ${u.unlisted}곳이 미국 AI 목록에 없는데, ${f.name_ko}의 ${f.kr_name}도 아직 없더군요. 왜 들여와야 하죠?` }
@@ -437,7 +439,7 @@ function mailBullets(f, v, ids) {
   const [, t2id, t3id] = ids;
   const cat = f.name_en;
   const lines = [];
-  lines.push(`- Korea AI Rank: #${f.kr_rank}${f.kr_total ? ` of ${f.kr_total}` : ''} in ${cat}${v.prod ? `, measured as ${v.prod}` : ''} (GenRank.com, week of ${f.kr_week}).`);
+  lines.push(`- Korea AI Rank: #${f.kr_rank}${f.kr_total ? ` of ${f.kr_total}` : ''} in ${cat}${v.prod ? (/[가-힣]/.test(v.prod) ? ', measured with our top-ranked product' : `, measured as ${v.prod}`) : ''} (GenRank.com, week of ${f.kr_week}).`);
   lines.push(f.na_rank != null
     ? `- North America AI Rank: #${f.na_rank} of ${f.na_total} in ${cat} (GenRank.com, ${monthEn(f.na_week)} edition).`
     : `- North America AI Rank: not among the ${f.na_total} brands and products measured in ${cat} (GenRank.com, ${monthEn(f.na_week)} edition).`);
@@ -472,7 +474,7 @@ function mailBullets(f, v, ids) {
 export function tradeFact(f) {
   const t = f.trade;
   if (!t) return null;
-  return `${t.group} 품목(HS ${hsLabel(t.hs)}) ${t.year}년 한국 대미 수출 ${usd(t.value)} · 한국 AI 상위 브랜드 ${t.nb}곳 중 미국 AI 측정 목록에 한 번도 없는 곳 ${t.nb - t.nl}곳 (브랜드 이름으로 묶어 센 값, UN Comtrade와 GenRank 미국 측정을 엮음, 품목 전체 수출액이며 브랜드 수출액이 아님)`;
+  return `${t.group}${/\)$/.test(t.group) ? ` · HS ${hsLabel(t.hs)}` : ` 품목(HS ${hsLabel(t.hs)})`} ${t.year}년 한국 대미 수출 ${usd(t.value)} · 한국 AI 상위 브랜드 ${t.nb}곳 중 미국 AI 측정 목록에 한 번도 없는 곳 ${t.nb - t.nl}곳 (브랜드 이름으로 묶어 센 값, UN Comtrade와 GenRank 미국 측정을 엮음, 품목 전체 수출액이며 브랜드 수출액이 아님)`;
 }
 
 export function callEnd(f, picks) {
@@ -530,7 +532,7 @@ export function transcriptHtml(f) {
     <pre class="call-mail" lang="en">${esc(e.mail)}</pre>`;
 }
 
-export function callCard(f, { base = '', brands = null } = {}) {
+export function callCard(f, { base = '', brands = null, midHtml = '' } = {}) {
   const sel = brands
     ? `<label class="call-pick">다른 브랜드로 받기 <select data-call-brand aria-label="전화받을 브랜드">${brands.map((b) => `<option value="${esc(b.key)}|${esc(b.brand)}"${b.key === f.key && b.brand === f.brand ? ' selected' : ''}>${esc(b.brand)} · ${esc(b.name_ko)}</option>`).join('')}</select></label>`
     : '';
@@ -541,10 +543,11 @@ export function callCard(f, { base = '', brands = null } = {}) {
     <button type="button" class="call-accept" data-call-start>받기</button>
   </div>
   <div data-call-open>${openingLine(f)}</div>
+  <div class="call-live" data-call-live aria-live="polite" hidden></div>
+  ${midHtml}
   <p class="call-note">${BUYER.tag}. 미팅 전날 바이어 전화를 3번 받아 연습합니다.</p>
   ${sel}
   <p class="call-sum" data-call-sum>${summaryLine(f)}</p>
-  <div class="call-live" data-call-live aria-live="polite" hidden></div>
   <details class="call-script"><summary>통화 대본 보기 <small>${esc(f.brand)} · 선택지를 첫 번째로 고른 한 편</small></summary><div data-call-script>${transcriptHtml(f)}</div></details>
 </section>`;
 }

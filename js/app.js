@@ -6,6 +6,7 @@ const app = document.getElementById('app');
 const weeks = document.getElementById('weeks');
 const ui = { query: '', group: 'all', fresh: [] };
 let index = null;
+const HOME_TITLE = document.title;
 
 function errorView(message) {
   return `<section class="state error" role="alert">
@@ -28,7 +29,7 @@ async function renderDetail(key) {
   const c = await loadCategory(key);
   app.innerHTML = detailView(c, { watching: watchList().includes(key) });
   document.getElementById('pp-home')?.setAttribute('hidden', '');
-  document.title = `${c.name_ko} — 수출 AI 레이더`;
+  document.title = `${c.name_ko} — AI 입국심사`;
   app.dataset.key = key;
   app.focus({ preventScroll: true });
   window.scrollTo(0, 0);
@@ -50,7 +51,7 @@ async function route() {
     const m = location.hash.match(/^#c\/([a-z0-9-]+)$/);
     if (m) await renderDetail(m[1]);
     else {
-      document.title = '수출 AI 레이더 — 미국 AI는 한국 브랜드를 추천할까?';
+      document.title = HOME_TITLE;
       delete app.dataset.key;
       document.getElementById('pp-home')?.removeAttribute('hidden');
       await renderHome(false);

@@ -99,14 +99,14 @@ export function findingHtml(rows, { weeks = '', enUrl = '', uniq = null } = {}) 
   const t = big.t;
   const names = zeroCats.map(shortName);
   const head = uniq
-    ? `한국 AI가 꼽은 ${uniq.total}개 브랜드 중 <b>${uniq.unlisted}곳</b>은 미국 AI 측정 목록 어디에도 없습니다 <small>(${Math.round((uniq.unlisted / uniq.total) * 100)}%)</small>`
+    ? `한국 AI가 꼽은 브랜드 <b>${uniq.total}곳 중 ${uniq.unlisted}곳</b>은 미국 AI 목록 어디에도 없습니다 <small>(${Math.round((uniq.unlisted / uniq.total) * 100)}%)</small>`
     : '';
   return `<section class="finding" aria-labelledby="finding-h">
-    <p class="finding-k">수출 통계와 미국 AI 측정을 엮어 찾은 사실</p>
     <h2 class="finding-h" id="finding-h">${head}</h2>
+    <details class="finding-more"><summary>근거 보기 <small>수출 통계와 미국 AI 측정을 엮어 찾은 사실</small></summary>
     <p class="finding-sub">${t.year}년 대미 수출 <b>${usd(t.value)}</b>인 ${esc(shortName(big))}${groupSize(big)}에서도 한국 AI 상위 브랜드 ${big.nb}곳 중 <b>${big.nb - big.nl}곳</b>이 미국 AI 목록에 한 번도 없습니다.${zeroCats.length ? ` ${esc(names.join('·'))} ${zeroCats.length}개 품목(${t.year}년 대미 수출 ${usd(zeroSum)})은 각 품목의 미국 AI 목록에 오른 한국 상위 브랜드가 0곳입니다.` : ''}</p>
     <p class="finding-src">근거: 브랜드 이름으로 묶어 센 값(여권 ${uniq ? uniq.passports : ''}장 = 브랜드 ${uniq ? uniq.total : ''}곳). 수출액은 품목 전체 값이며 브랜드 수출액이 아닙니다 · <a href="${esc(t.url)}" target="_blank" rel="noopener">UN Comtrade ${t.year}년 한국→미국 수출 (HS ${esc(t.label)})</a> · <a href="${esc(enUrl)}" target="_blank" rel="noopener">GenRank 미국 AI 측정</a> · ${esc(weeks)} · <a href="#trade-h">품목별 근거 표</a></p>
-  </section>`;
+  </details></section>`;
 }
 
 export function tradeForCall(rows) {

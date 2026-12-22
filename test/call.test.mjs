@@ -1,7 +1,7 @@
 import { test } from 'node:test';
 import assert from 'node:assert/strict';
-import { readFileSync } from 'node:fs';
-import { callTurn, callEnd, callPath, callFacts, josa, rankedAs, isMistake } from '../js/call.js';
+import { readFileSync, readdirSync } from 'node:fs';
+import { callTurn, callEnd, callPath, callFacts, josa, rankedAs, isMistake, tradeFact } from '../js/call.js';
 
 const FACTS = JSON.parse(readFileSync('data/call.json', 'utf8'));
 const words = (t) => t.trim().split(/\s+/).length;
@@ -129,13 +129,14 @@ test('첫 화면·여권 쪽 HTML에 전화 카드와 대본 글이 들어 있�
 const byBrand = (brand, key) => FACTS.find((x) => x.brand === brand && (!key || x.key === key));
 const EMOJI = /\p{Extended_Pictographic}/u;
 
-test('제품 이름으로 순위에 오른 브랜드: 영어 대사·메일에 측정된 이름이 같이 나온다', () => {
+test('제품 이름으로 순위에 오른 브랜드: 영어에는 「our top-ranked product」, 한글 이름은 한국어 줄에만 나온다', () => {
   const f = byBrand('Orion');
   assert.equal(rankedAs(f), '포카칩');
   const e = callEnd(f);
-  assert.match(e.mail, /measured as 포카칩/);
+  assert.match(e.mail, /measured with our top-ranked product/);
   const say = e.path.turns.map((x) => x.pick.en + ' ' + x.turn.buyer.en).join(' ');
-  assert.match(say, /포카칩/);
+  assert.match(say, /with our top-ranked product/);
+  assert.ok(!/[가-힣]/.test(say));
   assert.equal(rankedAs(byBrand('Round Lab', 'products-beauty-skincare')), null);
   assert.equal(rankedAs(byBrand('Torriden', 'products-beauty-skincare')), null);
   assert.equal(rankedAs(byBrand('Samsung', 'products-electronics-phones') || byBrand('Samsung')), null);
@@ -242,13 +243,14 @@ test('화면·소스 어디에도 이모지 아이콘이 없다', () => {
   }
 });
 
-test('첫 화면 맨 위: 서비스 한 줄, 발견 한 줄, 전화 카드, 지난 연습 순서', () => {
+test('첫 화면 맨 위: 서비스 한 줄, 전화 카드(받기), 발견 한 줄, 지난 연습 순서', () => {
   const home = readFileSync('index.html', 'utf8');
-  const i = ['class="svc"', 'class="finding"', 'class="call"', 'data-again', 'id="finder-q"'].map((k) => home.indexOf(k));
+  const i = ['class="svc"', 'class="call"', 'data-call-start', 'class="finding"', 'data-again', 'id="finder-q"'].map((k) => home.indexOf(k));
   assert.ok(i.every((x) => x > 0));
   assert.deepEqual([...i].sort((a, b) => a - b), i);
-  assert.match(home, /바이어 전화를 미리 받아 보고 여권 한 장과 후속 영문 메일/);
-  assert.match(home, /한국 AI가 꼽은 54개 브랜드 중 <b>40곳<\/b>은 미국 AI 측정 목록 어디에도 없습니다/);
+  assert.match(home, /수출 담당자용 바이어 전화 연습, 영문 메일까지/);
+  assert.match(home, /한국 AI가 꼽은 브랜드 <b>54곳 중 40곳<\/b>은 미국 AI 목록 어디에도 없습니다/);
+  assert.match(home, /<details class="finding-more"><summary>근거 보기/);
   assert.match(home, /2024년 대미 수출 <b>13\.1억 달러<\/b>인 기초 화장품\(6개 품목\)에서도 한국 AI 상위 브랜드 13곳 중 <b>6곳<\/b>/);
   assert.doesNotMatch(home, /상위 31곳|브랜드 86개|86개 브랜드|69곳 \/ 86곳/);
   assert.match(home, /다음 측정: 한국 순위 매주 월요일 · 북미 도장 매달/);
@@ -314,12 +316,36 @@ test('4개 품목(정수기·헤어·아이스크림·차) 2.5억 달러: 각 �
 
 test('영어 첫 마디: 고유 브랜드 수가 쓰이고 31·86이 브랜드 수로 나오지 않는다', () => {
   const f = byBrand('Round Lab', 'products-beauty-skincare');
-  assert.match(callTurn(f, []).buyer.en, /^Forty of fifty-four .*never show up on US AI lists\. Round Lab does, but not in/);
+  assert.match(callTurn(f, []).buyer.en, /^Forty of fifty-four Korean brands miss US AI lists\. Round Lab is listed, but not in/);
   const none = FACTS.find((x) => x.stamps === 0);
   assert.match(callTurn(none, []).buyer.en, /never show up on US AI lists, including/);
   for (const x of FACTS) {
     for (const p of [[], ['A']]) {
       assert.ok(!/\b(31|86) (top )?(Korean )?brands/.test(callTurn(x, p).buyer.en), x.brand);
     }
+  }
+});
+
+test('옛 페이지 이름은 모든 쪽과 스크립트에 없다', () => {
+  const files = ['index.html', 'js/app.js', 'scripts/prerender.mjs'];
+  for (const d of ['c', 'prep']) for (const f of readdirSync(d)) if (f.endsWith('.html')) files.push(`${d}/${f}`);
+  for (const f of files) assert.ok(!readFileSync(f, 'utf8').includes('수출 AI 레이더'), f);
+  assert.ok(!/document\.title\s*=\s*'[^']*레이더/.test(readFileSync('js/app.js', 'utf8')));
+});
+
+test('영어 대사와 메일 속에 한글 제품명이 없고, 바이어 첫 마디에 Korean이 있다', () => {
+  for (const f of FACTS) {
+    const e = callEnd(f);
+    const first = callTurn(f, []).buyer.en;
+    const en = [first, e.mail, ...e.log.map((l) => l.en)].join('\n');
+    assert.ok(!/[가-힣]/.test(en), `${f.brand}: ${(en.match(/.{0,20}[가-힣]+.{0,10}/) || [''])[0]}`);
+    if (f.uniq && f.uniq.unlisted > 0) assert.match(first, /Korean brands/, f.brand);
+  }
+});
+
+test('품목 이름에 괄호 묶음이 있으면 품목이 두 번 나오지 않는다', () => {
+  for (const f of FACTS) {
+    const t = tradeFact(f);
+    if (t) assert.ok(!/품목\)\s*품목/.test(t), t);
   }
 });

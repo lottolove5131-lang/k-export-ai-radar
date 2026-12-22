@@ -69,7 +69,7 @@ let out = fill(shell, PRE_APP, `$1${home}$2`);
 const bigRow = TROWS.find((r) => r.n > 0);
 const bigKey = [...bigRow.keys].sort((a, b) => passports.filter((x) => x.s.key === b).length - passports.filter((x) => x.s.key === a).length)[0];
 const MAPPED = Object.values(HSMAP.categories).filter((m) => m.hs.length).length;
-out = fill(out, PRE_PP, `$1${passportBand(passports, sampleP, { callHtml: callCard(factBy.get(`${sampleP.s.key}|${sampleP.s.brand}`), { brands: BRANDS }), tradeHtml: tradeSection(TROWS, { mapped: MAPPED, total: Object.keys(CATS).length }), findHtml: findingHtml(TROWS, { weeks, enUrl: genrankCategory('en', bigKey), uniq: UNIQ }) })}$2`);
+out = fill(out, PRE_PP, `$1${passportBand(passports, sampleP, { callHtml: (mid) => callCard(factBy.get(`${sampleP.s.key}|${sampleP.s.brand}`), { brands: BRANDS, midHtml: mid }), tradeHtml: tradeSection(TROWS, { mapped: MAPPED, total: Object.keys(CATS).length }), findHtml: findingHtml(TROWS, { weeks, enUrl: genrankCategory('en', bigKey), uniq: UNIQ }) })}$2`);
 const plist = prepList(index);
 out = meta(out, { title: '내일 만날 바이어가 오늘 밤 전화합니다 · GenRank 바이어 모의 통화와 AI 입국심사 여권', desc: `한국 소비재 ${UNIQ.total}개 브랜드(여권 ${FACTS.length}장)의 실제 GenRank.com 측정값으로 미국 바이어의 AI 압박 질문을 3턴 리허설하고, 고른 답 그대로 영문 후속 메일과 미국 AI 여권을 만듭니다.`, path: '', image: passPath(sampleP.s.key, sampleP.s.brand) });
 out = fill(out, PRE_WEEKS, `$1${weeks}$2`);
@@ -90,10 +90,10 @@ for (const f of readdirSync('data/categories')) {
     .replace(/href="prep\//g, 'href="../prep/');
   let page = shell.replace(PRE_PP, '$1$2')
     .replace(/href="style\.css"/, 'href="../style.css"')
-    .replace(/<title>[\s\S]*?<\/title>/, `<title>${c.name_ko} — 수출 AI 레이더</title>`)
+    .replace(/<title>[\s\S]*?<\/title>/, `<title>${c.name_ko} — AI 입국심사</title>`)
     .replace(/<a class="brand" href="#">/, '<a class="brand" href="../index.html">')
     .replace(/\s*<script type="module" src="js\/app\.js"><\/script>\s*<script type="module" src="js\/callui\.js"><\/script>/, '');
-  page = meta(page, { title: `${c.name_ko} — 북미 AI 추천 속 한국 브랜드 · 수출 AI 레이더`, desc: `${c.name_ko}(${c.name_en}): 북미 AI 추천 15위와 한국 AI 추천 10위, 한국 브랜드 판정, AI별 언급, 북미 AI 인용 사이트. 출처 GenRank.com`, path: `c/${key}.html` });
+  page = meta(page, { title: `${c.name_ko} — 북미 AI 추천 속 한국 브랜드 · AI 입국심사`, desc: `${c.name_ko}(${c.name_en}): 북미 AI 추천 15위와 한국 AI 추천 10위, 한국 브랜드 판정, AI별 언급, 북미 AI 인용 사이트. 출처 GenRank.com`, path: `c/${key}.html` });
   const tl = tradeOf(key, HSMAP, TRADE);
   const tradeP = `<p class="trade-line">${tl ? `대미 수출(UN Comtrade): ${tradeLine(tl)} — 브랜드 수출액이 아니라 품목 전체입니다. <a href="${tl.url}" target="_blank" rel="noopener">원자료</a>` : `대미 수출: 이 품목은 HS 코드가 하나로 대응하지 않아 엮지 않았습니다(${HSMAP.categories[key]?.why || "대응표 없음"}).`}</p>`;
   page = fill(page, PRE_APP, `$1${tradeP}${body}$2`);
