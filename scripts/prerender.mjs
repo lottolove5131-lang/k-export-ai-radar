@@ -4,7 +4,7 @@ import { formatWeek, formatMonthEdition } from '../js/labels.js';
 import { prepList, prepRows, prepSheet, prepView, prepHubView, prepFile, nextRefresh } from '../js/prep.js';
 import { tradeOf, tradeRows, tradeSection, tradeLine, findingHtml, tradeForCall, uniqueBrands } from '../js/trade.js';
 import { genrankCategory } from '../js/labels.js';
-import { callFacts, callCard } from '../js/call.js';
+import { callFacts, callCard, callTurn, exampleHtml } from '../js/call.js';
 import { passportOf, passportPage, passportBand, passportHub, passPath, verdictLine } from '../js/passport.js';
 
 const NO_PICTO = /\p{Extended_Pictographic}\uFE0F?\s?/gu;
@@ -59,6 +59,12 @@ const FACTS = passports.map((p) => ({ ...callFacts(CATS[p.s.key], p), uniq: UNIQ
 const factBy = new Map(FACTS.map((f) => [`${f.key}|${f.brand}`, f]));
 const BRANDS = FACTS.map((f) => ({ key: f.key, brand: f.brand, name_ko: f.name_ko }));
 writeFileSync('data/call.json', JSON.stringify(FACTS));
+const ANSWERS = existsSync('data/answers.json') ? JSON.parse(readFileSync('data/answers.json', 'utf8')).items : {};
+const examplePicks = (f) => {
+  const want = ['A', 'A2', 'T3_3'];
+  const ok = want.every((id, i) => callTurn(f, want.slice(0, i)).options.some((o) => o.id === id));
+  return ok ? want : undefined;
+};
 const passBy = new Map(passports.map((p) => [`${p.s.key}|${p.s.brand}`, p]));
 const sampleP = [...passports].filter((p) => p.stamps > 0 && p.stamps < 6).sort((a, b) => b.weight - a.weight || a.s.kr_rank - b.s.kr_rank)[0] || passports[0];
 const PRE_WEEKS = /(<span class="weeks" id="weeks" aria-live="polite">)[\s\S]*?(<\/span>)/;
@@ -69,7 +75,7 @@ let out = fill(shell, PRE_APP, `$1${home}$2`);
 const bigRow = TROWS.find((r) => r.n > 0);
 const bigKey = [...bigRow.keys].sort((a, b) => passports.filter((x) => x.s.key === b).length - passports.filter((x) => x.s.key === a).length)[0];
 const MAPPED = Object.values(HSMAP.categories).filter((m) => m.hs.length).length;
-out = fill(out, PRE_PP, `$1${passportBand(passports, sampleP, { callHtml: (mid) => callCard(factBy.get(`${sampleP.s.key}|${sampleP.s.brand}`), { brands: BRANDS, midHtml: mid }), tradeHtml: tradeSection(TROWS, { mapped: MAPPED, total: Object.keys(CATS).length }), findHtml: findingHtml(TROWS, { weeks, enUrl: genrankCategory('en', bigKey), uniq: UNIQ }) })}$2`);
+out = fill(out, PRE_PP, `$1${passportBand(passports, sampleP, { callHtml: (mid) => callCard(factBy.get(`${sampleP.s.key}|${sampleP.s.brand}`), { brands: BRANDS, midHtml: mid, exampleHtml: exampleHtml(factBy.get(`${sampleP.s.key}|${sampleP.s.brand}`), ANSWERS[`${sampleP.s.key}|${sampleP.s.brand}`] || null, examplePicks(factBy.get(`${sampleP.s.key}|${sampleP.s.brand}`))) }), tradeHtml: tradeSection(TROWS, { mapped: MAPPED, total: Object.keys(CATS).length }), findHtml: findingHtml(TROWS, { weeks, enUrl: genrankCategory('en', bigKey), uniq: UNIQ }) })}$2`);
 const plist = prepList(index);
 out = meta(out, { title: '내일 만날 바이어가 오늘 밤 전화합니다 · GenRank 바이어 모의 통화와 AI 입국심사 여권', desc: `한국 소비재 ${UNIQ.total}개 브랜드(여권 ${FACTS.length}장)의 실제 GenRank.com 측정값으로 미국 바이어의 AI 압박 질문을 3턴 리허설하고, 고른 답 그대로 영문 후속 메일과 미국 AI 여권을 만듭니다.`, path: '', image: passPath(sampleP.s.key, sampleP.s.brand) });
 out = fill(out, PRE_WEEKS, `$1${weeks}$2`);

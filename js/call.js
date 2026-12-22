@@ -1,6 +1,7 @@
 import { genrankCategory, formatMonthEdition, formatWeek } from './labels.js';
 import { KR_BRANDS } from './kr_brands.js';
 import { usd, hsLabel } from './trade.js';
+import { confirmLines, buyerSpeech } from './answer.js';
 
 export const esc = (v) =>
   String(v ?? '').replace(/[&<>"']/g, (c) => ({ '&': '&amp;', '<': '&lt;', '>': '&gt;', '"': '&quot;', "'": '&#39;' })[c]);
@@ -477,7 +478,7 @@ export function tradeFact(f) {
   return `${t.group}${/\)$/.test(t.group) ? ` · HS ${hsLabel(t.hs)}` : ` 품목(HS ${hsLabel(t.hs)})`} ${t.year}년 한국 대미 수출 ${usd(t.value)} · 한국 AI 상위 브랜드 ${t.nb}곳 중 미국 AI 측정 목록에 한 번도 없는 곳 ${t.nb - t.nl}곳 (브랜드 이름으로 묶어 센 값, UN Comtrade와 GenRank 미국 측정을 엮음, 품목 전체 수출액이며 브랜드 수출액이 아님)`;
 }
 
-export function callEnd(f, picks) {
+export function callEnd(f, picks, extra = {}) {
   const v = V(f);
   const path = callPath(f, picks);
   const tags = new Set(path.turns.flatMap((x) => x.pick.tags));
@@ -496,6 +497,7 @@ export function callEnd(f, picks) {
     'Thank you for the quick call ahead of our meeting on [Meeting Date/Time]. Here is the one-page summary using measured GenRank.com data:',
     '',
     ...mailBullets(f, v, path.picks),
+    ...(extra.answer && extra.confirm ? ['', ...confirmLines(extra.answer, extra.confirm)] : []),
     '',
     'Commercial details (to be confirmed during our call):',
     '- Hero SKUs & samples: [SKU list]',
@@ -511,10 +513,46 @@ export function callEnd(f, picks) {
   return { path, log, result, coaching, trade: tradeFact(f), mail, tags: [...tags] };
 }
 
+export function thoughtLine(f, e) {
+  const v = V(f);
+  const tags = new Set(e.tags);
+  const parts = [];
+  parts.push(tags.has('rank_cited') ? '순위 사실은 확인' : '순위 숫자는 못 받음');
+  if (tags.has('source_named')) parts.push('인용 출처도 짚음');
+  else if (v.mode === 'gap') parts.push(`${v.missing[0].ko} 누락 설명은 부족`);
+  else if (v.mode === 'none') parts.push('미국 AI에 이름이 없는 이유 설명은 부족');
+  else parts.push('인용 출처는 짚지 않음');
+  parts.push(tags.has('next_step_locked') ? '다음 약속은 잡음' : '다음 약속은 없음');
+  if (e.coaching.length) parts.push('답 하나는 차갑게 받음');
+  return parts.join(', ');
+}
+
 export function summaryLine(f) {
   const prod = rankedAs(f);
   const na = f.na_rank != null ? `북미 ${f.na_rank}위/${f.na_total}` : `북미 목록 ${f.na_total}개에 이름 없음`;
   return `<b>${esc(f.brand)}</b> ${esc(f.name_ko)} · 한국 AI ${f.kr_rank}위${prod ? `(${esc(prod)})` : ''} · ${na} · 입국 도장 ${f.stamps}/6 · 가중치 ${f.weight}% · 측정 ${esc(formatMonthEdition(f.na_week))}·${esc(formatWeek(f.kr_week))} · <a href="${genrankCategory('en', f.key)}" target="_blank" rel="noopener">GenRank 원문</a>`;
+}
+
+export function readLog(f, a, c) {
+  if (!a) return [];
+  const me = c?.status === 'fix' && c.fix ? { en: c.fix, ko: '이렇게 고쳐 달라고 적음' } : a.mode === 'named' ? { en: 'Yes, that is right.', ko: '맞다고 확인' } : { en: 'Right, our name is not in it.', ko: '이름이 없는 게 맞다고 확인' };
+  return [{ who: 'buyer', en: buyerSpeech(a), ko: a.mode === 'named' ? `${a.ai}에 「${a.q}」를 물었더니 위처럼 답했다며 맞는지 묻습니다. (AI 답변 원문 발췌)` : `${a.ai}의 같은 품목 질문 답을 읽어 주며 이 답에 이름이 없다고 짚습니다. (AI 답변 원문 발췌)` }, { who: 'me', ...me }];
+}
+
+const logOl = (log) => `<ol class="call-log">${log.map((l) => `<li class="${l.who}"><b>${l.who === 'buyer' ? '바이어' : '나'}</b><span lang="en">${esc(l.en)}</span><small>${esc(l.ko)}</small></li>`).join('')}</ol>`;
+
+export function exampleHtml(f, a, picks) {
+  const c = a ? { status: 'ok' } : null;
+  const e = callEnd(f, picks, { answer: a, confirm: c });
+  const log = [...e.log.slice(0, 2), ...readLog(f, a, c), ...e.log.slice(2)];
+  return `<details class="call-example"><summary>예시 통화 결과 보기 <small>${esc(f.brand)} · 예시입니다, 내 통화 결과가 아닙니다</small></summary>
+  <div class="call-ex-body"><p class="call-tag">예시 · 저장된 GenRank 측정값과 답변 원문으로 미리 만든 한 편 · 내 선택이 아닙니다</p>
+  <h3 class="call-h">통화 기록</h3>${logOl(log)}
+  <h3 class="call-h">짚은 것·빠뜨린 것</h3>
+  <ul class="call-check">${e.result.map((r) => `<li class="${r.ok ? 'ok' : 'no'}"><b>${r.ok ? '짚음' : '빠뜨림'}</b> ${esc(r.label)}${r.ok ? '' : `<small>${esc(r.miss)}</small>`}</li>`).join('')}</ul>
+  <p class="call-thought"><b>바이어 속마음 한 줄</b> <span>${esc(thoughtLine(f, e))}</span> <small>모의 메모: 고른 답에서 규칙으로 만든 문장입니다</small></p>
+  <h3 class="call-h">후속 영문 메일 완성본</h3>
+  <pre class="call-mail" lang="en">${esc(e.mail)}</pre></div></details>`;
 }
 
 export const BUYER = { name: 'Mock Buyer', role: 'U.S. Retail Buyer', tag: 'Practice · Simulated US Retail Buyer · Powered by GenRank measured data' };
@@ -532,7 +570,7 @@ export function transcriptHtml(f) {
     <pre class="call-mail" lang="en">${esc(e.mail)}</pre>`;
 }
 
-export function callCard(f, { base = '', brands = null, midHtml = '' } = {}) {
+export function callCard(f, { base = '', brands = null, midHtml = '', exampleHtml: ex = '' } = {}) {
   const sel = brands
     ? `<label class="call-pick">다른 브랜드로 받기 <select data-call-brand aria-label="전화받을 브랜드">${brands.map((b) => `<option value="${esc(b.key)}|${esc(b.brand)}"${b.key === f.key && b.brand === f.brand ? ' selected' : ''}>${esc(b.brand)} · ${esc(b.name_ko)}</option>`).join('')}</select></label>`
     : '';
@@ -549,5 +587,6 @@ export function callCard(f, { base = '', brands = null, midHtml = '' } = {}) {
   ${sel}
   <p class="call-sum" data-call-sum>${summaryLine(f)}</p>
   <details class="call-script"><summary>통화 대본 보기 <small>${esc(f.brand)} · 선택지를 첫 번째로 고른 한 편</small></summary><div data-call-script>${transcriptHtml(f)}</div></details>
+  ${ex}
 </section>`;
 }

@@ -236,7 +236,7 @@ test('통화 끝에 그 품목의 수출액·미국 AI 목록 수가 한 줄로 
 });
 
 test('화면·소스 어디에도 이모지 아이콘이 없다', () => {
-  for (const file of ['index.html', 'README.md', 'style.css', 'js/call.js', 'js/callui.js', 'js/passport.js', 'js/prep.js', 'js/views.js', 'js/app.js', 'js/trade.js']) {
+  for (const file of ['index.html', 'README.md', 'style.css', 'js/call.js', 'js/callui.js', 'js/passport.js', 'js/prep.js', 'js/views.js', 'js/app.js', 'js/trade.js', 'js/answer.js', 'scripts/fetch-answers.mjs']) {
     const t = readFileSync(file, 'utf8');
     const m = t.match(EMOJI);
     assert.ok(!m, `${file}: ${m && m[0]}`);

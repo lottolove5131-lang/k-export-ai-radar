@@ -245,6 +245,7 @@ export function passportBand(items, sample, { base = '', tradeHtml = '', callHtm
   const cats = [...new Set(items.map((p) => p.s.key))];
   return `<section class="pp-home">
   <h1 class="svc"><span class="svc-title">내일 만날 바이어가 오늘 밤 전화합니다</span>수출 담당자용 바이어 전화 연습, 영문 메일까지</h1>
+  <p class="src-line"><b>출처: GenRank.com</b> 측정값과 AI 답변 원문 · <a href="https://www.genrank.com" target="_blank" rel="noopener">genrank.com</a></p>
   ${typeof callHtml === 'function' ? callHtml(`${findHtml}${AGAIN}`) : `${findHtml}${callHtml}${AGAIN}`}
   <p class="pp-kicker">통화 뒤에 나오는 근거 · 브랜드 여권</p>
   <p class="pp-lede pp-who">전화에서 받은 질문의 숫자가 여기 있습니다. 미국 AI 6곳이 우리 브랜드를 답에 꺼냈는지 도장으로 찍고, 오늘 할 일 한 가지와 인용 매체에 보낼 영문 메일 초안까지 이어 줍니다.</p>
