@@ -165,7 +165,7 @@ export function passportCard(p, { base = '', link = true, compact = false } = {}
 </article>`;
 }
 
-export function passportPage(p, sheetHtml) {
+export function passportPage(p, sheetHtml, { callHtml = '' } = {}) {
   const s = p.s;
   const img = `../${passPath(s.key, s.brand)}`;
   const docs = s.media.slice(0, 3);
@@ -176,6 +176,7 @@ export function passportPage(p, sheetHtml) {
     <h1 class="pp-title">${esc(s.brand)}의 미국 AI 여권 <span>${esc(verdictLine(p))}</span></h1>
     <p class="since noprint" hidden></p>
     ${todayBox(p)}
+    ${callHtml}
     ${passportCard(p)}
     <p class="pp-actions noprint"><a class="btn" href="${img}" download="${esc(passFile(s.key, s.brand))}">여권 그림 저장(PNG)</a> <a class="btn ghost" href="#sheet">뒷장: 미팅 전 준비표 ↓</a></p>
     <div class="pp-extra">
@@ -227,13 +228,14 @@ function featured(items) {
 
 const FINDER = `<script>(function(){var q=document.getElementById('finder-q'),o=document.getElementById('finder-out');if(!q)return;var L=[].slice.call(document.querySelectorAll('#pick a')).map(function(a){return{h:a.getAttribute('href'),t:a.firstChild.textContent+' · '+a.dataset.c,k:(a.dataset.k||'')+' '+a.textContent}});q.addEventListener('input',function(){var v=q.value.trim().toLowerCase();o.innerHTML='';if(!v)return;L.filter(function(x){return x.k.toLowerCase().indexOf(v)>=0}).slice(0,8).forEach(function(x){var li=document.createElement('li'),a=document.createElement('a');a.href=x.h;a.textContent=x.t;li.appendChild(a);o.appendChild(li)});if(!o.children.length)o.innerHTML='<li>86개 안에 없습니다</li>'})})()</script>`;
 
-export function passportBand(items, sample, { base = '', tradeHtml = '' } = {}) {
+export function passportBand(items, sample, { base = '', tradeHtml = '', callHtml = '' } = {}) {
   const st = passportStats(items);
   const stingy = st.surfaces[0];
   const generous = st.surfaces.at(-1);
   const max = Math.max(...st.dist, 1);
   const cats = [...new Set(items.map((p) => p.s.key))];
   return `<section class="pp-home">
+  ${callHtml}
   <p class="pp-kicker">AI 입국심사 · 한국 브랜드의 미국 AI 여권</p>
   <h1 class="pp-title">북미 바이어 미팅 전날, 우리 브랜드를 고르면 미국 AI 여권 한 장</h1>
   <p class="pp-lede pp-who">한국 소비재 수출 담당자용: 미국 AI 6곳이 우리 브랜드를 답에 꺼내는지와 오늘 할 일 한 가지. ChatGPT에 몇 번 물어 캡처하던 일을 GenRank.com 측정값 한 장으로.</p>

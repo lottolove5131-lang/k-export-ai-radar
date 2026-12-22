@@ -3,6 +3,7 @@ import { homeView, detailView } from '../js/views.js';
 import { formatWeek, formatMonthEdition } from '../js/labels.js';
 import { prepList, prepRows, prepSheet, prepView, prepHubView, prepFile, nextRefresh } from '../js/prep.js';
 import { tradeOf, tradeRows, tradeSection, tradeLine } from '../js/trade.js';
+import { callFacts, callCard } from '../js/call.js';
 import { passportOf, passportPage, passportBand, passportHub, passPath, verdictLine } from '../js/passport.js';
 
 const SITE = 'https://lottolove5131-lang.github.io/k-export-ai-radar/';
@@ -49,6 +50,10 @@ for (const c of Object.values(CATS)) for (const row of prepRows(c)) {
   pp0.trade = tradeOf(c.key, HSMAP, TRADE);
   passports.push(pp0);
 }
+const FACTS = passports.map((p) => callFacts(CATS[p.s.key], p));
+const factBy = new Map(FACTS.map((f) => [`${f.key}|${f.brand}`, f]));
+const BRANDS = FACTS.map((f) => ({ key: f.key, brand: f.brand, name_ko: f.name_ko }));
+writeFileSync('data/call.json', JSON.stringify(FACTS));
 const passBy = new Map(passports.map((p) => [`${p.s.key}|${p.s.brand}`, p]));
 const sampleP = [...passports].filter((p) => p.stamps > 0 && p.stamps < 6).sort((a, b) => b.weight - a.weight || a.s.kr_rank - b.s.kr_rank)[0] || passports[0];
 const PRE_WEEKS = /(<span class="weeks" id="weeks" aria-live="polite">)[\s\S]*?(<\/span>)/;
@@ -58,7 +63,7 @@ const home = homeView(index, { query: '', group: 'all', watch: [], fresh: [] })
 let out = fill(shell, PRE_APP, `$1${home}$2`);
 const TROWS = tradeRows(passports, CATS, HSMAP, TRADE);
 const MAPPED = Object.values(HSMAP.categories).filter((m) => m.hs.length).length;
-out = fill(out, PRE_PP, `$1${passportBand(passports, sampleP, { tradeHtml: tradeSection(TROWS, { mapped: MAPPED, total: Object.keys(CATS).length }) })}$2`);
+out = fill(out, PRE_PP, `$1${passportBand(passports, sampleP, { callHtml: callCard(factBy.get(`${sampleP.s.key}|${sampleP.s.brand}`), { brands: BRANDS }), tradeHtml: tradeSection(TROWS, { mapped: MAPPED, total: Object.keys(CATS).length }) })}$2`);
 const plist = prepList(index);
 out = meta(out, { title: 'AI 입국심사 — 한국 브랜드의 미국 AI 여권', desc: `한국 AI가 추천하는 한국 브랜드 ${plist.length}개가 미국 AI 6곳(ChatGPT·구글 AI·Claude·Gemini·Copilot)에서 입국 도장을 받았는지, GenRank.com 측정값으로 찍은 브랜드별 여권 한 장`, path: '', image: passPath(sampleP.s.key, sampleP.s.brand) });
 out = fill(out, PRE_WEEKS, `$1${weeks}$2`);
@@ -81,7 +86,7 @@ for (const f of readdirSync('data/categories')) {
     .replace(/href="style\.css"/, 'href="../style.css"')
     .replace(/<title>[\s\S]*?<\/title>/, `<title>${c.name_ko} — 수출 AI 레이더</title>`)
     .replace(/<a class="brand" href="#">/, '<a class="brand" href="../index.html">')
-    .replace(/\s*<script type="module" src="js\/app\.js"><\/script>/, '');
+    .replace(/\s*<script type="module" src="js\/app\.js"><\/script>\s*<script type="module" src="js\/callui\.js"><\/script>/, '');
   page = meta(page, { title: `${c.name_ko} — 북미 AI 추천 속 한국 브랜드 · 수출 AI 레이더`, desc: `${c.name_ko}(${c.name_en}): 북미 AI 추천 15위와 한국 AI 추천 10위, 한국 브랜드 판정, AI별 언급, 북미 AI 인용 사이트. 출처 GenRank.com`, path: `c/${key}.html` });
   const tl = tradeOf(key, HSMAP, TRADE);
   const tradeP = `<p class="trade-line">${tl ? `대미 수출(UN Comtrade): ${tradeLine(tl)} — 브랜드 수출액이 아니라 품목 전체입니다. <a href="${tl.url}" target="_blank" rel="noopener">원자료</a>` : `대미 수출: 이 품목은 HS 코드가 하나로 대응하지 않아 엮지 않았습니다(${HSMAP.categories[key]?.why || "대응표 없음"}).`}</p>`;
@@ -93,7 +98,7 @@ for (const f of readdirSync('data/categories')) {
 const subShell = (title, desc, path, image) => meta(shell.replace(PRE_PP, '$1$2')
   .replace(/href="style\.css"/, 'href="../style.css"')
   .replace(/<a class="brand" href="#">/, '<a class="brand" href="../index.html">')
-  .replace(/\s*<script type="module" src="js\/app\.js"><\/script>/, ''), { title, desc, path, image });
+  .replace(/\s*<script type="module" src="js\/app\.js"><\/script>\s*<script type="module" src="js\/callui\.js"><\/script>/, '\n  <script type="module" src="../js/callui.js"></script>'), { title, desc, path, image });
 if (existsSync('prep')) rmSync('prep', { recursive: true });
 mkdirSync('prep');
 let m = 0;
@@ -108,7 +113,7 @@ for (const f of readdirSync('data/categories')) {
       `${row.brand}(${row.kr_name}): 한국 AI ${row.kr_rank}위, 북미 AI 추천 15위 밖. 북미 AI가 가장 많이 인용한 매체 ${sheet.media.map((s) => s.domain).slice(0, 3).join(', ')}, 북미 1위와의 언급 차이, 빠진 AI를 담은 여권 한 장과 바이어 미팅 전 준비표. 출처 GenRank.com`,
       `prep/${file}`, passPath(c.key, row.brand));
     const sheetHtml = prepView(sheet, { refresh, stamps: pp.stamps }).replace(/<nav class="crumb noprint">[\s\S]*?<\/nav>/, '').replace(/<h1>([\s\S]*?)<\/h1>/, '<h2 class="as-h1">$1</h2>');
-    page = fill(page, PRE_APP, `$1${passportPage(pp, sheetHtml)}$2`);
+    page = fill(page, PRE_APP, `$1${passportPage(pp, sheetHtml, { callHtml: callCard(factBy.get(`${c.key}|${row.brand}`), { base: '../' }) })}$2`);
     page = fill(page, PRE_WEEKS, `$1${weeks}$2`);
     writeFileSync(`prep/${file}`, page);
     m++;
