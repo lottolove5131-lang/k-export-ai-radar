@@ -1,4 +1,4 @@
-import { callTurn, callEnd, summaryLine, transcriptHtml, esc } from './call.js';
+import { callTurn, callEnd, summaryLine, transcriptHtml, openingLine, esc } from './call.js';
 
 const state = new WeakMap();
 let factsPromise = null;
@@ -60,7 +60,7 @@ function renderTurn(root, st) {
       <button type="button" class="call-mini" data-call-replay>다시 듣기</button></blockquote>
     <p class="call-ask">어떻게 답할까요? 말은 짧게, 숫자는 자료 칸에 있습니다.</p>
     <ul class="call-opts">${turn.options.map((o, i) => `<li>
-      <button type="button" class="call-opt" data-call-pick="${esc(o.id)}"><span class="call-lab">${'ABC'[i]} · ${esc(o.label)}</span><span lang="en">${esc(o.en)}</span><small>${esc(o.ko)}</small></button>
+      <button type="button" class="call-opt" data-call-pick="${esc(o.id)}"><span class="call-lab">${'ABCD'[i]} · ${esc(o.label)}</span><span lang="en">${esc(o.en)}</span><small>${esc(o.ko)}</small></button>
       <p class="call-card"><b>자료 칸</b> ${esc(o.card)}</p></li>`).join('')}</ul>`;
   speak(turn.buyer.en, st);
   live.querySelector('.call-opt')?.focus({ preventScroll: true });
@@ -76,12 +76,81 @@ function renderEnd(root, st) {
     ${logHtml(e.log)}
     <h3 class="call-h">짚은 것·빠뜨린 것 <small>고른 말에 붙은 규칙 3개로 판정</small></h3>
     <ul class="call-check">${e.result.map((r) => `<li class="${r.ok ? 'ok' : 'no'}"><b>${r.ok ? '짚음' : '빠뜨림'}</b> ${esc(r.label)}${r.ok ? '' : `<small>${esc(r.miss)}</small>`}</li>`).join('')}</ul>
+    ${e.coaching.length ? `<h3 class="call-h">흔한 실수 코칭 <small>고른 말 중 바이어가 차갑게 받은 것</small></h3>
+    <ul class="call-check">${e.coaching.map((c) => `<li class="no"><span>${esc(c.ko)}</span><small lang="en">${esc(c.en)}</small></li>`).join('')}</ul>` : ''}
+    ${e.trade ? `<p class="call-trade"><b>이 품목의 수출과 미국 AI</b> ${esc(e.trade)}</p>` : ''}
     <h3 class="call-h">후속 영문 메일 <small>측정된 사실만 · [ ]는 직접 채울 칸</small></h3>
     <pre class="call-mail" lang="en" id="call-mail-out">${esc(e.mail)}</pre>
     <p class="call-actions"><button type="button" class="btn" data-call-copy>메일 복사</button> <button type="button" class="btn ghost" data-call-again>다시 전화 받기</button></p>`;
   live.dataset.done = '1';
+  record(st.f, e);
+  listHistory();
   live.scrollIntoView({ block: 'nearest' });
 }
+
+const CALLS_KEY = 'radar.calls';
+const SNAP_KEY = 'radar.pp.snap';
+
+function readStore(key, fallback) {
+  try {
+    return JSON.parse(localStorage.getItem(key)) ?? fallback;
+  } catch {
+    return fallback;
+  }
+}
+
+function writeStore(key, value) {
+  try {
+    localStorage.setItem(key, JSON.stringify(value));
+  } catch {
+    return false;
+  }
+}
+
+function record(f, e) {
+  const d = new Date();
+  const day = `${d.getFullYear()}-${String(d.getMonth() + 1).padStart(2, '0')}-${String(d.getDate()).padStart(2, '0')}`;
+  const list = readStore(CALLS_KEY, []);
+  list.unshift({ d: day, brand: f.brand, cat: f.name_ko, ok: e.result.filter((r) => r.ok).length, total: e.result.length });
+  writeStore(CALLS_KEY, list.slice(0, 20));
+}
+
+function listHistory() {
+  const box = document.querySelector('[data-again-list]');
+  if (!box) return;
+  const list = readStore(CALLS_KEY, []);
+  if (!list.length) return;
+  box.innerHTML = list.slice(0, 3).map((c) => `<li><b>${esc(c.d)}</b> ${esc(c.brand)} <small>${esc(c.cat)}</small> · 짚은 규칙 ${c.ok}/${c.total}</li>`).join('');
+}
+
+async function showDiff() {
+  const out = document.querySelector('[data-again-diff]');
+  if (!out) return;
+  try {
+    const r = await fetch('data/passport_summary.json', { cache: 'no-cache' });
+    if (!r.ok) throw new Error(String(r.status));
+    const rows = await r.json();
+    const now = Object.fromEntries(rows.map((p) => [`${p.key}|${p.brand}`, [p.stamps, p.kr_rank]]));
+    const before = readStore(SNAP_KEY, null);
+    writeStore(SNAP_KEY, now);
+    if (!before) return;
+    const changes = [];
+    for (const [k, v] of Object.entries(now)) {
+      const o = before[k];
+      if (!o || (o[0] === v[0] && o[1] === v[1])) continue;
+      const name = k.split('|')[1];
+      changes.push(`${name} ${o[0] !== v[0] ? `도장 ${o[0]}→${v[0]}` : ''}${o[0] !== v[0] && o[1] !== v[1] ? ' · ' : ''}${o[1] !== v[1] ? `한국 ${o[1]}위→${v[1]}위` : ''}`);
+    }
+    out.textContent = changes.length
+      ? `지난 방문 뒤 바뀐 도장·순위 ${changes.length}건: ${changes.slice(0, 4).join(' / ')}${changes.length > 4 ? ' 외' : ''}`
+      : '지난 방문 뒤 바뀐 도장·순위: 아직 없습니다. 새 측정이 들어오면 여기에 나옵니다.';
+  } catch {
+    out.hidden = true;
+  }
+}
+
+listHistory();
+showDiff();
 
 async function start(root) {
   const btn = root.querySelector('[data-call-start]');
@@ -125,7 +194,7 @@ async function copyMail(root, btn) {
   const text = root.querySelector('#call-mail-out').textContent;
   try {
     await navigator.clipboard.writeText(text);
-    btn.textContent = '복사했습니다 ✓';
+    btn.textContent = '복사했습니다';
   } catch {
     const area = document.createElement('textarea');
     area.value = text;
@@ -186,5 +255,7 @@ document.addEventListener('change', async (e) => {
   root.dataset.brand = brand;
   root.querySelector('[data-call-sum]').innerHTML = summaryLine(f);
   root.querySelector('[data-call-script]').innerHTML = transcriptHtml(f);
+  const open = root.querySelector('[data-call-open]');
+  if (open) open.innerHTML = openingLine(f);
   root.querySelector('.call-script summary small').textContent = `${f.brand} · 선택지를 첫 번째로 고른 한 편`;
 });

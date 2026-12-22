@@ -192,7 +192,7 @@ export function prepBand(index) {
   const cats = [...new Set(list.map((p) => p.key))];
   const risers = weeklyRisers(list).slice(0, 6);
   const sample = list.filter((p) => p.kr_rank === 1).slice(0, 5);
-  const item = (p, note) => `<li><a href="${prepPath(p.key, p.brand)}"><b>${esc(p.brand)}</b> <span>${esc(p.name_ko)} · ${note}</span></a><a class="grl" href="${genrankCategory('ko', p.key)}" target="_blank" rel="noopener">GenRank 한국 순위 ↗</a></li>`;
+  const item = (p, note) => `<li><a href="${prepPath(p.key, p.brand)}"><b>${esc(p.brand)}</b> <span>${esc(p.name_ko)} · ${note}</span></a><a class="grl" href="${genrankCategory('ko', p.key)}" target="_blank" rel="noopener">GenRank 한국 순위</a></li>`;
   return `<section class="prep-band">
     <p class="prep-tag">해외영업·수출 담당자용 · 바이어 미팅 전 한 장</p>
     <h2 class="prep-h1">브랜드를 고르면, 미국 AI 답에 실리기 위해 할 일이 한 장으로 나옵니다</h2>
@@ -245,7 +245,7 @@ export function prepView(s, { refresh, stamps = null } = {}) {
       <span class="num">${m.cat ? `카테고리 답 ${m.cat.responses}개·AI ${m.cat.models}곳` : ''}${m.cat && m.focus ? ' / ' : ''}${m.focus ? `${esc(s.focus?.name || '')} 나온 답 ${m.focus.answers}개` : ''}</span>
       <span class="task">할 일: ${esc(m.task)}</span>
       ${m.url ? `<a class="art" href="${esc(m.url)}" target="_blank" rel="noopener">AI가 든 글: ${esc(m.title || m.domain)}</a>` : ''}
-      ${m.search ? `<a class="go noprint" href="https://www.google.com/search?q=${encodeURIComponent(`site:${m.domain} ${s.name_en}`)}" target="_blank" rel="noopener">이 매체의 ${esc(s.name_en)} 글 찾기 ↗</a>` : ''}
+      ${m.search ? `<a class="go noprint" href="https://www.google.com/search?q=${encodeURIComponent(`site:${m.domain} ${s.name_en}`)}" target="_blank" rel="noopener">이 매체의 ${esc(s.name_en)} 글 찾기</a>` : ''}
     </li>`).join('')}</ol>
   </section>
 
@@ -273,7 +273,7 @@ export function prepView(s, { refresh, stamps = null } = {}) {
   </section>
   <p class="hint">AI 추천 순서는 판매·품질 순위가 아닙니다. 북미 표본은 AI 한 곳당 답 2~12개라 「경향」으로 읽으세요. 한국 브랜드는 영문 대응표에 등록된 브랜드만 잇습니다. 매주 월요일 새 측정으로 다시 그립니다.</p>
   </article>
-  <script>(function(){var a=document.querySelector('article.sheet');if(!a)return;try{document.querySelectorAll('input.tick').forEach(function(b){b.checked=localStorage.getItem('radar.tick.'+b.id)==='1';b.addEventListener('change',function(){localStorage.setItem('radar.tick.'+b.id,b.checked?'1':'0')})});var k='radar.snap.'+a.dataset.id,now=JSON.parse(a.dataset.snap),old=JSON.parse(localStorage.getItem(k)||'null'),out=[];if(old&&(old.na!==now.na||old.kr!==now.kr)){if(old.kr_rank!==now.kr_rank)out.push('한국 AI '+old.kr_rank+'위 → '+now.kr_rank+'위');if(old.leader!==now.leader)out.push('북미 1위 언급 '+old.leader+'회 → '+now.leader+'회');var nw=now.media.filter(function(d){return old.media.indexOf(d)<0}),gone=old.media.filter(function(d){return now.media.indexOf(d)<0});if(nw.length)out.push('새로 오른 매체 '+nw.join(', '));if(gone.length)out.push('빠진 매체 '+gone.join(', '));if(old.co!==now.co)out.push('공동언급 '+old.co+'회 → '+now.co+'회');if(old.stamps!=null&&old.stamps!==now.stamps)out.push('미국 AI 입국 도장 '+old.stamps+'/6 → '+now.stamps+'/6');var p=document.querySelector('.since');p.textContent='지난 방문('+old.kr+' 주 측정) 이후 바뀐 것: '+(out.length?out.join(' · '):'숫자 변화 없음');p.hidden=false}localStorage.setItem(k,JSON.stringify(now))}catch(e){}document.querySelectorAll('[data-memo]').forEach(function(b){b.addEventListener('click',function(){var t=document.getElementById('memo-'+b.dataset.memo).value,lab=b.textContent;function done(){b.textContent='복사했습니다 ✓';setTimeout(function(){b.textContent=lab},1800)}if(navigator.clipboard)navigator.clipboard.writeText(t).then(done,function(){prompt('복사하세요',t)});else prompt('복사하세요',t)})})})()</script>`;
+  <script>(function(){var a=document.querySelector('article.sheet');if(!a)return;try{document.querySelectorAll('input.tick').forEach(function(b){b.checked=localStorage.getItem('radar.tick.'+b.id)==='1';b.addEventListener('change',function(){localStorage.setItem('radar.tick.'+b.id,b.checked?'1':'0')})});var k='radar.snap.'+a.dataset.id,now=JSON.parse(a.dataset.snap),old=JSON.parse(localStorage.getItem(k)||'null'),out=[];if(old&&(old.na!==now.na||old.kr!==now.kr)){if(old.kr_rank!==now.kr_rank)out.push('한국 AI '+old.kr_rank+'위 → '+now.kr_rank+'위');if(old.leader!==now.leader)out.push('북미 1위 언급 '+old.leader+'회 → '+now.leader+'회');var nw=now.media.filter(function(d){return old.media.indexOf(d)<0}),gone=old.media.filter(function(d){return now.media.indexOf(d)<0});if(nw.length)out.push('새로 오른 매체 '+nw.join(', '));if(gone.length)out.push('빠진 매체 '+gone.join(', '));if(old.co!==now.co)out.push('공동언급 '+old.co+'회 → '+now.co+'회');if(old.stamps!=null&&old.stamps!==now.stamps)out.push('미국 AI 입국 도장 '+old.stamps+'/6 → '+now.stamps+'/6');var p=document.querySelector('.since');p.textContent='지난 방문('+old.kr+' 주 측정) 이후 바뀐 것: '+(out.length?out.join(' · '):'숫자 변화 없음');p.hidden=false}localStorage.setItem(k,JSON.stringify(now))}catch(e){}document.querySelectorAll('[data-memo]').forEach(function(b){b.addEventListener('click',function(){var t=document.getElementById('memo-'+b.dataset.memo).value,lab=b.textContent;function done(){b.textContent='복사했습니다';setTimeout(function(){b.textContent=lab},1800)}if(navigator.clipboard)navigator.clipboard.writeText(t).then(done,function(){prompt('복사하세요',t)});else prompt('복사하세요',t)})})})()</script>`;
 }
 
 export function prepHubView(list, { refresh } = {}) {
@@ -290,7 +290,7 @@ export function prepHubView(list, { refresh } = {}) {
     <p>한국 AI 추천 10위 안, 북미 AI 추천 15위 밖인 한국 브랜드마다 한 쪽짜리 준비표가 있습니다. 항목은 모두 GenRank 측정값(인용 사이트·대표 기사·AI별 언급 횟수·가중치)에서 계산했고, 매주 월요일 새 측정으로 다시 그립니다${refresh ? `(다음 ${esc(refresh)})` : ''}. 한국 브랜드는 영문 대응표(js/kr_brands.js)에 등록된 브랜드만 잇습니다.</p>
   </section>
   ${[...byCat.entries()].map(([key, g]) => `<section class="sheet sheet-hub">
-    <h2>${esc(g.name_ko)} <a class="ext" href="../c/${esc(key)}.html">카테고리 상세</a> <a class="ext" href="${genrankCategory('en', key)}" target="_blank" rel="noopener">GenRank 북미 ↗</a></h2>
+    <h2>${esc(g.name_ko)} <a class="ext" href="../c/${esc(key)}.html">카테고리 상세</a> <a class="ext" href="${genrankCategory('en', key)}" target="_blank" rel="noopener">GenRank 북미</a></h2>
     <ol class="prep-list">${g.items.map((p) => `<li><a href="${prepFile(p.key, p.brand)}"><b>${esc(p.brand)}</b> <span>한국 AI ${p.kr_rank}위 ${esc(p.kr_name)} → 북미 15위 밖</span></a></li>`).join('')}</ol>
   </section>`).join('')}`;
 }

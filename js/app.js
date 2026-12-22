@@ -40,6 +40,11 @@ async function route() {
       index = await loadIndex();
       if (!index.categories?.length) throw new LoadError('아직 측정 데이터가 없습니다. 첫 수집이 끝나면 여기에 나타납니다.');
       ui.fresh = newSince(index);
+      const fresh = document.querySelector('[data-again-fresh]');
+      if (fresh && ui.fresh.length) {
+        fresh.textContent = `지난번 보신 뒤 ${ui.fresh.join('·')} 새 측정이 들어왔습니다.`;
+        fresh.hidden = false;
+      }
       weeks.textContent = `북미 ${formatMonthEdition(index.na_week)} · 한국 ${formatWeek(index.kr_week)}`;
     }
     const m = location.hash.match(/^#c\/([a-z0-9-]+)$/);
@@ -82,13 +87,13 @@ app.addEventListener('click', async (e) => {
   } else if (t.hasAttribute('data-watch')) {
     const on = toggleWatch(app.dataset.key);
     t.setAttribute('aria-pressed', on);
-    t.textContent = on ? '지켜보는 중 ✓' : '이 카테고리 지켜보기';
+    t.textContent = on ? '지켜보는 중' : '이 카테고리 지켜보기';
   } else if (t.hasAttribute('data-copy')) {
     const c = await loadCategory(app.dataset.key);
     const text = memoText(c);
     try {
       await navigator.clipboard.writeText(text);
-      t.textContent = '복사했습니다 ✓';
+      t.textContent = '복사했습니다';
     } catch {
       const area = document.createElement('textarea');
       area.value = text;

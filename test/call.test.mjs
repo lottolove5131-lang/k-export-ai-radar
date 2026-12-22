@@ -1,7 +1,7 @@
 import { test } from 'node:test';
 import assert from 'node:assert/strict';
 import { readFileSync } from 'node:fs';
-import { callTurn, callEnd, callPath, callFacts } from '../js/call.js';
+import { callTurn, callEnd, callPath, callFacts, josa, rankedAs, isMistake } from '../js/call.js';
 
 const FACTS = JSON.parse(readFileSync('data/call.json', 'utf8'));
 const words = (t) => t.trim().split(/\s+/).length;
@@ -39,7 +39,7 @@ test('Round Lab 스킨케어 전화 숫자 = 저장 데이터', () => {
   assert.equal(f.na_ans, 48);
   const t1 = callTurn(f, []);
   assert.match(t1.buyer.en, /Google AI Overviews/);
-  assert.deepEqual(t1.options.map((o) => o.id), ['A', 'B', 'C']);
+  assert.deepEqual(t1.options.filter((o) => !isMistake(o)).map((o) => o.id), ['A', 'B', 'C']);
 });
 
 test('모든 브랜드·모든 경로: 말은 20단어 이하·숫자 2개 이하, 질문 3턴, 선택지 2개 이상', () => {
@@ -111,7 +111,9 @@ test('저장 데이터에서 다시 만든 값과 data/call.json이 같다', asy
   const pass = JSON.parse(readFileSync('data/passport.json', 'utf8')).categories[key];
   for (const row of prepRows(c)) {
     const p = passportOf(prepSheet(c, row), pass.brands[row.brand], pass);
-    assert.deepEqual(callFacts(c, p), FACTS.find((x) => x.key === key && x.brand === row.brand));
+    const { trade, ...rest } = FACTS.find((x) => x.key === key && x.brand === row.brand);
+    assert.deepEqual(callFacts(c, p), rest);
+    assert.ok(trade && trade.value > 0 && trade.n >= trade.listed);
   }
 });
 
@@ -122,4 +124,131 @@ test('첫 화면·여권 쪽 HTML에 전화 카드와 대본 글이 들어 있�
   assert.ok(/Subject: Round Lab — Pre-meeting/.test(home));
   const page = readFileSync('prep/products-beauty-skincare--torriden.html', 'utf8');
   assert.ok(page.includes('data-call-start') && page.includes('../js/callui.js'));
+});
+
+const byBrand = (brand, key) => FACTS.find((x) => x.brand === brand && (!key || x.key === key));
+const EMOJI = /\p{Extended_Pictographic}/u;
+
+test('제품 이름으로 순위에 오른 브랜드: 영어 대사·메일에 측정된 이름이 같이 나온다', () => {
+  const f = byBrand('Orion');
+  assert.equal(rankedAs(f), '포카칩');
+  const e = callEnd(f);
+  assert.match(e.mail, /measured as 포카칩/);
+  const say = e.path.turns.map((x) => x.pick.en + ' ' + x.turn.buyer.en).join(' ');
+  assert.match(say, /포카칩/);
+  assert.equal(rankedAs(byBrand('Round Lab', 'products-beauty-skincare')), null);
+  assert.equal(rankedAs(byBrand('Torriden', 'products-beauty-skincare')), null);
+  assert.equal(rankedAs(byBrand('Samsung', 'products-electronics-phones') || byBrand('Samsung')), null);
+  assert.equal(rankedAs(byBrand('Atopalm')), '아토팜 MLE 로션');
+});
+
+test('빈 AI가 셋 이상이면 「~ 같은 곳은」, 하나면 단수, 둘이면 and', () => {
+  const sam = FACTS.filter((x) => x.brand === 'Samsung' && x.stamps > 0 && x.ai.filter((a) => a.m === 0).length >= 3);
+  assert.ok(sam.length > 0);
+  for (const f of sam) {
+    const q = callTurn(f, ['A']).buyer;
+    assert.match(q.en, /services like .+ and .+ still miss you/, f.brand);
+    assert.match(q.ko, /같은 곳은 아직 빼놓죠/);
+  }
+  const two = FACTS.find((x) => x.stamps > 0 && x.ai.filter((a) => a.m === 0).length === 2);
+  assert.match(callTurn(two, ['A']).buyer.en, /why do .+ and .+ miss you/);
+  const one = FACTS.find((x) => x.stamps > 0 && x.ai.filter((a) => a.m === 0).length === 1);
+  if (one) assert.match(callTurn(one, ['A']).buyer.en, /why does .+ leave you out/);
+});
+
+test('북미 언급 0인 브랜드 메일에 「building on 0 of 6」이 없다', () => {
+  const zero = FACTS.filter((f) => f.stamps === 0);
+  assert.ok(zero.length > 10);
+  for (const f of zero) {
+    const all = [];
+    const t1 = callTurn(f, []).options;
+    for (const a of t1) for (const b of callTurn(f, [a.id]).options) for (const c of callTurn(f, [a.id, b.id]).options) all.push(callEnd(f, [a.id, b.id, c.id]).mail);
+    for (const m of all) assert.ok(!/building on our current 0/.test(m) && !/is mentioned by 0 of 6/.test(m), f.brand);
+  }
+  const f = zero.find((x) => x.na_dom.filter((d) => d.n > 0).length >= 2);
+  assert.match(callEnd(f, ['C', 'C2', 'T3_3']).mail, /as we prepare to establish our first US AI mentions/);
+});
+
+test('한글 조사: 도메인과 영문 이름 뒤 이/가·이나', () => {
+  assert.equal(josa('ulta.com', '이가'), 'ulta.com이');
+  assert.equal(josa('shopping.google.com', '이나'), 'shopping.google.com이나');
+  assert.equal(josa('blog.naver.com', '이가'), 'blog.naver.com이');
+  assert.equal(josa('oliveyoung.co.kr', '이가'), 'oliveyoung.co.kr이');
+  assert.equal(josa('allure.io', '이가'), 'allure.io가');
+  assert.equal(josa('Orion', '은는'), 'Orion은');
+  assert.equal(josa('Hera', '와과'), 'Hera와');
+  assert.equal(josa('포카칩', '을를'), '포카칩을');
+  for (const f of FACTS) {
+    for (const a of callTurn(f, []).options) {
+      assert.ok(!/\.com가|\.com나 |\.org가|\.net가/.test(a.ko), `${f.brand} ${a.ko}`);
+    }
+  }
+});
+
+test('흔한 실수: 턴마다 1개, 선택 화면에는 실수 표시가 없고 위치가 섞이고 통화 뒤에만 코칭', () => {
+  const positions = [new Set(), new Set(), new Set()];
+  for (const f of FACTS) {
+    const t1 = callTurn(f, []);
+    const m1 = t1.options.filter(isMistake);
+    assert.equal(m1.length, 1, f.brand);
+    positions[0].add(t1.options.findIndex(isMistake));
+    const t2 = callTurn(f, [m1[0].id]);
+    assert.match(t2.buyer.en, /My team checks AI search/);
+    assert.equal(t2.options.filter(isMistake).length, 1);
+    assert.ok(t2.options.filter((o) => !isMistake(o)).length >= 2);
+    positions[1].add(t2.options.findIndex(isMistake));
+    const x2 = t2.options.find(isMistake);
+    const t3 = callTurn(f, [m1[0].id, x2.id]);
+    assert.match(t3.buyer.en, /isn't a plan/);
+    positions[2].add(callTurn(f, ['A', callTurn(f, ['A']).options[0].id]).options.findIndex(isMistake));
+    for (const t of [t1, t2, t3]) for (const o of t.options) {
+      const shown = [o.label, o.en, o.ko, o.card].join(' ');
+      assert.ok(!/실수|mistake|주의|wrong/i.test(shown), `${f.brand} ${o.id}`);
+      assert.ok(!EMOJI.test(shown));
+    }
+  }
+  assert.ok(positions.every((p) => p.size >= 2), '위치가 한 곳에 고정되지 않음');
+  const f = byBrand('Round Lab', 'products-beauty-skincare');
+  const e = callEnd(f, ['X1', 'R1', 'X3']);
+  assert.equal(e.coaching.length, 2);
+  assert.ok(e.coaching.every((c) => c.ko && c.en));
+  assert.deepEqual(e.result.map((r) => r.ok), [true, false, false]);
+  assert.equal(callEnd(f, ['A', 'A2', 'T3_3']).coaching.length, 0);
+});
+
+test('실수만 고르면 점수가 나빠지고 기본 통화는 실수가 아니다', () => {
+  const f = byBrand('Round Lab', 'products-beauty-skincare');
+  const worst = callEnd(f, ['X1', 'X2', 'X3']);
+  assert.ok(worst.result.every((r) => !r.ok));
+  assert.equal(worst.coaching.length, 3);
+  const def = callPath(f);
+  assert.ok(def.turns.every((x) => !isMistake(x.pick)));
+});
+
+test('통화 끝에 그 품목의 수출액·미국 AI 목록 수가 한 줄로 붙는다(데이터 있는 품목만)', () => {
+  const f = byBrand('Round Lab', 'products-beauty-skincare');
+  assert.match(callEnd(f).trade, /13\.1억 달러/);
+  assert.match(callEnd(f).trade, /31곳 중 .*10곳/);
+  const none = FACTS.find((x) => !x.trade);
+  if (none) assert.equal(callEnd(none).trade, null);
+});
+
+test('화면·소스 어디에도 이모지 아이콘이 없다', () => {
+  for (const file of ['index.html', 'README.md', 'style.css', 'js/call.js', 'js/callui.js', 'js/passport.js', 'js/prep.js', 'js/views.js', 'js/app.js', 'js/trade.js']) {
+    const t = readFileSync(file, 'utf8');
+    const m = t.match(EMOJI);
+    assert.ok(!m, `${file}: ${m && m[0]}`);
+  }
+});
+
+test('첫 화면 맨 위: 서비스 한 줄, 발견 한 줄, 전화 카드, 지난 연습 순서', () => {
+  const home = readFileSync('index.html', 'utf8');
+  const i = ['class="svc"', 'class="finding"', 'class="call"', 'data-again', 'id="finder-q"'].map((k) => home.indexOf(k));
+  assert.ok(i.every((x) => x > 0));
+  assert.deepEqual([...i].sort((a, b) => a - b), i);
+  assert.match(home, /바이어 전화를 미리 받아 보고 여권 한 장과 후속 영문 메일/);
+  assert.match(home, /13\.1억 달러<\/b>인데, 한국 AI 상위 31곳 중 미국 AI 목록에 이름이 있는 곳은 <b>10곳/);
+  assert.match(home, /다음 측정: 한국 순위 매주 월요일 · 북미 도장 매달/);
+  assert.ok(home.includes('<title>내일 만날 미국 바이어가 오늘 밤 전화합니다'));
+  assert.ok(home.includes('data-call-open'));
 });

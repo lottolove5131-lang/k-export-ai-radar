@@ -520,3 +520,29 @@ body { font-family: "Pretendard Variable", "Pretendard", "Apple SD Gothic Neo", 
 @keyframes callpulse { 70% { box-shadow: 0 0 0 14px rgba(11, 122, 117, 0); } 100% { box-shadow: 0 0 0 0 rgba(11, 122, 117, 0); } }
 @media (prefers-reduced-motion: reduce) { .call-avatar { animation: none; } }
 @media print { .call { display: none; } }
+
+.svc { font-family: var(--pp-serif); font-weight: 800; font-size: clamp(1.02rem, 4.2vw, 1.4rem); line-height: 1.45; letter-spacing: -.01em; color: var(--pp-navy); margin: 0 0 12px; word-break: keep-all; overflow-wrap: break-word; }
+.finding { background: #fff; border: 1px solid var(--pp-navy, #0d1b3e); border-radius: 14px; padding: 14px 14px 12px; margin: 0 0 14px; word-break: keep-all; overflow-wrap: break-word; }
+.finding-k { margin: 0 0 6px; font-size: .74rem; font-weight: 700; letter-spacing: .02em; color: var(--pp-teal); }
+.finding-h { font-family: var(--pp-serif); font-weight: 800; font-size: clamp(1.28rem, 5.4vw, 1.95rem); line-height: 1.32; letter-spacing: -.02em; margin: 0 0 8px; color: var(--pp-navy); }
+.finding-h b { color: var(--pp-red); }
+.finding-sub { margin: 0 0 8px; font-size: .95rem; font-weight: 600; color: var(--ink); }
+.finding-sub b { color: var(--pp-red); }
+.finding-src { margin: 0; font-size: .74rem; color: var(--ink-2); line-height: 1.5; }
+.finding-src a { overflow-wrap: anywhere; }
+.again-box { background: var(--card); border: 1px solid var(--line); border-radius: 12px; padding: 10px 12px; margin: 0 0 16px; font-size: .84rem; word-break: keep-all; overflow-wrap: break-word; }
+.again-h { margin: 0 0 4px; font-size: .9rem; color: var(--pp-navy); }
+.again-list { list-style: none; margin: 0 0 6px; padding: 0; display: grid; gap: 2px; }
+.again-list li { color: var(--ink); }
+.again-list li.none { color: var(--ink-2); }
+.again-list small { color: var(--ink-2); }
+.again-next, .again-diff { margin: 4px 0 0; color: var(--pp-teal); font-weight: 600; }
+.again { border: 0; padding-left: 0; }
+.call { border-top-width: 1px; border-top-color: var(--pp-navy, #0d1b3e); }
+.call-buyer { border-left: 0; border: 1px solid #c9d3ea; }
+.call-open { margin: 10px 0 2px; padding: 10px 12px; background: #eef2fb; border: 1px solid #c9d3ea; border-radius: 10px; }
+.call-open p { margin: 0; }
+.call-open p:first-child { font-weight: 700; color: var(--pp-navy, #0d1b3e); }
+.call-open p + p { margin-top: 2px; font-size: .85rem; color: var(--ink-2); }
+.call-trade { margin: 8px 0 0; padding: 8px 10px; background: var(--paper); border-radius: 8px; font-size: .84rem; }
+.call-trade b { display: block; color: var(--pp-navy); }

@@ -64,3 +64,36 @@ export function tradeSection(rows, { mapped, total, base = '' }) {
     <p class="hint">HS는 품목 전체 수출액이며 브랜드 수출액이 아닙니다. 같은 HS를 쓰는 품목은 한 줄로 묶음(기초 화장품 6개 = HS 3304.99, 헤어 2개 = HS 3305). 대응표·근거: <a href="https://github.com/lottolove5131-lang/k-export-ai-radar/blob/main/data/hs_map.json" target="_blank" rel="noopener">data/hs_map.json</a> · 원자료: <a href="${esc(trade.url)}" target="_blank" rel="noopener">UN Comtrade 응답</a>(${esc(trade.fetched)} 받음, <a href="https://github.com/lottolove5131-lang/k-export-ai-radar/blob/main/data/trade_us.json" target="_blank" rel="noopener">저장본</a>) · AI 측정: GenRank.com</p>
   </section>`;
 }
+
+const shortName = (r) => r.name_ko.split('(')[0].split(' 및 ')[0].replace(/\s*\d+개 품목$/, '').trim();
+const groupSize = (r) => (r.keys.length > 1 ? `(${r.keys.length}개 품목)` : '');
+
+export function tradeFacts(rows) {
+  const withP = rows.filter((r) => r.n > 0);
+  const big = withP[0];
+  if (!big) return null;
+  const zeroCats = withP.filter((r) => r.listed === 0);
+  return { big, zeroCats, zeroSum: zeroCats.reduce((a, r) => a + r.t.value, 0) };
+}
+
+export function findingHtml(rows, { weeks = '', enUrl = '' } = {}) {
+  const st = tradeFacts(rows);
+  if (!st) return '';
+  const { big, zeroCats, zeroSum } = st;
+  const t = big.t;
+  const names = zeroCats.map(shortName);
+  return `<section class="finding" aria-labelledby="finding-h">
+    <p class="finding-k">수출 통계와 미국 AI 측정을 엮어 찾은 사실</p>
+    <h2 class="finding-h" id="finding-h">${esc(shortName(big))}${groupSize(big)} 대미 수출 <b>${usd(t.value)}</b>인데, 한국 AI 상위 ${big.n}곳 중 미국 AI 목록에 이름이 있는 곳은 <b>${big.listed}곳</b></h2>
+    ${zeroCats.length ? `<p class="finding-sub">${esc(names.join('·'))} ${zeroCats.length}개 품목 ${usd(zeroSum)}는 미국 AI 목록에 오른 한국 브랜드가 <b>0곳</b></p>` : ''}
+    <p class="finding-src">근거: <a href="${esc(t.url)}" target="_blank" rel="noopener">UN Comtrade ${t.year}년 한국→미국 수출 (HS ${esc(t.label)}, 품목 전체)</a> · <a href="${esc(enUrl)}" target="_blank" rel="noopener">GenRank 미국 AI 측정</a> · ${esc(weeks)} · <a href="#trade-h">품목별 근거 표</a></p>
+  </section>`;
+}
+
+export function tradeForCall(rows) {
+  const out = new Map();
+  for (const r of rows) {
+    for (const k of r.keys) out.set(k, { hs: r.t.hs, year: r.t.year, value: r.t.value, group: `${shortName(r)}${groupSize(r)}`, n: r.n, listed: r.listed });
+  }
+  return out;
+}

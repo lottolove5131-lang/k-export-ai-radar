@@ -73,7 +73,7 @@ export function homeView(index, { query, group, watch, fresh }) {
 }
 
 
-const grLinks = (key) => `<span class="grl">GenRank 원본: <a href="${genrankCategory('en', key)}" target="_blank" rel="noopener">북미 순위 ↗</a> · <a href="${genrankCategory('ko', key)}" target="_blank" rel="noopener">한국 순위 ↗</a></span>`;
+const grLinks = (key) => `<span class="grl">GenRank 원본: <a href="${genrankCategory('en', key)}" target="_blank" rel="noopener">북미 순위</a> · <a href="${genrankCategory('ko', key)}" target="_blank" rel="noopener">한국 순위</a></span>`;
 
 const gapItem = ({ c, row }) => `<li><a href="#c/${esc(c.key)}"><b>${esc(c.name_ko)}</b>
       <span>한국 AI 1위 ${esc(row.kr_name)}</span><span class="miss">북미 AI 15위 밖</span></a>${grLinks(c.key)}</li>`;
@@ -116,7 +116,7 @@ export function detailView(c, { watching }) {
     <p class="advice">${esc(sig.advice)}</p>
     <div class="actions">
       <button type="button" class="btn" data-copy>바이어 미팅용 요약 복사</button>
-      <button type="button" class="btn ghost" data-watch aria-pressed="${watching}">${watching ? '지켜보는 중 ✓' : '이 카테고리 지켜보기'}</button>
+      <button type="button" class="btn ghost" data-watch aria-pressed="${watching}">${watching ? '지켜보는 중' : '이 카테고리 지켜보기'}</button>
     </div>
     <p class="measure">북미 ${esc(formatMonthEdition(na.edition.week_start))} · 한국 ${esc(formatWeek(c.kr.edition.week_start))} · 출처: GenRank.com</p>
   </section>
@@ -158,7 +158,7 @@ function bridgeBlock(c) {
 function rankTable(title, rows, lang, key, showOrigin) {
   if (!rows.length) return `<div class="col"><h3>${esc(title)}</h3><p class="empty">이번 측정에서 순위가 나오지 않았습니다.</p></div>`;
   return `<div class="col">
-    <h3>${esc(title)} <a class="ext" href="${genrankCategory(lang, key)}" target="_blank" rel="noopener">GenRank에서 보기 ↗</a></h3>
+    <h3>${esc(title)} <a class="ext" href="${genrankCategory(lang, key)}" target="_blank" rel="noopener">GenRank에서 보기</a></h3>
     <ol class="ranks">${rows.map((r) => `
       <li class="${r.korean ? 'kor' : ''}">
         <span class="rk">${r.rank}</span>${move(r.rank, r.previous_rank)}

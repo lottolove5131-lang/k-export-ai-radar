@@ -192,7 +192,7 @@ export function passportPage(p, sheetHtml, { callHtml = '' } = {}) {
       </section>
     </div>
   </section>
-  <script>document.querySelectorAll('[data-copy-mail]').forEach(function(b){b.addEventListener('click',function(){var t=document.getElementById(b.dataset.copyMail).textContent,l=b.textContent;function ok(){b.textContent='복사했습니다 ✓';setTimeout(function(){b.textContent=l},1800)}if(navigator.clipboard)navigator.clipboard.writeText(t).then(ok,function(){prompt('복사하세요',t)});else prompt('복사하세요',t)})})</script>
+  <script>document.querySelectorAll('[data-copy-mail]').forEach(function(b){b.addEventListener('click',function(){var t=document.getElementById(b.dataset.copyMail).textContent,l=b.textContent;function ok(){b.textContent='복사했습니다';setTimeout(function(){b.textContent=l},1800)}if(navigator.clipboard)navigator.clipboard.writeText(t).then(ok,function(){prompt('복사하세요',t)});else prompt('복사하세요',t)})})</script>
   <div id="sheet" class="pp-back"><p class="pp-kicker">여권 뒷장 · 미팅 전 준비표</p>${sheetHtml}</div>`;
 }
 
@@ -228,25 +228,33 @@ function featured(items) {
 
 const FINDER = `<script>(function(){var q=document.getElementById('finder-q'),o=document.getElementById('finder-out');if(!q)return;var L=[].slice.call(document.querySelectorAll('#pick a')).map(function(a){return{h:a.getAttribute('href'),t:a.firstChild.textContent+' · '+a.dataset.c,k:(a.dataset.k||'')+' '+a.textContent}});q.addEventListener('input',function(){var v=q.value.trim().toLowerCase();o.innerHTML='';if(!v)return;L.filter(function(x){return x.k.toLowerCase().indexOf(v)>=0}).slice(0,8).forEach(function(x){var li=document.createElement('li'),a=document.createElement('a');a.href=x.h;a.textContent=x.t;li.appendChild(a);o.appendChild(li)});if(!o.children.length)o.innerHTML='<li>86개 안에 없습니다</li>'})})()</script>`;
 
-export function passportBand(items, sample, { base = '', tradeHtml = '', callHtml = '' } = {}) {
+export function passportBand(items, sample, { base = '', tradeHtml = '', callHtml = '', findHtml = '' } = {}) {
   const st = passportStats(items);
   const stingy = st.surfaces[0];
   const generous = st.surfaces.at(-1);
   const max = Math.max(...st.dist, 1);
   const cats = [...new Set(items.map((p) => p.s.key))];
   return `<section class="pp-home">
+  <h1 class="svc">북미 바이어 미팅 전날 밤, 한국 소비재 수출 담당자가 바이어 전화를 미리 받아 보고 여권 한 장과 후속 영문 메일까지 받아 갑니다.</h1>
+  ${findHtml}
   ${callHtml}
-  <p class="pp-kicker">AI 입국심사 · 한국 브랜드의 미국 AI 여권</p>
-  <h1 class="pp-title">북미 바이어 미팅 전날, 우리 브랜드를 고르면 미국 AI 여권 한 장</h1>
-  <p class="pp-lede pp-who">한국 소비재 수출 담당자용: 미국 AI 6곳이 우리 브랜드를 답에 꺼내는지와 오늘 할 일 한 가지. ChatGPT에 몇 번 물어 캡처하던 일을 GenRank.com 측정값 한 장으로.</p>
+  <section class="again-box" data-again aria-label="지난 연습과 다음 측정">
+    <h2 class="again-h">지난 연습</h2>
+    <ol class="again-list" data-again-list><li class="none">아직 통화 기록이 없습니다. 위에서 받기를 누르고 3번 답하면 날짜·브랜드·짚은 규칙 수가 이 기기에 남습니다.</li></ol>
+    <p class="again-next">다음 측정: 한국 순위 매주 월요일 · 북미 도장 매달. 새 측정이 들어오면 아래 바뀐 도장을 여기에 알려 줍니다.</p>
+    <p class="again-diff" data-again-diff>바뀐 도장·순위: 처음 방문이라 이번 값을 기준으로 저장합니다.</p>
+    <p class="again-diff" data-again-fresh hidden></p>
+  </section>
+  <p class="pp-kicker">통화 뒤에 나오는 근거 · 브랜드 여권</p>
+  <p class="pp-lede pp-who">전화에서 받은 질문의 숫자가 여기 있습니다. 미국 AI 6곳이 우리 브랜드를 답에 꺼냈는지 도장으로 찍고, 오늘 할 일 한 가지와 인용 매체에 보낼 영문 메일 초안까지 이어 줍니다.</p>
   <form class="finder" role="search" onsubmit="return false">
     <label for="finder-q">브랜드 고르기 <small>${st.n}개 · 영문·한글</small></label>
     <input id="finder-q" type="search" placeholder="예: Torriden, 라운드랩, Orion" autocomplete="off">
     <ul class="finder-out" id="finder-out" aria-live="polite"></ul>
     <p class="finder-pick">${featured(items).map((p) => `<a href="${base}${prepPath(p.s.key, p.s.brand)}">${esc(p.s.brand)} <small>${esc(p.s.name_ko)}</small></a>`).join('')}<a class="all" href="#pick">${st.n}개 전부 ↓</a></p>
   </form>
-  <ol class="three"><li><b>여권 한 장</b><span>AI 6곳 입국 도장·가중치·한국 순위</span></li><li><b>오늘 할 일 한 가지</b><span>인용 매체 에디터에게 보낼 영문 메일 초안까지</span></li><li><b>미팅 메모 복사</b><span>국문·영문 5줄, A4 한 장</span></li></ol>
-  <p class="again">다시 올 이유: 한국 순위는 매주 월요일, 북미 도장은 매달 GitHub Actions가 GenRank에서 새로 받아 다시 그립니다. 여권을 다시 열면 지난 방문 때와 달라진 도장·순위를 맨 위에 보여 줍니다.</p>
+  <ol class="three"><li><b>전화 3번</b><span>바이어 질문에 답을 골라 리허설</span></li><li><b>여권 한 장</b><span>AI 6곳 입국 도장·가중치·한국 순위</span></li><li><b>후속 영문 메일</b><span>고른 답 그대로 초안, A4 한 장 메모까지</span></li></ol>
+  <p class="again">한국 순위는 매주 월요일, 북미 도장은 매달 GitHub Actions가 GenRank에서 새로 받아 다시 그립니다. 다시 열면 지난 방문 뒤 바뀐 도장·순위를 맨 위에 보여 줍니다.</p>
   <p class="pp-kicker sample-k">예시 여권 · ${esc(sample.s.name_ko)} ${esc(sample.s.brand)}</p>
   ${passportCard(sample, { base })}
   <p class="pp-actions"><a class="btn" href="${base}${prepPath(sample.s.key, sample.s.brand)}">이 여권의 오늘 할 일·메일 초안</a> <a class="btn ghost" href="${base}${passPath(sample.s.key, sample.s.brand)}" download>여권 그림 저장(PNG)</a></p>

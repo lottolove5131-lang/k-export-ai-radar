@@ -2,10 +2,12 @@ import { readFileSync, writeFileSync, mkdirSync, readdirSync, rmSync, existsSync
 import { homeView, detailView } from '../js/views.js';
 import { formatWeek, formatMonthEdition } from '../js/labels.js';
 import { prepList, prepRows, prepSheet, prepView, prepHubView, prepFile, nextRefresh } from '../js/prep.js';
-import { tradeOf, tradeRows, tradeSection, tradeLine } from '../js/trade.js';
+import { tradeOf, tradeRows, tradeSection, tradeLine, findingHtml, tradeForCall } from '../js/trade.js';
+import { genrankCategory } from '../js/labels.js';
 import { callFacts, callCard } from '../js/call.js';
 import { passportOf, passportPage, passportBand, passportHub, passPath, verdictLine } from '../js/passport.js';
 
+const NO_PICTO = /\p{Extended_Pictographic}\uFE0F?\s?/gu;
 const SITE = 'https://lottolove5131-lang.github.io/k-export-ai-radar/';
 const refresh = nextRefresh();
 const escA = (v) => String(v).replace(/&/g, '&amp;').replace(/"/g, '&quot;').replace(/</g, '&lt;');
@@ -50,7 +52,9 @@ for (const c of Object.values(CATS)) for (const row of prepRows(c)) {
   pp0.trade = tradeOf(c.key, HSMAP, TRADE);
   passports.push(pp0);
 }
-const FACTS = passports.map((p) => callFacts(CATS[p.s.key], p));
+const TROWS = tradeRows(passports, CATS, HSMAP, TRADE);
+const TRADE_BY_KEY = tradeForCall(TROWS);
+const FACTS = passports.map((p) => ({ ...callFacts(CATS[p.s.key], p), trade: TRADE_BY_KEY.get(p.s.key) || null }));
 const factBy = new Map(FACTS.map((f) => [`${f.key}|${f.brand}`, f]));
 const BRANDS = FACTS.map((f) => ({ key: f.key, brand: f.brand, name_ko: f.name_ko }));
 writeFileSync('data/call.json', JSON.stringify(FACTS));
@@ -61,11 +65,12 @@ const PRE_WEEKS = /(<span class="weeks" id="weeks" aria-live="polite">)[\s\S]*?(
 const home = homeView(index, { query: '', group: 'all', watch: [], fresh: [] })
   .replace(/href="#c\/([a-z0-9-]+)"/g, 'href="c/$1.html"');
 let out = fill(shell, PRE_APP, `$1${home}$2`);
-const TROWS = tradeRows(passports, CATS, HSMAP, TRADE);
+const bigRow = TROWS.find((r) => r.n > 0);
+const bigKey = [...bigRow.keys].sort((a, b) => passports.filter((x) => x.s.key === b).length - passports.filter((x) => x.s.key === a).length)[0];
 const MAPPED = Object.values(HSMAP.categories).filter((m) => m.hs.length).length;
-out = fill(out, PRE_PP, `$1${passportBand(passports, sampleP, { callHtml: callCard(factBy.get(`${sampleP.s.key}|${sampleP.s.brand}`), { brands: BRANDS }), tradeHtml: tradeSection(TROWS, { mapped: MAPPED, total: Object.keys(CATS).length }) })}$2`);
+out = fill(out, PRE_PP, `$1${passportBand(passports, sampleP, { callHtml: callCard(factBy.get(`${sampleP.s.key}|${sampleP.s.brand}`), { brands: BRANDS }), tradeHtml: tradeSection(TROWS, { mapped: MAPPED, total: Object.keys(CATS).length }), findHtml: findingHtml(TROWS, { weeks, enUrl: genrankCategory('en', bigKey) }) })}$2`);
 const plist = prepList(index);
-out = meta(out, { title: 'AI 입국심사 — 한국 브랜드의 미국 AI 여권', desc: `한국 AI가 추천하는 한국 브랜드 ${plist.length}개가 미국 AI 6곳(ChatGPT·구글 AI·Claude·Gemini·Copilot)에서 입국 도장을 받았는지, GenRank.com 측정값으로 찍은 브랜드별 여권 한 장`, path: '', image: passPath(sampleP.s.key, sampleP.s.brand) });
+out = meta(out, { title: '내일 만날 미국 바이어가 오늘 밤 전화합니다 · GenRank 바이어 모의 통화와 AI 여권', desc: `한국 소비재 ${FACTS.length}개 브랜드의 실제 GenRank.com 측정값으로 미국 바이어의 AI 압박 질문을 3턴 리허설하고, 고른 답 그대로 영문 후속 메일과 미국 AI 여권을 만듭니다.`, path: '', image: passPath(sampleP.s.key, sampleP.s.brand) });
 out = fill(out, PRE_WEEKS, `$1${weeks}$2`);
 writeFileSync('index.html', out);
 
@@ -92,7 +97,7 @@ for (const f of readdirSync('data/categories')) {
   const tradeP = `<p class="trade-line">${tl ? `대미 수출(UN Comtrade): ${tradeLine(tl)} — 브랜드 수출액이 아니라 품목 전체입니다. <a href="${tl.url}" target="_blank" rel="noopener">원자료</a>` : `대미 수출: 이 품목은 HS 코드가 하나로 대응하지 않아 엮지 않았습니다(${HSMAP.categories[key]?.why || "대응표 없음"}).`}</p>`;
   page = fill(page, PRE_APP, `$1${tradeP}${body}$2`);
   page = fill(page, PRE_WEEKS, `$1${weeks}$2`);
-  writeFileSync(`c/${key}.html`, page);
+  writeFileSync(`c/${key}.html`, page.replace(NO_PICTO, ''));
   n++;
 }
 const subShell = (title, desc, path, image) => meta(shell.replace(PRE_PP, '$1$2')
