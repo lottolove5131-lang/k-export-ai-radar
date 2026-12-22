@@ -2,6 +2,7 @@ import { test } from 'node:test';
 import assert from 'node:assert/strict';
 import { readFileSync } from 'node:fs';
 import { plainText, namedQuote, leadQuote, isVerbatim, hasWord, confirmLines, buyerSpeech, pickAnswer, rivalQuote, otherBrandNames } from '../js/answer.js';
+import { unnamedSlugs } from '../js/scope.js';
 import { callEnd, thoughtLine, readLog, exampleHtml, mailtoOf, callPath } from '../js/call.js';
 import { krBrandOf } from '../js/calc.js';
 
@@ -194,4 +195,30 @@ test('질문 수 표기: 화면·설명에 3번·3턴이 남아 있지 않다', 
     assert.equal(callPath(f).turns.length, 3);
     assert.ok(has || true);
   }
+});
+
+test('원문 질문 짝: 이름 빠진 답은 넓은 질문이거나 한국 제품명 근거가 있는 질문이고, 근거 없으면 건너뛴다', () => {
+  const bad = /beef jerky|dandruff|eye cream|lip balm|countertop|budget|acne/i;
+  let skipped = 0;
+  for (const f of FACTS) {
+    const a = DATA.items[`${f.key}|${f.brand}`];
+    const b = krBrandOf(f.kr_name);
+    const cat = JSON.parse(readFileSync(`data/categories/${f.key}.json`, 'utf8'));
+    const names = [f.kr_name, ...cat.kr.top.map((x) => x.name).filter((n) => b && (b.ko.some((k) => n.includes(k.trim())) || b.en.some((k) => n.toLowerCase().includes(k.toLowerCase()))))];
+    const allow = unnamedSlugs(f.key, names);
+    if (!a) {
+      skipped++;
+      assert.equal(callPath(f).turns.length, 3);
+      continue;
+    }
+    if (a.mode === 'unnamed') {
+      assert.ok(allow.includes(a.slug), `${f.brand}: ${a.slug}`);
+      assert.ok(!bad.test(a.q), `${f.brand}: ${a.q}`);
+    }
+  }
+  assert.ok(skipped >= 8, `건너뜀 ${skipped}`);
+  for (const [brand, key] of [['Maxim', 'products-food-tea'], ['Navien', 'products-home-air'], ['Dr.ForHair', 'products-beauty-scalp'], ['Etude', 'products-beauty-lip']]) assert.equal(DATA.items[`${key}|${brand}`], undefined, brand);
+  assert.deepEqual(unnamedSlugs('products-food-snacks', ['포카칩']), ['snacks-chips']);
+  assert.deepEqual(unnamedSlugs('products-beauty-lip', ['에뛰드 픽싱 틴트']), []);
+  assert.deepEqual(unnamedSlugs('products-food-tea', ['동서식품 (카누/맥심)']), []);
 });

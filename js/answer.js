@@ -127,7 +127,7 @@ const AI_NAME = {
 export const aiLabel = (id) => AI_NAME[id] || (/claude/i.test(id) ? 'Claude' : /gemini/i.test(id) ? 'Gemini' : id);
 export const AI_PREF = ['openai/gpt-6-luna', 'anthropic/claude-haiku-5.5', 'google/gemini-3.5-flash-lite', 'serpapi/google-ai-overview', 'serpapi/google-ai-mode', 'serpapi/bing-copilot'];
 
-export function pickAnswer(questions, names, key, others = []) {
+export function pickAnswer(questions, names, key, others = [], allow = null) {
   const ranked = [...questions].sort((a, b) => (b.score ?? 0) - (a.score ?? 0));
   const make = (q, r, mode, quote) => ({
     mode, ai_id: r.model_id, ai: aiLabel(r.model_id), q: q.text, slug: q.slug, week: q.week_start,
@@ -149,6 +149,7 @@ export function pickAnswer(questions, names, key, others = []) {
   if (others.length) {
     for (const [ai, pref] of AI_PREF.entries()) {
       for (const [qi, q] of ranked.entries()) {
+        if (allow && !allow.includes(q.slug)) continue;
         const r = q.responses.find((x) => x.model_id === pref && x.status === 'ok' && !names.some((n) => hasWord(x.response_text, n)));
         if (!r) continue;
         const quote = rivalQuote(r.response_text, names, others);

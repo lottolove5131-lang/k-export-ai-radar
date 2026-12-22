@@ -2,6 +2,7 @@ import { readFileSync, writeFileSync, existsSync, mkdirSync } from 'node:fs';
 import { GenRankClient } from './lib/genrank.mjs';
 import { krBrandOf } from '../js/calc.js';
 import { pickAnswer, isVerbatim, otherBrandNames } from '../js/answer.js';
+import { unnamedSlugs } from '../js/scope.js';
 import { KR_BRANDS } from '../js/kr_brands.js';
 
 const OUT = 'data/answers.json';
@@ -41,7 +42,10 @@ for (const f of facts) {
   const names = b ? b.en : [f.brand];
   const top = (catData(f.key).na.top || []).map((x) => x.name);
   const others = [...new Set([...otherBrandNames(top, names), ...KR_BRANDS.flatMap((x) => x.en).filter((n) => n.length >= 4 && !names.some((o) => o.toLowerCase() === n.toLowerCase()))])];
-  const a = pickAnswer(cats[f.key].questions, names, f.key, others);
+  const krTop = (catData(f.key).kr.top || []).map((x) => x.name);
+  const krNames = [f.kr_name, ...krTop.filter((n) => b && (b.ko.some((t2) => n.includes(t2.trim())) || b.en.some((t2) => n.toLowerCase().includes(t2.toLowerCase()))))];
+  const allow = unnamedSlugs(f.key, krNames);
+  const a = pickAnswer(cats[f.key].questions, names, f.key, others, allow);
   if (!a) {
     none++;
     continue;
