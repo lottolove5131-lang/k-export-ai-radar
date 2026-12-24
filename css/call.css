@@ -117,3 +117,4 @@
 @media (prefers-reduced-motion: reduce) { .cs.talking .cs-wave i { animation: none; transform: none; } }
 @media print { .cs { display: none; } }
 .call-micnote { margin: 8px 0 0; font-size: .82rem; color: #5a5a55; }
+.state { grid-column: 1 / -1; margin: 12px 0 0; font-weight: 600; }

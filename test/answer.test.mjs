@@ -111,10 +111,10 @@ test('바이어 속마음: 고른 답에서 규칙으로 만든 한 줄', () => 
   assert.ok(lines.size >= 1);
 });
 
-test('첫 HTML: 출처 글자·보기 결과·실제 데이터 메일이 들어 있다', () => {
+test('첫 HTML: 출처 글자·실제로 잰 결과·실제 데이터 메일이 들어 있다', () => {
   const home = readFileSync('index.html', 'utf8');
   assert.match(home, /출처: GenRank\.com/);
-  assert.match(home, /보기입니다\. 초는 모양을 보여 주려고 넣은 값/);
+  assert.match(home, /실제로 잰 초입니다\. 답은 마이크 입력에 합성 음성/);
   assert.match(home, /바이어 속마음\(모의\)/);
   assert.match(home, /genrank\.com\/en-us\/q\//);
   assert.ok(!/We confirm|Confirmed by the company/.test(home));

@@ -243,9 +243,9 @@ test('화면·소스 어디에도 이모지 아이콘이 없다', () => {
   }
 });
 
-test('첫 화면 순서: 서비스 한 줄, 받기, 끊고 남는 종이, 발견, 지난 연습, 근거 문헌', () => {
+test('첫 화면 순서: 서비스 한 줄, 받기, 다시 올 이유, 끊고 남는 종이, 발견, 답변 원문, 근거 문헌', () => {
   const home = readFileSync('index.html', 'utf8');
-  const i = ['class="svc"', 'data-call-start', 'data-call-open', 'class="tape"', 'id="ex-mail"', 'data-ex-copy', 'mailto:', 'class="finding"', 'data-again', 'id="why"', 'href="room.html"'].map((k) => home.indexOf(k));
+  const i = ['class="svc"', 'data-call-start', 'data-call-open', 'data-again', 'class="tape"', 'id="ex-mail"', 'data-ex-copy', 'mailto:', 'class="finding"', 'id="hd-h"', 'id="why"', 'href="room.html"'].map((k) => home.indexOf(k));
   assert.ok(i.every((x) => x > 0));
   assert.deepEqual([...i].sort((a, b) => a - b), i);
   assert.match(home, /수출 담당자용 전화 연습입니다/);
