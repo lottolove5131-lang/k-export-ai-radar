@@ -331,8 +331,9 @@ function renderEnd(root, st) {
   const e = callEnd(st.f, st.picks, { answer: st.ans, confirm: st.confirm });
   st.endInfo = e;
   const box = root.querySelector('[data-flow-hush]');
-  const mine = st.gaps[seqOf(st).lastIndexOf('t', seqOf(st).length - 2)];
-  if (box && mine && mine.via !== 'early') box.innerHTML = hushHtml(st.f, mine, true);
+  const nth = seqOf(st).lastIndexOf('t', seqOf(st).length - 2);
+  const mine = st.gaps[nth];
+  if (box && mine && mine.via !== 'early') box.innerHTML = hushHtml(st.f, mine, nth + 1);
   const ring = el.querySelector('[data-cs-time]');
   ring.textContent = `종료 ${mmss(st.sec)}`;
   const mt = mailtoOf(e.mail);

@@ -34,12 +34,12 @@ function cells(f) {
   return `<ul class="fl-ai">${[...f.ai].sort((a, b) => (a.m ? 1 : 0) - (b.m ? 1 : 0) || b.share - a.share).map(cell).join('')}</ul>`;
 }
 
-export const askHtml = (f) => `<span>그래서 묻습니다</span> “${marked(mainQuestion(f).en, f)}”`;
+export const askHtml = (f) => `<span>통화 중에 이렇게 묻습니다</span> “${marked(mainQuestion(f).en, f)}”`;
 
 export function hushHtml(f, g, mine) {
   if (!g) return `<p class="fl-sec"><b>?</b></p><p>${esc(f.brand)} 전화를 받으면 이 질문에 내가 조용했던 초가 여기에 적힙니다.</p>`;
   return `<p class="fl-sec"><b>${sec(g.ms)}초</b>${g.again != null ? ` <span>다시 받고 ${sec(g.again)}초</span>` : ''}</p>
-      <p>${mine ? '방금 내 전화에서 잰 초입니다. 가장 길었던 질문은 다시 받아 줄입니다.' : `바이어 말이 끝나고 입을 뗄 때까지입니다. 합성 음성으로 잰 <a href="${TAPE_DOC}" target="_blank" rel="noopener">실제 기록</a>입니다.`}</p>`;
+      <p>${mine ? '방금 내 전화의 ' + mine + '번째 질문에서 잰 초입니다. 가장 길었던 질문은 다시 받아 줄입니다.' : `바이어 말이 끝나고 입을 뗄 때까지입니다. 합성 음성으로 잰 <a href="${TAPE_DOC}" target="_blank" rel="noopener">실제 기록</a>입니다.`}</p>`;
 }
 
 export function flowHtml(f, a, gap) {
@@ -48,8 +48,8 @@ export function flowHtml(f, a, gap) {
   const q = mainQuestion(f);
   return `<h2 id="fl-h">측정값이 질문이 되고 메일로 끝납니다</h2>
     <ol>
-    <li><h3>GenRank.com이 잰 것</h3><p>${esc(f.brand)}, <a href="${genrankCategory('ko', f.key)}" target="_blank" rel="noopener">한국 AI ${f.kr_rank}위</a>. <a href="${genrankCategory('en', f.key)}" target="_blank" rel="noopener">미국 AI</a>의 ${esc(f.name_ko)} 답${t.length === 1 && t[0] ? ` ${t[0]}편씩` : ''}에서 이름이 나온 편수입니다.</p>${cells(f)}${quote}</li>
-    <li><h3>그래서 바이어가 묻는 말</h3><p class="fl-q" lang="en">${marked(q.en, f)}</p><p class="fl-ko">${esc(q.ko)}</p></li>
+    <li><h3>GenRank.com이 잰 것</h3><p>${esc(f.brand)}, <a href="${genrankCategory('ko', f.key)}" target="_blank" rel="noopener">한국 AI ${f.kr_rank}위</a>. <a href="${genrankCategory('en', f.key)}" target="_blank" rel="noopener">미국 AI</a>의 ${esc(f.name_ko)} 답${t.length === 1 && t[0] ? ` ${t[0]}편씩` : ''}에서 이름이 나온 편수입니다. <a href="data/categories/${esc(f.key)}.json">GenRank API로 받은 값</a></p>${cells(f)}${quote}</li>
+    <li><h3>그래서 바이어가 묻는 말</h3><p class="fl-q" lang="en">${marked(q.en, f)}</p><p class="fl-ko">${esc(q.ko)}</p><p class="fl-ko">첫 질문에 순위로 답하면 이어지는 질문입니다.</p></li>
     <li><h3>내가 조용했던 시간</h3><div data-flow-hush>${hushHtml(f, gap)}</div></li>
     <li><h3>끊으면 메일에 남는 줄</h3><p class="fl-mail" lang="en">${marked(mailProof(f), f)}</p><p class="fl-go"><a href="#ex-h">메일 전문과 침묵 띠 보기</a></p></li>
     </ol>`;

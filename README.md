@@ -16,7 +16,7 @@
 
 | 볼 것 | 화면 | 코드 |
 |---|---|---|
-| 핵심 기능 | 첫 화면의 네 칸: GenRank.com 측정값과 AI 답변 원문 → 바이어 질문 → 내가 조용했던 초 → 메일에 남는 줄. 「내 브랜드」를 바꾸면 네 칸과 메일 전문이 함께 바뀌고, 「받기」를 누르면 그대로 전화가 옴 | `js/flow.js` `js/callui.js` `js/call.js` |
+| 핵심 기능 | 첫 화면의 네 칸: GenRank.com 측정값과 AI 답변 원문 → 바이어 질문 → 내가 조용했던 초 → 메일에 남는 줄. 「내 브랜드」를 바꾸면 네 칸과 메일 전문이 함께 바뀌고(1번 칸의 「GenRank API로 받은 값」은 응답을 담은 JSON), 「받기」를 누르면 그대로 전화가 옴 | `js/flow.js` `js/callui.js` `js/call.js` |
 | 데이터에서 찾은 것 | 첫 화면 아래 「틀리게 말한 답 14편 중 3편」, 「마스크팩 22편, 바디케어·베이스 메이크업 0편」, 「Korean」 유무, 54곳 중 32곳 | `js/wrong.js` `js/names.js` `js/word.js` `js/brandcheck.js` |
 | 다시 여는 때 | 첫 화면 맨 위의 다음 갱신일, 미팅 전날 밤 9시 달력, 지난번 내 초 | `js/plan.js` |
 | 디자인 | 아래 「디자인」의 화면 순서와 폭별 규칙 | `css/` [docs/phone-check.md](docs/phone-check.md) |

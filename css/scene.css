@@ -23,7 +23,7 @@
   .h-top > .ear .scene { width: 62%; margin-inline: auto; }
   .h-top .ear-cap { font-size: .84rem; }
   .h-top .ear-play { min-height: 48px; }
-  .h-top .h-phone { margin-top: 10px; padding-top: 10px; }
+  .h-top .h-phone { margin-top: 4px; padding-top: 2px; }
   .h-top .call-accept { width: 72px; height: 72px; }
 }
 @media (min-width: 760px) { .h-top > .ear { grid-template-columns: 1.15fr 1fr; align-items: center; column-gap: 28px; } .h-top > .ear .scene { grid-row: 1 / 4; } }
