@@ -111,15 +111,13 @@ test('바이어 속마음: 고른 답에서 규칙으로 만든 한 줄', () => 
   assert.ok(lines.size >= 1);
 });
 
-test('첫 HTML: 출처 글자·접힌 예시 통화·실제 데이터 메일이 들어 있다', () => {
+test('첫 HTML: 출처 글자·보기 결과·실제 데이터 메일이 들어 있다', () => {
   const home = readFileSync('index.html', 'utf8');
   assert.match(home, /출처: GenRank\.com/);
-  assert.ok(home.indexOf('출처: GenRank.com') < home.indexOf('class="call"'));
-  assert.match(home, /<details class="call-example"><summary>예시 통화 결과 보기/);
-  assert.match(home, /예시입니다, 내 통화 결과가 아닙니다/);
-  assert.match(home, /바이어 속마음 한 줄/);
+  assert.match(home, /보기입니다\. 초는 모양을 보여 주려고 넣은 값/);
+  assert.match(home, /바이어 속마음\(모의\)/);
+  assert.match(home, /genrank\.com\/en-us\/q\//);
   assert.ok(!/We confirm|Confirmed by the company/.test(home));
-  assert.ok(!/<details class="call-example" open/.test(home));
 });
 
 test('예시 통화 조각은 예시 표시와 모의 메모 표시를 가진다', () => {
@@ -130,10 +128,13 @@ test('예시 통화 조각은 예시 표시와 모의 메모 표시를 가진다
   assert.match(h, /빠뜨림/);
 });
 
-test('음성 인식은 만들지 않았고, 소리 물결·맥박은 움직임 줄이기를 따른다', () => {
+test('마이크 소리는 녹음·인식·전송하지 않고, 소리 물결·맥박은 움직임 줄이기를 따른다', () => {
+  const mic = readFileSync('js/silence.js', 'utf8');
   const ui = readFileSync('js/callui.js', 'utf8');
-  assert.ok(!/SpeechRecognition|webkitSpeechRecognition|getUserMedia/.test(ui));
-  const css = readFileSync('style.css', 'utf8');
+  assert.ok(!/SpeechRecognition|MediaRecorder|sendBeacon|WebSocket|XMLHttpRequest/.test(mic + ui));
+  assert.ok(!/fetch\(/.test(mic));
+  assert.ok(!/method:\s*'(POST|PUT)'/.test(ui));
+  const css = readFileSync('style.css', 'utf8') + readFileSync('css/call.css', 'utf8');
   assert.match(css, /@media \(prefers-reduced-motion: reduce\) \{ \.call-accept \{ animation: none; \} \}/);
   assert.match(css, /prefers-reduced-motion: reduce\) \{ \.cs\.talking \.cs-wave i \{ animation: none/);
   assert.match(css, /\.cs-opt \{[^}]*min-height: 56px/);

@@ -119,8 +119,8 @@ test('저장 데이터에서 다시 만든 값과 data/call.json이 같다', asy
 
 test('첫 화면·여권 쪽 HTML에 전화 카드와 대본 글이 들어 있다', () => {
   const home = readFileSync('index.html', 'utf8');
-  assert.ok(home.indexOf('class="call"') < home.indexOf('class="pp-kicker"'));
-  assert.ok(home.includes('Incoming call') && home.includes('통화 대본 보기') && home.includes('data-call-start'));
+  assert.ok(home.includes('class="call h-top"'));
+  assert.ok(home.includes('통화 대본 글로 보기') && home.includes('data-call-start'));
   assert.ok(/Subject: Round Lab — Pre-meeting/.test(home));
   const page = readFileSync('prep/products-beauty-skincare--torriden.html', 'utf8');
   assert.ok(page.includes('data-call-start') && page.includes('../js/callui.js'));
@@ -236,24 +236,24 @@ test('통화 끝에 그 품목의 수출액·미국 AI 목록 수가 한 줄로 
 });
 
 test('화면·소스 어디에도 이모지 아이콘이 없다', () => {
-  for (const file of ['index.html', 'README.md', 'style.css', 'js/call.js', 'js/callui.js', 'js/passport.js', 'js/prep.js', 'js/views.js', 'js/app.js', 'js/trade.js', 'js/answer.js', 'scripts/fetch-answers.mjs']) {
+  for (const file of ['index.html', 'room.html', 'README.md', 'style.css', 'css/home.css', 'css/call.css', 'js/home.js', 'js/silence.js', 'js/call.js', 'js/callui.js', 'js/passport.js', 'js/prep.js', 'js/views.js', 'js/app.js', 'js/trade.js', 'js/answer.js', 'scripts/fetch-answers.mjs']) {
     const t = readFileSync(file, 'utf8');
     const m = t.match(EMOJI);
     assert.ok(!m, `${file}: ${m && m[0]}`);
   }
 });
 
-test('첫 화면 맨 위: 서비스 한 줄, 전화 카드(받기), 발견 한 줄, 지난 연습 순서', () => {
+test('첫 화면 순서: 서비스 한 줄, 받기, 끊고 남는 종이, 발견, 지난 연습, 근거 문헌', () => {
   const home = readFileSync('index.html', 'utf8');
-  const i = ['class="svc"', 'class="call"', 'data-call-start', 'class="finding"', 'data-again', 'id="finder-q"'].map((k) => home.indexOf(k));
+  const i = ['class="svc"', 'data-call-start', 'data-call-open', 'class="tape"', 'id="ex-mail"', 'data-ex-copy', 'mailto:', 'class="finding"', 'data-again', 'id="why"', 'href="room.html"'].map((k) => home.indexOf(k));
   assert.ok(i.every((x) => x > 0));
   assert.deepEqual([...i].sort((a, b) => a - b), i);
-  assert.match(home, /수출 담당자용 바이어 전화 연습, 영문 메일까지/);
+  assert.match(home, /수출 담당자용 전화 연습입니다/);
   assert.match(home, /한국 AI가 꼽은 브랜드 <b>54곳 중 40곳<\/b>은 미국 AI 목록 어디에도 없습니다/);
   assert.match(home, /<details class="finding-more"><summary>근거 보기/);
   assert.match(home, /2024년 대미 수출 <b>13\.1억 달러<\/b>인 기초 화장품\(6개 품목\)에서도 한국 AI 상위 브랜드 13곳 중 <b>6곳<\/b>/);
   assert.doesNotMatch(home, /상위 31곳|브랜드 86개|86개 브랜드|69곳 \/ 86곳/);
-  assert.match(home, /다음 측정: 한국 순위 매주 월요일 · 북미 도장 매달/);
+  assert.match(home, /다음 측정: 한국 순위 매주 월요일, 북미 답변 매달/);
   assert.ok(home.includes('<title>내일 만날 바이어가 오늘 밤 전화합니다'));
   assert.ok(home.includes('data-call-open'));
 });
@@ -296,7 +296,7 @@ test('기초 화장품: 여권 31장은 브랜드 13곳, 미국 목록에 한 �
 });
 
 test('4개 품목(정수기·헤어·아이스크림·차) 2.5억 달러: 각 품목 미국 목록에 오른 한국 상위 브랜드 0곳', () => {
-  const home = readFileSync('index.html', 'utf8');
+  const home = readFileSync('room.html', 'utf8');
   assert.match(home, /정수기·헤어·아이스크림·차 4개 품목\(2024년 대미 수출 2\.5억 달러\)/);
   const map = JSON.parse(readFileSync('data/hs_map.json', 'utf8')).categories;
   const sum = JSON.parse(readFileSync('data/passport_summary.json', 'utf8'));

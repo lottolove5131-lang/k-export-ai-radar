@@ -49,6 +49,8 @@ export const SOURCE_TYPE = {
 export const genrankCategory = (lang, key) =>
   `https://www.genrank.com/${lang === 'en' ? 'en-us' : 'ko-kr'}/c/${encodeURIComponent(key)}`;
 
+export const genrankQuestion = (lang, slug) => `https://www.genrank.com/${lang === 'ko' ? 'ko-kr' : 'en-us'}/q/${encodeURIComponent(slug)}`;
+
 export const genrankEntity = (lang, slug) =>
   `https://www.genrank.com/${lang === 'en' ? 'en-us' : 'ko-kr'}/e/${encodeURIComponent(slug)}`;
 
