@@ -14,7 +14,7 @@ test('한국 브랜드 이름은 낱말로만 찾고 링크 주소와 붙임표 
 });
 
 test('내려받는 집계표를 다시 세면 품목별 편수와 같다', () => {
-  const lines = readFileSync('data/answers_index.csv', 'utf8').replace(/^\uFEFF/, '').trim().split('\r\n').slice(1);
+  const lines = readFileSync('data/answers_index.csv', 'utf8').replace(/^\uFEFF/, '').trim().split(/\r?\n/).slice(1);
   assert.equal(lines.length, W.answers);
   for (const c of W.cats) {
     const mine = lines.filter((l) => l.startsWith(`${c.key},`));
