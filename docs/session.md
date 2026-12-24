@@ -16,7 +16,7 @@
 
 3. 끊고 남은 침묵: **가장 긴 침묵 2.6초**
 4. 다시 받은 질문: If you're number 3 in Korea, why do Google AI Overviews and Microsoft Copilot miss you?
-5. 다시 받은 뒤: **가장 긴 침묵 2.6초 다시 0.8초**
+5. 다시 받은 뒤: **가장 긴 침묵 2.6초 다시 0.5초**
 6. 「메일 복사」로 복사된 글
 
 ```
@@ -59,9 +59,9 @@ Best regards,
 | On all six US AIs at number 67 — what's holding you back? | A · 한·미 출처 차이 AI cites different sources by market — Naver Blog and nosearch.com in Korea, foodnetwork.com and Google Shopping here. 시장마다 AI가 보는 출처가 다릅니다. 한국은 blog.naver.com·nosearch.com, 미국은 foodnetwork.com·shopping.google.com이 많습니다. |
 | Alright, you know your numbers. Send a one-page note for my team. What goes on top? | A · 일반 소개서 송부 I'll send our general brand deck tonight and we can figure out details later. 오늘 밤 일반 브랜드 소개서 보낼게요. 세부 내용은 나중에 얘기하죠. |
 
-3. 끊고 남은 침묵: **가장 긴 침묵 2.6초**
+3. 끊고 남은 침묵: **가장 긴 침묵 2.7초**
 4. 다시 받은 질문: On all six US AIs at number 67 — what's holding you back?
-5. 다시 받은 뒤: **가장 긴 침묵 2.6초 다시 0.6초**
+5. 다시 받은 뒤: **가장 긴 침묵 2.7초 다시 0.6초**
 6. 「메일 복사」로 복사된 글
 
 ```
