@@ -1,9 +1,10 @@
 import { callTurn, callEnd, summaryLine, factLine, transcriptHtml, openingLine, thoughtLine, readLog, mailtoOf, esc, BUYER } from './call.js';
 import { buyerSpeech } from './answer.js';
-import { openMic, onsetAt, longest, gapLine, tapeSvg, shareLine, sec, measured, LINE_MS, CAP_MS, FIRST_WORDS } from './silence.js';
+import { openMic, speechAt, longest, gapLine, tapeSvg, shareLine, sec, measured, LINE_MS, CAP_MS, FIRST_WORDS } from './silence.js';
 
 import { earHtml } from './scene.js';
 import { stopEar } from './ear.js';
+import { flowHtml, hushHtml, mainQuestion, nextItems, sampleMail } from './flow.js';
 import './plan.js';
 
 const state = new WeakMap();
@@ -161,7 +162,7 @@ function stopWatch(st) {
 function hushStart(st, el) {
   stopWatch(st);
   const t0 = performance.now();
-  st.hush = { t0, frames: [] };
+  st.hush = { t0, frames: [], room: st.mic ? st.mic.room() : [] };
   phase(st, el, 'hush', st.mic ? '조용한 시간 · 소리 내어 답하세요' : '조용한 시간 · 입을 떼면 「말 시작」');
   paint(el, 0);
   const first = el.querySelector('[data-cs-first]');
@@ -169,8 +170,7 @@ function hushStart(st, el) {
     const ms = performance.now() - t0;
     if (st.mic && ms > 150) {
       st.hush.frames.push({ t: ms, rms: st.mic.level() });
-      if (st.hush.frames.length > 12) st.hush.frames.shift();
-      const at = onsetAt(st.hush.frames, st.mic.floor());
+      const at = speechAt(st.hush.frames, st.hush.room);
       if (at != null) {
         hushEnd(st, el, at, 'voice');
         return;
@@ -330,6 +330,9 @@ function renderEnd(root, st) {
   el.setAttribute('aria-label', '통화 종료 결과');
   const e = callEnd(st.f, st.picks, { answer: st.ans, confirm: st.confirm });
   st.endInfo = e;
+  const box = root.querySelector('[data-flow-hush]');
+  const mine = st.gaps[seqOf(st).lastIndexOf('t', seqOf(st).length - 2)];
+  if (box && mine && mine.via !== 'early') box.innerHTML = hushHtml(st.f, mine, true);
   const ring = el.querySelector('[data-cs-time]');
   ring.textContent = `종료 ${mmss(st.sec)}`;
   const mt = mailtoOf(e.mail);
@@ -680,6 +683,17 @@ document.addEventListener('change', async (e) => {
   if (open) open.innerHTML = openingLine(f);
   stopEar();
   const earLine = root.querySelector(':scope > .ear [data-ear-q]');
-  if (earLine) earLine.textContent = callTurn(f, []).buyer.en;
+  if (earLine) earLine.textContent = mainQuestion(f).en;
   (root.querySelector('.call-script summary small') || document.querySelector('.call-script summary small')).textContent = `${f.brand} · 선택지를 첫 번째로 고른 한 편`;
+  const flow = root.querySelector('[data-flow]');
+  if (!flow) return;
+  flow.innerHTML = flowHtml(f, null, null);
+  const answers = await loadAnswers(root.dataset.base || '');
+  if (root.dataset.key !== key || root.dataset.brand !== brand) return;
+  const a = answers?.items?.[`${key}|${brand}`] || null;
+  flow.innerHTML = flowHtml(f, a, null);
+  document.querySelector('[data-ex-next]').innerHTML = nextItems(f, a);
+  const m = sampleMail(f, a);
+  document.getElementById('ex-mail').textContent = m.mail;
+  document.querySelector('[data-ex-mailto]').href = m.href;
 });

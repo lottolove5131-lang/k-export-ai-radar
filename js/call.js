@@ -13,7 +13,7 @@ const AI_EN = {
   'serpapi/bing-copilot': 'Microsoft Copilot',
   'openai/gpt-6-luna': 'ChatGPT',
 };
-const aiEn = (id, fallback) => AI_EN[id] || (/claude/i.test(id) ? 'Claude' : /gemini/i.test(id) ? 'Gemini' : fallback || id);
+export const aiEn = (id, fallback) => AI_EN[id] || (/claude/i.test(id) ? 'Claude' : /gemini/i.test(id) ? 'Gemini' : fallback || id);
 
 const DOM_EN = {
   'shopping.google.com': 'Google Shopping',

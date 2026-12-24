@@ -5,7 +5,7 @@ import { prepList, prepRows, prepSheet, prepView, prepHubView, prepFile, nextRef
 import { tradeOf, tradeRows, tradeSection, tradeLine, findingHtml, tradeForCall, uniqueBrands } from '../js/trade.js';
 import { genrankCategory } from '../js/labels.js';
 import { stateOf, EXTRA_KEYS } from '../js/brandcheck.js';
-import { callFacts, callCard, callTurn } from '../js/call.js';
+import { callFacts, callCard } from '../js/call.js';
 import { homePage } from '../js/home.js';
 import { wordFact } from '../js/word.js';
 import { passportOf, passportPage, passportBand, passportHub, passPath, verdictLine } from '../js/passport.js';
@@ -76,11 +76,6 @@ const factBy = new Map(FACTS.map((f) => [`${f.key}|${f.brand}`, f]));
 const BRANDS = FACTS.map((f) => ({ key: f.key, brand: f.brand, name_ko: f.name_ko }));
 writeFileSync('data/call.json', JSON.stringify(FACTS));
 const ANSWERS = existsSync('data/answers.json') ? JSON.parse(readFileSync('data/answers.json', 'utf8')).items : {};
-const examplePicks = (f) => {
-  const want = ['A', 'A2', 'T3_3'];
-  const ok = want.every((id, i) => callTurn(f, want.slice(0, i)).options.some((o) => o.id === id));
-  return ok ? want : undefined;
-};
 const passBy = new Map(passports.map((p) => [`${p.s.key}|${p.s.brand}`, p]));
 const sampleP = passports.find((p) => p.s.key === 'products-beauty-skincare' && p.s.brand === 'Round Lab' && p.stamps > 0 && p.stamps < 6) || [...passports].filter((p) => p.stamps > 0 && p.stamps < 6).sort((a, b) => b.weight - a.weight || a.s.kr_rank - b.s.kr_rank)[0] || passports[0];
 const PRE_WEEKS = /(<span class="weeks" id="weeks" aria-live="polite">)[\s\S]*?(<\/span>)/;
@@ -104,7 +99,7 @@ let first = readFileSync('scripts/home.template.html', 'utf8');
 first = first.replace('<!--home-->', () => homePage({
   f: homeF, answer: ANSWERS[`${homeF.key}|${homeF.brand}`] || null,
   orion: orionF ? { f: orionF, a: ANSWERS[`${orionF.key}|${orionF.brand}`] } : null,
-  brands: BRANDS, uniq: UNIQ, word: homeF.word ? WORD : null, names: NAMES, next: nextWeek, three: ['Round Lab|products-beauty-skincare', 'Hetbahn|products-food-instant', 'Cuckoo|products-home-appliances-small'].map((x) => factBy.get(x.split('|').reverse().join('|'))).filter(Boolean), wrong: JSON.parse(readFileSync('data/wrong_answers.json', 'utf8')), answers: ANSWERS, findHtml: FIND.replace('href="#trade-h"', 'href="room.html#trade-h"'), picks: examplePicks(homeF), weeks,
+  brands: BRANDS, uniq: UNIQ, word: homeF.word ? WORD : null, names: NAMES, next: nextWeek, three: ['Round Lab|products-beauty-skincare', 'Hetbahn|products-food-instant', 'Cuckoo|products-home-appliances-small'].map((x) => factBy.get(x.split('|').reverse().join('|'))).filter(Boolean), wrong: JSON.parse(readFileSync('data/wrong_answers.json', 'utf8')), answers: ANSWERS, findHtml: FIND.replace('href="#trade-h"', 'href="room.html#trade-h"'), weeks,
 }));
 first = meta(first, { title: '내일 만날 바이어가 오늘 밤 전화합니다 · 침묵을 재는 수출 상담 전화 연습', desc: `북미 바이어 미팅 전날 밤, 전화를 받고 영어 질문에 답하세요. 입을 떼기까지 몇 초 조용했는지 재고, 끊으면 영문 후속 메일이 나옵니다. 한국 소비재 브랜드 ${UNIQ.total}곳, 질문과 숫자의 출처 GenRank.com`, path: '', image: 'og.png' });
 writeFileSync('index.html', first);

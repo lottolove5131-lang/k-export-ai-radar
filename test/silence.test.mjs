@@ -1,26 +1,30 @@
 import { test } from 'node:test';
 import assert from 'node:assert/strict';
 import { readFileSync } from 'node:fs';
-import { onsetAt, floorOf, longest, gapLine, tapeSvg, sec, REFS, LINE_MS } from '../js/silence.js';
+import { speechAt, longest, gapLine, tapeSvg, sec, REFS, LINE_MS } from '../js/silence.js';
 
 const frames = (fn, ms = 6000) => Array.from({ length: ms / 40 }, (_, i) => ({ t: i * 40, rms: fn(i * 40) }));
 
+const room = (v) => Array.from({ length: 50 }, (_, i) => v * (1 + 0.1 * Math.sin(i)));
+const voice = (t, from) => 0.03 + 0.07 * Math.abs(Math.sin((t - from) / 90));
+
 test('말 시작: 2.0초에 커진 소리의 첫 순간을 돌려준다', () => {
-  assert.equal(onsetAt(frames((t) => (t < 2000 ? 0.004 : 0.09)), 0.004), 2000);
+  assert.equal(speechAt(frames((t) => (t < 2000 ? 0.004 : voice(t, 2000))), room(0.004)), 2000);
 });
 
 test('말 시작: 0.1초도 안 되는 딸깍 소리는 말로 치지 않는다', () => {
-  assert.equal(onsetAt(frames((t) => (t >= 1000 && t < 1080 ? 0.2 : t >= 3000 ? 0.1 : 0.004)), 0.004), 3000);
+  assert.equal(speechAt(frames((t) => (t >= 1000 && t < 1080 ? 0.2 : t >= 3000 ? voice(t, 3000) : 0.004)), room(0.004)), 3000);
 });
 
-test('말 시작: 시끄러운 방에서는 바닥 소음의 3배를 넘어야 말이다', () => {
-  assert.equal(onsetAt(frames(() => 0.05), 0.04), null);
-  assert.equal(onsetAt(frames((t) => (t < 1200 ? 0.04 : 0.2)), 0.04), 1200);
+test('말 시작: 질문이 끝날 때 이미 나고 있던 고른 소음은 말로 치지 않는다', () => {
+  const fan = (t) => 0.03 * (1 + 0.1 * Math.sin(t));
+  assert.equal(speechAt(frames(fan), room(0.002)), null);
+  assert.equal(speechAt(frames((t) => (t < 2400 ? fan(t) : fan(t) + voice(t, 2400))), room(0.002)), 2400);
+  assert.equal(speechAt(frames((t) => (t < 480 ? fan(t) : fan(t) + voice(t, 480))), room(0.002)), 480);
 });
 
-test('바닥 소음은 조용한 쪽 20% 지점으로 잡는다', () => {
-  assert.equal(floorOf([]), 0);
-  assert.ok(floorOf([0.01, 0.01, 0.01, 0.3, 0.3]) <= 0.01);
+test('말 시작: 시끄러운 방에서는 방금까지의 소리보다 커져야 말이다', () => {
+  assert.equal(speechAt(frames((t) => 0.02 * (1 + 0.4 * Math.sin(t / 70))), room(0.02)), null);
 });
 
 test('가장 긴 침묵: 질문이 끝나기 전에 답한 턴은 빼고 고른다', () => {

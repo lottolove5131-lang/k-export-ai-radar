@@ -43,6 +43,11 @@ add('첫 화면: Dr.G, IOPE 양쪽 0편', '0 / 0', `${count([...A, ...B], /\bdr\
 const all = Object.values(raw).flatMap((c) => c.questions);
 add('첫 화면: 센 답변 수, 품목, 질문', see(home, /답변 원문 ([\d,]+)편\((\d+)개 품목, 질문 (\d+)개\)/).replace(/,/g, ''), `${all.flatMap((q) => q.responses).filter((r) => r.response_text).length} / ${Object.keys(raw).length} / ${all.length}`, R);
 add('첫 화면: 「Korean」이 든 질문 수', see(home, /든 질문은 (\d+)개뿐/), all.filter(withK).length, R);
+const AIS = [['구글 AI 개요', /ai-overview/], ['MS Copilot', /copilot/], ['ChatGPT', /openai|gpt/], ['Claude', /claude/i], ['Gemini', /gemini/i], ['구글 AI 모드', /ai-mode/]];
+for (const [n, re] of AIS) {
+  const t = raw[sk].questions.flatMap((q) => q.responses).filter((r) => re.test(r.model_id) && r.response_text).map((r) => r.response_text);
+  add(`첫 화면 1번: Round Lab, ${n} 답`, see(home, new RegExp(`나온 편수입니다\\..*?${n} (\\d+)/(\\d+)편`)), `${count(t, RL)} / ${t.length}`, R);
+}
 const inst = texts('products-food-instant', () => true);
 add('첫 화면: Hetbahn, 라면·간편식 답', see(home, /이 품목 답 (60)편 중 (\d+)편/), `${inst.length} / ${count(inst, /hetbahn|hetban|haetbahn/i)}`, R);
 const app = texts('products-home-appliances-small', () => true);
@@ -101,6 +106,13 @@ const na = (k, b) => passport[k].brands[b];
 const kr = (k, re) => cats[k].kr.top.find((x) => re.test(x.name))?.rank;
 add('첫 화면: Round Lab 한국 순위 / 북미 순위 / 북미 목록 수', see(home, /Round Lab 스킨케어 · 한국 AI (\d+)위 · 북미 (\d+)위\/(\d+)/), `${kr(sk, /라운드랩|독도/)} / ${na(sk, 'Round Lab').rank} / ${passport[sk].total}`, S);
 add('첫 화면: Round Lab 도장(이름을 댄 AI 수)', see(home, /Round Lab 스킨케어 .*?입국 도장 (\d)\/6/), na(sk, 'Round Lab').cells.filter((c) => c.mentions > 0).length, S);
+const RANKS = '저장된 순위(data/categories)';
+const rlNa = na(sk, 'Round Lab');
+const cell = (re) => rlNa.cells.find((x) => re.test(x.model_id));
+const rlKr = kr(sk, /라운드랩|독도/);
+add('첫 화면 1·2번: Round Lab 한국 순위', see(home, /Round Lab, 한국 AI (\d+)위.*?If you're number (\d+) in Korea/), `${rlKr} / ${rlKr}`, RANKS);
+const missing = [['Google AI Overviews', /ai-overview/], ['Microsoft Copilot', /copilot/]].map(([n, re]) => `${n.replace(/ /g, '')} / ${cell(re).mentions} / ${cell(re).trials} / ${cats[sk].na.surfaces.find((x) => re.test(x.model_id)).weight}`).join(' / ');
+add('첫 화면 4번: 메일에 남는 줄의 AI, 언급 수, 답 수, 비중(%)', see(home, /남는 줄 Not (?:yet )?mentioned by (Google AI Overviews) \((\d+)\/(\d+), (\d+)% weight\) and (Microsoft Copilot) \((\d+)\/(\d+), (\d+)% weight\)/), missing, RANKS);
 add('첫 화면: Hetbahn 한국 순위 / 북미 목록 수', see(home, /Hetbahn 라면 및 간편식 · 한국 AI (\d+)위 · 북미 목록 (\d+)개/), `${kr('products-food-instant', /햇반/)} / ${passport['products-food-instant'].total}`, S);
 add('첫 화면: Cuckoo 한국 순위 / 북미 순위 / 목록 수', see(home, /Cuckoo 소형 주방가전 · 한국 AI (\d+)위 · 북미 (\d+)위\/(\d+)/), `${kr('products-home-appliances-small', /쿠쿠/)} / ${na('products-home-appliances-small', 'Cuckoo').rank} / ${passport['products-home-appliances-small'].total}`, S);
 const cos = (n) => cats[sk].na.korean_rows.find((x) => new RegExp(n, 'i').test(x.name));

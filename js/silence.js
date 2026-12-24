@@ -18,24 +18,42 @@ export const FIRST_WORDS = ['Good question. One second.', 'Right, let me check t
 
 export const sec = (ms) => (Math.min(ms, CAP_MS) / 1000).toFixed(1);
 
-export function onsetAt(frames, floor, { ratio = 3, min = 0.012, hold = 120 } = {}) {
-  const limit = Math.max(min, floor * ratio);
-  let from = null;
-  for (const f of frames) {
-    if (f.rms < limit) {
-      from = null;
+const at = (sorted, q) => sorted[Math.min(sorted.length - 1, Math.floor(sorted.length * q))];
+const order = (list) => [...list].sort((a, b) => a - b);
+
+export function speechAt(frames, before = [], { min = 0.01, cap = 0.045, wait = 320, steady = 1000, swing = 1.8 } = {}) {
+  const room = order(before);
+  let limit = room.length ? Math.max(min, at(room, 0.2) * 3, Math.min(cap, at(room, 0.75) * 1.45)) : min;
+  let i = 0;
+  while (i < frames.length) {
+    if (frames[i].rms < limit) {
+      i += 1;
       continue;
     }
-    if (from == null) from = f.t;
-    if (f.t - from >= hold) return from;
+    const t0 = frames[i].t;
+    const run = frames.slice(i).filter((f) => f.t - t0 <= steady);
+    const span = run.at(-1).t - t0;
+    if (span < wait) return null;
+    const head = run.filter((f) => f.t - t0 <= wait);
+    if (head.filter((f) => f.rms >= limit).length < head.length * 0.45) {
+      i += 1;
+      continue;
+    }
+    let low = run[0].rms;
+    let high = run[0].rms;
+    for (let k = 1; k < run.length; k += 1) {
+      const r = run[k].rms;
+      if (k >= 5 && high / low < swing && r >= high * 1.5 && r >= ((low + high) / 2) * swing) return run[k].t;
+      low = Math.min(low, r);
+      high = Math.max(high, r);
+    }
+    const s = order(run.map((f) => f.rms));
+    if (at(s, 0.9) / at(s, 0.1) >= swing) return t0;
+    if (span < steady - 60) return null;
+    limit = Math.max(limit, at(s, 0.5) * swing);
+    i += run.length;
   }
   return null;
-}
-
-export function floorOf(values) {
-  if (!values.length) return 0;
-  const s = [...values].sort((a, b) => a - b);
-  return s[Math.floor(s.length * 0.2)];
 }
 
 export const measured = (gaps) => gaps.filter((g) => g && g.via !== 'early');
@@ -98,8 +116,11 @@ export async function openMic() {
   const ctx = new Ctx();
   await ctx.resume().catch(() => null);
   const an = ctx.createAnalyser();
-  an.fftSize = 1024;
-  ctx.createMediaStreamSource(stream).connect(an);
+  an.fftSize = 2048;
+  const cut = ctx.createBiquadFilter();
+  cut.type = 'highpass';
+  cut.frequency.value = 160;
+  ctx.createMediaStreamSource(stream).connect(cut).connect(an);
   const buf = new Float32Array(an.fftSize);
   const seen = [];
   return {
@@ -109,10 +130,10 @@ export async function openMic() {
       for (const v of buf) sum += v * v;
       const rms = Math.sqrt(sum / buf.length);
       seen.push(rms);
-      if (seen.length > 200) seen.shift();
+      if (seen.length > 50) seen.shift();
       return rms;
     },
-    floor: () => floorOf(seen),
+    room: () => [...seen],
     close() {
       stream.getTracks().forEach((t) => t.stop());
       ctx.close().catch(() => null);

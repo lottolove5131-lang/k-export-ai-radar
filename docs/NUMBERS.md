@@ -1,6 +1,6 @@
 # 화면의 숫자를 원자료에서 다시 센 표
 
-`node scripts/recount.mjs`가 그려진 화면(`index.html`, `room.html`)에서 숫자를 읽고, 화면을 만드는 코드와 따로 원자료에서 다시 세어 견줍니다. **68줄 가운데 68줄 일치.** 북미 2026-11-29 판, 출처 GenRank.com과 UN Comtrade.
+`node scripts/recount.mjs`가 그려진 화면(`index.html`, `room.html`)에서 숫자를 읽고, 화면을 만드는 코드와 따로 원자료에서 다시 세어 견줍니다. **76줄 가운데 76줄 일치.** 북미 2026-11-29 판, 출처 GenRank.com과 UN Comtrade.
 
 답변 원문 전체는 저장소에 넣지 않았습니다. `scripts/fetch-answers.mjs`로 받으면 같은 표를 다시 만들 수 있습니다. 근거 문헌의 숫자(0.7초, 0.21초, 28명 등)는 논문 원문을 인용한 것이라 여기서 세지 않습니다. 침묵 띠의 초(1.7, 1.4, 4.0, 1.7, 다시 1.2)는 통화 녹화에서 잰 값입니다(docs/tape.md).
 
@@ -18,6 +18,12 @@
 | 첫 화면: Dr.G, IOPE 양쪽 0편 | 0 / 0 | 0 / 0 | 답변 원문(questions/results) | 일치 |
 | 첫 화면: 센 답변 수, 품목, 질문 | 1162 / 24 / 194 | 1162 / 24 / 194 | 답변 원문(questions/results) | 일치 |
 | 첫 화면: 「Korean」이 든 질문 수 | 1 | 1 | 답변 원문(questions/results) | 일치 |
+| 첫 화면 1번: Round Lab, 구글 AI 개요 답 | 0 / 8 | 0 / 8 | 답변 원문(questions/results) | 일치 |
+| 첫 화면 1번: Round Lab, MS Copilot 답 | 0 / 8 | 0 / 8 | 답변 원문(questions/results) | 일치 |
+| 첫 화면 1번: Round Lab, ChatGPT 답 | 1 / 8 | 1 / 8 | 답변 원문(questions/results) | 일치 |
+| 첫 화면 1번: Round Lab, Claude 답 | 1 / 8 | 1 / 8 | 답변 원문(questions/results) | 일치 |
+| 첫 화면 1번: Round Lab, Gemini 답 | 1 / 8 | 1 / 8 | 답변 원문(questions/results) | 일치 |
+| 첫 화면 1번: Round Lab, 구글 AI 모드 답 | 1 / 8 | 1 / 8 | 답변 원문(questions/results) | 일치 |
 | 첫 화면: Hetbahn, 라면·간편식 답 | 60 / 0 | 60 / 0 | 답변 원문(questions/results) | 일치 |
 | 첫 화면: Cuckoo, 소형 주방가전 답 | 72 / 6 | 72 / 6 | 답변 원문(questions/results) | 일치 |
 | 첫 화면: 신라면·농심이 나온 답 | 14 | 14 | 답변 원문(questions/results) | 일치 |
@@ -56,6 +62,8 @@
 | 첫 화면 고르기 아래 한 줄: 브랜드·품목마다 답 수와 이름이 나온 답이 원문과 같은 것 | 86 | 86 | 답변 원문(questions/results) | 일치 |
 | 첫 화면: Round Lab 한국 순위 / 북미 순위 / 북미 목록 수 | 3 / 25 / 245 | 3 / 25 / 245 | 순위(rankings), AI별 언급(matrix) | 일치 |
 | 첫 화면: Round Lab 도장(이름을 댄 AI 수) | 4 | 4 | 순위(rankings), AI별 언급(matrix) | 일치 |
+| 첫 화면 1·2번: Round Lab 한국 순위 | 3 / 3 | 3 / 3 | 저장된 순위(data/categories) | 일치 |
+| 첫 화면 4번: 메일에 남는 줄의 AI, 언급 수, 답 수, 비중(%) | GoogleAIOverviews / 0 / 8 / 28 / MicrosoftCopilot / 0 / 8 / 8 | GoogleAIOverviews / 0 / 8 / 28 / MicrosoftCopilot / 0 / 8 / 8 | 저장된 순위(data/categories) | 일치 |
 | 첫 화면: Hetbahn 한국 순위 / 북미 목록 수 | 4 / 358 | 4 / 358 | 순위(rankings), AI별 언급(matrix) | 일치 |
 | 첫 화면: Cuckoo 한국 순위 / 북미 순위 / 목록 수 | 2 / 67 / 348 | 2 / 67 / 348 | 순위(rankings), AI별 언급(matrix) | 일치 |
 | 메일: Cosrx 북미 순위 / 이름을 댄 AI | 8 / 6 | 8 / 6 | 순위(rankings), AI별 언급(matrix) | 일치 |
