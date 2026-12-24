@@ -71,7 +71,7 @@ export function tapeSvg(gaps, { label = '침묵 띠' } = {}) {
     const early = g.via === 'early';
     const w = early ? 0 : Math.max(2, (Math.min(g.ms, CAP_MS) / 1000) * px);
     const again = g.again != null ? Math.max(2, (Math.min(g.again, CAP_MS) / 1000) * px) : null;
-    const endX = X0 + w;
+    const endX = X0 + w + 38 > lineX && X0 + w < lineX ? lineX : X0 + w;
     return `<g><text class="t-n" x="0" y="${y + 4}">질문 ${g.n}</text>${wave(X0 - 28, y, 5, 't-buyer')}
       ${early ? `<text class="t-s" x="${X0 + 6}" y="${y + 4}">끝나기 전에 답함</text>` : `<rect class="t-gap${g === max && g.ms > LINE_MS ? ' max' : ''}" x="${X0}" y="${y - 9}" width="${w.toFixed(1)}" height="18"/><text class="t-s${g === max ? ' max' : ''}" x="${(endX + 6).toFixed(1)}" y="${y + 5}">${sec(g.ms)}초</text>`}
       ${again != null ? `<rect class="t-again" x="${X0}" y="${y + 12}" width="${again.toFixed(1)}" height="6"/><text class="t-a" x="${(X0 + again + 6).toFixed(1)}" y="${y + 19}">다시 ${sec(g.again)}초</text>` : ''}</g>`;

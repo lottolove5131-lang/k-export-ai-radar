@@ -71,7 +71,9 @@ h2 { font-size: 1.42rem; line-height: 1.35; letter-spacing: -.03em; }
 
 .h-room ul { margin-top: 10px; display: grid; gap: 4px; }
 .h-room li { font-size: .92rem; color: var(--ink-2); }
-.h-room li > a { color: var(--ink); font-weight: 700; margin-right: 8px; }
+.h-room li { padding: 6px 0; }
+.h-room li > a { display: flex; color: var(--ink); font-weight: 700; }
+.h-sheet .cs-tape { margin-top: 20px; }
 .foot { padding: 44px var(--gutter) 48px; font-size: .82rem; line-height: 1.7; color: var(--ink-2); }
 
 @media (min-width: 760px) {

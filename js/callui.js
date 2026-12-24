@@ -455,12 +455,21 @@ function hang(root) {
 
 async function redo(root, st, pos) {
   const el = overlayOf(root);
+  const btn = el.querySelector('[data-call-redo]');
+  if (btn.disabled) return;
+  btn.disabled = true;
+  btn.textContent = '연결 중';
+  const mic = st.useMic ? await openMic() : null;
+  if (overlayOf(root) !== el) {
+    mic?.close();
+    return;
+  }
   st.pos = pos;
   st.retry = true;
   el.classList.remove('cs-end');
   el.setAttribute('aria-label', '바이어 통화 중');
   el.querySelector('[data-cs-bottom]').innerHTML = liveBottom(st);
-  st.mic = st.useMic ? await openMic() : null;
+  st.mic = mic;
   st.useMic = !!st.mic;
   tick(st, el);
   renderTurn(root, st);
