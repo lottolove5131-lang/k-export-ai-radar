@@ -162,3 +162,31 @@ h2 { font-size: 1.56rem; line-height: 1.3; }
 .finding-more summary { list-style: none; border-top: 1px solid var(--night-3); margin-top: 16px; }
 .finding-more summary::-webkit-details-marker { display: none; }
 .more .w-table { margin: 6px 0 14px; }
+.h-54 .un { background: repeating-linear-gradient(45deg, var(--ivory-2) 0 2px, transparent 2px 5px); opacity: 1; }
+.h-key { display: flex; flex-wrap: wrap; gap: 4px 18px; margin: -12px 0 22px; font-size: .88rem; color: var(--ivory-2); }
+.h-key span { display: inline-flex; align-items: center; gap: 7px; }
+.h-key i { width: 11px; height: 14px; border: 1.5px solid var(--ivory-2); }
+.h-key .on { background: var(--dawn); border-color: var(--dawn); }
+.h-key .un { background: repeating-linear-gradient(45deg, var(--ivory-2) 0 2px, transparent 2px 5px); }
+.h-wrong { width: 100%; max-width: 664px; margin-inline: auto; padding: 48px var(--gutter) 0; }
+.h-wrong > p { margin-top: 10px; }
+.h-wrong ol { margin-top: 20px; }
+.h-wrong li { padding: 20px 0 22px; border-top: 1px solid #d9d5c9; }
+.h-wrong h3 { margin: 0; font-size: 1.12rem; line-height: 1.4; letter-spacing: -.02em; }
+.h-wrong blockquote { margin: 10px 0 6px; font-size: 1.08rem; line-height: 1.55; }
+.h-wrong mark { background: none; color: var(--hush-ink); font-weight: 700; text-decoration: underline; text-decoration-thickness: 2px; text-underline-offset: 4px; }
+.h-wrong li p + p { margin-top: 8px; }
+.h-fix span { display: block; font-size: 1.08rem; font-weight: 600; color: #17683f; }
+.h-three dl { margin: 0 0 14px; }
+.h-three dt { margin-top: 10px; font-size: .84rem; color: var(--ink-2); }
+.h-three dd { margin: 2px 0 0; font-size: .96rem; line-height: 1.55; }
+.h-three dd b { color: var(--hush-ink); }
+.h-shots { max-width: 980px; margin-inline: auto; padding: 24px var(--gutter) 0; }
+.h-shots > p a { display: inline-flex; align-items: center; min-height: 44px; }
+.h-shots h1 { margin: 10px 0 8px; font-size: 1.9rem; line-height: 1.25; letter-spacing: -.04em; }
+.h-shots ol { display: grid; gap: 40px 28px; margin-top: 28px; }
+.h-shots img { display: block; width: 100%; max-width: 390px; height: auto; border: 1px solid #d9d5c9; }
+.h-shots h2 { margin-top: 12px; font-size: 1.12rem; }
+@media (min-width: 620px) { .h-shots ol { grid-template-columns: 1fr 1fr; } }
+@media (min-width: 760px) { .h-wrong { max-width: 764px; } }
+@media (min-width: 940px) { .h-shots ol { grid-template-columns: repeat(3, 1fr); } }

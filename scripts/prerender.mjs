@@ -4,6 +4,7 @@ import { formatWeek, formatMonthEdition } from '../js/labels.js';
 import { prepList, prepRows, prepSheet, prepView, prepHubView, prepFile, nextRefresh } from '../js/prep.js';
 import { tradeOf, tradeRows, tradeSection, tradeLine, findingHtml, tradeForCall, uniqueBrands } from '../js/trade.js';
 import { genrankCategory } from '../js/labels.js';
+import { stateOf, EXTRA_KEYS } from '../js/brandcheck.js';
 import { callFacts, callCard, callTurn } from '../js/call.js';
 import { homePage } from '../js/home.js';
 import { wordFact } from '../js/word.js';
@@ -56,12 +57,19 @@ for (const c of Object.values(CATS)) for (const row of prepRows(c)) {
   pp0.trade = tradeOf(c.key, HSMAP, TRADE);
   passports.push(pp0);
 }
+const CHECK = JSON.parse(readFileSync('data/brand_check.json', 'utf8'));
+const listedAny = new Set(passports.filter((p) => p.listed).map((p) => p.s.brand));
+for (const p of passports) {
+  p.found = stateOf(CHECK, p.s.brand, listedAny.has(p.s.brand));
+  const h = !p.listed && p.found === 'yes' ? CHECK.brands[p.s.brand]?.hits?.find((x) => x.key !== p.s.key) : null;
+  p.other = h ? { key: h.key, name_ko: CATS[h.key]?.name_ko || EXTRA_KEYS[h.key], rank: h.rank, name: h.name } : null;
+}
 const TROWS = tradeRows(passports, CATS, HSMAP, TRADE);
 const TRADE_BY_KEY = tradeForCall(TROWS);
-const UNIQ = { ...uniqueBrands(passports), passports: passports.length };
+const UNIQ = { ...uniqueBrands(passports), passports: passports.length, lists: CHECK.lists, names: CHECK.names };
 const WORD = existsSync('data/korean_word.json') ? JSON.parse(readFileSync('data/korean_word.json', 'utf8')) : null;
 const wordOf = (f) => (WORD?.by?.[f.key]?.week === f.na_week ? wordFact(WORD, f.key, f.brand) : null);
-const FACTS = passports.map((p) => ({ ...callFacts(CATS[p.s.key], p), uniq: UNIQ, trade: TRADE_BY_KEY.get(p.s.key) || null })).map((f) => ({ ...f, word: wordOf(f) }));
+const FACTS = passports.map((p) => ({ ...callFacts(CATS[p.s.key], p), found: p.found, other: p.other, uniq: UNIQ, trade: TRADE_BY_KEY.get(p.s.key) || null })).map((f) => ({ ...f, word: wordOf(f) }));
 const factBy = new Map(FACTS.map((f) => [`${f.key}|${f.brand}`, f]));
 const BRANDS = FACTS.map((f) => ({ key: f.key, brand: f.brand, name_ko: f.name_ko }));
 writeFileSync('data/call.json', JSON.stringify(FACTS));
@@ -94,10 +102,26 @@ let first = readFileSync('scripts/home.template.html', 'utf8');
 first = first.replace('<!--home-->', () => homePage({
   f: homeF, answer: ANSWERS[`${homeF.key}|${homeF.brand}`] || null,
   orion: orionF ? { f: orionF, a: ANSWERS[`${orionF.key}|${orionF.brand}`] } : null,
-  brands: BRANDS, uniq: UNIQ, word: homeF.word ? WORD : null, three: ['Round Lab|products-beauty-skincare', 'Hetbahn|products-food-instant', 'Cuckoo|products-home-appliances-small'].map((x) => factBy.get(x.split('|').reverse().join('|'))).filter(Boolean), findHtml: FIND.replace('href="#trade-h"', 'href="room.html#trade-h"'), picks: examplePicks(homeF), weeks,
+  brands: BRANDS, uniq: UNIQ, word: homeF.word ? WORD : null, three: ['Round Lab|products-beauty-skincare', 'Hetbahn|products-food-instant', 'Cuckoo|products-home-appliances-small'].map((x) => factBy.get(x.split('|').reverse().join('|'))).filter(Boolean), wrong: JSON.parse(readFileSync('data/wrong_answers.json', 'utf8')), answers: ANSWERS, findHtml: FIND.replace('href="#trade-h"', 'href="room.html#trade-h"'), picks: examplePicks(homeF), weeks,
 }));
 first = meta(first, { title: '내일 만날 바이어가 오늘 밤 전화합니다 · 침묵을 재는 수출 상담 전화 연습', desc: `북미 바이어 미팅 전날 밤, 전화를 받고 영어 질문에 답하세요. 입을 떼기까지 몇 초 조용했는지 재고, 끊으면 영문 후속 메일이 나옵니다. 한국 소비재 브랜드 ${UNIQ.total}곳, 질문과 숫자의 출처 GenRank.com`, path: '', image: 'og.png' });
 writeFileSync('index.html', first);
+
+const SHOTS = [
+  ['phone-1-first.png', '첫 화면', '뉴욕 아침의 바이어와 서울 밤의 나. 빨간 줄의 길이가 조용했던 초입니다.'],
+  ['phone-2-ear.png', '바이어 귀로 듣기', '마이크 없이도 4.0초가 얼마나 긴지 먼저 들어 봅니다.'],
+  ['phone-2-call.png', '통화 중', '바이어 말이 끝난 순간부터 초가 오르고, 0.7초를 넘기면 첫마디가 뜹니다.'],
+  ['phone-3-mail.png', '끊은 뒤 남는 종이', '질문마다 조용했던 초, 짚은 말과 빠뜨린 말, 후속 메일.'],
+  ['phone-4-mine.png', '내 침묵 띠', '가장 길었던 질문만 다시 받아 줄어든 초를 봅니다.'],
+  ['phone-7-wrong.png', '틀린 AI 답', '미국 AI의 답변 원문, 공식 쪽에서 확인한 사실, 전화에서 고쳐 말할 한 줄.'],
+  ['phone-5-word.png', '답변 원문 집계', 'AI 답 한 편을 네모 한 칸으로 그립니다.'],
+  ['phone-6-plan.png', '다시 여는 때', '미팅 전날 밤 9시 알림을 달력에 넣습니다.'],
+].filter(([f]) => existsSync(`docs/${f}`));
+let screens = readFileSync('scripts/home.template.html', 'utf8').replace(/\s*<script>if[\s\S]*?<\/script>/, '').replace(/\s*<script type="module"[\s\S]*?<\/script>/, '');
+screens = screens.replace('<!--home-->', () => `<section class="h-shots"><p><a href="index.html">전화 받으러 가기</a></p><h1>휴대폰 화면 모음</h1><p>실제 배포 화면을 폭 390px로 찍은 그림입니다. 순위와 AI 답은 GenRank.com 측정값이고, 초는 이 서비스가 잰 값입니다.</p>
+    <ol>${SHOTS.map(([f, h, d]) => { const [w, hh] = pngSize(`docs/${f}`); return `<li><img src="docs/${f}" width="${w}" height="${hh}" alt="${h}: ${d}" loading="lazy"><h2>${h}</h2><p>${d}</p></li>`; }).join('')}</ol></section>`);
+screens = meta(screens, { title: '휴대폰 화면 모음 · 내일 만날 바이어가 오늘 밤 전화합니다', desc: '첫 화면, 바이어 귀로 듣기, 통화, 침묵 띠, 후속 메일까지 390px 휴대폰 화면 모음. 출처 GenRank.com', path: 'screens.html', image: 'og.png' });
+writeFileSync('screens.html', screens);
 
 if (existsSync('c')) rmSync('c', { recursive: true });
 mkdirSync('c');
@@ -114,10 +138,10 @@ for (const f of readdirSync('data/categories')) {
     .replace(/href="prep\//g, 'href="../prep/');
   let page = shell.replace(PRE_PP, '$1$2')
     .replace(/href="(css\/|style\.css)/g, 'href="../$1')
-    .replace(/<title>[\s\S]*?<\/title>/, `<title>${c.name_ko} — AI 입국심사</title>`)
+    .replace(/<title>[\s\S]*?<\/title>/, `<title>${c.name_ko} — 바이어 전화 근거 자료</title>`)
     .replace(/<a class="brand" href="index\.html">/, '<a class="brand" href="../index.html">')
     .replace(/\s*<script type="module" src="js\/app\.js"><\/script>\s*<script type="module" src="js\/callui\.js"><\/script>/, '');
-  page = meta(page, { title: `${c.name_ko} — 북미 AI 추천 속 한국 브랜드 · AI 입국심사`, desc: `${c.name_ko}(${c.name_en}): 북미 AI 추천 15위와 한국 AI 추천 10위, 한국 브랜드 판정, AI별 언급, 북미 AI 인용 사이트. 출처 GenRank.com`, path: `c/${key}.html`, image: existsSync(`og/${key}.png`) ? `og/${key}.png` : 'og.png' });
+  page = meta(page, { title: `${c.name_ko} — 북미 AI 추천 속 한국 브랜드 · 바이어 전화 근거 자료`, desc: `${c.name_ko}(${c.name_en}): 북미 AI 추천 15위와 한국 AI 추천 10위, 한국 브랜드 판정, AI별 언급, 북미 AI 인용 사이트. 출처 GenRank.com`, path: `c/${key}.html`, image: existsSync(`og/${key}.png`) ? `og/${key}.png` : 'og.png' });
   const tl = tradeOf(key, HSMAP, TRADE);
   const tradeP = `<p class="trade-line">${tl ? `대미 수출(UN Comtrade): ${tradeLine(tl)} — 브랜드 수출액이 아니라 품목 전체입니다. <a href="${tl.url}" target="_blank" rel="noopener">원자료</a>` : `대미 수출: 이 품목은 HS 코드가 하나로 대응하지 않아 엮지 않았습니다(${HSMAP.categories[key]?.why || "대응표 없음"}).`}</p>`;
   page = fill(page, PRE_APP, `$1${tradeP}${body}$2`);
@@ -139,7 +163,7 @@ for (const f of readdirSync('data/categories')) {
     const sheet = prepSheet(c, row);
     const file = prepFile(c.key, row.brand);
     const pp = passBy.get(`${c.key}|${row.brand}`);
-    let page = subShell(`${row.brand}의 미국 AI 여권 — ${verdictLine(pp)} · ${c.name_ko} · AI 입국심사`,
+    let page = subShell(`${row.brand}의 미국 AI 여권 — ${verdictLine(pp)} · ${c.name_ko} · 바이어 전화 근거 자료`,
       `${row.brand}(${row.kr_name}): 한국 AI ${row.kr_rank}위, 북미 AI 추천 15위 밖. 북미 AI가 가장 많이 인용한 매체 ${sheet.media.map((s) => s.domain).slice(0, 3).join(', ')}, 북미 1위와의 언급 차이, 빠진 AI를 담은 여권 한 장과 바이어 미팅 전 준비표. 출처 GenRank.com`,
       `prep/${file}`, passPath(c.key, row.brand));
     const sheetHtml = prepView(sheet, { refresh, stamps: pp.stamps }).replace(/<nav class="crumb noprint">[\s\S]*?<\/nav>/, '').replace(/<h1>([\s\S]*?)<\/h1>/, '<h2 class="as-h1">$1</h2>');

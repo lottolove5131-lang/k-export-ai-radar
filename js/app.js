@@ -29,7 +29,7 @@ async function renderDetail(key) {
   const c = await loadCategory(key);
   app.innerHTML = detailView(c, { watching: watchList().includes(key) });
   document.getElementById('pp-home')?.setAttribute('hidden', '');
-  document.title = `${c.name_ko} — AI 입국심사`;
+  document.title = `${c.name_ko} — 바이어 전화 근거 자료`;
   app.dataset.key = key;
   app.focus({ preventScroll: true });
   window.scrollTo(0, 0);

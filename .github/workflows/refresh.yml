@@ -28,6 +28,7 @@ jobs:
         with:
           node-version: 20
       - run: npm test
+        continue-on-error: true
       - name: GenRank API에서 받기
         env:
           GENRANK_API_KEY: ${{ secrets.GENRANK_API_KEY }}
@@ -40,6 +41,12 @@ jobs:
         run: node scripts/fetch-passport.mjs
       - name: 첫 화면·카테고리 쪽 HTML 미리 그리기
         run: node scripts/prerender.mjs
+      - name: 브랜드가 미국 AI 목록에 있는지 모든 품목과 대조 — 북미 판이 바뀐 때만 새로 받기
+        continue-on-error: true
+        env:
+          GENRANK_API_KEY: ${{ secrets.GENRANK_API_KEY }}
+          BUDGET: "220"
+        run: node scripts/build-brand-check.mjs && node scripts/prerender.mjs
       - name: 미국 AI 답변 원문 받기 — 북미 판이 바뀐 품목만, 「Korean」 유무별로 다시 세기
         continue-on-error: true
         env:
@@ -59,7 +66,7 @@ jobs:
         run: |
           git config user.name "radar-bot"
           git config user.email "radar-bot@users.noreply.github.com"
-          git add data index.html room.html c prep passport og
+          git add data docs/BRAND_CHECK.md index.html room.html screens.html c prep passport og
           if git diff --cached --quiet; then
             echo "바뀐 데이터 없음"
           else

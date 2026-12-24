@@ -1,6 +1,6 @@
 import { surfaceName, genrankCategory, genrankEntity, formatWeek, formatMonthEdition, SOURCE_TYPE } from './labels.js';
 import { prepPath, prepFile, brandSlug } from './prep.js';
-import { tradeLine, uniqueBrands } from './trade.js';
+import { tradeLine, uniqueBrands, BRAND_CHECK_URL } from './trade.js';
 
 const esc = (v) =>
   String(v ?? '').replace(/[&<>"']/g, (c) => ({ '&': '&amp;', '<': '&lt;', '>': '&gt;', '"': '&quot;', "'": '&#39;' })[c]);
@@ -133,7 +133,7 @@ export function passportCard(p, { base = '', link = true, compact = false } = {}
   const ent = (lang, slug, name) => (slug ? `<a href="${genrankEntity(lang, slug)}" target="_blank" rel="noopener">${esc(name)}</a>` : esc(name));
   const listed = p.listed
     ? `북미 측정 목록 ${p.na_total}개 중 <b>${p.na_rank}위</b> <small>(${ent('en', p.na_entity.slug, p.na_entity.name)})</small>`
-    : `북미 측정 목록 ${p.na_total ?? ''}개 안에 <b>이름 없음</b> <small>(영문 브랜드명 기준)</small>`;
+    : `북미 측정 목록 ${p.na_total ?? ''}개 안에 <b>이름 없음</b> <small>(영문 브랜드명 기준${p.other ? `, ${esc(p.other.name_ko)} 목록에는 ${p.other.rank}위 ${esc(p.other.name)}` : ''})</small>`;
   return `<article class="passport${compact ? ' compact' : ''}" aria-label="${esc(s.brand)} 미국 AI 여권">
   <div class="pp-page pp-id">
     <p class="pp-issuer"><span lang="en">PASSPORT · KOREA</span><span>AI 여권</span></p>
@@ -172,7 +172,7 @@ export function passportPage(p, sheetHtml, { callHtml = '' } = {}) {
   return `
   <nav class="crumb noprint"><a href="../index.html">← 첫 화면</a> · <a href="index.html">여권 목록</a> · <a href="../c/${esc(s.key)}.html">${esc(s.name_ko)} 상세</a></nav>
   <section class="pp-wrap">
-    <p class="pp-kicker">AI 입국심사 · ${esc(s.name_ko)}</p>
+    <p class="pp-kicker">미국 AI 여권 · ${esc(s.name_ko)}</p>
     <h1 class="pp-title">${esc(s.brand)}의 미국 AI 여권 <span>${esc(verdictLine(p))}</span></h1>
     <p class="since noprint" hidden></p>
     ${todayBox(p)}
@@ -227,7 +227,7 @@ function featured(items) {
   return [...top, ...zero];
 }
 
-const FINDER = `<script>(function(){var q=document.getElementById('finder-q'),o=document.getElementById('finder-out');if(!q)return;var L=[].slice.call(document.querySelectorAll('#pick a')).map(function(a){return{h:a.getAttribute('href'),t:a.firstChild.textContent+' · '+a.dataset.c,k:(a.dataset.k||'')+' '+a.textContent}});q.addEventListener('input',function(){var v=q.value.trim().toLowerCase();o.innerHTML='';if(!v)return;L.filter(function(x){return x.k.toLowerCase().indexOf(v)>=0}).slice(0,8).forEach(function(x){var li=document.createElement('li'),a=document.createElement('a');a.href=x.h;a.textContent=x.t;li.appendChild(a);o.appendChild(li)});if(!o.children.length)o.innerHTML='<li>여권 86장 안에 없습니다</li>'})})()</script>`;
+const FINDER = `<script>(function(){var q=document.getElementById('finder-q'),o=document.getElementById('finder-out');if(!q)return;var L=[].slice.call(document.querySelectorAll('#pick a')).map(function(a){return{h:a.getAttribute('href'),t:a.firstChild.textContent+' · '+a.dataset.c,k:(a.dataset.k||'')+' '+a.textContent}});q.addEventListener('input',function(){var v=q.value.trim().toLowerCase();o.innerHTML='';if(!v)return;L.filter(function(x){return x.k.toLowerCase().indexOf(v)>=0}).slice(0,8).forEach(function(x){var li=document.createElement('li'),a=document.createElement('a');a.href=x.h;a.textContent=x.t;li.appendChild(a);o.appendChild(li)});if(!o.children.length)o.innerHTML='<li>이 목록 안에 없습니다</li>'})})()</script>`;
 
 export function passportBand(items, sample, { base = '', tradeHtml = '', findHtml = '' } = {}) {
   const st = passportStats(items);
@@ -256,7 +256,7 @@ export function passportBand(items, sample, { base = '', tradeHtml = '', findHtm
   <section class="pp-find" aria-labelledby="find-h">
     <h2 id="find-h">여권 ${st.n}장을 모아 보니 <small>브랜드 ${st.uniq.total}곳(품목마다 따로 센 장 수) · 북미 ${esc(formatMonthEdition(sample.s.weeks.na))} 측정 · 브랜드마다 AI 6곳 × 답 8개</small></h2>
     <ul class="facts">
-      <li><b>브랜드 ${st.uniq.total}곳 중 ${st.uniq.unlisted}곳</b><span>이름으로 묶어 센 고유 브랜드 기준, 미국 AI 측정 목록(품목당 ${st.minTotal}~${st.maxTotal}개 브랜드·제품) 어디에도 이름이 없음. 한 품목이라도 나오면 「있음」으로 셈</span></li>
+      <li><b>브랜드 ${st.uniq.total}곳 중 ${st.uniq.unlisted}곳</b><span>이름으로 묶어 센 고유 브랜드 기준, 미국 AI 측정 목록(품목당 ${st.minTotal}~${st.maxTotal}개 브랜드·제품)에서 이름을 찾지 못함. 다른 품목에서라도 나오면 「있음」으로 셈(있음 ${st.uniq.listed}, 판정 불가 ${st.uniq.unsure}) · <a href="${BRAND_CHECK_URL}" target="_blank" rel="noopener">대조표</a></span></li>
       <li><b>여권 ${st.n}장 중 ${st.unlisted}장</b><span>자기 품목의 미국 AI 측정 목록에 이름조차 없음 — 한국 AI 1위 여권 ${st.top1}장 중 ${st.top1Unlisted}장 포함</span></li>
       <li><b>여권 ${st.n - st.unlisted}장</b><span>목록에는 있지만 15위 밖 — 모두 도장 1개 이상, 6곳 전부에서 받은 여권은 ${st.all6}장(최다 ${st.listedMax}개)</span></li>
       <li><b>${esc(stingy.label)} ${stingy.stamped}장</b><span>${stingy.share === Math.max(...st.surfaces.map((x) => x.share)) ? `비중 ${stingy.share}%로 가장 큰 AI가 도장은 가장 적게 찍음` : `도장을 가장 적게 찍은 AI(비중 ${stingy.share}%)`}${st.surfaces[1] && st.surfaces[1].stamped === stingy.stamped ? `(${esc(st.surfaces[1].label)}도 ${stingy.stamped}장)` : ''} — 가장 많이 찍은 ${esc(generous.label)}는 ${generous.stamped}장</span></li>
@@ -281,7 +281,7 @@ export function passportBand(items, sample, { base = '', tradeHtml = '', findHtm
 export function passportHub(items) {
   const cats = [...new Set(items.map((p) => p.s.key))];
   return `<nav class="crumb"><a href="../index.html">← 첫 화면</a></nav>
-  <section class="pp-wrap"><p class="pp-kicker">AI 입국심사</p><h1 class="pp-title">미국 AI 여권 ${items.length}장 <span>도장 많은 순</span></h1>
+  <section class="pp-wrap"><p class="pp-kicker">브랜드별 근거</p><h1 class="pp-title">미국 AI 여권 ${items.length}장 <span>도장 많은 순</span></h1>
   ${cats.map((key) => { const g = items.filter((p) => p.s.key === key).sort((a, b) => b.stamps - a.stamps || a.s.kr_rank - b.s.kr_rank); return `<div class="pick-row"><b>${esc(g[0].s.name_ko)}</b><span>${g.map((p) => `<a href="${prepFile(p.s.key, p.s.brand)}">${esc(p.s.brand)}<i class="dots" aria-label="도장 ${p.stamps}개">${'●'.repeat(p.stamps)}${'○'.repeat(6 - p.stamps)}</i></a>`).join('')}</span></div>`; }).join('')}
   </section>`;
 }

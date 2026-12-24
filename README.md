@@ -2,9 +2,9 @@
 
 미국 바이어의 영어 질문을 받고 **입을 떼기까지 몇 초 조용했는지** 재는 수출 담당자용 전화 연습. 끊으면 영문 후속 메일이 남습니다.
 
-**열기**: https://lottolove5131-lang.github.io/k-export-ai-radar/ (설치·로그인 없음) · **시연 영상**(2분 24초): https://youtu.be/Wj7S1KZyVoU
+**열기**: https://lottolove5131-lang.github.io/k-export-ai-radar/ (설치·로그인 없음) · **시연 영상**(2분 35초): https://youtu.be/rbyTSNZ5cnA · **휴대폰 화면 모음**: https://lottolove5131-lang.github.io/k-export-ai-radar/screens.html
 
-<p><img src="docs/phone-1-first.png" width="200" alt="첫 화면: 뉴욕 아침의 바이어와 서울 밤의 나, 4.0초의 빨간 전화선"> <img src="docs/phone-2-ear.png" width="200" alt="바이어 귀로 듣기: 1.9초째 조용합니다"> <img src="docs/phone-2-call.png" width="200" alt="통화 중: 침묵 초시계가 0.7초 선을 넘은 순간"> <img src="docs/phone-5-word.png" width="200" alt="「Korean」이 든 질문의 답 6편 중 4편, 없는 질문의 답 42편 중 0편을 네모로 그린 화면"> <img src="docs/phone-6-plan.png" width="200" alt="미팅 날짜를 넣으면 전날 밤 9시 알림을 달력에 넣는 노란 구역"> <img src="docs/phone-3-mail.png" width="200" alt="끊은 뒤: 질문별 침묵 띠와 가장 긴 침묵"> <img src="docs/phone-4-mine.png" width="200" alt="끊은 뒤: 내 침묵 띠와 바이어 귀로 듣기"></p>
+<p><img src="docs/phone-1-first.png" width="200" alt="첫 화면: 뉴욕 아침의 바이어와 서울 밤의 나, 4.0초의 빨간 전화선"> <img src="docs/phone-2-ear.png" width="200" alt="바이어 귀로 듣기: 1.9초째 조용합니다"> <img src="docs/phone-2-call.png" width="200" alt="통화 중: 침묵 초시계가 0.7초 선을 넘은 순간"> <img src="docs/phone-7-wrong.png" width="200" alt="미국 AI가 신라면을 틀리게 말한 답 3건: 원문, 확인한 사실, 전화에서 할 말"> <img src="docs/phone-5-word.png" width="200" alt="「Korean」이 든 질문의 답 6편 중 4편, 없는 질문의 답 42편 중 0편을 네모로 그린 화면"> <img src="docs/phone-6-plan.png" width="200" alt="미팅 날짜를 넣으면 전날 밤 9시 알림을 달력에 넣는 노란 구역"> <img src="docs/phone-3-mail.png" width="200" alt="끊은 뒤: 질문별 침묵 띠와 가장 긴 침묵"> <img src="docs/phone-4-mine.png" width="200" alt="끊은 뒤: 내 침묵 띠와 바이어 귀로 듣기"></p>
 
 ## 한 번 써 보면
 
@@ -40,9 +40,13 @@
 | 답에 쓴 매체 이야기 | `categories/{key}/citations` | `data/categories/` |
 | 측정 주 | `runs` | 화면의 측정 표시 |
 
+**틀린 답 찾기**: 라면·간편식 답 가운데 신라면이나 농심이 나온 14편을 읽고 농심 USA 공식 쪽과 견줘, 사실과 다른 답 3건을 찾았습니다. Gemini는 신라면을 「Ottogi or Nongshim」이라 적었고, Gemini와 Google AI Mode는 소 사골 국물인 미국 판매 신라면 블랙을 돼지 사골이라고 적었습니다. 첫 화면에 원문, 측정일, 공식 쪽 링크, 전화에서 고쳐 말할 영어 한 줄을 함께 둡니다(`data/wrong_answers.json`).
+
 **답변 원문을 세어 찾은 것**: 미국 AI의 스킨케어 답 48편에서 Round Lab은 「Which **Korean** skincare brands are the best?」라는 질문 하나에서만 나왔습니다(6편 중 4편). 「Korean」이 없는 질문 7개의 답 42편에는 0번입니다. 순위표의 「북미 25위」만 봐서는 알 수 없습니다. 세는 코드는 `js/word.js`, 결과는 `data/korean_word.json`(24개 품목, 질문 194개, 답 1,162편)입니다. 「Korean」이 든 질문은 1개뿐이고 나머지는 묻는 내용도 달라, 그 단어 때문이라고 증명한 것은 아닙니다.
 
-**엮어서 찾은 것**: 한국 AI가 꼽은 54곳 중 **40곳은 잰 품목의 미국 AI 목록 어디에도 없습니다**. UN Comtrade 2024년 수출액과 겹치면, 대미 수출 13.1억 달러인 기초 화장품에서도 13곳 중 6곳이 없습니다. 계산은 [근거 자료실](https://lottolove5131-lang.github.io/k-export-ai-radar/room.html), 저장값과 API의 대조는 [docs/VERIFY.md](docs/VERIFY.md)에 있습니다. 한국 순위는 매주, 북미 답변은 매달 자동으로 다시 받습니다.
+**엮어서 찾은 것**: 한국 AI가 꼽은 54곳 중 **32곳은 미국 AI 순위에서 이름을 찾지 못했습니다**(21곳 있음, 1곳 판정 불가, 북미 38개 품목의 이름 8,875개와 대조). UN Comtrade 2024년 수출액과 겹치면, 대미 수출 13.1억 달러인 기초 화장품에서도 13곳 중 5곳이 그렇습니다. 앞 판은 한 품목의 목록만 보고 「없음」을 8곳 많게 적었습니다. 브랜드마다의 판정과 고친 내역은 [docs/BRAND_CHECK.md](docs/BRAND_CHECK.md)에 있습니다.
+
+**숫자 확인**: 화면의 숫자를 원자료에서 따로 다시 센 표가 [docs/NUMBERS.md](docs/NUMBERS.md), 저장값과 API의 대조가 [docs/VERIFY.md](docs/VERIFY.md)입니다. 한국 순위는 매주, 북미 답변은 매달 자동으로 다시 받습니다.
 
 ## 잘 안 될 때 화면이 하는 말
 
@@ -63,9 +67,9 @@
 장면은 둘입니다. 밤에 걸려 온 전화(**어두운 통화 화면**)와 끊고 남는 종이. 종이에 옮겨 적듯 띠와 메일만 남깁니다.
 
 - **그림**: 뉴욕 아침 9시의 바이어와 서울 밤 11시의 나를 전화선 하나가 잇습니다. 직접 그린 SVG(`js/scene.js`)이고, 빨간 줄의 길이가 곧 조용했던 초입니다.
-- **색**: 빨강은 침묵, 초록은 입을 뗀 순간, 노랑은 바이어 쪽(바이어를 만나는 날, 미국 AI 목록에 있는 브랜드). 다른 뜻으로 쓰지 않습니다. 전부 `css/tokens.css`에 있습니다.
+- **색**: 빨강은 침묵과 틀린 말, 초록은 입을 뗀 순간과 내가 할 말, 노랑은 바이어 쪽(바이어 귀로 듣기, 만나는 날, 미국 AI 목록에 있는 브랜드). 전부 `css/tokens.css`에 있습니다.
 - **글꼴**: 문장은 Pretendard, 초와 시각은 IBM Plex Mono.
-- **숫자를 그림으로**: AI 답 한 편을 네모 한 칸으로 그립니다. 6칸 중 4칸, 42칸 중 0칸이 세지 않아도 보입니다. 54곳 중 40곳도 같은 방식입니다.
+- **숫자를 그림으로**: AI 답 한 편을 네모 한 칸으로 그립니다. 6칸 중 4칸, 42칸 중 0칸이 세지 않아도 보입니다. 54곳 가운데 있음 21, 판정 불가 1, 찾지 못함 32도 같은 방식입니다.
 - **순서**: 한 구역에 할 말은 하나. 센 방법, 한계, 측정값은 제목 있는 접기 안에 두어 첫 HTML에는 모두 있고 화면은 비웁니다.
 - **여백**: 그림자와 카드를 쓰지 않고 바탕색, 간격, 가는 선으로 나눕니다. 좌우 22px, 구역 사이 56px.
 - **엄지**: 통화 버튼은 모두 화면 맨 아래, 높이 52px 이상. 폭 7가지 측정표는 [docs/phone-check.md](docs/phone-check.md).
@@ -77,6 +81,7 @@
 | `js/silence.js` | 말 시작 찾기, 침묵 띠 그리기, 근거 문헌 |
 | `js/scene.js` `js/ear.js` | 두 도시 그림, 바이어 귀로 듣기 |
 | `js/word.js` | 답변 원문에서 「Korean」 유무별로 세기 |
+| `js/brandcheck.js` `js/wrong.js` | 브랜드를 모든 품목과 대조하기, 틀린 AI 답 |
 | `js/plan.js` | 미팅 날짜, 달력 파일 |
 | `js/callui.js` | 통화 화면, 다시 받기, 그림 저장 |
 | `js/call.js` `js/answer.js` | 측정값에서 질문·답·메일 만들기 |
@@ -84,9 +89,13 @@
 | `scripts/prerender.mjs` | 첫 화면과 자료실을 HTML로 미리 그리기 |
 
 ```bash
-npm test          # 시험 77개
+npm test          # 시험 81개
 npm start         # http://localhost:8080
 npm run prerender # 저장 데이터로 화면 다시 그리기
 ```
+
+## 쓴 AI 도구
+
+코드와 글의 초안, 시험 작성, 자료 대조에 Claude를 썼습니다. 숫자는 AI가 지은 것이 아니라 저장된 GenRank.com 응답과 UN Comtrade에서 코드로 센 값입니다. 바이어와 담당자의 목소리는 브라우저와 윈도의 합성 음성입니다. 바이어는 가상 인물이고, 통화 중에 새로 만드는 AI 문장은 없습니다.
 
 새 측정 받기는 `GENRANK_API_KEY` 환경변수로만 합니다. 여권·준비표 등 지난 판의 기능 설명은 [docs/HISTORY.md](docs/HISTORY.md)에 있습니다.

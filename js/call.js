@@ -1,7 +1,7 @@
 import { wordLine } from './word.js';
 import { genrankCategory, formatMonthEdition, formatWeek } from './labels.js';
 import { KR_BRANDS } from './kr_brands.js';
-import { usd, hsLabel } from './trade.js';
+import { usd, hsLabel, BRAND_CHECK_URL } from './trade.js';
 import { confirmLines, buyerSpeech } from './answer.js';
 
 export const esc = (v) =>
@@ -193,22 +193,22 @@ const cardRivals = (f) => [
 function t1(f, v) {
   const gap = v.missing[0];
   const u = f.uniq;
-  const wide = u && u.unlisted > 0;
+  const wide = u && u.unlisted > 0 && (v.mode !== 'none' || f.found === 'no');
   const buyer =
     wide && v.mode === 'gap'
-      ? { en: fit(`${cap(numEn(u.unlisted))} of ${numEn(u.total)} top Korean brands never show up on US AI lists. ${f.brand} does, but not in ${aiEn(gap.id)}. Why?`,
+      ? { en: fit(`${cap(numEn(u.unlisted))} of ${numEn(u.total)} top Korean brands aren't on US AI lists. ${f.brand} is, but not in ${aiEn(gap.id)}. Why?`,
           `${cap(numEn(u.unlisted))} of ${numEn(u.total)} Korean brands miss US AI lists. ${f.brand} is listed, but not in ${aiEn(gap.id)}. Why?`,
-          `${cap(numEn(u.unlisted))} of ${numEn(u.total)} top brands never show up on US AI lists. ${f.brand} does, but not in ${aiEn(gap.id)}. Why?`,
-          `${cap(numEn(u.unlisted))} of ${numEn(u.total)} brands never show up on US AI lists. ${f.brand} does, but not in ${aiEn(gap.id)}. Why?`,
-          `${cap(numEn(u.unlisted))} of ${numEn(u.total)} never show up on US AI lists. ${f.brand} does, but not in ${aiEn(gap.id)}. Why?`,
+          `${cap(numEn(u.unlisted))} of ${numEn(u.total)} top brands aren't on US AI lists. ${f.brand} is, but not in ${aiEn(gap.id)}. Why?`,
+          `${cap(numEn(u.unlisted))} of ${numEn(u.total)} brands aren't on US AI lists. ${f.brand} is, but not in ${aiEn(gap.id)}. Why?`,
+          `${cap(numEn(u.unlisted))} of ${numEn(u.total)} aren't on US AI lists. ${f.brand} is, but not in ${aiEn(gap.id)}. Why?`,
           `Quick question before tomorrow. I checked ${aiEn(gap.id)} for ${v.cat} — ${f.brand} didn't show up. Why?`),
-          ko: `한국 AI 상위 브랜드 ${u.total}곳 중 ${u.unlisted}곳은 잰 품목의 미국 AI 목록 어디에도 없더군요. ${josa(f.kr_name, '은는')} 나오긴 하는데 ${gap.ko}엔 없던데요. 왜죠?` }
+          ko: `한국 AI 상위 브랜드 ${u.total}곳 중 ${u.unlisted}곳은 미국 AI 순위에서 이름을 못 찾겠더군요. ${josa(f.kr_name, '은는')} 나오긴 하는데 ${gap.ko}엔 없던데요. 왜죠?` }
       : wide && v.mode === 'none'
-        ? { en: fit(`${cap(numEn(u.unlisted))} of ${numEn(u.total)} top Korean brands never show up on US AI lists, including ${f.brand}. Why bring you in?`,
+        ? { en: fit(`${cap(numEn(u.unlisted))} of ${numEn(u.total)} top Korean brands aren't on US AI lists, including ${f.brand}. Why bring you in?`,
             `${cap(numEn(u.unlisted))} of ${numEn(u.total)} Korean brands miss US AI lists, ${f.brand} included. Why bring you in?`,
-            `${cap(numEn(u.unlisted))} of ${numEn(u.total)} top brands never show up on US AI lists, including ${f.brand}. Why bring you in?`,
+            `${cap(numEn(u.unlisted))} of ${numEn(u.total)} top brands aren't on US AI lists, including ${f.brand}. Why bring you in?`,
             `I checked US AI answers for ${v.cat} and ${f.brand} isn't listed yet. Why bring you in?`),
-            ko: `한국 AI 상위 브랜드 ${u.total}곳 중 ${u.unlisted}곳이 미국 AI 목록에 없는데, ${f.name_ko}의 ${f.kr_name}도 아직 없더군요. 왜 들여와야 하죠?` }
+            ko: `한국 AI 상위 브랜드 ${u.total}곳 중 ${u.unlisted}곳은 미국 AI 순위에 이름이 없는데, ${f.name_ko}의 ${f.kr_name}도 없더군요. 왜 들여와야 하죠?` }
       : v.mode === 'gap'
       ? { en: fit(`Quick question before tomorrow. I checked ${aiEn(gap.id)} for ${v.cat} — ${f.brand} didn't show up. Why?`, `I checked ${aiEn(gap.id)} for ${v.cat} — ${f.brand} didn't show up. Why?`),
           ko: `내일 미팅 전에 하나만요. ${gap.ko}에서 ${f.name_ko} 찾아봤는데 ${f.kr_name}, 안 나오던데요. 왜죠?` }
@@ -477,7 +477,7 @@ function mailBullets(f, v, ids) {
 export function tradeFact(f) {
   const t = f.trade;
   if (!t) return null;
-  return `${t.group}${/\)$/.test(t.group) ? ` · HS ${hsLabel(t.hs)}` : ` 품목(HS ${hsLabel(t.hs)})`} ${t.year}년 한국 대미 수출 ${usd(t.value)} · 한국 AI 상위 브랜드 ${t.nb}곳 중 미국 AI 측정 목록에 한 번도 없는 곳 ${t.nb - t.nl}곳 (브랜드 이름으로 묶어 센 값, UN Comtrade와 GenRank 미국 측정을 엮음, 품목 전체 수출액이며 브랜드 수출액이 아님)`;
+  return `${t.group}${/\)$/.test(t.group) ? ` · HS ${hsLabel(t.hs)}` : ` 품목(HS ${hsLabel(t.hs)})`} ${t.year}년 한국 대미 수출 ${usd(t.value)} · 한국 AI 상위 브랜드 ${t.nb}곳 중 미국 AI 목록에서 이름을 찾지 못한 곳 ${t.nn}곳 (브랜드 이름으로 묶어 센 값, UN Comtrade와 GenRank 미국 측정을 엮음, 품목 전체 수출액이며 브랜드 수출액이 아님)`;
 }
 
 export function callEnd(f, picks, extra = {}) {
@@ -555,7 +555,7 @@ export function mailtoOf(mail, max = MAIL_URL_MAX) {
 
 export function summaryLine(f) {
   const prod = rankedAs(f);
-  const na = f.na_rank != null ? `북미 ${f.na_rank}위/${f.na_total}` : `북미 목록 ${f.na_total}개에 이름 없음`;
+  const na = f.na_rank != null ? `북미 ${f.na_rank}위/${f.na_total}` : `북미 목록 ${f.na_total}개에 이름 없음${f.other ? `(${f.other.name_ko} 목록에는 ${f.other.rank}위 ${esc(f.other.name)})` : ''}`;
   return `<b>${esc(f.brand)}</b> ${esc(f.name_ko)} · 한국 AI ${f.kr_rank}위${prod ? `(${esc(prod)})` : ''} · ${na} · 입국 도장 ${f.stamps}/6 · 가중치 ${f.weight}% · 측정 ${esc(formatMonthEdition(f.na_week))}·${esc(formatWeek(f.kr_week))} · <a href="${genrankCategory('en', f.key)}" target="_blank" rel="noopener">GenRank 원문</a>${f.word ? `<br>${esc(wordLine(f.word))}` : ''}`;
 }
 
@@ -586,7 +586,7 @@ export const BUYER = { name: 'Mock Buyer', role: 'U.S. Retail Buyer', tag: 'Prac
 export function openingLine(f) {
   const t = callTurn(f, []);
   const u = f.uniq;
-  const cap2 = u ? `<p class="call-src">근거: 한국 AI 10위 안 브랜드 ${u.total}곳(여권 ${u.passports}장) 중 ${u.unlisted}곳은 미국 AI 측정 목록 어디에도 없음 · <a href="${genrankCategory('en', f.key)}" target="_blank" rel="noopener">GenRank 북미 원문</a> · <a href="${genrankCategory('ko', f.key)}" target="_blank" rel="noopener">한국 원문</a></p>` : '';
+  const cap2 = u ? `<p class="call-src">근거: 한국 AI 10위 안이고 북미 15위 밖인 브랜드 ${u.total}곳 중 ${u.unlisted}곳은 북미 순위 ${u.lists}개 품목에서 이름을 찾지 못함(있음 ${u.listed}, 판정 불가 ${u.unsure}) · <a href="${BRAND_CHECK_URL}" target="_blank" rel="noopener">대조표</a> · <a href="${genrankCategory('en', f.key)}" target="_blank" rel="noopener">GenRank 북미 원문</a> · <a href="${genrankCategory('ko', f.key)}" target="_blank" rel="noopener">한국 원문</a></p>` : '';
   return `<blockquote class="call-open"><p lang="en">${esc(t.buyer.en)}</p><p>${esc(t.buyer.ko)}</p></blockquote>${cap2}`;
 }
 

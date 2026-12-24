@@ -1,0 +1,33 @@
+{
+ "source": "GenRank.com API v2 /questions/results (en)",
+ "key": "products-food-instant",
+ "week": "2026-11-29",
+ "read": 14,
+ "checked": "2026-12-24",
+ "items": [
+  {
+   "title": "신라면을 오뚜기 제품일 수도 있다고 적었습니다",
+   "ai_id": "google/gemini-3.5-flash-lite", "ai": "Gemini", "at": "2026-12-01",
+   "slug": "instant-meals-offer-value-money", "q": "Which instant meals offer the best value for money?",
+   "before": "Shin Ramyun (", "wrong": "Ottogi or Nongshim", "after": "): Slightly higher in price (around $1.20–$1.50 per packet)",
+   "fact": "신라면은 농심 제품입니다.", "official": "Shin Ramyun Original | Nongshim USA", "url": "https://nongshimusa.com/product-detail?pid=1",
+   "say": "Shin Ramyun is made by Nongshim, not Ottogi."
+  },
+  {
+   "title": "신라면 블랙 국물을 돼지 사골이라고 적었습니다",
+   "ai_id": "google/gemini-3.5-flash-lite", "ai": "Gemini", "at": "2026-12-01",
+   "slug": "instant-noodles-ready-meals", "q": "What are the best instant noodles and ready meals?",
+   "before": "Shin Black adds a rich, velvety ", "wrong": "pork bone marrow (tonkotsu)", "after": " and garlic powder blend to the mix",
+   "fact": "미국 판매품은 소 사골 국물입니다.", "official": "Featuring a rich, velvety beef bone broth, infused with garlic and onions", "url": "https://nongshimusa.com/product-detail?pid=2",
+   "say": "The US product uses beef bone broth, not pork."
+  },
+  {
+   "title": "같은 제품을 돼지 사골·해물 스프라고도 적었습니다",
+   "ai_id": "serpapi/google-ai-mode", "ai": "Google AI Mode", "at": "2026-12-01",
+   "slug": "instant-ramen-brands", "q": "What are the best instant ramen brands?",
+   "lead": "Shin Ramyun Black", "before": "elevates the classic spicy garlic-beef broth with a rich ", "wrong": "pork bone marrow/seafood mix sachet", "after": "",
+   "fact": "공식 원재료에는 BEEF BONE EXTRACT, BEEF EXTRACT, BEEF FAT이 적혀 있고 pork는 없습니다.", "official": "Shin Ramyun Black, Ingredients", "url": "https://nongshimusa.com/product-detail?pid=2",
+   "say": "The US ingredient list shows beef bone extract. There is no pork on it."
+  }
+ ]
+}

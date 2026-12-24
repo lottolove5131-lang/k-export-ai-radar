@@ -1,0 +1,911 @@
+{
+ "source": "GenRank.com API v2 /categories/{key}/rankings (en)",
+ "week": "2026-11-29",
+ "lists": 38,
+ "names": 8875,
+ "sizes": {
+  "products-baby-care": 248,
+  "products-baby-feeding": 276,
+  "products-beauty-base-makeup": 256,
+  "products-beauty-bath": 309,
+  "products-beauty-cleansing": 137,
+  "products-beauty-haircare": 422,
+  "products-beauty-lip": 177,
+  "products-beauty-masks": 105,
+  "products-beauty-moisturizer": 188,
+  "products-beauty-scalp": 126,
+  "products-beauty-serum": 159,
+  "products-beauty-skincare": 245,
+  "products-beauty-suncare": 250,
+  "products-beauty-toner": 102,
+  "products-electronics-audio": 216,
+  "products-electronics-phone-accessories": 207,
+  "products-electronics-phones": 249,
+  "products-electronics-storage": 190,
+  "products-electronics-tvs": 172,
+  "products-electronics-wearables": 150,
+  "products-food-chocolate": 281,
+  "products-food-condiments": 329,
+  "products-food-energy-drinks": 207,
+  "products-food-frozen": 298,
+  "products-food-instant": 358,
+  "products-food-kimchi": 20,
+  "products-food-snacks": 332,
+  "products-food-softdrinks": 187,
+  "products-food-spirits": 420,
+  "products-food-tea": 287,
+  "products-home-air": 281,
+  "products-home-appliances-major": 337,
+  "products-home-appliances-small": 348,
+  "products-home-cookware": 279,
+  "products-home-vacuums": 268,
+  "products-home-water-purifiers": 118,
+  "products-beauty-eye-makeup": 199,
+  "products-home-bath-fixtures": 142
+ },
+ "brands": {
+  "Atopalm": {
+   "state": "no",
+   "found": 0,
+   "hits": []
+  },
+  "Illiyoon": {
+   "state": "yes",
+   "found": 1,
+   "hits": [
+    {
+     "key": "products-beauty-skincare",
+     "rank": 108,
+     "name": "Illiyoon"
+    }
+   ]
+  },
+  "Spectra": {
+   "state": "yes",
+   "found": 4,
+   "hits": [
+    {
+     "key": "products-baby-feeding",
+     "rank": 1,
+     "name": "Spectra S1 Plus"
+    },
+    {
+     "key": "products-home-bath-fixtures",
+     "rank": 23,
+     "name": "American Standard Spectra Duo 2-in-1 Hand Shower"
+    },
+    {
+     "key": "products-baby-feeding",
+     "rank": 34,
+     "name": "Spectra S2 Plus"
+    },
+    {
+     "key": "products-baby-feeding",
+     "rank": 92,
+     "name": "Spectra S2 Plus Premier Double Electric Breast Pump"
+    }
+   ]
+  },
+  "Jung Saem Mool": {
+   "state": "no",
+   "found": 0,
+   "hits": []
+  },
+  "Hera": {
+   "state": "no",
+   "found": 0,
+   "hits": []
+  },
+  "Clio": {
+   "state": "yes",
+   "found": 1,
+   "hits": [
+    {
+     "key": "products-beauty-eye-makeup",
+     "rank": 47,
+     "name": "Clio Kill Lash Superproof Mascara"
+    }
+   ]
+  },
+  "Kundal": {
+   "state": "no",
+   "found": 0,
+   "hits": []
+  },
+  "Derma:B": {
+   "state": "no",
+   "found": 0,
+   "hits": []
+  },
+  "Beplain": {
+   "state": "no",
+   "found": 0,
+   "hits": []
+  },
+  "Banila Co": {
+   "state": "yes",
+   "found": 1,
+   "hits": [
+    {
+     "key": "products-beauty-cleansing",
+     "rank": 18,
+     "name": "Banila Co Clean It Zero Balm"
+    }
+   ]
+  },
+  "Round Lab": {
+   "state": "yes",
+   "found": 4,
+   "hits": [
+    {
+     "key": "products-beauty-skincare",
+     "rank": 25,
+     "name": "Round Lab"
+    },
+    {
+     "key": "products-beauty-toner",
+     "rank": 39,
+     "name": "Round Lab Dokdo pads"
+    },
+    {
+     "key": "products-beauty-suncare",
+     "rank": 50,
+     "name": "Round Lab Birch Juice"
+    },
+    {
+     "key": "products-beauty-suncare",
+     "rank": 73,
+     "name": "Round Lab Birch Juice Moisturizing Sunscreen SPF 50+"
+    }
+   ]
+  },
+  "Dashu": {
+   "state": "no",
+   "found": 0,
+   "hits": []
+  },
+  "Mise en Scene": {
+   "state": "no",
+   "found": 0,
+   "hits": []
+  },
+  "Tonymoly": {
+   "state": "yes",
+   "found": 1,
+   "hits": [
+    {
+     "key": "products-beauty-masks",
+     "rank": 46,
+     "name": "TonyMoly I’m Real Sheet Masks"
+    }
+   ]
+  },
+  "Peripera": {
+   "state": "no",
+   "found": 0,
+   "hits": []
+  },
+  "Etude": {
+   "state": "yes",
+   "found": 1,
+   "hits": [
+    {
+     "key": "products-beauty-skincare",
+     "rank": 163,
+     "name": "Etude SoonJung pH 6.5 Whip Cleanser"
+    }
+   ]
+  },
+  "Romand": {
+   "state": "yes",
+   "found": 1,
+   "hits": [
+    {
+     "key": "products-beauty-lip",
+     "rank": 128,
+     "name": "Rom&nd Juicy Lasting Tint"
+    }
+   ]
+  },
+  "Laneige": {
+   "state": "yes",
+   "found": 11,
+   "hits": [
+    {
+     "key": "products-beauty-masks",
+     "rank": 3,
+     "name": "Laneige Water Sleeping Mask"
+    },
+    {
+     "key": "products-beauty-lip",
+     "rank": 15,
+     "name": "Laneige Lip Glowy Balm"
+    },
+    {
+     "key": "products-beauty-toner",
+     "rank": 15,
+     "name": "Laneige Cream Skin Toner & Moisturizer"
+    },
+    {
+     "key": "products-beauty-skincare",
+     "rank": 16,
+     "name": "Laneige"
+    },
+    {
+     "key": "products-beauty-masks",
+     "rank": 18,
+     "name": "Laneige Cica Sleeping Mask"
+    }
+   ]
+  },
+  "Innisfree": {
+   "state": "yes",
+   "found": 9,
+   "hits": [
+    {
+     "key": "products-beauty-masks",
+     "rank": 8,
+     "name": "Innisfree Super Volcanic Pore Clay Mask"
+    },
+    {
+     "key": "products-beauty-suncare",
+     "rank": 21,
+     "name": "innisfree Daily UV Defense Invisible Sunscreen Broad Spectrum SPF 50+"
+    },
+    {
+     "key": "products-beauty-suncare",
+     "rank": 38,
+     "name": "Innisfree Daily UV Defense SPF 36"
+    },
+    {
+     "key": "products-beauty-toner",
+     "rank": 42,
+     "name": "Innisfree Green Tea Enzyme Vitamin C Pads"
+    },
+    {
+     "key": "products-beauty-masks",
+     "rank": 47,
+     "name": "Innisfree Volcanic AHA Pore Clearing Clay Mask"
+    }
+   ]
+  },
+  "Mediheal": {
+   "state": "yes",
+   "found": 9,
+   "hits": [
+    {
+     "key": "products-beauty-toner",
+     "rank": 11,
+     "name": "Mediheal Madecassoside Blemish Pad"
+    },
+    {
+     "key": "products-beauty-masks",
+     "rank": 13,
+     "name": "MediHeal N.M.F. Ampoule Mask"
+    },
+    {
+     "key": "products-beauty-toner",
+     "rank": 28,
+     "name": "Mediheal Tea Tree Trouble Pad"
+    },
+    {
+     "key": "products-beauty-masks",
+     "rank": 29,
+     "name": "MEDIHEAL Hyaluronate Essential Mask"
+    },
+    {
+     "key": "products-beauty-toner",
+     "rank": 46,
+     "name": "Mediheal Watermide pads"
+    }
+   ]
+  },
+  "Torriden": {
+   "state": "yes",
+   "found": 3,
+   "hits": [
+    {
+     "key": "products-beauty-skincare",
+     "rank": 38,
+     "name": "Torriden"
+    },
+    {
+     "key": "products-beauty-toner",
+     "rank": 51,
+     "name": "Torriden Dive-In"
+    },
+    {
+     "key": "products-beauty-toner",
+     "rank": 57,
+     "name": "Torriden Dive-In Low Molecular Hyaluronic Acid Toner Pad"
+    }
+   ]
+  },
+  "Aestura": {
+   "state": "yes",
+   "found": 4,
+   "hits": [
+    {
+     "key": "products-beauty-toner",
+     "rank": 30,
+     "name": "Aestura Atobarrier365 Cream Mist"
+    },
+    {
+     "key": "products-beauty-skincare",
+     "rank": 36,
+     "name": "Aestura"
+    },
+    {
+     "key": "products-beauty-cleansing",
+     "rank": 99,
+     "name": "Aestura AtoBarrier 365 Cleansing Foam"
+    },
+    {
+     "key": "products-beauty-skincare",
+     "rank": 167,
+     "name": "Aestura Atobarrier365 Hydro Essence"
+    }
+   ]
+  },
+  "S.Nature": {
+   "state": "no",
+   "found": 0,
+   "hits": []
+  },
+  "Labo-H": {
+   "state": "no",
+   "found": 0,
+   "hits": []
+  },
+  "Ryo": {
+   "state": "no",
+   "found": 0,
+   "hits": []
+  },
+  "Dr.ForHair": {
+   "state": "no",
+   "found": 0,
+   "hits": []
+  },
+  "Aromatica": {
+   "state": "no",
+   "found": 0,
+   "hits": []
+  },
+  "IOPE": {
+   "state": "no",
+   "found": 0,
+   "hits": []
+  },
+  "Goodal": {
+   "state": "no",
+   "found": 0,
+   "hits": []
+  },
+  "Cosrx": {
+   "state": "yes",
+   "found": 17,
+   "hits": [
+    {
+     "key": "products-beauty-skincare",
+     "rank": 8,
+     "name": "Cosrx"
+    },
+    {
+     "key": "products-beauty-serum",
+     "rank": 15,
+     "name": "Cosrx The Hyaluronic Acid 3 Serum"
+    },
+    {
+     "key": "products-beauty-masks",
+     "rank": 25,
+     "name": "COSRX Ultimate Nourishing Rice Overnight Spa Mask"
+    },
+    {
+     "key": "products-beauty-serum",
+     "rank": 25,
+     "name": "Cosrx The Niacinamide 15"
+    },
+    {
+     "key": "products-beauty-toner",
+     "rank": 31,
+     "name": "COSRX One Step Original Clear Pad"
+    }
+   ]
+  },
+  "Dr.G": {
+   "state": "no",
+   "found": 0,
+   "hits": []
+  },
+  "Sulwhasoo": {
+   "state": "yes",
+   "found": 3,
+   "hits": [
+    {
+     "key": "products-beauty-masks",
+     "rank": 27,
+     "name": "Sulwhasoo Overnight Vitalizing Mask"
+    },
+    {
+     "key": "products-beauty-skincare",
+     "rank": 27,
+     "name": "Sulwhasoo"
+    },
+    {
+     "key": "products-beauty-cleansing",
+     "rank": 66,
+     "name": "Sulwhasoo Gentle Cleansing Oil"
+    }
+   ]
+  },
+  "Abib": {
+   "state": "yes",
+   "found": 1,
+   "hits": [
+    {
+     "key": "products-beauty-toner",
+     "rank": 58,
+     "name": "Abib Yuja Probiotics Blemish Pad"
+    }
+   ]
+  },
+  "Medicube": {
+   "state": "yes",
+   "found": 7,
+   "hits": [
+    {
+     "key": "products-beauty-toner",
+     "rank": 2,
+     "name": "Medicube Zero Pore Pads"
+    },
+    {
+     "key": "products-beauty-masks",
+     "rank": 9,
+     "name": "Medicube Collagen Night Wrapping Mask"
+    },
+    {
+     "key": "products-beauty-skincare",
+     "rank": 29,
+     "name": "Medicube"
+    },
+    {
+     "key": "products-beauty-serum",
+     "rank": 60,
+     "name": "Medicube PDRN Pink Peptide Serum"
+    },
+    {
+     "key": "products-beauty-masks",
+     "rank": 69,
+     "name": "medicube Zero Pore Blackhead Mud"
+    }
+   ]
+  },
+  "Biodance": {
+   "state": "yes",
+   "found": 7,
+   "hits": [
+    {
+     "key": "products-beauty-masks",
+     "rank": 2,
+     "name": "BIODANCE Bio-Collagen Real Deep Mask"
+    },
+    {
+     "key": "products-beauty-toner",
+     "rank": 7,
+     "name": "Biodance Collagen Gel Toner Pads"
+    },
+    {
+     "key": "products-beauty-toner",
+     "rank": 12,
+     "name": "Biodance Collagen Peptide Jelly Serum Mist"
+    },
+    {
+     "key": "products-beauty-masks",
+     "rank": 43,
+     "name": "Biodance Bio-Collagen Hydrating Overnight Hydrogel Mask"
+    },
+    {
+     "key": "products-beauty-masks",
+     "rank": 66,
+     "name": "Biodance Hydro Cera-nol Real Deep Mask"
+    }
+   ]
+  },
+  "Samsung": {
+   "state": "yes",
+   "found": 138,
+   "hits": [
+    {
+     "key": "products-electronics-phones",
+     "rank": 1,
+     "name": "Samsung Galaxy S26 Ultra"
+    },
+    {
+     "key": "products-electronics-tvs",
+     "rank": 1,
+     "name": "Samsung S95H"
+    },
+    {
+     "key": "products-electronics-storage",
+     "rank": 2,
+     "name": "Samsung T7"
+    },
+    {
+     "key": "products-electronics-wearables",
+     "rank": 3,
+     "name": "Samsung Galaxy Watch 9"
+    },
+    {
+     "key": "products-electronics-phones",
+     "rank": 4,
+     "name": "Samsung Galaxy Z Fold 8"
+    }
+   ]
+  },
+  "LG": {
+   "state": "yes",
+   "found": 100,
+   "hits": [
+    {
+     "key": "products-home-appliances-major",
+     "rank": 1,
+     "name": "LG"
+    },
+    {
+     "key": "products-electronics-tvs",
+     "rank": 2,
+     "name": "LG C6 (2026)"
+    },
+    {
+     "key": "products-electronics-tvs",
+     "rank": 3,
+     "name": "LG G6 OLED"
+    },
+    {
+     "key": "products-electronics-tvs",
+     "rank": 7,
+     "name": "LG C-Series OLED"
+    },
+    {
+     "key": "products-electronics-tvs",
+     "rank": 8,
+     "name": "LG"
+    }
+   ]
+  },
+  "Spigen": {
+   "state": "yes",
+   "found": 9,
+   "hits": [
+    {
+     "key": "products-electronics-phone-accessories",
+     "rank": 1,
+     "name": "Spigen"
+    },
+    {
+     "key": "products-electronics-phone-accessories",
+     "rank": 6,
+     "name": "Spigen GlasTR EZ Fit"
+    },
+    {
+     "key": "products-electronics-phone-accessories",
+     "rank": 24,
+     "name": "Spigen Tough Armor"
+    },
+    {
+     "key": "products-electronics-phone-accessories",
+     "rank": 56,
+     "name": "Spigen OneTap MagFit"
+    },
+    {
+     "key": "products-electronics-phone-accessories",
+     "rank": 99,
+     "name": "Spigen MagFit MagSafe Car Mount"
+    }
+   ]
+  },
+  "Chung Jung One": {
+   "state": "no",
+   "found": 0,
+   "hits": []
+  },
+  "Sempio": {
+   "state": "yes",
+   "found": 1,
+   "hits": [
+    {
+     "key": "products-food-condiments",
+     "rank": 181,
+     "name": "Sempio Naturally Brewed"
+    }
+   ]
+  },
+  "Hot6": {
+   "state": "no",
+   "found": 0,
+   "hits": []
+  },
+  "Bacchus": {
+   "state": "no",
+   "found": 0,
+   "hits": []
+  },
+  "Melona": {
+   "state": "no",
+   "found": 0,
+   "hits": []
+  },
+  "Lalasweet": {
+   "state": "no",
+   "found": 0,
+   "hits": []
+  },
+  "Nongshim": {
+   "state": "yes",
+   "found": 6,
+   "hits": [
+    {
+     "key": "products-food-instant",
+     "rank": 3,
+     "name": "Shin Ramyun"
+    },
+    {
+     "key": "products-food-instant",
+     "rank": 5,
+     "name": "Nongshim"
+    },
+    {
+     "key": "products-food-instant",
+     "rank": 27,
+     "name": "Nongshim Shin Black"
+    },
+    {
+     "key": "products-food-instant",
+     "rank": 53,
+     "name": "Nongshim Chapagetti"
+    },
+    {
+     "key": "products-food-instant",
+     "rank": 191,
+     "name": "Nongshim Potato Ramen"
+    }
+   ]
+  },
+  "Buldak": {
+   "state": "yes",
+   "found": 5,
+   "hits": [
+    {
+     "key": "products-food-instant",
+     "rank": 11,
+     "name": "Samyang Buldak Series"
+    },
+    {
+     "key": "products-food-instant",
+     "rank": 32,
+     "name": "Buldak Carbonara Spicy Ramen"
+    },
+    {
+     "key": "products-food-snacks",
+     "rank": 190,
+     "name": "Buldak Ramen Potato Chips (Quattro Cheese / Carbonara)"
+    },
+    {
+     "key": "products-food-instant",
+     "rank": 312,
+     "name": "Samyang Buldak Cheese"
+    },
+    {
+     "key": "products-food-instant",
+     "rank": 316,
+     "name": "Samyang Buldak Curry"
+    }
+   ]
+  },
+  "Hetbahn": {
+   "state": "no",
+   "found": 0,
+   "hits": []
+  },
+  "Bibigo": {
+   "state": "yes",
+   "found": 2,
+   "hits": [
+    {
+     "key": "products-food-kimchi",
+     "rank": 2,
+     "name": "Bibigo"
+    },
+    {
+     "key": "products-food-instant",
+     "rank": 87,
+     "name": "Bibigo's Chicken Wonton Soup"
+    }
+   ]
+  },
+  "CJ": {
+   "state": "unsure",
+   "why": "CJ제일제당이라는 이름은 없고 그 회사의 브랜드 비비고만 있습니다",
+   "found": 2,
+   "hits": [
+    {
+     "key": "products-food-kimchi",
+     "rank": 2,
+     "name": "Bibigo"
+    },
+    {
+     "key": "products-food-instant",
+     "rank": 87,
+     "name": "Bibigo's Chicken Wonton Soup"
+    }
+   ]
+  },
+  "Ottogi": {
+   "state": "yes",
+   "found": 2,
+   "hits": [
+    {
+     "key": "products-food-instant",
+     "rank": 107,
+     "name": "Ottogi"
+    },
+    {
+     "key": "products-food-instant",
+     "rank": 217,
+     "name": "Ottogi Jin Jjajang"
+    }
+   ]
+  },
+  "Jongga": {
+   "state": "yes",
+   "found": 1,
+   "hits": [
+    {
+     "key": "products-food-kimchi",
+     "rank": 1,
+     "name": "Jongga"
+    }
+   ]
+  },
+  "Lotte": {
+   "state": "no",
+   "found": 0,
+   "hits": []
+  },
+  "Orion": {
+   "state": "no",
+   "found": 0,
+   "hits": []
+  },
+  "Osulloc": {
+   "state": "no",
+   "found": 0,
+   "hits": []
+  },
+  "Maxim": {
+   "state": "no",
+   "found": 0,
+   "hits": []
+  },
+  "Teazen": {
+   "state": "no",
+   "found": 0,
+   "hits": []
+  },
+  "Winix": {
+   "state": "yes",
+   "found": 3,
+   "hits": [
+    {
+     "key": "products-home-air",
+     "rank": 2,
+     "name": "Winix 5530"
+    },
+    {
+     "key": "products-home-air",
+     "rank": 21,
+     "name": "Winix 5510"
+    },
+    {
+     "key": "products-home-air",
+     "rank": 29,
+     "name": "Winix 5500-2"
+    }
+   ]
+  },
+  "Navien": {
+   "state": "yes",
+   "found": 1,
+   "hits": [
+    {
+     "key": "products-home-bath-fixtures",
+     "rank": 13,
+     "name": "Navien NPE-240A2"
+    }
+   ]
+  },
+  "Cuckoo": {
+   "state": "yes",
+   "found": 5,
+   "hits": [
+    {
+     "key": "products-home-appliances-small",
+     "rank": 67,
+     "name": "Cuckoo"
+    },
+    {
+     "key": "products-home-appliances-small",
+     "rank": 106,
+     "name": "Cuckoo Pressure Rice Cooker"
+    },
+    {
+     "key": "products-home-appliances-small",
+     "rank": 158,
+     "name": "Cuckoo CR-0655F"
+    },
+    {
+     "key": "products-home-appliances-small",
+     "rank": 187,
+     "name": "Cuckoo 6-cup Micom"
+    },
+    {
+     "key": "products-home-appliances-small",
+     "rank": 232,
+     "name": "Cuckoo 3-cup Micom"
+    }
+   ]
+  },
+  "Hurom": {
+   "state": "no",
+   "found": 0,
+   "hits": []
+  },
+  "Hanil": {
+   "state": "no",
+   "found": 0,
+   "hits": []
+  },
+  "Coway": {
+   "state": "yes",
+   "found": 11,
+   "hits": [
+    {
+     "key": "products-home-air",
+     "rank": 5,
+     "name": "Coway Airmega AP-1512HH Mighty"
+    },
+    {
+     "key": "products-home-air",
+     "rank": 6,
+     "name": "Coway Mighty2"
+    },
+    {
+     "key": "products-home-air",
+     "rank": 7,
+     "name": "Coway Airmega Mighty"
+    },
+    {
+     "key": "products-home-air",
+     "rank": 43,
+     "name": "Coway Airmega ProX"
+    },
+    {
+     "key": "products-home-air",
+     "rank": 75,
+     "name": "Coway Airmega 450"
+    }
+   ]
+  },
+  "SK Magic": {
+   "state": "no",
+   "found": 0,
+   "hits": []
+  },
+  "Minix": {
+   "state": "no",
+   "found": 0,
+   "hits": []
+  }
+ }
+}
