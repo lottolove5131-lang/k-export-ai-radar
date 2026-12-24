@@ -28,6 +28,7 @@ export function passportOf(s, entry, cat) {
     na_rank: entry ? entry.rank : null,
     na_entity: entry ? { name: entry.name, slug: entry.slug } : null,
     na_total: cat ? cat.total : null,
+    rivals: cat?.rivals || null,
     mentions: entry?.total ? entry.total.mentions : 0,
     trials: entry?.total ? entry.total.trials : null,
   };

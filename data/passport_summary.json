@@ -443,8 +443,8 @@
   "key": "products-beauty-skincare",
   "brand": "Sulwhasoo",
   "kr_rank": 5,
-  "stamps": 4,
-  "weight": 64,
+  "stamps": 5,
+  "weight": 80,
   "listed": true,
   "na_rank": 27,
   "png": "passport/products-beauty-skincare--sulwhasoo.png"
@@ -473,8 +473,8 @@
   "key": "products-beauty-suncare",
   "brand": "Round Lab",
   "kr_rank": 1,
-  "stamps": 2,
-  "weight": 37,
+  "stamps": 3,
+  "weight": 53,
   "listed": true,
   "na_rank": 50,
   "png": "passport/products-beauty-suncare--round-lab.png"
@@ -733,8 +733,8 @@
   "key": "products-home-air",
   "brand": "LG",
   "kr_rank": 1,
-  "stamps": 2,
-  "weight": 48,
+  "stamps": 4,
+  "weight": 81,
   "listed": true,
   "na_rank": 31,
   "png": "passport/products-home-air--lg.png"
@@ -773,8 +773,8 @@
   "key": "products-home-appliances-small",
   "brand": "Cuckoo",
   "kr_rank": 2,
-  "stamps": 2,
-  "weight": 44,
+  "stamps": 6,
+  "weight": 100,
   "listed": true,
   "na_rank": 67,
   "png": "passport/products-home-appliances-small--cuckoo.png"

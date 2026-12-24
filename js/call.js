@@ -87,7 +87,7 @@ export function callFacts(c, p) {
   const krAnswers = c.kr.citations.types?.[0]?.answers ?? null;
   const domains = (list) => [...(list || [])].sort((a, b) => b.responses - a.responses).slice(0, 5).map((d) => ({ d: d.domain, n: d.responses }));
   const rivals = (na.korean_rows || []).slice(0, 2).map((r) => ({
-    name: r.name, rank: r.rank, ais: r.cells.filter((x) => x.mentions > 0).length, m: r.total.mentions, t: r.total.trials,
+    name: r.name, rank: r.rank, ais: p.rivals?.[r.name]?.ais ?? r.cells.filter((x) => x.mentions > 0).length, m: p.rivals?.[r.name]?.m ?? r.total.mentions, t: r.total.trials,
   }));
   return {
     key: s.key, brand: s.brand, kr_name: s.kr_name, name_ko: s.name_ko, name_en: s.name_en,
@@ -212,6 +212,9 @@ function t1(f, v) {
       : v.mode === 'gap'
       ? { en: fit(`Quick question before tomorrow. I checked ${aiEn(gap.id)} for ${v.cat} — ${f.brand} didn't show up. Why?`, `I checked ${aiEn(gap.id)} for ${v.cat} — ${f.brand} didn't show up. Why?`),
           ko: `내일 미팅 전에 하나만요. ${gap.ko}에서 ${f.name_ko} 찾아봤는데 ${f.kr_name}, 안 나오던데요. 왜죠?` }
+      : wide && v.mode === 'full'
+      ? { en: fit(`${cap(numEn(u.unlisted))} of ${numEn(u.total)} Korean brands miss US AI lists. ${f.brand} is on all six, but at number ${f.na_rank}. Why?`),
+          ko: `한국 AI 상위 브랜드 ${u.total}곳 중 ${u.unlisted}곳은 미국 AI 순위에서 이름을 못 찾겠더군요. ${josa(f.kr_name, '은는')} 6곳 모두에 나오는데 ${f.na_rank}위네요. 왜죠?` }
       : v.mode === 'none'
         ? { en: fit(`I checked US AI answers for ${v.cat} and ${f.brand} isn't listed yet. Why bring you in?`, `${f.brand} isn't in US AI answers for ${v.cat} yet. Why bring you in?`),
             ko: `미국 AI 답에서 ${f.name_ko} 찾아봤는데 ${f.kr_name}, 아직 안 나오네요. 왜 들여와야 하죠?` }

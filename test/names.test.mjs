@@ -23,10 +23,11 @@ test('내려받는 집계표를 다시 세면 품목별 편수와 같다', () =>
   }
 });
 
-test('첫 화면에 품목 비교와 측정일, 다음 측정일, 브랜드 고르기가 받기보다 먼저 있다', () => {
-  const at = ['class="h-when"', '다음 측정', '<h1>', 'data-call-brand', 'data-call-fact', 'data-call-start'].map((k) => HOME.indexOf(k));
+test('첫 화면에 품목 비교와 측정일, 다음 갱신일, 브랜드 고르기가 받기보다 먼저 있다', () => {
+  const at = ['class="h-when"', '다음 갱신', '<h1>', 'data-call-brand', 'data-call-fact', 'data-call-start'].map((k) => HOME.indexOf(k));
   assert.ok(at.every((x) => x > 0));
   assert.deepEqual([...at].sort((a, b) => a - b), at);
+  assert.match(HOME, /다음 갱신 \d+월 \d+일\(월\)/);
   for (const c of W.cats) assert.ok(HOME.includes(`<b>${c.named}</b>/${c.answers}편`), c.key);
   assert.ok(HOME.includes('href="data/answers_index.csv" download'));
   assert.equal(namesSection(null), '');

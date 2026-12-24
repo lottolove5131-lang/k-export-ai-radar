@@ -88,6 +88,11 @@ add('첫 화면: 신라면 답 / 틀린 답', see(home, /틀리게 말한 답이
     }).length;
     return f.word.asked[1] + f.word.plain[1] === t.length && f.word.asked[0] + f.word.plain[0] === hit;
   }).length;
+  const wrong = F.flatMap((f) => f.ai.filter((a) => a.m === 0).filter((a) => {
+    const re = new RegExp(`(?<![A-Za-z0-9])${f.brand === 'Romand' ? 'rom&nd' : f.brand.replace(/[.*+?^${}()|[\]\\]/g, '\\$&')}(?![A-Za-z0-9])`, 'i');
+    return raw[f.key].questions.some((q) => q.responses.some((r) => r.model_id === a.id && re.test(String(r.response_text || '').replace(/https?:\/\/\S+/g, ' '))));
+  }));
+  add('통화·메일: 「이 AI에는 없다」고 적었는데 그 AI의 원문에 이름이 있는 것', 0, wrong.length, R);
   add('첫 화면 고르기 아래 한 줄: 브랜드·품목마다 답 수와 이름이 나온 답이 원문과 같은 것', F.length, same, R);
 }
 
@@ -129,8 +134,8 @@ const krRank = Object.fromEntries(j('data/passport_summary.json').map((p) => [`$
 const top1 = P.filter((p) => krRank[`${p.key}|${p.brand}`] === 1);
 add('자료실: 한국 1위 여권 / 그중 이름 없음', see(room, /한국 AI 1위 여권 (\d+)장 중 (\d+)장/), `${top1.length} / ${top1.filter((p) => !p.v).length}`, M);
 const by = (id) => P.filter((p) => p.v?.cells?.some((c) => c.model_id === id && c.mentions > 0)).length;
-add('자료실: 도장 수, 구글 AI 개요 / Copilot / ChatGPT', see(room, /구글 AI 개요 비중 28% (\d+)장 MS Copilot 비중 8% (\d+)장 ChatGPT 비중 20% (\d+)장/), [by('serpapi/google-ai-overview'), by('serpapi/bing-copilot'), by('openai/gpt-6-luna')].join(' / '), M);
-add('자료실: 도장 수, Gemini / 구글 AI 모드 / Claude', see(room, /Gemini 비중 16% (\d+)장 구글 AI 모드 비중 11% (\d+)장 Claude 비중 17% (\d+)장/), [by('google/gemini-3.5-flash-lite'), by('serpapi/google-ai-mode'), by('anthropic/claude-haiku-5.5')].join(' / '), M);
+add('자료실: 도장 수, 구글 AI 개요 / Copilot / ChatGPT', [/구글 AI 개요 비중 28% (\d+)장/, /MS Copilot 비중 8% (\d+)장/, /ChatGPT 비중 20% (\d+)장/].map((re) => see(room, re)).join(' / '), [by('serpapi/google-ai-overview'), by('serpapi/bing-copilot'), by('openai/gpt-6-luna')].join(' / '), M);
+add('자료실: 도장 수, Gemini / 구글 AI 모드 / Claude', [/Gemini 비중 16% (\d+)장/, /구글 AI 모드 비중 11% (\d+)장/, /Claude 비중 17% (\d+)장/].map((re) => see(room, re)).join(' / '), [by('google/gemini-3.5-flash-lite'), by('serpapi/google-ai-mode'), by('anthropic/claude-haiku-5.5')].join(' / '), M);
 const sizes = [...new Set(P.map((p) => p.key))].map((k) => passport[k].total);
 add('자료실: 품목당 측정 목록 크기', see(room, /품목당 (\d+)~(\d+)개/), `${Math.min(...sizes)} / ${Math.max(...sizes)}`, M);
 add('자료실: 품목 카드 / HS가 대응하는 품목', `36 / ${see(room, /(\d+)\/36개 품목만/)}`, `${Object.keys(cats).length} / ${Object.values(hs).filter((x) => x.hs.length).length}`, uc);

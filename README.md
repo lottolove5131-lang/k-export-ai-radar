@@ -12,8 +12,9 @@
 |---|---|---|
 | 핵심 기능 | 첫 화면 「내 브랜드」를 바꾸면 바로 아래 측정값과 첫 질문이 바뀜, 「받기」, 끊고 남는 침묵 띠와 메일 | `js/callui.js` `js/call.js` |
 | 데이터에서 찾은 것 | 첫 화면 아래 「틀리게 말한 답 14편 중 3편」, 「마스크팩 22편, 바디케어·베이스 메이크업 0편」, 「Korean」 유무, 54곳 중 32곳 | `js/wrong.js` `js/names.js` `js/word.js` `js/brandcheck.js` |
-| 다시 여는 때 | 첫 화면 맨 위의 다음 측정일, 미팅 전날 밤 9시 달력, 지난번 내 초 | `js/plan.js` |
+| 다시 여는 때 | 첫 화면 맨 위의 다음 갱신일, 미팅 전날 밤 9시 달력, 지난번 내 초 | `js/plan.js` |
 | 디자인 | 아래 「디자인」의 화면 순서와 폭별 규칙 | `css/` [docs/phone-check.md](docs/phone-check.md) |
+| 끝까지 이어지는지 | 브랜드를 바꿔 통화하고, 가장 긴 질문을 다시 받고, 메일을 복사하기까지 한 번에 돌린 기록 [docs/session.md](docs/session.md) | `scripts/session.mjs` |
 | 숫자 다시 세기 | 답 1,162편의 집계표 [data/answers_index.csv](data/answers_index.csv) | `scripts/recount.mjs` [docs/NUMBERS.md](docs/NUMBERS.md) |
 
 ## 한 번 써 보면
@@ -53,6 +54,8 @@
 
 **품목끼리 견주어 찾은 것**: 미국 AI의 답 1,162편에서 한국 브랜드 131곳의 이름을 찾았습니다. 마스크팩 답은 24편 중 **22편**에 한국 브랜드가 나오는데, 바디케어와 베이스 메이크업 답은 96편 중 **0편**입니다. 24개 품목 중 8개 품목의 답 402편에는 한 번도 나오지 않습니다. 이름 목록은 `js/names.js`, 답마다의 결과는 `data/answers_index.csv`(질문, AI, 측정일, 나온 브랜드)에 있어 누구나 다시 셀 수 있습니다. 목록에 없는 브랜드는 놓칠 수 있고, 이름이 나왔다고 추천했다는 뜻은 아닙니다.
 
+**AI별 언급 수를 바로잡은 일**: 순위표에는 한 브랜드가 「Cuckoo」, 「Cuckoo CR-0655F」처럼 여러 이름으로 나뉘어 있는데 앞 판은 맨 위 이름 하나만 셌습니다. 그래서 Cuckoo가 ChatGPT에 없다고 적었지만 원문에는 있었습니다. 답변 원문과 다시 맞춰 브랜드 86건 중 7건(Cuckoo, LG, Samsung, Round Lab 선케어, Sulwhasoo, Aestura, Ottogi)의 언급 수를 고쳤습니다(`scripts/build-mentions.mjs`).
+
 **틀린 답 찾기**: 라면·간편식 답 가운데 신라면이나 농심이 나온 14편을 읽고 농심 USA 공식 쪽과 견줘, 사실과 다른 답 3건을 찾았습니다. Gemini는 신라면을 「Ottogi or Nongshim」이라 적었고, Gemini와 Google AI Mode는 소 사골 국물인 미국 판매 신라면 블랙을 돼지 사골이라고 적었습니다. 첫 화면에 원문, 측정일, 공식 쪽 링크, 전화에서 고쳐 말할 영어 한 줄을 함께 둡니다(`data/wrong_answers.json`).
 
 **답변 원문을 세어 찾은 것**: 미국 AI의 스킨케어 답 48편에서 Round Lab은 「Which **Korean** skincare brands are the best?」라는 질문 하나에서만 나왔습니다(6편 중 4편). 「Korean」이 없는 질문 7개의 답 42편에는 0번입니다. 순위표의 「북미 25위」만 봐서는 알 수 없습니다. 세는 코드는 `js/word.js`, 결과는 `data/korean_word.json`(24개 품목, 질문 194개, 답 1,162편)입니다. 「Korean」이 든 질문은 1개뿐이고 나머지는 묻는 내용도 달라, 그 단어 때문이라고 증명한 것은 아닙니다.
@@ -91,7 +94,7 @@
 390×844 화면을 열어 잰 첫 화면 순서(`scripts/phone-check.mjs`, y는 위에서 px):
 
 ```
-y   16  높이  21  측정일과 다음 측정일
+y   16  높이  21  측정일과 다음 갱신일
 y   51  높이  83  제목
 y  146  높이  56  무엇을 하는 서비스인지 한 줄
 y  212  높이 222  두 도시 그림

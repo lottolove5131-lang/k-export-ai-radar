@@ -1,6 +1,6 @@
 # 화면의 숫자를 원자료에서 다시 센 표
 
-`node scripts/recount.mjs`가 그려진 화면(`index.html`, `room.html`)에서 숫자를 읽고, 화면을 만드는 코드와 따로 원자료에서 다시 세어 견줍니다. **67줄 가운데 67줄 일치.** 북미 2026-11-29 판, 출처 GenRank.com과 UN Comtrade.
+`node scripts/recount.mjs`가 그려진 화면(`index.html`, `room.html`)에서 숫자를 읽고, 화면을 만드는 코드와 따로 원자료에서 다시 세어 견줍니다. **68줄 가운데 68줄 일치.** 북미 2026-11-29 판, 출처 GenRank.com과 UN Comtrade.
 
 답변 원문 전체는 저장소에 넣지 않았습니다. `scripts/fetch-answers.mjs`로 받으면 같은 표를 다시 만들 수 있습니다. 근거 문헌의 숫자(0.7초, 0.21초, 28명 등)는 논문 원문을 인용한 것이라 여기서 세지 않습니다. 침묵 띠의 초(1.7, 1.4, 4.0, 1.7, 다시 1.2)는 통화 영상에서 잰 값입니다.
 
@@ -52,6 +52,7 @@
 | 내려받는 집계표: 줄 수 | 1162 | 1162 | 답변 원문(questions/results), 이름 목록은 js/names.js | 일치 |
 | 첫 화면: 신라면 답 / 틀린 답 | 14 / 3 | 14 / 3 | 답변 원문과 data/wrong_answers.json | 일치 |
 | 첫 화면 고르기 아래: Round Lab, 스킨케어 답 전체 | 48 / 4 | 48 / 4 | 답변 원문(questions/results) | 일치 |
+| 통화·메일: 「이 AI에는 없다」고 적었는데 그 AI의 원문에 이름이 있는 것 | 0 | 0 | 답변 원문(questions/results) | 일치 |
 | 첫 화면 고르기 아래 한 줄: 브랜드·품목마다 답 수와 이름이 나온 답이 원문과 같은 것 | 86 | 86 | 답변 원문(questions/results) | 일치 |
 | 첫 화면: Round Lab 한국 순위 / 북미 순위 / 북미 목록 수 | 3 / 25 / 245 | 3 / 25 / 245 | 순위(rankings), AI별 언급(matrix) | 일치 |
 | 첫 화면: Round Lab 도장(이름을 댄 AI 수) | 4 | 4 | 순위(rankings), AI별 언급(matrix) | 일치 |
@@ -69,7 +70,7 @@
 | 첫 화면: 그 품목 목록에 한국 상위 브랜드가 0곳인 품목 / 수출(억 달러) | 4 / 2.5 | 4 / 2.5 | UN Comtrade 2024(data/trade_us.json) | 일치 |
 | 자료실: 여권 / 자기 품목 목록에 이름 없음 | 86 / 69 | 86 / 69 | 브랜드별 측정(data/passport.json) | 일치 |
 | 자료실: 한국 1위 여권 / 그중 이름 없음 | 17 / 14 | 17 / 14 | 브랜드별 측정(data/passport.json) | 일치 |
-| 자료실: 도장 수, 구글 AI 개요 / Copilot / ChatGPT | 4 / 4 / 6 | 4 / 4 / 6 | 브랜드별 측정(data/passport.json) | 일치 |
-| 자료실: 도장 수, Gemini / 구글 AI 모드 / Claude | 6 / 7 / 9 | 6 / 7 / 9 | 브랜드별 측정(data/passport.json) | 일치 |
+| 자료실: 도장 수, 구글 AI 개요 / Copilot / ChatGPT | 4 / 5 / 7 | 4 / 5 / 7 | 브랜드별 측정(data/passport.json) | 일치 |
+| 자료실: 도장 수, Gemini / 구글 AI 모드 / Claude | 9 / 8 / 11 | 9 / 8 / 11 | 브랜드별 측정(data/passport.json) | 일치 |
 | 자료실: 품목당 측정 목록 크기 | 102 / 422 | 102 / 422 | 브랜드별 측정(data/passport.json) | 일치 |
 | 자료실: 품목 카드 / HS가 대응하는 품목 | 36 / 25 | 36 / 25 | UN Comtrade 2024(data/trade_us.json) | 일치 |

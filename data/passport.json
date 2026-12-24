@@ -34,7 +34,8 @@
       {
        "model_id": "serpapi/google-ai-mode",
        "trials": 8,
-       "mentions": 2
+       "mentions": 3,
+       "table": 2
       },
       {
        "model_id": "serpapi/bing-copilot",
@@ -44,7 +45,7 @@
      ],
      "total": {
       "trials": 48,
-      "mentions": 4
+      "mentions": 5
      }
     },
     "Torriden": {
@@ -156,7 +157,8 @@
       {
        "model_id": "google/gemini-3.5-flash-lite",
        "trials": 8,
-       "mentions": 0
+       "mentions": 1,
+       "table": 0
       },
       {
        "model_id": "serpapi/google-ai-mode",
@@ -171,7 +173,7 @@
      ],
      "total": {
       "trials": 48,
-      "mentions": 5
+      "mentions": 6
      }
     },
     "IOPE": null,
@@ -216,6 +218,16 @@
       "trials": 48,
       "mentions": 1
      }
+    }
+   },
+   "rivals": {
+    "Cosrx": {
+     "ais": 6,
+     "m": 8
+    },
+    "Beauty of Joseon": {
+     "ais": 6,
+     "m": 7
     }
    }
   },
@@ -512,7 +524,8 @@
       {
        "model_id": "google/gemini-3.5-flash-lite",
        "trials": 9,
-       "mentions": 0
+       "mentions": 2,
+       "table": 0
       },
       {
        "model_id": "serpapi/google-ai-mode",
@@ -527,7 +540,7 @@
      ],
      "total": {
       "trials": 54,
-      "mentions": 2
+      "mentions": 4
      }
     },
     "Goodal": null,
@@ -660,7 +673,8 @@
       {
        "model_id": "google/gemini-3.5-flash-lite",
        "trials": 10,
-       "mentions": 2
+       "mentions": 3,
+       "table": 2
       },
       {
        "model_id": "serpapi/google-ai-mode",
@@ -675,10 +689,20 @@
      ],
      "total": {
       "trials": 60,
-      "mentions": 2
+      "mentions": 3
      }
     },
     "CJ": null
+   },
+   "rivals": {
+    "Shin Ramyun": {
+     "ais": 5,
+     "m": 10
+    },
+    "Nongshim": {
+     "ais": 6,
+     "m": 14
+    }
    }
   },
   "products-food-snacks": {
@@ -791,12 +815,14 @@
       {
        "model_id": "openai/gpt-6-luna",
        "trials": 12,
-       "mentions": 0
+       "mentions": 1,
+       "table": 0
       },
       {
        "model_id": "anthropic/claude-haiku-5.5",
        "trials": 12,
-       "mentions": 0
+       "mentions": 1,
+       "table": 0
       },
       {
        "model_id": "google/gemini-3.5-flash-lite",
@@ -806,17 +832,19 @@
       {
        "model_id": "serpapi/google-ai-mode",
        "trials": 12,
-       "mentions": 0
+       "mentions": 1,
+       "table": 0
       },
       {
        "model_id": "serpapi/bing-copilot",
        "trials": 12,
-       "mentions": 0
+       "mentions": 1,
+       "table": 0
       }
      ],
      "total": {
       "trials": 72,
-      "mentions": 2
+      "mentions": 6
      }
     },
     "Hurom": null
@@ -847,7 +875,8 @@
       {
        "model_id": "anthropic/claude-haiku-5.5",
        "trials": 11,
-       "mentions": 1
+       "mentions": 3,
+       "table": 1
       },
       {
        "model_id": "google/gemini-3.5-flash-lite",
@@ -862,12 +891,13 @@
       {
        "model_id": "serpapi/bing-copilot",
        "trials": 11,
-       "mentions": 1
+       "mentions": 2,
+       "table": 1
       }
      ],
      "total": {
       "trials": 66,
-      "mentions": 2
+      "mentions": 5
      }
     }
    }
@@ -886,22 +916,26 @@
       {
        "model_id": "serpapi/google-ai-overview",
        "trials": 10,
-       "mentions": 1
+       "mentions": 2,
+       "table": 1
       },
       {
        "model_id": "openai/gpt-6-luna",
        "trials": 10,
-       "mentions": 1
+       "mentions": 2,
+       "table": 1
       },
       {
        "model_id": "anthropic/claude-haiku-5.5",
        "trials": 10,
-       "mentions": 0
+       "mentions": 1,
+       "table": 0
       },
       {
        "model_id": "google/gemini-3.5-flash-lite",
        "trials": 10,
-       "mentions": 0
+       "mentions": 1,
+       "table": 0
       },
       {
        "model_id": "serpapi/google-ai-mode",
@@ -916,7 +950,7 @@
      ],
      "total": {
       "trials": 60,
-      "mentions": 2
+      "mentions": 6
      }
     },
     "Samsung": null,

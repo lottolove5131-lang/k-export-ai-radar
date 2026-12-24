@@ -86,7 +86,7 @@ const again = (next) => `<section class="h-again" data-again aria-labelledby="ag
 export function homePage({ f, answer, orion, brands, uniq, findHtml, picks, weeks, word = null, names = null, next = '', three = [], wrong = null, answers = {} }) {
   return `<section class="call h-top" data-call data-key="${esc(f.key)}" data-brand="${esc(f.brand)}" data-base="" aria-label="바이어 모의 전화">
     <div class="h-head">
-      <p class="h-when"><span>GenRank.com 한국 순위 ${esc((weeks.match(/한국 \d+년 (\d+월 \d+일)/) || [])[1] || weeks)}</span>${next ? ` <span>다음 측정 ${esc(next)}</span>` : ''}</p>
+      <p class="h-when"><span>GenRank 한국 순위 ${esc((weeks.match(/한국 \d+년 (\d+월 \d+일)/) || [])[1] || weeks)}</span>${next ? ` <span>다음 갱신 ${esc(next)}</span>` : ''}</p>
       <h1>내일 만날 바이어가 오늘 밤 전화합니다</h1>
       <p class="svc">영어 질문 뒤 <b>몇 초 조용한지</b> 재는 수출 담당자용 전화 연습입니다. 끊으면 영문 메일이 남습니다.</p>
     </div>

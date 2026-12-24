@@ -69,7 +69,7 @@ const TRADE_BY_KEY = tradeForCall(TROWS);
 const UNIQ = { ...uniqueBrands(passports), passports: passports.length, lists: CHECK.lists, names: CHECK.names };
 const WORD = existsSync('data/korean_word.json') ? JSON.parse(readFileSync('data/korean_word.json', 'utf8')) : null;
 const NAMES = existsSync('data/korean_names.json') ? JSON.parse(readFileSync('data/korean_names.json', 'utf8')) : null;
-const nextWeek = (() => { const d = new Date(`${index.kr_week}T00:00:00Z`); d.setUTCDate(d.getUTCDate() + 7); return `${d.getUTCMonth() + 1}월 ${d.getUTCDate()}일`; })();
+const nextWeek = (() => { const d = new Date(`${index.kr_week}T00:00:00Z`); d.setUTCDate(d.getUTCDate() + 8); return `${d.getUTCMonth() + 1}월 ${d.getUTCDate()}일(${"일월화수목금토"[d.getUTCDay()]})`; })();
 const wordOf = (f) => (WORD?.by?.[f.key]?.week === f.na_week ? wordFact(WORD, f.key, f.brand) : null);
 const FACTS = passports.map((p) => ({ ...callFacts(CATS[p.s.key], p), found: p.found, other: p.other, uniq: UNIQ, trade: TRADE_BY_KEY.get(p.s.key) || null })).map((f) => ({ ...f, word: wordOf(f) }));
 const factBy = new Map(FACTS.map((f) => [`${f.key}|${f.brand}`, f]));
@@ -82,7 +82,7 @@ const examplePicks = (f) => {
   return ok ? want : undefined;
 };
 const passBy = new Map(passports.map((p) => [`${p.s.key}|${p.s.brand}`, p]));
-const sampleP = [...passports].filter((p) => p.stamps > 0 && p.stamps < 6).sort((a, b) => b.weight - a.weight || a.s.kr_rank - b.s.kr_rank)[0] || passports[0];
+const sampleP = passports.find((p) => p.s.key === 'products-beauty-skincare' && p.s.brand === 'Round Lab' && p.stamps > 0 && p.stamps < 6) || [...passports].filter((p) => p.stamps > 0 && p.stamps < 6).sort((a, b) => b.weight - a.weight || a.s.kr_rank - b.s.kr_rank)[0] || passports[0];
 const PRE_WEEKS = /(<span class="weeks" id="weeks" aria-live="polite">)[\s\S]*?(<\/span>)/;
 
 const home = homeView(index, { query: '', group: 'all', watch: [], fresh: [] })
