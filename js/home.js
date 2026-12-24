@@ -8,7 +8,7 @@ import { askHtml, flowHtml, mainQuestion, nextItems, sampleMail } from './flow.j
 import { genrankCategory, genrankQuestion, srcLink } from './labels.js';
 import { stateHtml } from './states.js';
 
-export const DEMO_URL = 'https://youtu.be/Mu7vl2a2_DM';
+export const DEMO_URL = 'https://youtu.be/Y_ufUQFG8Go';
 
 export const EXAMPLE_GAPS = [
   { n: 1, ms: 1700, via: 'voice' },
@@ -80,7 +80,7 @@ const why = () => `<section class="h-why" id="why" aria-labelledby="why-h"><h2 i
 
 const moveText = (m) => (m.prev == null ? `10위 밖에서 <b>${m.f.kr_rank}위</b>` : `${m.prev}위에서 <b>${m.f.kr_rank}위</b>`);
 const movesHtml = (moves, total) => (moves.length ? `<div class="h-moves"><h3>이번 주 한국 순위가 바뀐 브랜드 ${moves.length}곳</h3>
-    <p>지난주와 순위가 달라져 통화 뒤 메일에 적히는 숫자도 바뀌었습니다. 연습할 수 있는 ${total}곳 가운데 셌습니다.</p>
+    <p>지난주와 순위가 달라져 통화 뒤 메일에 적히는 숫자도 바뀌었습니다. 연습할 수 있는 ${total}곳 가운데 <a href="data/index.json">지난주와 이번 주 순위</a>를 견주어 셌습니다.</p>
     <ul>${moves.slice(0, 4).map((m) => `<li><span><b>${esc(m.f.brand)}</b> <small>${esc(m.f.name_ko)}</small><br>${moveText(m)} ${srcLink(genrankCategory('ko', m.f.key), `한국 ${m.f.name_ko} 순위`)}</span><button type="button" class="h-btn line" data-swap="${esc(`${m.f.key}|${m.f.brand}`)}">이 브랜드로 받기</button></li>`).join('')}</ul></div>` : '');
 
 const again = (next, moves, total) => `<section class="h-again" data-again aria-labelledby="ag-h"><h2 id="ag-h">지난번 내 초를 줄이러 다시 옵니다</h2>

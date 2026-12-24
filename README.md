@@ -2,7 +2,7 @@
 
 미국 바이어의 영어 질문을 받고 **입을 떼기까지 몇 초 조용했는지** 재는 수출 담당자용 전화 연습. 그 침묵을 바이어 귀로 다시 듣고, 끊으면 영문 후속 메일이 남습니다.
 
-**열기**: https://lottolove5131-lang.github.io/k-export-ai-radar/ (설치·로그인 없음) · **시연 영상**(2분 39초): https://youtu.be/Mu7vl2a2_DM
+**열기**: https://lottolove5131-lang.github.io/k-export-ai-radar/ (설치·로그인 없음) · **시연 영상**(3분 1초): https://youtu.be/Y_ufUQFG8Go
 
 ## 실행 방법
 
@@ -48,7 +48,17 @@ npm test     # 시험 98개
 
 같은 문구가 첫 HTML의 「늦거나 안 되면 이렇게 알립니다」에도 있습니다. 시험은 [test/states.test.mjs](test/states.test.mjs), 실제로 늦추고 끊어 찍은 화면은 [docs/states.md](docs/states.md). API 키는 GitHub Actions의 비밀 값에서만 읽고 브라우저로 보내지 않습니다.
 
-## 휴대폰 배치 (390px)
+## 휴대폰 배치와 폭별 규칙
+
+| 화면 폭 | 배치 규칙 | CSS |
+|---|---|---|
+| 599px까지(휴대폰 390px 포함) | 한 줄기. 그림은 폭의 66%, 그 아래 듣기 단추, 브랜드, 질문, 「받기」 | [css/home.css:257](css/home.css#L257) `@media (max-width: 599px) { .h-top > .ear .scene { width: 66%` |
+| 599px까지, 높이 700px 이하 | 그림을 46%로 줄이고 질문 미리보기를 숨겨 「받기」를 첫 화면에 둠 | [css/scene.css:38](css/scene.css#L38) `.h-top > .ear .scene { width: 46%; }` |
+| 350px까지 | 메일 단추를 한 칸으로, 「받기」를 80px로 | [css/home.css:85](css/home.css#L85) `@media (max-width: 350px)` |
+| 760px부터 | 표와 글의 폭을 764px로 묶음 | [css/home.css:218](css/home.css#L218) `.h-names { max-width: 764px; }` |
+| 960px부터 | 첫 화면 두 칸, 네 칸 흐름을 가로로 | [css/home.css:265](css/home.css#L265) `grid-template-columns: 1fr 1.12fr` |
+
+한글은 어절에서만 줄을 바꿉니다(`word-break: keep-all`). 320, 360, 375, 390, 412, 768, 1440px에서 첫 화면부터 첫 침묵까지 눌러 보니 가로 넘침 0px, 44px보다 낮은 단추 없음([측정표](docs/phone-check.md)). 390×844에서 잰 순서:
 
 ```
 위에서 높이  자리 (px, 390x844에서 잰 값)
@@ -58,24 +68,22 @@ npm test     # 시험 98개
   212   146  두 도시 그림
   366    50  바이어 귀로 듣기
   430    52  내 브랜드 고르기
-  492    51  고른 브랜드의 측정값 한 줄
-  557    77  그래서 바이어가 묻는 말
-  650    92  받기
-  755  1014  측정값이 질문, 초, 메일이 되는 네 칸
+  492    53  고른 브랜드의 측정값 한 줄
+  559    77  그래서 바이어가 묻는 말
+  651    92  받기
+  757  1067  측정값이 질문, 초, 메일이 되는 네 칸
   844     -  여기까지가 첫 화면
- 1622    77  메일에 남는 줄
- 1783   415  첫 질문, 마이크(접음)
- 2313  1126  끊고 남는 종이
- 3323    54  메일 복사
- 3439   750  틀리게 말한 AI 답
- 4200   392  미팅 날짜, 달력
- 4592  1053  품목 비교
- 5646  1047  「Korean」 유무
- 6757   535  54곳 가운데 32곳
- 7292   984  브랜드 셋 비교
+ 1677    77  메일에 남는 줄
+ 1838   415  첫 질문, 마이크(접음)
+ 2368  1126  끊고 남는 종이
+ 3377    54  메일 복사
+ 3493   750  틀리게 말한 AI 답
+ 4255   844  미팅 날짜, 달력
+ 5099  1053  품목 비교
+ 6152  1047  「Korean」 유무
+ 7263   535  54곳 가운데 32곳
+ 7798   984  브랜드 셋 비교
 ```
-
-폭별 규칙: [css/home.css:231](css/home.css#L231) `@media (max-width: 599px) and (max-height: 700px)` 짧은 화면은 그림을 줄임, [css/home.css:219](css/home.css#L219) `@media (min-width: 960px)` 넓은 화면은 두 칸. 폭 7가지에서 가로 넘침 0px, 44px보다 낮은 단추 없음([측정표](docs/phone-check.md)).
 
 ## 쓴 GenRank.com API (v2)
 
@@ -94,7 +102,7 @@ npm test     # 시험 98개
 
 ## 화면
 
-<p><img src="docs/phone-1-first.png" width="200" alt="첫 화면: 측정일, 두 도시와 4.0초의 빨간 전화선, 내 브랜드 고르기, 받기"> <img src="docs/phone-2-ear.png" width="200" alt="바이어 귀로 듣기: 1.9초째 조용합니다"> <img src="docs/phone-2-call.png" width="200" alt="통화 중: 침묵 초시계가 0.7초 선을 넘은 순간"> <img src="docs/phone-7-wrong.png" width="200" alt="미국 AI가 신라면을 틀리게 말한 답 3건: 원문, 확인한 사실, 전화에서 할 말"> <img src="docs/phone-8-names.png" width="200" alt="품목 비교: 마스크팩 답 24편 중 22편에 한국 브랜드, 바디케어와 베이스 메이크업 답 96편 중 0편"> <img src="docs/phone-5-word.png" width="200" alt="「Korean」이 든 질문의 답 6편 중 4편, 없는 질문의 답 42편 중 0편을 네모로 그린 화면"> <img src="docs/phone-6-plan.png" width="200" alt="미팅 날짜를 넣으면 전날 밤 9시 알림을 달력에 넣는 노란 구역"> <img src="docs/phone-3-mail.png" width="200" alt="끊은 뒤: 질문별 침묵 띠와 가장 긴 침묵"> <img src="docs/phone-4-mine.png" width="200" alt="끊은 뒤: 내 침묵 띠와 바이어 귀로 듣기"></p>
+<p><img src="docs/phone-1-first.png" width="200" alt="첫 화면: 측정일, 두 도시와 4.0초의 빨간 전화선, 내 브랜드 고르기, 받기"> <img src="docs/phone-2-ear.png" width="200" alt="바이어 귀로 듣기: 1.9초째 조용합니다"> <img src="docs/phone-2-call.png" width="200" alt="통화 중: 침묵 초시계가 0.7초 선을 넘은 순간"> <img src="docs/phone-7-wrong.png" width="200" alt="미국 AI가 신라면을 틀리게 말한 답 3건: 원문, 확인한 사실, 전화에서 할 말"> <img src="docs/phone-8-names.png" width="200" alt="품목 비교: 마스크팩 답 24편 중 22편에 한국 브랜드, 바디케어와 베이스 메이크업 답 96편 중 0편"> <img src="docs/phone-5-word.png" width="200" alt="「Korean」이 든 질문의 답 6편 중 4편, 없는 질문의 답 42편 중 0편을 네모로 그린 화면"> <img src="docs/phone-6-plan.png" width="200" alt="미팅 날짜를 넣으면 전날 밤 9시 알림을 달력에 넣는 노란 구역"> <img src="docs/phone-3-mail.png" width="200" alt="끊은 뒤: 질문별 침묵 띠와 가장 긴 침묵"> <img src="docs/phone-4-mine.png" width="200" alt="끊은 뒤: 내 침묵 띠와 바이어 귀로 듣기"> <img src="docs/phone-9-share.png" width="200" alt="끊은 화면: 이 침묵을 동료에게 들려주기"></p>
 
 ## 측정값이 전화가 되는 길 (Round Lab, 스킨케어)
 
