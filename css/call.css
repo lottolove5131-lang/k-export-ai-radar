@@ -38,7 +38,7 @@
 .cs-src a { display: inline-flex; align-items: center; min-height: 44px; color: var(--ivory); }
 .cs-first { margin-top: 12px !important; font-size: .88rem; color: var(--hush); }
 .cs-first b { display: block; font-size: 1.12rem; }
-.cs-first[hidden] { display: none; }
+.cs-first[hidden] { display: block; visibility: hidden; }
 .cs-ask { display: flex; align-items: center; justify-content: space-between; gap: 12px; margin-top: 12px !important; font-size: .88rem; color: var(--ivory-2); }
 .cs-replay { flex: none; min-height: 44px; padding: 0 12px; font-size: .86rem; color: var(--ivory); background: none; border: 1px solid var(--night-3); border-radius: 4px; cursor: pointer; }
 .cs-opts { list-style: none; margin-top: 8px !important; }
