@@ -4,6 +4,9 @@ on:
   schedule:
     - cron: '0 3 * * 1'
     - cron: '0 3 3 * *'
+  push:
+    branches: [next2]
+    paths: ['.github/workflows/refresh.yml']
   workflow_dispatch:
     inputs:
       force:
@@ -56,10 +59,10 @@ jobs:
         env:
           GENRANK_API_KEY: ${{ secrets.GENRANK_API_KEY }}
         run: |
-          if [ "${{ inputs.answers }}" != "true" ] && node -e "const f=require('fs'),a=JSON.parse(f.readFileSync('data/korean_word.json')),c=JSON.parse(f.readFileSync('data/call.json'));process.exit(c.every(x=>a.by[x.key]?.week===x.na_week)?0:1)"; then
+          if [ "${{ inputs.answers || github.event_name == 'push' }}" != "true" ] && node -e "const f=require('fs'),a=JSON.parse(f.readFileSync('data/korean_word.json')),c=JSON.parse(f.readFileSync('data/call.json'));process.exit(c.every(x=>a.by[x.key]?.week===x.na_week)?0:1)"; then
             echo "북미 판 그대로"
           else
-            node scripts/fetch-answers.mjs && node scripts/build-mentions.mjs && node scripts/build-word.mjs && node scripts/build-names.mjs && node scripts/prerender.mjs
+            node scripts/fetch-answers.mjs && node scripts/build-mentions.mjs && node scripts/build-word.mjs && node scripts/build-names.mjs && node scripts/prerender.mjs && node scripts/recount.mjs
           fi
       - name: 품목별 공유 그림 다시 그리기
         continue-on-error: true
@@ -70,7 +73,7 @@ jobs:
         run: |
           git config user.name "radar-bot"
           git config user.email "radar-bot@users.noreply.github.com"
-          git add data docs/BRAND_CHECK.md index.html room.html screens.html c prep passport og
+          git add data docs/BRAND_CHECK.md docs/NUMBERS.md index.html room.html screens.html c prep passport og
           if git diff --cached --quiet; then
             echo "바뀐 데이터 없음"
           else
