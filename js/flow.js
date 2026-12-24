@@ -34,6 +34,8 @@ function cells(f) {
   return `<ul class="fl-ai">${[...f.ai].sort((a, b) => (a.m ? 1 : 0) - (b.m ? 1 : 0) || b.share - a.share).map(cell).join('')}</ul>`;
 }
 
+export const askHtml = (f) => `<span>그래서 묻습니다</span> “${marked(mainQuestion(f).en, f)}”`;
+
 export function hushHtml(f, g, mine) {
   if (!g) return `<p class="fl-sec"><b>?</b></p><p>${esc(f.brand)} 전화를 받으면 이 질문에 내가 조용했던 초가 여기에 적힙니다.</p>`;
   return `<p class="fl-sec"><b>${sec(g.ms)}초</b>${g.again != null ? ` <span>다시 받고 ${sec(g.again)}초</span>` : ''}</p>
@@ -44,7 +46,7 @@ export function flowHtml(f, a, gap) {
   const t = [...new Set(f.ai.map((x) => x.t))];
   const quote = a ? `<p class="fl-src">${esc(a.ai)}${a.mode === 'named' ? '가 쓴 문장 그대로' : '의 답 한 문장 그대로, 내 이름은 없습니다'}</p><p class="fl-quote" lang="en">“${esc(a.quote)}”</p><p class="fl-src">질문 「<a href="${esc(genrankQuestion('en', a.slug))}" target="_blank" rel="noopener">${esc(a.q)}</a>」, 측정 ${esc(a.at)}</p>` : '';
   const q = mainQuestion(f);
-  return `<h2 id="fl-h">GenRank 측정값이 바이어 질문이 되고, 메일 한 줄로 끝납니다</h2>
+  return `<h2 id="fl-h">측정값이 질문이 되고 메일로 끝납니다</h2>
     <ol>
     <li><h3>GenRank.com이 잰 것</h3><p>${esc(f.brand)}, <a href="${genrankCategory('ko', f.key)}" target="_blank" rel="noopener">한국 AI ${f.kr_rank}위</a>. <a href="${genrankCategory('en', f.key)}" target="_blank" rel="noopener">미국 AI</a>의 ${esc(f.name_ko)} 답${t.length === 1 && t[0] ? ` ${t[0]}편씩` : ''}에서 이름이 나온 편수입니다.</p>${cells(f)}${quote}</li>
     <li><h3>그래서 바이어가 묻는 말</h3><p class="fl-q" lang="en">${marked(q.en, f)}</p><p class="fl-ko">${esc(q.ko)}</p></li>

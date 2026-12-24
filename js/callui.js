@@ -4,7 +4,7 @@ import { openMic, speechAt, longest, gapLine, tapeSvg, shareLine, sec, measured,
 
 import { earHtml } from './scene.js';
 import { stopEar } from './ear.js';
-import { flowHtml, hushHtml, mainQuestion, nextItems, sampleMail } from './flow.js';
+import { askHtml, flowHtml, hushHtml, mainQuestion, nextItems, sampleMail } from './flow.js';
 import './plan.js';
 
 const state = new WeakMap();
@@ -687,6 +687,7 @@ document.addEventListener('change', async (e) => {
   (root.querySelector('.call-script summary small') || document.querySelector('.call-script summary small')).textContent = `${f.brand} · 선택지를 첫 번째로 고른 한 편`;
   const flow = root.querySelector('[data-flow]');
   if (!flow) return;
+  root.querySelector('[data-call-ask]').innerHTML = askHtml(f);
   flow.innerHTML = flowHtml(f, null, null);
   const answers = await loadAnswers(root.dataset.base || '');
   if (root.dataset.key !== key || root.dataset.brand !== brand) return;

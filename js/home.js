@@ -4,7 +4,7 @@ import { earHtml } from './scene.js';
 import { wordSection } from './word.js';
 import { wrongSection } from './wrong.js';
 import { namesSection } from './names.js';
-import { flowHtml, mainQuestion, nextItems, sampleMail } from './flow.js';
+import { askHtml, flowHtml, mainQuestion, nextItems, sampleMail } from './flow.js';
 import { genrankCategory, genrankQuestion } from './labels.js';
 
 export const DEMO_URL = 'https://youtu.be/Mu7vl2a2_DM';
@@ -24,10 +24,10 @@ function phone(f, answer, brands) {
   <div class="h-phone">
     ${brandSelect(f, brands)}
     <p class="h-fact" data-call-fact aria-live="polite">${factLine(f)}</p>
-    <div class="h-who"><p class="h-ring">전화 옴</p><p class="h-name">${esc(BUYER.name)}</p><p class="h-role">${esc(BUYER.role)} · 모의 통화</p></div>
+    <p class="h-ask" data-call-ask lang="en">${askHtml(f)}</p>
+    <div class="h-who"><p class="h-ring">전화 옴</p><p class="h-name">${esc(BUYER.name)}</p><p class="h-role">${esc(BUYER.role)} · 모의 통화</p><p class="h-mic">초만 재고 녹음하지 않습니다.</p></div>
     <button type="button" class="call-accept" data-call-start>받기</button>
     <noscript><p class="h-mic"><b>자바스크립트가 꺼져 있어 전화는 걸 수 없습니다.</b> 아래 질문, AI 답변 원문, 후속 메일은 그대로 읽을 수 있습니다.</p></noscript>
-    <p class="h-mic">마이크로 초만 잽니다. 녹음도 전송도 없습니다.</p>
     <div data-call-live aria-live="polite" hidden></div>
   </div>
   <section class="h-flow" data-flow aria-labelledby="fl-h">${flowHtml(f, answer, top)}</section>

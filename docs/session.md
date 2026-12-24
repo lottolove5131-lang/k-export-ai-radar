@@ -14,9 +14,9 @@
 | If you're number 3 in Korea, why do Google AI Overviews and Microsoft Copilot miss you? | A · 한·미 출처 차이 AI cites different sources by market — Naver Blog and Olive Young in Korea, Google Shopping and Ulta here. 시장마다 AI가 보는 출처가 다릅니다. 한국은 blog.naver.com·oliveyoung.co.kr, 미국은 shopping.google.com·ulta.com이 많습니다. |
 | Alright, you know your numbers. Send a one-page note for my team. What goes on top? | A · 격차 요약 + 점검 도메인 + 샘플 Our Korea number 3 versus US number 25 snapshot, the domains we're checking, and a sample sheet. 한국 3위 대 미국 25위 요약, 확인할 미국 도메인 목록, 그리고 샘플 안내를 올리겠습니다. |
 
-3. 끊고 남은 침묵: **가장 긴 침묵 2.7초**
+3. 끊고 남은 침묵: **가장 긴 침묵 2.6초**
 4. 다시 받은 질문: If you're number 3 in Korea, why do Google AI Overviews and Microsoft Copilot miss you?
-5. 다시 받은 뒤: **가장 긴 침묵 2.7초 다시 0.6초**
+5. 다시 받은 뒤: **가장 긴 침묵 2.6초 다시 0.8초**
 6. 「메일 복사」로 복사된 글
 
 ```
@@ -61,7 +61,7 @@ Best regards,
 
 3. 끊고 남은 침묵: **가장 긴 침묵 2.6초**
 4. 다시 받은 질문: On all six US AIs at number 67 — what's holding you back?
-5. 다시 받은 뒤: **가장 긴 침묵 2.6초 다시 0.8초**
+5. 다시 받은 뒤: **가장 긴 침묵 2.6초 다시 0.6초**
 6. 「메일 복사」로 복사된 글
 
 ```
