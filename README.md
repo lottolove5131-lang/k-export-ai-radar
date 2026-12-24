@@ -4,7 +4,7 @@
 
 **열기**: https://lottolove5131-lang.github.io/k-export-ai-radar/ (설치·로그인 없음)
 
-<p><img src="docs/phone-1-first.png" width="200" alt="첫 화면: 뉴욕 아침의 바이어와 서울 밤의 나, 4.0초의 빨간 전화선"> <img src="docs/phone-2-ear.png" width="200" alt="바이어 귀로 듣기: 1.9초째 조용합니다"> <img src="docs/phone-2-call.png" width="200" alt="통화 중: 침묵 초시계가 0.7초 선을 넘은 순간"> <img src="docs/phone-4-mine.png" width="200" alt="끊은 뒤: 내 침묵 띠와 바이어 귀로 듣기"></p>
+<p><img src="docs/phone-1-first.png" width="200" alt="첫 화면: 뉴욕 아침의 바이어와 서울 밤의 나, 4.0초의 빨간 전화선"> <img src="docs/phone-2-ear.png" width="200" alt="바이어 귀로 듣기: 1.9초째 조용합니다"> <img src="docs/phone-2-call.png" width="200" alt="통화 중: 침묵 초시계가 0.7초 선을 넘은 순간"> <img src="docs/phone-3-mail.png" width="200" alt="끊은 뒤: 질문별 침묵 띠와 가장 긴 침묵"> <img src="docs/phone-4-mine.png" width="200" alt="끊은 뒤: 내 침묵 띠와 바이어 귀로 듣기"></p>
 
 ## 한 번 써 보면
 
