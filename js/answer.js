@@ -1,4 +1,4 @@
-import { genrankCategory } from './labels.js';
+import { genrankQuestion } from './labels.js';
 
 const escRe = (s) => s.replace(/[.*+?^${}()|[\]\\]/g, '\\$&');
 export const hasWord = (text, word) => new RegExp(`(^|[^a-z0-9])${escRe(String(word).toLowerCase())}($|[^a-z0-9])`, 'i').test(text);
@@ -131,7 +131,7 @@ export function pickAnswer(questions, names, key, others = [], allow = null) {
   const ranked = [...questions].sort((a, b) => (b.score ?? 0) - (a.score ?? 0));
   const make = (q, r, mode, quote) => ({
     mode, ai_id: r.model_id, ai: aiLabel(r.model_id), q: q.text, slug: q.slug, week: q.week_start,
-    at: String(r.measured_at).slice(0, 10), quote, link: genrankCategory('en', key),
+    at: String(r.measured_at).slice(0, 10), quote, link: genrankQuestion('en', q.slug),
   });
   let best = null;
   for (const [ai, pref] of AI_PREF.entries()) {

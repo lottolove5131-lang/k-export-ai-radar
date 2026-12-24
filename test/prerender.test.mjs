@@ -2,8 +2,8 @@ import { test } from 'node:test';
 import assert from 'node:assert/strict';
 import { readFileSync, readdirSync } from 'node:fs';
 
-test('첫 화면 HTML에 판정과 카테고리 카드가 미리 들어 있다', () => {
-  const html = readFileSync('index.html', 'utf8');
+test('근거 자료실 HTML에 판정과 카테고리 카드가 미리 들어 있다', () => {
+  const html = readFileSync('room.html', 'utf8');
   const index = JSON.parse(readFileSync('data/index.json', 'utf8'));
   assert.ok(!html.includes('불러오는 중'));
   assert.equal((html.match(/class="card card-/g) || []).length, index.categories.length);
@@ -25,7 +25,7 @@ test('빈 땅 체크리스트: 브랜드마다 정적 쪽이 있고 저장 데�
   const index = JSON.parse(readFileSync('data/index.json', 'utf8'));
   const list = prepList(index);
   assert.ok(list.length > 0);
-  const home = readFileSync('index.html', 'utf8');
+  const home = readFileSync('room.html', 'utf8');
   assert.ok(home.includes('href="prep/index.html"'));
   for (const p of list) {
     const page = readFileSync(`prep/${prepFile(p.key, p.brand)}`, 'utf8');
@@ -52,7 +52,7 @@ test('미국 AI 여권: 브랜드마다 정적 여권·도장 수·그림 파일
     assert.ok(page.includes('id="sheet"'), p.brand);
     assert.ok(existsSync(p.png), p.png);
   }
-  const home = readFileSync('index.html', 'utf8');
+  const home = readFileSync('room.html', 'utf8');
   assert.ok(home.includes('<article class="passport"'));
   assert.ok(home.includes(`여권 ${sum.length}장 중 ${sum.filter((p) => !p.listed).length}장`));
 });
@@ -67,7 +67,7 @@ test('오늘 할 일: 여권마다 인용 매체 한 곳과 실제 값이 채워
     assert.ok(mail[1].includes(`ranked #${p.kr_rank} in`), p.brand);
     assert.ok(!/@[a-z]/i.test(mail[1].replace(/https?:\/\/\S+/g, '')), `${p.brand}: 지어낸 이메일 주소 없음`);
   }
-  const home = readFileSync('index.html', 'utf8');
+  const home = readFileSync('room.html', 'utf8');
   assert.ok(home.indexOf('id="finder-q"') < home.indexOf('<article class="passport"'));
 });
 
@@ -79,10 +79,10 @@ test('대미 수출액(UN Comtrade)은 받은 값 그대로, 대응 없는 품�
   for (const r of trade.raw) assert.equal(trade.value_usd[r.cmdCode], r.primaryValue);
   assert.equal(trade.year, 2024);
   assert.match(trade.url, /reporterCode=410&partnerCode=842/);
-  const home = readFileSync('index.html', 'utf8');
+  const home = readFileSync('room.html', 'utf8');
   const top = home.indexOf('id="finder-q"');
   const tr = home.indexOf('class="pp-trade"');
-  assert.ok(top > 0 && tr > top, '수출 발견은 첫 화면 맨 위(고르기) 아래');
+  assert.ok(top > 0 && tr > top, '수출 표는 고르기 아래');
   assert.match(home, /브랜드 수출액이 아닙니다/);
   const mask = readFileSync('c/products-beauty-masks.html', 'utf8');
   assert.match(mask, /HS 3304\.99\) 2024년 한국 대미 수출 13\.1억 달러/);

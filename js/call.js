@@ -605,6 +605,7 @@ export function callCard(f, { base = '', brands = null, midHtml = '', exampleHtm
     <button type="button" class="call-accept" data-call-start>받기</button>
   </div>
   <div data-call-open>${openingLine(f)}</div>
+  <p class="call-micnote">마이크는 조용한 시간을 재는 데만 씁니다. 허용하지 않으면 「말 시작」 버튼으로 잽니다.</p>
   <div class="call-live" data-call-live aria-live="polite" hidden></div>
   ${midHtml}
   <p class="call-note">${BUYER.tag}. 미팅 전날 바이어 전화 한 통을 받아 서너 개 질문에 답해 연습합니다.</p>

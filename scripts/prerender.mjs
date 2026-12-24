@@ -4,7 +4,8 @@ import { formatWeek, formatMonthEdition } from '../js/labels.js';
 import { prepList, prepRows, prepSheet, prepView, prepHubView, prepFile, nextRefresh } from '../js/prep.js';
 import { tradeOf, tradeRows, tradeSection, tradeLine, findingHtml, tradeForCall, uniqueBrands } from '../js/trade.js';
 import { genrankCategory } from '../js/labels.js';
-import { callFacts, callCard, callTurn, exampleHtml } from '../js/call.js';
+import { callFacts, callCard, callTurn } from '../js/call.js';
+import { homePage } from '../js/home.js';
 import { passportOf, passportPage, passportBand, passportHub, passPath, verdictLine } from '../js/passport.js';
 
 const NO_PICTO = /\p{Extended_Pictographic}\uFE0F?\s?/gu;
@@ -32,7 +33,7 @@ const meta = (html, { title, desc, path, image = 'og.png' }) => {
 
 const index = JSON.parse(readFileSync('data/index.json', 'utf8'));
 const weeks = `북미 ${formatMonthEdition(index.na_week)} · 한국 ${formatWeek(index.kr_week)}`;
-const shell = readFileSync('index.html', 'utf8');
+const shell = readFileSync('room.html', 'utf8');
 
 const fill = (html, re, body) => {
   if (!re.test(html)) throw new Error(`표시 자리를 찾지 못했습니다: ${re}`);
@@ -75,11 +76,23 @@ let out = fill(shell, PRE_APP, `$1${home}$2`);
 const bigRow = TROWS.find((r) => r.n > 0);
 const bigKey = [...bigRow.keys].sort((a, b) => passports.filter((x) => x.s.key === b).length - passports.filter((x) => x.s.key === a).length)[0];
 const MAPPED = Object.values(HSMAP.categories).filter((m) => m.hs.length).length;
-out = fill(out, PRE_PP, `$1${passportBand(passports, sampleP, { callHtml: (mid) => callCard(factBy.get(`${sampleP.s.key}|${sampleP.s.brand}`), { brands: BRANDS, midHtml: mid, exampleHtml: exampleHtml(factBy.get(`${sampleP.s.key}|${sampleP.s.brand}`), ANSWERS[`${sampleP.s.key}|${sampleP.s.brand}`] || null, examplePicks(factBy.get(`${sampleP.s.key}|${sampleP.s.brand}`))) }), tradeHtml: tradeSection(TROWS, { mapped: MAPPED, total: Object.keys(CATS).length }), findHtml: findingHtml(TROWS, { weeks, enUrl: genrankCategory('en', bigKey), uniq: UNIQ }) })}$2`);
+const homeF = factBy.get(`${sampleP.s.key}|${sampleP.s.brand}`);
+const FIND = findingHtml(TROWS, { weeks, enUrl: genrankCategory('en', bigKey), uniq: UNIQ });
 const plist = prepList(index);
-out = meta(out, { title: '내일 만날 바이어가 오늘 밤 전화합니다 · GenRank 바이어 모의 통화와 AI 입국심사 여권', desc: `한국 소비재 ${UNIQ.total}개 브랜드(여권 ${FACTS.length}장)의 실제 GenRank.com 측정값으로 미국 바이어의 AI 압박 질문을 서너 번 리허설하고, 고른 답 그대로 영문 후속 메일과 미국 AI 여권을 만듭니다.`, path: '', image: passPath(sampleP.s.key, sampleP.s.brand) });
+out = fill(out, PRE_PP, `$1${passportBand(passports, sampleP, { tradeHtml: tradeSection(TROWS, { mapped: MAPPED, total: Object.keys(CATS).length }), findHtml: FIND })}$2`);
+out = meta(out, { title: '근거 자료실: 한국·미국 AI 추천 차이와 대미 수출액', desc: `바이어 모의 전화에 나오는 숫자의 근거입니다. 한국 브랜드 ${UNIQ.total}곳의 미국 AI 언급, 36개 품목의 한국·미국 순위, UN Comtrade 대미 수출액. 출처 GenRank.com`, path: 'room.html', image: passPath(sampleP.s.key, sampleP.s.brand) });
 out = fill(out, PRE_WEEKS, `$1${weeks}$2`);
-writeFileSync('index.html', out);
+writeFileSync('room.html', out);
+
+const orionF = FACTS.find((f) => ANSWERS[`${f.key}|${f.brand}`]?.mode === 'unnamed' && f.key === 'products-food-instant') || FACTS.find((f) => ANSWERS[`${f.key}|${f.brand}`]?.mode === 'unnamed');
+let first = readFileSync('scripts/home.template.html', 'utf8');
+first = first.replace('<!--home-->', () => homePage({
+  f: homeF, answer: ANSWERS[`${homeF.key}|${homeF.brand}`] || null,
+  orion: orionF ? { f: orionF, a: ANSWERS[`${orionF.key}|${orionF.brand}`] } : null,
+  brands: BRANDS, uniq: UNIQ, findHtml: FIND.replace('href="#trade-h"', 'href="room.html#trade-h"'), picks: examplePicks(homeF), weeks,
+}));
+first = meta(first, { title: '내일 만날 바이어가 오늘 밤 전화합니다 · 침묵을 재는 수출 상담 전화 연습', desc: `북미 바이어 미팅 전날 밤, 전화를 받고 영어 질문에 답하세요. 입을 떼기까지 몇 초 조용했는지 재고, 끊으면 영문 후속 메일이 나옵니다. 한국 소비재 브랜드 ${UNIQ.total}곳, 질문과 숫자의 출처 GenRank.com`, path: '', image: 'og.png' });
+writeFileSync('index.html', first);
 
 if (existsSync('c')) rmSync('c', { recursive: true });
 mkdirSync('c');
@@ -90,14 +103,14 @@ for (const f of readdirSync('data/categories')) {
   const c = JSON.parse(readFileSync(`data/categories/${f}`, 'utf8'));
   const body = detailView(c, { watching: false })
     .replace(/<button type="button" class="btn" data-copy>[\s\S]*?<\/button>\s*<button type="button" class="btn ghost" data-watch[^>]*>[\s\S]*?<\/button>/,
-      `<a class="btn" href="../#c/${key}">요약 복사·지켜보기는 여기서</a>`)
+      `<a class="btn" href="../room.html#c/${key}">요약 복사·지켜보기는 여기서</a>`)
     .replace(/href="#c\/([a-z0-9-]+)"/g, 'href="$1.html"')
     .replace(/href="#"/g, 'href="../index.html"')
     .replace(/href="prep\//g, 'href="../prep/');
   let page = shell.replace(PRE_PP, '$1$2')
-    .replace(/href="style\.css"/, 'href="../style.css"')
+    .replace(/href="(css\/|style\.css)/g, 'href="../$1')
     .replace(/<title>[\s\S]*?<\/title>/, `<title>${c.name_ko} — AI 입국심사</title>`)
-    .replace(/<a class="brand" href="#">/, '<a class="brand" href="../index.html">')
+    .replace(/<a class="brand" href="index\.html">/, '<a class="brand" href="../index.html">')
     .replace(/\s*<script type="module" src="js\/app\.js"><\/script>\s*<script type="module" src="js\/callui\.js"><\/script>/, '');
   page = meta(page, { title: `${c.name_ko} — 북미 AI 추천 속 한국 브랜드 · AI 입국심사`, desc: `${c.name_ko}(${c.name_en}): 북미 AI 추천 15위와 한국 AI 추천 10위, 한국 브랜드 판정, AI별 언급, 북미 AI 인용 사이트. 출처 GenRank.com`, path: `c/${key}.html` });
   const tl = tradeOf(key, HSMAP, TRADE);
@@ -108,8 +121,8 @@ for (const f of readdirSync('data/categories')) {
   n++;
 }
 const subShell = (title, desc, path, image) => meta(shell.replace(PRE_PP, '$1$2')
-  .replace(/href="style\.css"/, 'href="../style.css"')
-  .replace(/<a class="brand" href="#">/, '<a class="brand" href="../index.html">')
+  .replace(/href="(css\/|style\.css)/g, 'href="../$1')
+  .replace(/<a class="brand" href="index\.html">/, '<a class="brand" href="../index.html">')
   .replace(/\s*<script type="module" src="js\/app\.js"><\/script>\s*<script type="module" src="js\/callui\.js"><\/script>/, '\n  <script type="module" src="../js/callui.js"></script>'), { title, desc, path, image });
 if (existsSync('prep')) rmSync('prep', { recursive: true });
 mkdirSync('prep');

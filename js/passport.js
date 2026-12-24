@@ -229,25 +229,18 @@ function featured(items) {
 
 const FINDER = `<script>(function(){var q=document.getElementById('finder-q'),o=document.getElementById('finder-out');if(!q)return;var L=[].slice.call(document.querySelectorAll('#pick a')).map(function(a){return{h:a.getAttribute('href'),t:a.firstChild.textContent+' · '+a.dataset.c,k:(a.dataset.k||'')+' '+a.textContent}});q.addEventListener('input',function(){var v=q.value.trim().toLowerCase();o.innerHTML='';if(!v)return;L.filter(function(x){return x.k.toLowerCase().indexOf(v)>=0}).slice(0,8).forEach(function(x){var li=document.createElement('li'),a=document.createElement('a');a.href=x.h;a.textContent=x.t;li.appendChild(a);o.appendChild(li)});if(!o.children.length)o.innerHTML='<li>여권 86장 안에 없습니다</li>'})})()</script>`;
 
-const AGAIN = `<section class="again-box" data-again aria-label="지난 연습과 다음 측정">
-    <h2 class="again-h">지난 연습</h2>
-    <ol class="again-list" data-again-list><li class="none">아직 통화 기록이 없습니다. 받기를 누르고 서너 번 답하면 이 기기에 남습니다.</li></ol>
-    <p class="again-next">다음 측정: 한국 순위 매주 월요일 · 북미 도장 매달.</p>
-    <p class="again-diff" data-again-diff>바뀐 도장·순위: 처음 방문이라 이번 값을 기준으로 저장합니다.</p>
-    <p class="again-diff" data-again-fresh hidden></p>
-  </section>`;
-
-export function passportBand(items, sample, { base = '', tradeHtml = '', callHtml = '', findHtml = '' } = {}) {
+export function passportBand(items, sample, { base = '', tradeHtml = '', findHtml = '' } = {}) {
   const st = passportStats(items);
   const stingy = st.surfaces[0];
   const generous = st.surfaces.at(-1);
   const max = Math.max(...st.dist, 1);
   const cats = [...new Set(items.map((p) => p.s.key))];
   return `<section class="pp-home">
-  <h1 class="svc"><span class="svc-title">내일 만날 바이어가 오늘 밤 전화합니다</span>수출 담당자용 바이어 전화 연습, 영문 메일까지</h1>
+  <h1 class="svc"><span class="svc-title">근거 자료실</span>바이어가 전화에서 말한 숫자가 어디서 왔는지 봅니다</h1>
+  <p class="crumb"><a href="index.html">← 전화 받으러 가기</a></p>
   <p class="src-line"><b>출처: GenRank.com</b> 측정값과 AI 답변 원문 · <a href="https://www.genrank.com" target="_blank" rel="noopener">genrank.com</a></p>
-  ${typeof callHtml === 'function' ? callHtml(`${findHtml}${AGAIN}`) : `${findHtml}${callHtml}${AGAIN}`}
-  <p class="pp-kicker">통화 뒤에 나오는 근거 · 브랜드 여권</p>
+  ${findHtml}
+  <p class="pp-kicker">브랜드별 근거 · 여권</p>
   <p class="pp-lede pp-who">전화에서 받은 질문의 숫자가 여기 있습니다. 미국 AI 6곳이 우리 브랜드를 답에 꺼냈는지 도장으로 찍고, 오늘 할 일 한 가지와 인용 매체에 보낼 영문 메일 초안까지 이어 줍니다.</p>
   <form class="finder" role="search" onsubmit="return false">
     <label for="finder-q">브랜드 고르기 <small>브랜드 ${st.uniq.total}곳 · 여권 ${st.n}장 · 영문·한글</small></label>

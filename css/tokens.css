@@ -1,0 +1,18 @@
+:root {
+  --night: #12161a;
+  --night-2: #1d2329;
+  --night-3: #39424b;
+  --ivory: #f5f1e8;
+  --ivory-2: #bdb9ae;
+  --paper: #f7f5ef;
+  --ink: #17191c;
+  --ink-2: #5a5a55;
+  --hush: #ff6a4d;
+  --hush-ink: #b9331a;
+  --pick: #1f8a55;
+  --pick-2: #6fd6a0;
+  --hang: #c9302c;
+  --gutter: 22px;
+  --sans: "Pretendard Variable", Pretendard, "Apple SD Gothic Neo", "Malgun Gothic", "Noto Sans KR", system-ui, sans-serif;
+  --mono: "IBM Plex Mono", "Pretendard Variable", Pretendard, "Malgun Gothic", ui-monospace, Consolas, monospace;
+}
