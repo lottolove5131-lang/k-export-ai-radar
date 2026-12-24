@@ -6,11 +6,17 @@
 
 <p><img src="docs/phone-1-first.png" width="200" alt="첫 화면: 측정일, 두 도시와 4.0초의 빨간 전화선, 내 브랜드 고르기, 받기"> <img src="docs/phone-2-ear.png" width="200" alt="바이어 귀로 듣기: 1.9초째 조용합니다"> <img src="docs/phone-2-call.png" width="200" alt="통화 중: 침묵 초시계가 0.7초 선을 넘은 순간"> <img src="docs/phone-7-wrong.png" width="200" alt="미국 AI가 신라면을 틀리게 말한 답 3건: 원문, 확인한 사실, 전화에서 할 말"> <img src="docs/phone-8-names.png" width="200" alt="품목 비교: 마스크팩 답 24편 중 22편에 한국 브랜드, 바디케어와 베이스 메이크업 답 96편 중 0편"> <img src="docs/phone-5-word.png" width="200" alt="「Korean」이 든 질문의 답 6편 중 4편, 없는 질문의 답 42편 중 0편을 네모로 그린 화면"> <img src="docs/phone-6-plan.png" width="200" alt="미팅 날짜를 넣으면 전날 밤 9시 알림을 달력에 넣는 노란 구역"> <img src="docs/phone-3-mail.png" width="200" alt="끊은 뒤: 질문별 침묵 띠와 가장 긴 침묵"> <img src="docs/phone-4-mine.png" width="200" alt="끊은 뒤: 내 침묵 띠와 바이어 귀로 듣기"></p>
 
+## 측정값이 전화가 되는 길 (Round Lab, 스킨케어)
+
+| 1. GenRank.com 측정값 | 2. 바이어 질문 | 3. 내 침묵 | 4. 메일에 남는 줄 |
+|---|---|---|---|
+| 한국 AI 3위. 구글 AI 개요 0/8편, MS Copilot 0/8편, 나머지 네 AI 1/8편씩 | If you're number 3 in Korea, why do Google AI Overviews and Microsoft Copilot miss you? | 4.0초, 다시 받고 1.2초([합성 음성으로 잰 기록](docs/tape.md)) | Not yet mentioned by Google AI Overviews (0/8, 28% weight) and Microsoft Copilot (0/8, 8% weight). |
+
 ## 어디를 보면 되나
 
 | 볼 것 | 화면 | 코드 |
 |---|---|---|
-| 핵심 기능 | 첫 화면 「내 브랜드」를 바꾸면 바로 아래 측정값과 첫 질문이 바뀜, 「받기」, 끊고 남는 침묵 띠와 메일 | `js/callui.js` `js/call.js` |
+| 핵심 기능 | 첫 화면의 네 칸: GenRank.com 측정값과 AI 답변 원문 → 바이어 질문 → 내가 조용했던 초 → 메일에 남는 줄. 「내 브랜드」를 바꾸면 네 칸과 메일 전문이 함께 바뀌고, 「받기」를 누르면 그대로 전화가 옴 | `js/flow.js` `js/callui.js` `js/call.js` |
 | 데이터에서 찾은 것 | 첫 화면 아래 「틀리게 말한 답 14편 중 3편」, 「마스크팩 22편, 바디케어·베이스 메이크업 0편」, 「Korean」 유무, 54곳 중 32곳 | `js/wrong.js` `js/names.js` `js/word.js` `js/brandcheck.js` |
 | 다시 여는 때 | 첫 화면 맨 위의 다음 갱신일, 미팅 전날 밤 9시 달력, 지난번 내 초 | `js/plan.js` |
 | 디자인 | 아래 「디자인」의 화면 순서와 폭별 규칙 | `css/` [docs/phone-check.md](docs/phone-check.md) |
@@ -76,6 +82,8 @@
 | 20초 동안 조용함 | 20초에서 멈추고 답을 고르게 합니다 |
 | 복사나 그림 저장이 막힘 | 메일 글을 골라 두거나, 저장이 막혔다고 버튼에 적습니다 |
 
+말 시작은 정해 둔 크기가 아니라 질문이 나오는 동안 들은 방의 소리를 기준으로 찾습니다. 합성 음성 3종과 소음 3가지로 잰 흔들림은 [docs/voice-check.md](docs/voice-check.md)에 있습니다. 실제 사람 목소리로는 아직 재지 않았습니다.
+
 마이크 소리는 크기만 재고 버립니다. 녹음도 전송도 없습니다(`js/silence.js`에 전송 코드가 없는지 시험이 검사).
 
 ## 디자인
@@ -97,29 +105,33 @@
 y   16  높이  21  측정일과 다음 갱신일
 y   51  높이  83  제목
 y  146  높이  56  무엇을 하는 서비스인지 한 줄
-y  212  높이 222  두 도시 그림
-y  446  높이  50  바이어 귀로 듣기
-y  510  높이  52  내 브랜드 고르기
-y  572  높이  50  고른 브랜드의 측정값 한 줄
-y  635  높이  92  받기
-y  809  높이 296  바이어의 첫 질문
+y  212  높이 146  두 도시 그림
+y  366  높이  50  바이어 귀로 듣기
+y  430  높이  52  내 브랜드 고르기
+y  492  높이  50  고른 브랜드의 측정값 한 줄
+y  556  높이  77  그래서 바이어가 묻는 말
+y  648  높이  92  받기
+y  753  높이 928  측정값이 질문, 초, 메일이 되는 네 칸
 ------  y 844 첫 화면 끝
-y 1283  높이 717  틀리게 말한 AI 답
-y 2012  높이 392  미팅 날짜, 달력
-y 2404  높이 971  품목 비교
-y 3374  높이 984  「Korean」 유무
-y 4359  높이 964  끊고 남는 종이, 메일
-y 5387  높이 478  54곳 가운데 32곳
-y 5865  높이 970  브랜드 셋 비교
+y 1561  높이  77  메일에 남는 줄
+y 1695  높이  96  첫 질문, 마이크(접음)
+y 1906  높이 991  끊고 남는 종이
+y 2781  높이  54  메일 복사
+y 2897  높이 717  틀리게 말한 AI 답
+y 3626  높이 392  미팅 날짜, 달력
+y 4019  높이 971  품목 비교
+y 4989  높이 984  「Korean」 유무
+y 6037  높이 478  54곳 가운데 32곳
+y 6516  높이 970  브랜드 셋 비교
 ```
 
 폭이 바뀌면 이렇게 달라집니다.
 
 ```css
 :root { --night: #12161a; --ivory: #f5f1e8; --paper: #f7f5ef; --hush: #ff6a4d; --pick: #1a7a49; --dawn: #f4c95d; }
-/* 기본은 휴대폰 한 칸: 그림, 내 브랜드, 측정값, 받기가 위에서 아래로 */
+/* 기본은 휴대폰 한 칸: 그림, 내 브랜드, 측정값, 질문, 받기, 네 칸이 위에서 아래로 */
 @media (max-width: 599px) and (max-height: 700px) { .h-top > .ear .scene { width: 46%; } } /* 짧은 화면은 그림을 줄여 받기를 첫 화면에 둠 */
-@media (min-width: 960px) { .h-top { display: grid; grid-template-columns: 1.25fr 1fr; } } /* 넓은 화면은 왼쪽 그림, 오른쪽 전화 */
+@media (min-width: 960px) { .h-top { display: grid; grid-template-columns: 1fr 1.12fr; } } /* 넓은 화면은 왼쪽 그림, 오른쪽 전화, 네 칸은 아래에 가로로 */
 .h-pick select { min-height: 52px; font-size: 1rem; } /* 손가락 높이, iOS에서 확대되지 않는 16px */
 ```
 
@@ -135,13 +147,14 @@ y 5865  높이 970  브랜드 셋 비교
 | `js/names.js` `scripts/build-names.mjs` | 품목마다 한국 브랜드가 나온 답 세기, 집계표 만들기 |
 | `js/brandcheck.js` `js/wrong.js` | 브랜드를 모든 품목과 대조하기, 틀린 AI 답 |
 | `js/plan.js` | 미팅 날짜, 달력 파일 |
+| `js/flow.js` | 측정값, 질문, 초, 메일 줄을 잇는 첫 화면의 네 칸 |
 | `js/callui.js` | 통화 화면, 다시 받기, 그림 저장 |
 | `js/call.js` `js/answer.js` | 측정값에서 질문·답·메일 만들기 |
 | `js/home.js` `css/home.css` `css/call.css` | 첫 화면, 통화 화면 |
 | `scripts/prerender.mjs` | 첫 화면과 자료실을 HTML로 미리 그리기 |
 
 ```bash
-npm test          # 시험 85개
+npm test          # 시험 88개
 npm start         # http://localhost:8080
 npm run prerender # 저장 데이터로 화면 다시 그리기
 ```
