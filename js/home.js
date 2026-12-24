@@ -55,7 +55,7 @@ function heard(f, answer, orion) {
 }
 
 const others = (list) => (list.length < 2 ? '' : `<section class="h-three" aria-labelledby="th-h"><h2 id="th-h">같은 전화, 다른 첫 질문</h2>
-    <ul>${list.map((g) => `<li><button type="button" class="h-swap" data-swap="${esc(g.key)}|${esc(g.brand)}">${esc(g.brand)}로 받기</button><p lang="en">${esc(callTurn(g, []).buyer.en)}</p><p class="h-to">${summaryLine(g)}</p></li>`).join('')}</ul></section>`);
+    <ul>${list.map((g) => `<li><button type="button" class="h-swap" data-swap="${esc(g.key)}|${esc(g.brand)}">${esc(g.brand)} 전화 받기</button><p lang="en">${esc(callTurn(g, []).buyer.en)}</p><p class="h-to">${summaryLine(g)}</p></li>`).join('')}</ul></section>`);
 
 const why = () => `<section class="h-why" id="why" aria-labelledby="why-h"><h2 id="why-h">왜 발음이 아니라 침묵을 재나</h2>
     <p>전화에서는 얼굴이 안 보입니다. 듣는 사람은 말보다 먼저 조용한 시간을 듣습니다.</p>
