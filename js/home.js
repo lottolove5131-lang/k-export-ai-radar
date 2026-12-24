@@ -42,7 +42,7 @@ function result(f, answer, picks) {
   return `<section class="h-sheet" aria-labelledby="ex-h">
     <h2 id="ex-h">끊으면 이런 종이가 남습니다</h2>
     <div class="cs-tape"><p class="cs-tape-h">가장 긴 침묵 <b>${sec(top.ms)}초</b> <span>다시 ${sec(top.again)}초</span></p>${tapeSvg(EXAMPLE_GAPS, { label: '실제로 잰 침묵 띠' })}</div>
-    <details class="more"><summary>실제로 잰 초입니다. 어떻게 쟀나</summary><p class="h-tag">띠는 2026-12-24에 이 서비스로 ${esc(f.brand)} 전화를 받아 실제로 잰 초입니다. 답은 마이크 입력에 합성 음성을 넣었습니다(<a href="https://youtu.be/4QCAGd55cig" target="_blank" rel="noopener">이 초를 잰 통화 영상</a>, <a href="${DEMO_URL}" target="_blank" rel="noopener">지금 화면의 시연 영상</a>). 두 도시의 전화 목소리도 합성 음성입니다. 그 아래 짚은 말과 메일은 다른 답을 골랐을 때의 보기이고, 숫자는 GenRank.com 측정값입니다.</p></details>
+    <details class="more"><summary>실제로 잰 초입니다. 어떻게 쟀나</summary><p class="h-tag">띠는 2026-12-24에 이 서비스로 ${esc(f.brand)} 전화를 받아 실제로 잰 초입니다. 답은 마이크 입력에 합성 음성을 넣었습니다(<a href="https://github.com/lottolove5131-lang/k-export-ai-radar/blob/main/docs/tape.md" target="_blank" rel="noopener">이 초의 측정 기록</a>, <a href="${DEMO_URL}" target="_blank" rel="noopener">지금 화면의 시연 영상</a>은 따로 녹화해 초가 조금 다릅니다). 두 도시의 전화 목소리도 합성 음성입니다. 그 아래 짚은 말과 메일은 다른 답을 골랐을 때의 보기이고, 숫자는 GenRank.com 측정값입니다.</p></details>
     <ol class="h-next">
       <li><b>가장 오래 조용했던 질문만 다시 받습니다.</b> 줄어든 초가 띠 아래에 초록으로 겹쳐집니다.</li>
       <li><b>고르지 않은 말을 봅니다.</b> ${e.result.map((r) => `${esc(r.label)} ${r.ok ? '짚음' : '<mark>빠뜨림</mark>'}`).join(', ')}. 바이어 속마음(모의): 「${esc(thoughtLine(f, e))}」</li>
