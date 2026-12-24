@@ -6,6 +6,7 @@ import { tradeOf, tradeRows, tradeSection, tradeLine, findingHtml, tradeForCall,
 import { genrankCategory } from '../js/labels.js';
 import { callFacts, callCard, callTurn } from '../js/call.js';
 import { homePage } from '../js/home.js';
+import { wordFact } from '../js/word.js';
 import { passportOf, passportPage, passportBand, passportHub, passPath, verdictLine } from '../js/passport.js';
 
 const NO_PICTO = /\p{Extended_Pictographic}\uFE0F?\s?/gu;
@@ -56,7 +57,9 @@ for (const c of Object.values(CATS)) for (const row of prepRows(c)) {
 const TROWS = tradeRows(passports, CATS, HSMAP, TRADE);
 const TRADE_BY_KEY = tradeForCall(TROWS);
 const UNIQ = { ...uniqueBrands(passports), passports: passports.length };
-const FACTS = passports.map((p) => ({ ...callFacts(CATS[p.s.key], p), uniq: UNIQ, trade: TRADE_BY_KEY.get(p.s.key) || null }));
+const WORD = existsSync('data/korean_word.json') ? JSON.parse(readFileSync('data/korean_word.json', 'utf8')) : null;
+const wordOf = (f) => (WORD?.by?.[f.key]?.week === f.na_week ? wordFact(WORD, f.key, f.brand) : null);
+const FACTS = passports.map((p) => ({ ...callFacts(CATS[p.s.key], p), uniq: UNIQ, trade: TRADE_BY_KEY.get(p.s.key) || null })).map((f) => ({ ...f, word: wordOf(f) }));
 const factBy = new Map(FACTS.map((f) => [`${f.key}|${f.brand}`, f]));
 const BRANDS = FACTS.map((f) => ({ key: f.key, brand: f.brand, name_ko: f.name_ko }));
 writeFileSync('data/call.json', JSON.stringify(FACTS));
@@ -89,7 +92,7 @@ let first = readFileSync('scripts/home.template.html', 'utf8');
 first = first.replace('<!--home-->', () => homePage({
   f: homeF, answer: ANSWERS[`${homeF.key}|${homeF.brand}`] || null,
   orion: orionF ? { f: orionF, a: ANSWERS[`${orionF.key}|${orionF.brand}`] } : null,
-  brands: BRANDS, uniq: UNIQ, findHtml: FIND.replace('href="#trade-h"', 'href="room.html#trade-h"'), picks: examplePicks(homeF), weeks,
+  brands: BRANDS, uniq: UNIQ, word: homeF.word ? WORD : null, three: ['Round Lab|products-beauty-skincare', 'Hetbahn|products-food-instant', 'Cuckoo|products-home-appliances-small'].map((x) => factBy.get(x.split('|').reverse().join('|'))).filter(Boolean), findHtml: FIND.replace('href="#trade-h"', 'href="room.html#trade-h"'), picks: examplePicks(homeF), weeks,
 }));
 first = meta(first, { title: '내일 만날 바이어가 오늘 밤 전화합니다 · 침묵을 재는 수출 상담 전화 연습', desc: `북미 바이어 미팅 전날 밤, 전화를 받고 영어 질문에 답하세요. 입을 떼기까지 몇 초 조용했는지 재고, 끊으면 영문 후속 메일이 나옵니다. 한국 소비재 브랜드 ${UNIQ.total}곳, 질문과 숫자의 출처 GenRank.com`, path: '', image: 'og.png' });
 writeFileSync('index.html', first);

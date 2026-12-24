@@ -4,14 +4,17 @@
 
 **열기**: https://lottolove5131-lang.github.io/k-export-ai-radar/ (설치·로그인 없음)
 
-<p><img src="docs/phone-1-first.png" width="240" alt="첫 화면: 밤 전화와 받기 버튼"> <img src="docs/phone-2-call.png" width="240" alt="통화 중: 침묵 초시계가 0.7초 선을 넘은 순간"> <img src="docs/phone-3-mail.png" width="240" alt="끊은 뒤: 질문별 침묵 띠와 가장 긴 침묵"></p>
+<p><img src="docs/phone-1-first.png" width="200" alt="첫 화면: 뉴욕 아침의 바이어와 서울 밤의 나, 4.0초의 빨간 전화선"> <img src="docs/phone-2-ear.png" width="200" alt="바이어 귀로 듣기: 1.9초째 조용합니다"> <img src="docs/phone-2-call.png" width="200" alt="통화 중: 침묵 초시계가 0.7초 선을 넘은 순간"> <img src="docs/phone-4-mine.png" width="200" alt="끊은 뒤: 내 침묵 띠와 바이어 귀로 듣기"></p>
 
 ## 한 번 써 보면
 
+마이크를 켜기 전에도 됩니다. 첫 화면의 **「바이어 귀로 듣기」**를 누르면 4.0초 침묵과 1.2초 침묵을 견줘 들을 수 있습니다.
+
 1. 브랜드를 고르고 **받기**를 누릅니다. 바이어가 GenRank.com 측정값으로 묻습니다. 가운데 질문에서는 미국 AI의 **답변 원문**을 그대로 읽어 줍니다.
 2. 바이어 말이 끝난 순간부터 초가 올라갑니다. 내가 소리를 내면 멈춥니다. 0.7초를 넘기면 먼저 뗄 수 있는 짧은 첫마디가 뜹니다.
-3. 끊으면 **침묵 띠**가 나옵니다. 가장 오래 조용했던 질문 하나만 다시 받아 초를 줄입니다.
+3. 끊으면 **침묵 띠**가 나옵니다. **「바이어 귀로 듣기」**를 누르면 바이어 질문, 내가 조용했던 초, 첫마디가 실제 길이로 이어져 들립니다. 가장 오래 조용했던 질문 하나만 다시 받아 초를 줄입니다.
 4. 고른 말로 쓴 영문 메일을 복사하거나 메일 앱으로 엽니다.
+5. **미팅 날짜**를 넣으면 전날 밤 9시 알림을 달력 파일(.ics)로 받습니다. 다시 열면 며칠 남았는지와 지난번 내 초가 보입니다.
 
 ## 왜 침묵인가 (원문을 열어 확인한 자료)
 
@@ -33,8 +36,11 @@
 |---|---|---|
 | 「한국 3위인데 왜 이 AI에는 없나」 | `categories/{key}/rankings` `matrix` | `data/call.json` |
 | 읽어 주는 답변 원문과 질문별 링크 | `questions` `questions/results` | `data/answers.json` |
+| 「Korean」을 넣고 뺀 답의 차이 | `questions/results` | `data/korean_word.json` |
 | 답에 쓴 매체 이야기 | `categories/{key}/citations` | `data/categories/` |
 | 측정 주 | `runs` | 화면의 측정 표시 |
+
+**답변 원문을 세어 찾은 것**: 미국 AI의 스킨케어 답 48편에서 Round Lab은 「Which **Korean** skincare brands are the best?」라는 질문 하나에서만 나왔습니다(6편 중 4편). 「Korean」을 뺀 질문 7개의 답 42편에는 0번입니다. 순위표의 「북미 25위」만 봐서는 알 수 없습니다. 세는 코드는 `js/word.js`, 결과는 `data/korean_word.json`(24개 품목, 질문 194개, 답 1,162편)입니다. 「Korean」이 든 질문은 1개뿐이라 원인까지 증명한 것은 아닙니다.
 
 **엮어서 찾은 것**: 한국 AI가 꼽은 54곳 중 **40곳은 미국 AI 목록 어디에도 없습니다**. UN Comtrade 2024년 수출액과 겹치면, 대미 수출 13.1억 달러인 기초 화장품에서도 13곳 중 6곳이 없습니다. 계산은 [근거 자료실](https://lottolove5131-lang.github.io/k-export-ai-radar/room.html), 저장값과 API의 대조는 [docs/VERIFY.md](docs/VERIFY.md)에 있습니다. 한국 순위는 매주, 북미 답변은 매달 자동으로 다시 받습니다.
 
@@ -56,7 +62,8 @@
 
 장면은 둘입니다. 밤에 걸려 온 전화(**어두운 통화 화면**)와 끊고 남는 종이. 종이에 옮겨 적듯 띠와 메일만 남깁니다.
 
-- **색**: 빨강은 침묵, 초록은 입을 뗀 순간. 다른 뜻으로 쓰지 않습니다. 전부 `css/tokens.css`에 있습니다.
+- **그림**: 뉴욕 아침 9시의 바이어와 서울 밤 11시의 나를 전화선 하나가 잇습니다. 직접 그린 SVG(`js/scene.js`)이고, 빨간 줄의 길이가 곧 조용했던 초입니다.
+- **색**: 빨강은 침묵, 초록은 입을 뗀 순간, 노랑은 바이어 쪽. 다른 뜻으로 쓰지 않습니다. 전부 `css/tokens.css`에 있습니다.
 - **글꼴**: 문장은 Pretendard, 초와 시각은 IBM Plex Mono.
 - **여백**: 상자와 그림자를 쓰지 않고 간격과 가는 선으로만 나눕니다. 좌우 22px.
 - **엄지**: 통화 버튼은 모두 화면 맨 아래, 높이 52px 이상. 폭 7가지 측정표는 [docs/phone-check.md](docs/phone-check.md).
@@ -66,13 +73,16 @@
 | 파일 | 하는 일 |
 |---|---|
 | `js/silence.js` | 말 시작 찾기, 침묵 띠 그리기, 근거 문헌 |
+| `js/scene.js` `js/ear.js` | 두 도시 그림, 바이어 귀로 듣기 |
+| `js/word.js` | 답변 원문에서 「Korean」 유무별로 세기 |
+| `js/plan.js` | 미팅 날짜, 달력 파일 |
 | `js/callui.js` | 통화 화면, 다시 받기, 그림 저장 |
 | `js/call.js` `js/answer.js` | 측정값에서 질문·답·메일 만들기 |
 | `js/home.js` `css/home.css` `css/call.css` | 첫 화면, 통화 화면 |
 | `scripts/prerender.mjs` | 첫 화면과 자료실을 HTML로 미리 그리기 |
 
 ```bash
-npm test          # 시험 73개
+npm test          # 시험 77개
 npm start         # http://localhost:8080
 npm run prerender # 저장 데이터로 화면 다시 그리기
 ```

@@ -2,6 +2,10 @@ import { callTurn, callEnd, summaryLine, transcriptHtml, openingLine, thoughtLin
 import { buyerSpeech } from './answer.js';
 import { openMic, onsetAt, longest, gapLine, tapeSvg, shareLine, sec, measured, LINE_MS, CAP_MS, FIRST_WORDS } from './silence.js';
 
+import { earHtml } from './scene.js';
+import { stopEar } from './ear.js';
+import './plan.js';
+
 const state = new WeakMap();
 const cache = {};
 
@@ -303,6 +307,11 @@ function renderTurn(root, st) {
   focusFirst(el);
 }
 
+function earQ(st, pos) {
+  if (seqOf(st)[pos] === 'r') return st.ans.mode === 'named' ? 'Is that right?' : 'Your name is not in it.';
+  return callTurn(st.f, st.picks.slice(0, tIndex(st, pos))).buyer.en;
+}
+
 function renderEnd(root, st) {
   stopSpeech();
   clearInterval(st.timer);
@@ -336,6 +345,7 @@ function renderEnd(root, st) {
       <h2 class="cs-tape-h">${top ? `가장 긴 침묵 <b>${sec(top.ms)}초</b>` : '침묵을 재지 못했습니다'}${again != null ? ` <span>다시 ${sec(again)}초</span>` : ''}</h2>
       <p class="cs-tape-p">${esc(gapLine(top))}</p>
       ${tapeSvg(st.gaps)}
+      ${top && top.ms > LINE_MS ? `<h3 class="call-h">내 침묵을 바이어 귀로 <small>답 자리에는 추천 첫마디가 나옵니다</small></h3>${earHtml({ q: esc(earQ(st, top.n - 1)), a: esc(FIRST_WORDS[(top.n - 1) % FIRST_WORDS.length]), ms: top.ms, again: again ?? null })}` : ''}
       <p class="cs-tape-n">바이어 질문이 끝난 때부터 ${measured(st.gaps).some((g) => g.via === 'voice') ? '마이크에 목소리가 잡힌 때' : '「말 시작」이나 답을 누른 때'}까지입니다. 소리는 녹음하지도 보내지도 않았습니다.</p>
       <p class="cs-tape-a">${top && top.ms > LINE_MS ? `<button type="button" class="cs-redo" data-call-redo="${top.n - 1}">질문 ${top.n}만 다시 받기</button>` : ''}<button type="button" class="cs-save" data-call-save>침묵 띠 그림 저장</button></p>
     </section>
@@ -396,6 +406,7 @@ async function patient(root, job) {
 }
 
 async function start(root) {
+  stopEar();
   unlockVoice();
   const btn = root.querySelector('[data-call-start]');
   if (overlayOf(root) || btn.disabled) return;
@@ -430,6 +441,7 @@ async function start(root) {
 }
 
 function hang(root) {
+  stopEar();
   stopSpeech();
   const st = state.get(root);
   if (st) {
@@ -454,6 +466,7 @@ function hang(root) {
 }
 
 async function redo(root, st, pos) {
+  stopEar();
   const el = overlayOf(root);
   const btn = el.querySelector('[data-call-redo]');
   if (btn.disabled) return;
@@ -621,6 +634,15 @@ document.addEventListener('click', async (e) => {
   }
 });
 
+document.addEventListener('click', (e) => {
+  const b = e.target.closest('[data-swap]');
+  if (!b) return;
+  const sel = document.querySelector('[data-call-brand]');
+  sel.value = b.dataset.swap;
+  sel.dispatchEvent(new Event('change', { bubbles: true }));
+  sel.closest('[data-call]').querySelector('.h-phone').scrollIntoView({ block: 'start' });
+});
+
 document.addEventListener('submit', (e) => {
   const form = e.target.closest('[data-call-fix]');
   if (!form) return;
@@ -654,5 +676,8 @@ document.addEventListener('change', async (e) => {
   (root.querySelector('[data-call-script]') || document.querySelector('[data-call-script]')).innerHTML = transcriptHtml(f);
   const open = root.querySelector('[data-call-open]');
   if (open) open.innerHTML = openingLine(f);
+  stopEar();
+  const earLine = root.querySelector(':scope > .ear [data-ear-q]');
+  if (earLine) earLine.textContent = callTurn(f, []).buyer.en;
   (root.querySelector('.call-script summary small') || document.querySelector('.call-script summary small')).textContent = `${f.brand} · 선택지를 첫 번째로 고른 한 편`;
 });

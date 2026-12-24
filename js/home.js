@@ -1,5 +1,7 @@
-import { esc, callEnd, thoughtLine, transcriptHtml, summaryLine, openingLine, mailtoOf, BUYER } from './call.js';
-import { REFS, tapeSvg, longest, sec } from './silence.js';
+import { esc, callEnd, callTurn, thoughtLine, transcriptHtml, summaryLine, openingLine, mailtoOf, BUYER } from './call.js';
+import { REFS, FIRST_WORDS, tapeSvg, longest, sec } from './silence.js';
+import { earHtml } from './scene.js';
+import { wordSection } from './word.js';
 import { genrankCategory, genrankQuestion } from './labels.js';
 
 export const EXAMPLE_GAPS = [
@@ -11,8 +13,11 @@ export const EXAMPLE_GAPS = [
 
 const brandSelect = (f, brands) => `<label class="h-pick"><span>어느 브랜드로 받을까요</span><select data-call-brand aria-label="전화받을 브랜드">${brands.map((b) => `<option value="${esc(b.key)}|${esc(b.brand)}"${b.key === f.key && b.brand === f.brand ? ' selected' : ''}>${esc(b.brand)} · ${esc(b.name_ko)}</option>`).join('')}</select></label>`;
 
-function phone(f, brands) {
-  return `<div class="h-phone">
+function phone(f, brands, picks) {
+  const top = longest(EXAMPLE_GAPS);
+  const q = callTurn(f, (picks || []).slice(0, 1)).buyer.en;
+  return `${earHtml({ q: esc(q), a: esc(FIRST_WORDS[2]), ms: top.ms, again: top.again })}
+  <div class="h-phone">
     <div class="h-who"><p class="h-ring">전화 옴</p><p class="h-name">${esc(BUYER.name)}</p><p class="h-role">${esc(BUYER.role)} · 모의 통화</p></div>
     <button type="button" class="call-accept" data-call-start>받기</button>
     <p class="h-mic">마이크는 조용한 시간을 재는 데만 씁니다. 녹음하거나 보내지 않습니다. 허용하지 않으면 「말 시작」 버튼으로 잽니다.</p>
@@ -37,8 +42,8 @@ function result(f, answer, picks) {
       <li><b>빠뜨린 말을 봅니다.</b> ${e.result.map((r) => `${esc(r.label)} ${r.ok ? '짚음' : '<mark>빠뜨림</mark>'}`).join(', ')}. 바이어 속마음(모의): 「${esc(thoughtLine(f, e))}」</li>
       <li><b>후속 메일을 보냅니다.</b> 고른 말 그대로 쓴 영문 초안입니다. [ ]만 채우세요.</li>
     </ol>
-    <pre class="call-mail" lang="en" id="ex-mail">${esc(e.mail)}</pre>
     <p class="h-mailto"><button type="button" class="h-btn" data-ex-copy="ex-mail">메일 복사</button><a class="h-btn line" href="${esc(mt.href)}">메일 앱으로 열기</a></p>
+    <pre class="call-mail h-mail" lang="en" id="ex-mail" tabindex="0" aria-label="영문 후속 메일">${esc(e.mail)}</pre>
   </section>`;
 }
 
@@ -49,29 +54,35 @@ function heard(f, answer, orion) {
     <div class="h-quotes">${card(f, answer)}${orion ? card(orion.f, orion.a) : ''}</div></section>`;
 }
 
+const others = (list) => (list.length < 2 ? '' : `<section class="h-three" aria-labelledby="th-h"><h2 id="th-h">같은 전화, 다른 첫 질문</h2>
+    <ul>${list.map((g) => `<li><button type="button" class="h-swap" data-swap="${esc(g.key)}|${esc(g.brand)}">${esc(g.brand)}로 받기</button><p lang="en">${esc(callTurn(g, []).buyer.en)}</p><p class="h-to">${summaryLine(g)}</p></li>`).join('')}</ul></section>`);
+
 const why = () => `<section class="h-why" id="why" aria-labelledby="why-h"><h2 id="why-h">왜 발음이 아니라 침묵을 재나</h2>
     <p>전화에서는 얼굴이 안 보입니다. 듣는 사람은 말보다 먼저 조용한 시간을 듣습니다.</p>
     <ol class="h-refs">${REFS.map((r) => `<li><p>${esc(r.ko)}</p><p class="h-ref"><b>${esc(r.use)}</b> ${esc(r.who)} (${r.year}), <a href="${esc(r.url)}" target="_blank" rel="noopener">${esc(r.title)}</a>, ${esc(r.where)}</p></li>`).join('')}</ol>
     <p class="h-limit">한계도 적습니다. 위 실험은 요청·제안에 대한 짧은 답을 다뤘고 독일어·네덜란드어 자료가 섞여 있습니다. 숫자를 묻는 바이어 질문은 더 오래 걸리는 것이 보통이라, 0.7초는 합격선이 아니라 눈금입니다. 지난번 내 초와 견주세요.</p></section>`;
 
 const again = (next) => `<section class="h-again" data-again aria-labelledby="ag-h"><h2 id="ag-h">지난번 내 초를 줄이러 다시 옵니다</h2>
+    <div class="h-plan" data-plan><label>바이어 미팅 날짜 <input type="date"></label><button type="button" class="h-btn" data-plan-ics disabled>전날 밤 9시, 달력에 넣기</button><p data-plan-line>날짜를 넣으면 전날 밤 9시 알림이 달력에 들어가고, 다시 열 때 며칠 남았는지 보입니다.</p></div>
     <p>월요일마다 한국 순위가, 달마다 북미 답변이 새로 들어와 바이어 질문이 바뀝니다. 바뀐 질문에 지난번보다 빨리 입을 떼면 됩니다.</p>
     <ol data-again-list><li class="none">첫 통화를 끊으면 날짜와 가장 긴 침묵이 이 기기에 남고, 다음 통화 때 견줄 수 있습니다.</li></ol>
     <p>다음 측정: 한국 순위 매주 월요일, 북미 답변 매달.${next ? ` ${esc(next)}` : ''}</p>
     <p data-again-diff></p></section>`;
 
-export function homePage({ f, answer, orion, brands, uniq, findHtml, picks, weeks }) {
+export function homePage({ f, answer, orion, brands, uniq, findHtml, picks, weeks, word = null, three = [] }) {
   return `<section class="call h-top" data-call data-key="${esc(f.key)}" data-brand="${esc(f.brand)}" data-base="" aria-label="바이어 모의 전화">
     <div class="h-head">
       <h1>내일 만날 바이어가 오늘 밤 전화합니다</h1>
-      <p class="svc">영어 질문을 듣고 입을 떼기까지 <b>몇 초 조용한지</b> 재는 수출 담당자용 전화 연습입니다. 끊으면 영문 메일이 남습니다.</p>
+      <p class="svc">영어 질문 뒤 <b>몇 초 조용한지</b> 재는 수출 담당자용 전화 연습입니다. 끊으면 영문 메일이 남습니다.</p>
     </div>
-    ${phone(f, brands)}
+    ${phone(f, brands, picks)}
   </section>
   <p class="h-src"><b>출처: GenRank.com</b> <a href="${genrankCategory('en', f.key)}" target="_blank" rel="noopener">북미 순위</a> <a href="${genrankCategory('ko', f.key)}" target="_blank" rel="noopener">한국 순위</a> <span>${esc(weeks)}</span></p>
   ${again()}
+  ${word ? wordSection(word, f, Object.fromEntries(brands.map((b) => [b.key, b.name_ko]))) : ''}
   ${result(f, answer, picks)}
   <section class="h-find">${findHtml}<p class="h-find-n">그래서 이 ${uniq.unlisted}곳의 담당자는 전화에서 「왜 미국 AI에는 안 나오느냐」는 질문을 받습니다. 순위표에서는 이 질문을 연습할 수 없습니다.</p></section>
+  ${others(three)}
   ${heard(f, answer, orion)}
   ${why()}
   <section class="h-room"><h2>더 볼 자료</h2><ul>

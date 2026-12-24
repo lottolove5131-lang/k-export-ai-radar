@@ -85,3 +85,29 @@ h2 { font-size: 1.42rem; line-height: 1.35; letter-spacing: -.03em; }
 @media (max-width: 350px) { .h-mailto { grid-template-columns: 1fr; } .call-accept { width: 80px; height: 80px; } }
 @media (prefers-reduced-motion: reduce) { .call-accept { animation: none; } }
 @media print { .h-top { display: none; } }
+
+.h-word, .h-three { width: 100%; max-width: 664px; margin-inline: auto; padding: 44px var(--gutter) 0; }
+.h-word > p, .h-three > p { margin-top: 10px; }
+.w-table { width: 100%; margin-top: 18px; border-collapse: collapse; font-size: .92rem; }
+.w-table caption { text-align: left; font-size: .82rem; color: var(--ink-2); padding-bottom: 6px; }
+.w-table th { text-align: left; font-weight: 600; padding: 7px 8px 7px 0; border-top: 1px solid #d9d5c9; }
+.w-table td { width: 33%; padding: 7px 0 7px 8px; border-top: 1px solid #d9d5c9; }
+.w-bar { display: block; font: 500 .86rem/1.5 var(--mono); color: var(--ink-2); }
+.w-bar::after { content: ""; display: block; width: max(var(--w), 1px); height: 5px; margin-top: 3px; background: currentColor; }
+.w-bar b { color: var(--ink); }
+.w-bar.in { color: var(--pick); }
+.w-bar.out { color: var(--hush-ink); }
+.h-say { margin-top: 18px !important; padding: 16px 0; border-block: 2px solid var(--ink); }
+.h-say span { display: block; margin: 4px 0; font-size: 1.16rem; line-height: 1.45; font-weight: 600; }
+.h-say em { font-style: normal; color: var(--hush-ink); }
+.h-say small { color: var(--ink-2); }
+.h-plan { display: grid; gap: 10px; margin: 14px 0 18px; }
+.h-plan label { display: flex; align-items: center; justify-content: space-between; gap: 12px; font-weight: 700; }
+.h-plan input { min-height: 48px; min-width: 160px; padding: 0 10px; font: 600 1rem/1 var(--mono); color: var(--ink); background: #fff; border: 1px solid var(--ink-2); border-radius: 4px; }
+.h-plan .h-btn:disabled { background: transparent; color: var(--ink-2); border-color: #c9c5b8; cursor: default; }
+.h-mail { max-height: 300px; overflow: auto; }
+.h-three ul { margin-top: 8px; display: grid; }
+.h-three li { padding: 18px 0; border-top: 1px solid #d9d5c9; }
+.h-three li p { margin-top: 8px; }
+.h-three li p:nth-of-type(1) { font-size: 1.08rem; line-height: 1.45; font-weight: 600; }
+.h-swap { min-height: 46px; padding: 0 16px; border: 2px solid var(--pick); border-radius: 23px; background: none; color: #17683f; font: 700 .96rem/1 var(--sans); cursor: pointer; }

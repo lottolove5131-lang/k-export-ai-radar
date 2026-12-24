@@ -1,0 +1,753 @@
+{
+ "source": "GenRank.com API v2 /questions/results",
+ "language": "en",
+ "names": 128,
+ "all": {
+  "questions": 194,
+  "answers": 1162,
+  "named": 149
+ },
+ "asked": {
+  "questions": 1,
+  "answers": 6,
+  "named": 6
+ },
+ "plain": {
+  "questions": 193,
+  "answers": 1156,
+  "named": 143
+ },
+ "by": {
+  "products-baby-care": {
+   "week": "2026-11-29",
+   "asked": {
+    "questions": 0,
+    "answers": 0,
+    "named": 0
+   },
+   "plain": {
+    "questions": 8,
+    "answers": 48,
+    "named": 0
+   },
+   "question": null,
+   "brands": {
+    "Atopalm": {
+     "asked": 0,
+     "plain": 0
+    },
+    "Illiyoon": {
+     "asked": 0,
+     "plain": 0
+    }
+   }
+  },
+  "products-beauty-base-makeup": {
+   "week": "2026-11-29",
+   "asked": {
+    "questions": 0,
+    "answers": 0,
+    "named": 0
+   },
+   "plain": {
+    "questions": 7,
+    "answers": 42,
+    "named": 0
+   },
+   "question": null,
+   "brands": {
+    "Jung Saem Mool": {
+     "asked": 0,
+     "plain": 0
+    },
+    "Hera": {
+     "asked": 0,
+     "plain": 0
+    },
+    "Clio": {
+     "asked": 0,
+     "plain": 0
+    }
+   }
+  },
+  "products-beauty-bath": {
+   "week": "2026-11-29",
+   "asked": {
+    "questions": 0,
+    "answers": 0,
+    "named": 0
+   },
+   "plain": {
+    "questions": 9,
+    "answers": 54,
+    "named": 0
+   },
+   "question": null,
+   "brands": {
+    "Illiyoon": {
+     "asked": 0,
+     "plain": 0
+    },
+    "Kundal": {
+     "asked": 0,
+     "plain": 0
+    },
+    "Derma:B": {
+     "asked": 0,
+     "plain": 0
+    }
+   }
+  },
+  "products-beauty-cleansing": {
+   "week": "2026-11-29",
+   "asked": {
+    "questions": 0,
+    "answers": 0,
+    "named": 0
+   },
+   "plain": {
+    "questions": 6,
+    "answers": 36,
+    "named": 7
+   },
+   "question": null,
+   "brands": {
+    "Beplain": {
+     "asked": 0,
+     "plain": 0
+    },
+    "Banila Co": {
+     "asked": 0,
+     "plain": 4
+    },
+    "Round Lab": {
+     "asked": 0,
+     "plain": 0
+    },
+    "Dr.G": {
+     "asked": 0,
+     "plain": 0
+    }
+   }
+  },
+  "products-beauty-haircare": {
+   "week": "2026-11-29",
+   "asked": {
+    "questions": 0,
+    "answers": 0,
+    "named": 0
+   },
+   "plain": {
+    "questions": 10,
+    "answers": 60,
+    "named": 0
+   },
+   "question": null,
+   "brands": {
+    "Dashu": {
+     "asked": 0,
+     "plain": 0
+    },
+    "Mise en Scene": {
+     "asked": 0,
+     "plain": 0
+    }
+   }
+  },
+  "products-beauty-lip": {
+   "week": "2026-11-29",
+   "asked": {
+    "questions": 0,
+    "answers": 0,
+    "named": 0
+   },
+   "plain": {
+    "questions": 5,
+    "answers": 30,
+    "named": 6
+   },
+   "question": null,
+   "brands": {
+    "Tonymoly": {
+     "asked": 0,
+     "plain": 0
+    },
+    "Peripera": {
+     "asked": 0,
+     "plain": 0
+    },
+    "Etude": {
+     "asked": 0,
+     "plain": 0
+    },
+    "Romand": {
+     "asked": 0,
+     "plain": 1
+    },
+    "Hera": {
+     "asked": 0,
+     "plain": 0
+    },
+    "Torriden": {
+     "asked": 0,
+     "plain": 0
+    }
+   }
+  },
+  "products-beauty-masks": {
+   "week": "2026-11-29",
+   "asked": {
+    "questions": 0,
+    "answers": 0,
+    "named": 0
+   },
+   "plain": {
+    "questions": 4,
+    "answers": 24,
+    "named": 21
+   },
+   "question": null,
+   "brands": {
+    "Beplain": {
+     "asked": 0,
+     "plain": 0
+    },
+    "Torriden": {
+     "asked": 0,
+     "plain": 0
+    },
+    "Abib": {
+     "asked": 0,
+     "plain": 0
+    }
+   }
+  },
+  "products-beauty-moisturizer": {
+   "week": "2026-11-29",
+   "asked": {
+    "questions": 0,
+    "answers": 0,
+    "named": 0
+   },
+   "plain": {
+    "questions": 6,
+    "answers": 36,
+    "named": 2
+   },
+   "question": null,
+   "brands": {
+    "Aestura": {
+     "asked": 0,
+     "plain": 0
+    },
+    "Illiyoon": {
+     "asked": 0,
+     "plain": 0
+    },
+    "S.Nature": {
+     "asked": 0,
+     "plain": 0
+    },
+    "Torriden": {
+     "asked": 0,
+     "plain": 0
+    },
+    "Dr.G": {
+     "asked": 0,
+     "plain": 0
+    },
+    "Sulwhasoo": {
+     "asked": 0,
+     "plain": 0
+    },
+    "Tonymoly": {
+     "asked": 0,
+     "plain": 0
+    }
+   }
+  },
+  "products-beauty-scalp": {
+   "week": "2026-11-29",
+   "asked": {
+    "questions": 0,
+    "answers": 0,
+    "named": 0
+   },
+   "plain": {
+    "questions": 6,
+    "answers": 36,
+    "named": 0
+   },
+   "question": null,
+   "brands": {
+    "Labo-H": {
+     "asked": 0,
+     "plain": 0
+    },
+    "Ryo": {
+     "asked": 0,
+     "plain": 0
+    },
+    "Dr.ForHair": {
+     "asked": 0,
+     "plain": 0
+    },
+    "Round Lab": {
+     "asked": 0,
+     "plain": 0
+    },
+    "Aromatica": {
+     "asked": 0,
+     "plain": 0
+    }
+   }
+  },
+  "products-beauty-serum": {
+   "week": "2026-11-29",
+   "asked": {
+    "questions": 0,
+    "answers": 0,
+    "named": 0
+   },
+   "plain": {
+    "questions": 6,
+    "answers": 36,
+    "named": 14
+   },
+   "question": null,
+   "brands": {
+    "IOPE": {
+     "asked": 0,
+     "plain": 0
+    },
+    "Torriden": {
+     "asked": 0,
+     "plain": 0
+    },
+    "Goodal": {
+     "asked": 0,
+     "plain": 0
+    },
+    "Innisfree": {
+     "asked": 0,
+     "plain": 1
+    },
+    "Round Lab": {
+     "asked": 0,
+     "plain": 0
+    }
+   }
+  },
+  "products-beauty-skincare": {
+   "week": "2026-11-29",
+   "asked": {
+    "questions": 1,
+    "answers": 6,
+    "named": 6
+   },
+   "plain": {
+    "questions": 7,
+    "answers": 42,
+    "named": 8
+   },
+   "question": {
+    "slug": "korean-skincare-brands",
+    "text": "Which Korean skincare brands are the best?"
+   },
+   "brands": {
+    "Aestura": {
+     "asked": 3,
+     "plain": 2
+    },
+    "Torriden": {
+     "asked": 4,
+     "plain": 0
+    },
+    "Round Lab": {
+     "asked": 4,
+     "plain": 0
+    },
+    "Dr.G": {
+     "asked": 0,
+     "plain": 0
+    },
+    "Sulwhasoo": {
+     "asked": 5,
+     "plain": 1
+    },
+    "IOPE": {
+     "asked": 0,
+     "plain": 0
+    },
+    "Illiyoon": {
+     "asked": 1,
+     "plain": 0
+    }
+   }
+  },
+  "products-beauty-suncare": {
+   "week": "2026-11-29",
+   "asked": {
+    "questions": 0,
+    "answers": 0,
+    "named": 0
+   },
+   "plain": {
+    "questions": 9,
+    "answers": 54,
+    "named": 11
+   },
+   "question": null,
+   "brands": {
+    "Round Lab": {
+     "asked": 0,
+     "plain": 4
+    },
+    "Goodal": {
+     "asked": 0,
+     "plain": 0
+    },
+    "Dr.G": {
+     "asked": 0,
+     "plain": 0
+    },
+    "Aestura": {
+     "asked": 0,
+     "plain": 0
+    }
+   }
+  },
+  "products-beauty-toner": {
+   "week": "2026-11-29",
+   "asked": {
+    "questions": 0,
+    "answers": 0,
+    "named": 0
+   },
+   "plain": {
+    "questions": 4,
+    "answers": 24,
+    "named": 15
+   },
+   "question": null,
+   "brands": {
+    "Tonymoly": {
+     "asked": 0,
+     "plain": 0
+    },
+    "Beplain": {
+     "asked": 0,
+     "plain": 0
+    },
+    "Round Lab": {
+     "asked": 0,
+     "plain": 2
+    },
+    "Abib": {
+     "asked": 0,
+     "plain": 1
+    },
+    "Torriden": {
+     "asked": 0,
+     "plain": 1
+    }
+   }
+  },
+  "products-food-condiments": {
+   "week": "2026-11-29",
+   "asked": {
+    "questions": 0,
+    "answers": 0,
+    "named": 0
+   },
+   "plain": {
+    "questions": 10,
+    "answers": 59,
+    "named": 1
+   },
+   "question": null,
+   "brands": {
+    "Chung Jung One": {
+     "asked": 0,
+     "plain": 0
+    },
+    "Sempio": {
+     "asked": 0,
+     "plain": 1
+    },
+    "Buldak": {
+     "asked": 0,
+     "plain": 0
+    },
+    "Ottogi": {
+     "asked": 0,
+     "plain": 0
+    }
+   }
+  },
+  "products-food-energy-drinks": {
+   "week": "2026-11-29",
+   "asked": {
+    "questions": 0,
+    "answers": 0,
+    "named": 0
+   },
+   "plain": {
+    "questions": 9,
+    "answers": 54,
+    "named": 0
+   },
+   "question": null,
+   "brands": {
+    "Hot6": {
+     "asked": 0,
+     "plain": 0
+    },
+    "Bacchus": {
+     "asked": 0,
+     "plain": 0
+    }
+   }
+  },
+  "products-food-frozen": {
+   "week": "2026-11-29",
+   "asked": {
+    "questions": 0,
+    "answers": 0,
+    "named": 0
+   },
+   "plain": {
+    "questions": 8,
+    "answers": 48,
+    "named": 0
+   },
+   "question": null,
+   "brands": {
+    "Lalasweet": {
+     "asked": 0,
+     "plain": 0
+    },
+    "Melona": {
+     "asked": 0,
+     "plain": 0
+    }
+   }
+  },
+  "products-food-instant": {
+   "week": "2026-11-29",
+   "asked": {
+    "questions": 0,
+    "answers": 0,
+    "named": 0
+   },
+   "plain": {
+    "questions": 10,
+    "answers": 60,
+    "named": 17
+   },
+   "question": null,
+   "brands": {
+    "Hetbahn": {
+     "asked": 0,
+     "plain": 0
+    },
+    "Ottogi": {
+     "asked": 0,
+     "plain": 3
+    },
+    "CJ": {
+     "asked": 0,
+     "plain": 0
+    }
+   }
+  },
+  "products-food-snacks": {
+   "week": "2026-11-29",
+   "asked": {
+    "questions": 0,
+    "answers": 0,
+    "named": 0
+   },
+   "plain": {
+    "questions": 10,
+    "answers": 60,
+    "named": 1
+   },
+   "question": null,
+   "brands": {
+    "Lotte": {
+     "asked": 0,
+     "plain": 0
+    },
+    "Nongshim": {
+     "asked": 0,
+     "plain": 0
+    },
+    "Orion": {
+     "asked": 0,
+     "plain": 0
+    }
+   }
+  },
+  "products-food-tea": {
+   "week": "2026-11-29",
+   "asked": {
+    "questions": 0,
+    "answers": 0,
+    "named": 0
+   },
+   "plain": {
+    "questions": 9,
+    "answers": 54,
+    "named": 0
+   },
+   "question": null,
+   "brands": {
+    "Osulloc": {
+     "asked": 0,
+     "plain": 0
+    },
+    "Maxim": {
+     "asked": 0,
+     "plain": 0
+    },
+    "Teazen": {
+     "asked": 0,
+     "plain": 0
+    }
+   }
+  },
+  "products-home-air": {
+   "week": "2026-11-29",
+   "asked": {
+    "questions": 0,
+    "answers": 0,
+    "named": 0
+   },
+   "plain": {
+    "questions": 10,
+    "answers": 59,
+    "named": 24
+   },
+   "question": null,
+   "brands": {
+    "LG": {
+     "asked": 0,
+     "plain": 6
+    },
+    "Samsung": {
+     "asked": 0,
+     "plain": 0
+    },
+    "Navien": {
+     "asked": 0,
+     "plain": 0
+    }
+   }
+  },
+  "products-home-appliances-small": {
+   "week": "2026-11-29",
+   "asked": {
+    "questions": 0,
+    "answers": 0,
+    "named": 0
+   },
+   "plain": {
+    "questions": 12,
+    "answers": 72,
+    "named": 10
+   },
+   "question": null,
+   "brands": {
+    "Minix": {
+     "asked": 0,
+     "plain": 0
+    },
+    "Cuckoo": {
+     "asked": 0,
+     "plain": 6
+    },
+    "Hurom": {
+     "asked": 0,
+     "plain": 0
+    }
+   }
+  },
+  "products-home-cookware": {
+   "week": "2026-11-29",
+   "asked": {
+    "questions": 0,
+    "answers": 0,
+    "named": 0
+   },
+   "plain": {
+    "questions": 11,
+    "answers": 66,
+    "named": 0
+   },
+   "question": null,
+   "brands": {
+    "Hanil": {
+     "asked": 0,
+     "plain": 0
+    }
+   }
+  },
+  "products-home-vacuums": {
+   "week": "2026-11-29",
+   "asked": {
+    "questions": 0,
+    "answers": 0,
+    "named": 0
+   },
+   "plain": {
+    "questions": 11,
+    "answers": 66,
+    "named": 5
+   },
+   "question": null,
+   "brands": {
+    "LG": {
+     "asked": 0,
+     "plain": 0
+    },
+    "Samsung": {
+     "asked": 0,
+     "plain": 5
+    }
+   }
+  },
+  "products-home-water-purifiers": {
+   "week": "2026-11-29",
+   "asked": {
+    "questions": 0,
+    "answers": 0,
+    "named": 0
+   },
+   "plain": {
+    "questions": 6,
+    "answers": 36,
+    "named": 1
+   },
+   "question": null,
+   "brands": {
+    "Coway": {
+     "asked": 0,
+     "plain": 0
+    },
+    "SK Magic": {
+     "asked": 0,
+     "plain": 0
+    },
+    "LG": {
+     "asked": 0,
+     "plain": 0
+    },
+    "Cuckoo": {
+     "asked": 0,
+     "plain": 0
+    }
+   }
+  }
+ }
+}

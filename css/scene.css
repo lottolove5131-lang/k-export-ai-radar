@@ -1,0 +1,30 @@
+.ear { width: 100%; max-width: 720px; margin: 18px auto 0; display: grid; gap: 12px; }
+.scene { display: block; width: 100%; height: auto; }
+.sc-n { font: 600 46px/1 var(--mono); letter-spacing: -3px; fill: var(--hush); text-anchor: middle; }
+.sc-u { font: 600 12px/1 var(--sans); fill: var(--ivory); text-anchor: middle; }
+.sc-b, .sc-g, .sc-w { fill: none; stroke-width: 3; stroke-linecap: round; }
+.sc-b { stroke: var(--dawn); }
+.sc-g { stroke: var(--pick-2); }
+.sc-w { stroke: var(--night-3); stroke-width: 2; }
+.sc-r { fill: var(--hush); }
+.ear-cap { font-size: .92rem; line-height: 1.5; color: var(--ivory); }
+.ear-cap i { font-style: normal; font-weight: 700; color: var(--hush); white-space: nowrap; }
+.ear[data-step] .ear-cap > * { opacity: .32; }
+.ear[data-step="q"] [data-ear-q], .ear[data-step="hush"] i, .ear[data-step="a"] [data-ear-a] { opacity: 1 !important; }
+.ear-pick { display: grid; grid-template-columns: 1fr 1fr; border: 1px solid var(--night-3); }
+.ear-pick button { min-height: 46px; border: 0; background: none; color: var(--ivory-2); font: 600 .94rem/1.2 var(--sans); cursor: pointer; }
+.ear-pick button[aria-pressed="true"] { background: var(--ivory); color: var(--ink); }
+.ear-play { min-height: 54px; border: 0; border-radius: 4px; background: var(--dawn); color: var(--ink); font: 800 1.06rem/1.2 var(--sans); cursor: pointer; }
+@media (max-width: 599px) and (max-height: 700px) {
+  .h-top { padding-top: 14px; }
+  .h-top .h-head h1 { font-size: 1.7rem; }
+  .h-top .svc { margin-top: 6px; font-size: .92rem; line-height: 1.5; }
+  .h-top > .ear { margin-top: 6px; gap: 8px; }
+  .h-top > .ear .scene { width: 62%; margin-inline: auto; }
+  .h-top .ear-cap { font-size: .84rem; }
+  .h-top .ear-play { min-height: 48px; }
+  .h-top .h-phone { margin-top: 10px; padding-top: 10px; }
+  .h-top .call-accept { width: 72px; height: 72px; }
+}
+@media (min-width: 760px) { .h-top > .ear { grid-template-columns: 1.15fr 1fr; align-items: center; column-gap: 28px; } .h-top > .ear .scene { grid-row: 1 / 4; } }
+.cs-tape .ear { padding: 16px; margin-top: 12px; background: var(--night); }

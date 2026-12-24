@@ -111,7 +111,7 @@ test('저장 데이터에서 다시 만든 값과 data/call.json이 같다', asy
   const pass = JSON.parse(readFileSync('data/passport.json', 'utf8')).categories[key];
   for (const row of prepRows(c)) {
     const p = passportOf(prepSheet(c, row), pass.brands[row.brand], pass);
-    const { trade, uniq, ...rest } = FACTS.find((x) => x.key === key && x.brand === row.brand);
+    const { trade, uniq, word, ...rest } = FACTS.find((x) => x.key === key && x.brand === row.brand);
     assert.deepEqual(callFacts(c, p), rest);
     assert.ok(trade && trade.value > 0 && trade.nb >= trade.nl);
   }
@@ -245,7 +245,7 @@ test('화면·소스 어디에도 이모지 아이콘이 없다', () => {
 
 test('첫 화면 순서: 서비스 한 줄, 받기, 다시 올 이유, 끊고 남는 종이, 발견, 답변 원문, 근거 문헌', () => {
   const home = readFileSync('index.html', 'utf8');
-  const i = ['class="svc"', 'data-call-start', 'data-call-open', 'data-again', 'class="tape"', 'id="ex-mail"', 'data-ex-copy', 'mailto:', 'class="finding"', 'id="hd-h"', 'id="why"', 'href="room.html"'].map((k) => home.indexOf(k));
+  const i = ['class="svc"', 'data-call-start', 'data-call-open', 'data-again', 'id="wd-h"', 'class="tape"', 'data-ex-copy', 'mailto:', 'id="ex-mail"', 'class="finding"', 'id="hd-h"', 'id="why"', 'href="room.html"'].map((k) => home.indexOf(k));
   assert.ok(i.every((x) => x > 0));
   assert.deepEqual([...i].sort((a, b) => a - b), i);
   assert.match(home, /수출 담당자용 전화 연습입니다/);

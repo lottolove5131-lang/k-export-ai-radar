@@ -1,3 +1,4 @@
+import { wordLine } from './word.js';
 import { genrankCategory, formatMonthEdition, formatWeek } from './labels.js';
 import { KR_BRANDS } from './kr_brands.js';
 import { usd, hsLabel } from './trade.js';
@@ -463,6 +464,7 @@ function mailBullets(f, v, ids) {
   };
   const b = dyn[t2id]?.();
   if (b) lines.push(b);
+  if (f.word?.q && f.word.asked[0]) lines.push(`- Quick check for your team: ask an AI "${f.word.q.text}" ${f.word.asked[0]} of ${f.word.asked[1]} services named ${f.brand} (GenRank.com, ${monthEn(f.na_week)} edition).`);
   lines.push({
     T3_1: () => `- Next step: Sharing our sample sheet${v.naDom.length >= 2 ? ' and the top US cited domains we plan to review' : ''} ahead of the call.`,
     T3_2: () => `- Next step: Reviewing the ${f.brand} vs. ${v.rname} visibility snapshot${f.co ? ` (including ${f.co.answers} co-mentions${f.co.weeks ? ` in ${f.co.weeks} weeks` : ''})` : ''} during our meeting.`,
@@ -554,7 +556,7 @@ export function mailtoOf(mail, max = MAIL_URL_MAX) {
 export function summaryLine(f) {
   const prod = rankedAs(f);
   const na = f.na_rank != null ? `북미 ${f.na_rank}위/${f.na_total}` : `북미 목록 ${f.na_total}개에 이름 없음`;
-  return `<b>${esc(f.brand)}</b> ${esc(f.name_ko)} · 한국 AI ${f.kr_rank}위${prod ? `(${esc(prod)})` : ''} · ${na} · 입국 도장 ${f.stamps}/6 · 가중치 ${f.weight}% · 측정 ${esc(formatMonthEdition(f.na_week))}·${esc(formatWeek(f.kr_week))} · <a href="${genrankCategory('en', f.key)}" target="_blank" rel="noopener">GenRank 원문</a>`;
+  return `<b>${esc(f.brand)}</b> ${esc(f.name_ko)} · 한국 AI ${f.kr_rank}위${prod ? `(${esc(prod)})` : ''} · ${na} · 입국 도장 ${f.stamps}/6 · 가중치 ${f.weight}% · 측정 ${esc(formatMonthEdition(f.na_week))}·${esc(formatWeek(f.kr_week))} · <a href="${genrankCategory('en', f.key)}" target="_blank" rel="noopener">GenRank 원문</a>${f.word ? `<br>${esc(wordLine(f.word))}` : ''}`;
 }
 
 export function readLog(f, a, c) {
