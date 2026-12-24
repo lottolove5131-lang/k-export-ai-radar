@@ -3,10 +3,10 @@ import { REFS, tapeSvg, longest, sec } from './silence.js';
 import { genrankCategory, genrankQuestion } from './labels.js';
 
 export const EXAMPLE_GAPS = [
-  { n: 1, ms: 1900, via: 'voice' },
-  { n: 2, ms: 1100, via: 'voice' },
-  { n: 3, ms: 4200, via: 'voice', again: 1600 },
-  { n: 4, ms: 2300, via: 'voice' },
+  { n: 1, ms: 1700, via: 'voice' },
+  { n: 2, ms: 1400, via: 'voice' },
+  { n: 3, ms: 4000, via: 'voice', again: 1200 },
+  { n: 4, ms: 1700, via: 'voice' },
 ];
 
 const brandSelect = (f, brands) => `<label class="h-pick"><span>어느 브랜드로 받을까요</span><select data-call-brand aria-label="전화받을 브랜드">${brands.map((b) => `<option value="${esc(b.key)}|${esc(b.brand)}"${b.key === f.key && b.brand === f.brand ? ' selected' : ''}>${esc(b.brand)} · ${esc(b.name_ko)}</option>`).join('')}</select></label>`;
@@ -18,6 +18,7 @@ function phone(f, brands) {
     <p class="h-mic">마이크는 조용한 시간을 재는 데만 씁니다. 녹음하거나 보내지 않습니다. 허용하지 않으면 「말 시작」 버튼으로 잽니다.</p>
     <div class="h-first" data-call-open>${openingLine(f)}</div>
     ${brandSelect(f, brands)}
+    <p class="h-change">브랜드를 바꾸면 첫 질문, 읽어 주는 AI 답변, 끊고 받는 메일이 모두 바뀝니다.</p>
     <p class="h-sum" data-call-sum>${summaryLine(f)}</p>
     <div data-call-live aria-live="polite" hidden></div>
   </div>`;
@@ -29,8 +30,8 @@ function result(f, answer, picks) {
   const mt = mailtoOf(e.mail);
   return `<section class="h-sheet" aria-labelledby="ex-h">
     <h2 id="ex-h">끊으면 이런 종이가 남습니다</h2>
-    <p class="h-tag">보기입니다. 초는 모양을 보여 주려고 넣은 값이고, 숫자와 메일은 ${esc(f.brand)}의 실제 GenRank.com 측정값입니다.</p>
-    <div class="cs-tape"><p class="cs-tape-h">가장 긴 침묵 <b>${sec(top.ms)}초</b> <span>다시 ${sec(top.again)}초</span></p>${tapeSvg(EXAMPLE_GAPS, { label: '침묵 띠 보기' })}</div>
+    <p class="h-tag">띠는 2026-12-24에 이 서비스로 ${esc(f.brand)} 전화를 받아 실제로 잰 초입니다. 답은 마이크 입력에 합성 음성을 넣었습니다(<a href="https://youtu.be/4QCAGd55cig" target="_blank" rel="noopener">통화 영상</a>). 그 아래 짚은 말과 메일은 다른 답을 골랐을 때의 보기이고, 숫자는 GenRank.com 측정값입니다.</p>
+    <div class="cs-tape"><p class="cs-tape-h">가장 긴 침묵 <b>${sec(top.ms)}초</b> <span>다시 ${sec(top.again)}초</span></p>${tapeSvg(EXAMPLE_GAPS, { label: '실제로 잰 침묵 띠' })}</div>
     <ol class="h-next">
       <li><b>가장 오래 조용했던 질문만 다시 받습니다.</b> 줄어든 초가 띠 아래에 초록으로 겹쳐집니다.</li>
       <li><b>빠뜨린 말을 봅니다.</b> ${e.result.map((r) => `${esc(r.label)} ${r.ok ? '짚음' : '<mark>빠뜨림</mark>'}`).join(', ')}. 바이어 속마음(모의): 「${esc(thoughtLine(f, e))}」</li>
@@ -53,9 +54,10 @@ const why = () => `<section class="h-why" id="why" aria-labelledby="why-h"><h2 i
     <ol class="h-refs">${REFS.map((r) => `<li><p>${esc(r.ko)}</p><p class="h-ref"><b>${esc(r.use)}</b> ${esc(r.who)} (${r.year}), <a href="${esc(r.url)}" target="_blank" rel="noopener">${esc(r.title)}</a>, ${esc(r.where)}</p></li>`).join('')}</ol>
     <p class="h-limit">한계도 적습니다. 위 실험은 요청·제안에 대한 짧은 답을 다뤘고 독일어·네덜란드어 자료가 섞여 있습니다. 숫자를 묻는 바이어 질문은 더 오래 걸리는 것이 보통이라, 0.7초는 합격선이 아니라 눈금입니다. 지난번 내 초와 견주세요.</p></section>`;
 
-const again = (next) => `<section class="h-again" data-again aria-labelledby="ag-h"><h2 id="ag-h">지난 연습</h2>
-    <ol data-again-list><li class="none">아직 없습니다. 첫 통화를 끊으면 날짜와 가장 긴 침묵이 이 기기에 남고, 다음 통화 때 견줄 수 있습니다.</li></ol>
-    <p>다음 측정: 한국 순위 매주 월요일, 북미 답변 매달. 순위가 바뀌면 바이어 질문도 바뀝니다.${next ? ` ${esc(next)}` : ''}</p>
+const again = (next) => `<section class="h-again" data-again aria-labelledby="ag-h"><h2 id="ag-h">지난번 내 초를 줄이러 다시 옵니다</h2>
+    <p>월요일마다 한국 순위가, 달마다 북미 답변이 새로 들어와 바이어 질문이 바뀝니다. 바뀐 질문에 지난번보다 빨리 입을 떼면 됩니다.</p>
+    <ol data-again-list><li class="none">첫 통화를 끊으면 날짜와 가장 긴 침묵이 이 기기에 남고, 다음 통화 때 견줄 수 있습니다.</li></ol>
+    <p>다음 측정: 한국 순위 매주 월요일, 북미 답변 매달.${next ? ` ${esc(next)}` : ''}</p>
     <p data-again-diff></p></section>`;
 
 export function homePage({ f, answer, orion, brands, uniq, findHtml, picks, weeks }) {
@@ -67,10 +69,10 @@ export function homePage({ f, answer, orion, brands, uniq, findHtml, picks, week
     ${phone(f, brands)}
   </section>
   <p class="h-src"><b>출처: GenRank.com</b> <a href="${genrankCategory('en', f.key)}" target="_blank" rel="noopener">북미 순위</a> <a href="${genrankCategory('ko', f.key)}" target="_blank" rel="noopener">한국 순위</a> <span>${esc(weeks)}</span></p>
-  ${result(f, answer, picks)}
-  ${heard(f, answer, orion)}
-  <section class="h-find">${findHtml}<p class="h-find-n">그래서 이 ${uniq.unlisted}곳의 담당자는 전화에서 「왜 미국 AI에는 안 나오느냐」는 질문을 받습니다. 순위표에서는 이 질문을 연습할 수 없습니다.</p></section>
   ${again()}
+  ${result(f, answer, picks)}
+  <section class="h-find">${findHtml}<p class="h-find-n">그래서 이 ${uniq.unlisted}곳의 담당자는 전화에서 「왜 미국 AI에는 안 나오느냐」는 질문을 받습니다. 순위표에서는 이 질문을 연습할 수 없습니다.</p></section>
+  ${heard(f, answer, orion)}
   ${why()}
   <section class="h-room"><h2>더 볼 자료</h2><ul>
     <li><a href="prep/index.html">브랜드별 근거 ${uniq.passports}쪽</a> 바이어가 말한 숫자의 출처와 미팅 전 준비표</li>

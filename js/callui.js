@@ -8,7 +8,7 @@ const cache = {};
 function loadJson(base, name) {
   const k = base + name;
   if (!cache[k]) {
-    cache[k] = fetch(`${base}data/${name}`, { cache: 'no-cache' })
+    cache[k] = fetch(`${base}data/${name}`, { cache: 'no-cache', signal: AbortSignal.timeout ? AbortSignal.timeout(15000) : undefined })
       .then((r) => {
         if (!r.ok) throw new Error(String(r.status));
         return r.json();
@@ -375,24 +375,38 @@ function unlockVoice() {
   }
 }
 
+function say(root, text, bad) {
+  const live = root.querySelector('[data-call-live]');
+  live.hidden = !text;
+  live.innerHTML = text ? `<p class="state${bad ? ' error' : ''}" role="${bad ? 'alert' : 'status'}">${esc(text)}</p>` : '';
+}
+
+async function patient(root, job) {
+  const t = setTimeout(() => say(root, '자료를 받는 중입니다. 연결이 느리면 15초까지 걸립니다.'), 2500);
+  try {
+    const r = await job;
+    say(root, '');
+    return r;
+  } catch {
+    say(root, '통화 자료를 받지 못했습니다. 인터넷 연결을 보고 다시 눌러 주세요.', true);
+    return null;
+  } finally {
+    clearTimeout(t);
+  }
+}
+
 async function start(root) {
   unlockVoice();
   const btn = root.querySelector('[data-call-start]');
   if (overlayOf(root) || btn.disabled) return;
   let st = state.get(root);
   if (!st) {
-    let facts;
-    try {
-      facts = await loadFacts(root.dataset.base || '');
-    } catch {
-      const live = root.querySelector('[data-call-live]');
-      live.hidden = false;
-      live.innerHTML = '<p class="state error" role="alert">통화 데이터를 받지 못했습니다. 잠시 뒤 다시 눌러 주세요.</p>';
-      return;
-    }
+    const facts = await patient(root, loadFacts(root.dataset.base || ''));
+    if (!facts || state.get(root)) return;
     const f = facts.find((x) => x.key === root.dataset.key && x.brand === root.dataset.brand);
     if (!f) return;
-    const answers = await loadAnswers(root.dataset.base || '');
+    const answers = await patient(root, loadAnswers(root.dataset.base || ''));
+    if (state.get(root)) return;
     st = { f, picks: [], voice: true, ans: answers?.items?.[`${f.key}|${f.brand}`] || null };
     state.set(root, st);
   }
@@ -620,21 +634,16 @@ document.addEventListener('change', async (e) => {
   if (!sel) return;
   const root = sel.closest('[data-call]');
   const [key, brand] = sel.value.split('|');
-  let facts;
-  try {
-    facts = await loadFacts(root.dataset.base || '');
-  } catch {
-    return;
-  }
-  const f = facts.find((x) => x.key === key && x.brand === brand);
+  const facts = await patient(root, loadFacts(root.dataset.base || ''));
+  const f = facts?.find((x) => x.key === key && x.brand === brand);
   if (!f) return;
   hang(root);
   state.delete(root);
   root.dataset.key = key;
   root.dataset.brand = brand;
   root.querySelector('[data-call-sum]').innerHTML = summaryLine(f);
-  root.querySelector('[data-call-script]').innerHTML = transcriptHtml(f);
+  (root.querySelector('[data-call-script]') || document.querySelector('[data-call-script]')).innerHTML = transcriptHtml(f);
   const open = root.querySelector('[data-call-open]');
   if (open) open.innerHTML = openingLine(f);
-  root.querySelector('.call-script summary small').textContent = `${f.brand} · 선택지를 첫 번째로 고른 한 편`;
+  (root.querySelector('.call-script summary small') || document.querySelector('.call-script summary small')).textContent = `${f.brand} · 선택지를 첫 번째로 고른 한 편`;
 });
