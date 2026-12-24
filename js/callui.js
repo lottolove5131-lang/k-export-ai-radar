@@ -1,6 +1,5 @@
 import { callTurn, callEnd, summaryLine, transcriptHtml, openingLine, thoughtLine, readLog, mailtoOf, esc, BUYER } from './call.js';
 import { buyerSpeech } from './answer.js';
-import { openMic, onsetAt, longest, gapLine, tapeSvg, shareLine, sec, measured, LINE_MS, CAP_MS, FIRST_WORDS } from './silence.js';
 
 const state = new WeakMap();
 const cache = {};
@@ -23,19 +22,16 @@ function loadJson(base, name) {
 const loadFacts = (base) => loadJson(base, 'call.json');
 const loadAnswers = (base) => loadJson(base, 'answers.json').catch(() => null);
 
-function speak(text, st, onEnd, onMute) {
+function speak(text, st, onEnd) {
   try {
     if (!st.voice || !('speechSynthesis' in window) || typeof SpeechSynthesisUtterance === 'undefined') return false;
     window.speechSynthesis.cancel();
     const u = new SpeechSynthesisUtterance(text);
     u.lang = 'en-US';
     u.rate = 0.97;
-    let begun = false;
-    u.onstart = () => { begun = true; };
     u.onend = onEnd;
-    u.onerror = () => (begun ? onEnd() : onMute());
+    u.onerror = onEnd;
     window.speechSynthesis.speak(u);
-    setTimeout(() => { if (!begun) onMute(); }, 1500);
     return true;
   } catch {
     return false;
@@ -69,11 +65,11 @@ function writeStore(key, value) {
   }
 }
 
-function record(f, e, gaps) {
+function record(f, e) {
   const d = new Date();
   const day = `${d.getFullYear()}-${String(d.getMonth() + 1).padStart(2, '0')}-${String(d.getDate()).padStart(2, '0')}`;
   const list = readStore(CALLS_KEY, []);
-  list.unshift({ d: day, brand: f.brand, cat: f.name_ko, ok: e.result.filter((r) => r.ok).length, total: e.result.length, gap: longest(gaps)?.ms ?? null });
+  list.unshift({ d: day, brand: f.brand, cat: f.name_ko, ok: e.result.filter((r) => r.ok).length, total: e.result.length });
   writeStore(CALLS_KEY, list.slice(0, 20));
 }
 
@@ -82,7 +78,7 @@ function listHistory() {
   if (!box) return;
   const list = readStore(CALLS_KEY, []);
   if (!list.length) return;
-  box.innerHTML = list.slice(0, 3).map((c) => `<li><b>${esc(c.d)}</b> ${esc(c.brand)} <small>${esc(c.cat)}</small> · ${c.gap != null ? `가장 긴 침묵 ${sec(c.gap)}초 · ` : ''}짚은 것 ${c.ok}/${c.total}</li>`).join('');
+  box.innerHTML = list.slice(0, 3).map((c) => `<li><b>${esc(c.d)}</b> ${esc(c.brand)} <small>${esc(c.cat)}</small> · 짚은 규칙 ${c.ok}/${c.total}</li>`).join('');
 }
 
 async function showDiff() {
@@ -123,77 +119,8 @@ const pastHtml = (log) => (log.length
 
 const seqOf = (st) => (st.ans ? ['t', 'r', 't', 't'] : ['t', 't', 't']);
 
-const tIndex = (st, pos) => seqOf(st).slice(0, pos).filter((k) => k === 't').length;
-
 function overlayOf(root) {
   return root.querySelector('[data-cs]');
-}
-
-const liveBottom = (st) => `<button type="button" class="cs-go cs-speak" data-call-speak disabled>말 시작</button>
-      <button type="button" class="cs-btn" data-call-memo aria-expanded="false">실측 메모</button>
-      <button type="button" class="cs-btn" data-call-voice aria-pressed="${st.voice}">${st.voice ? '음성 끄기' : '음성 켜기'}</button>
-      <button type="button" class="cs-hang" data-call-hang aria-label="전화 끊기"><span>끊기</span></button>`;
-
-function phase(st, el, name, say) {
-  st.phase = name;
-  const box = el.querySelector('[data-cs-hush]');
-  if (!box) return;
-  box.dataset.phase = name;
-  box.querySelector('[data-cs-say]').textContent = say;
-  const b = el.querySelector('[data-call-speak]');
-  if (b) b.disabled = name !== 'hush';
-}
-
-function paint(el, ms) {
-  el.querySelector('[data-cs-num]').textContent = sec(ms);
-  el.querySelector('[data-cs-fill]').style.setProperty('--w', Math.min(1, ms / 5000));
-}
-
-function stopWatch(st) {
-  clearInterval(st.watch);
-  st.watch = null;
-}
-
-function hushStart(st, el) {
-  stopWatch(st);
-  const t0 = performance.now();
-  st.hush = { t0, frames: [] };
-  phase(st, el, 'hush', st.mic ? '조용한 시간 · 소리 내어 답하세요' : '조용한 시간 · 입을 떼면 「말 시작」');
-  paint(el, 0);
-  const first = el.querySelector('[data-cs-first]');
-  st.watch = setInterval(() => {
-    const ms = performance.now() - t0;
-    if (st.mic && ms > 150) {
-      st.hush.frames.push({ t: ms, rms: st.mic.level() });
-      if (st.hush.frames.length > 12) st.hush.frames.shift();
-      const at = onsetAt(st.hush.frames, st.mic.floor());
-      if (at != null) {
-        hushEnd(st, el, at, 'voice');
-        return;
-      }
-    }
-    paint(el, ms);
-    if (first && ms > LINE_MS) first.hidden = false;
-    if (ms >= CAP_MS) hushEnd(st, el, CAP_MS, 'cap');
-  }, 40);
-}
-
-function hushEnd(st, el, ms, via) {
-  if (st.phase !== 'hush') return;
-  stopWatch(st);
-  st.gap = { n: st.pos + 1, ms: Math.round(ms), via };
-  paint(el, ms);
-  phase(st, el, 'me', via === 'cap' ? '20초를 넘겼습니다. 아래에서 답을 고르세요' : '조용했습니다. 말한 답을 고르세요');
-}
-
-function takeGap(st, el) {
-  if (st.phase === 'hush') hushEnd(st, el, performance.now() - st.hush.t0, 'pick');
-  const g = st.gap || { n: st.pos + 1, ms: 0, via: 'early' };
-  stopWatch(st);
-  st.gap = null;
-  if (st.retry) {
-    if (g.via !== 'early') st.gaps[st.pos].again = g.ms;
-  } else st.gaps.push(g);
 }
 
 function buildOverlay(root, st) {
@@ -208,14 +135,14 @@ function buildOverlay(root, st) {
       <p class="cs-name"><b>${esc(BUYER.name)}</b><small>${esc(BUYER.role)} · 모의 통화</small></p>
       <time class="cs-time" data-cs-time aria-label="통화 시간">00:00</time>
     </header>
-    <div class="cs-hush" data-cs-hush data-phase="buyer">
-      <p class="cs-hush-now"><b data-cs-num>0.0</b><span>초</span><small data-cs-say>바이어가 말하는 중</small></p>
-      <div class="cs-wave" data-cs-wave aria-hidden="true">${BARS}</div>
-      <div class="cs-rule" aria-hidden="true"><i data-cs-fill></i><em>0.7초</em></div>
-    </div>
+    <div class="cs-wave" data-cs-wave aria-hidden="true">${BARS}</div>
     <div class="cs-main" data-cs-main aria-live="polite"></div>
     <div class="cs-memo" data-cs-memo hidden><p class="cs-memo-h">실측 메모 · GenRank.com</p><p class="cs-memo-sum">${summaryLine(st.f)}</p><ul class="cs-memo-list" data-cs-memo-list></ul></div>
-    <footer class="cs-bottom" data-cs-bottom>${liveBottom(st)}</footer>`;
+    <footer class="cs-bottom" data-cs-bottom>
+      <button type="button" class="cs-btn" data-call-memo aria-expanded="false">실측 메모 보기</button>
+      <button type="button" class="cs-btn" data-call-voice aria-pressed="${st.voice}">${st.voice ? '음성 끄기' : '음성 켜기'}</button>
+      <button type="button" class="cs-hang" data-call-hang aria-label="전화 끊기"><span>끊기</span></button>
+    </footer>`;
   root.append(el);
   document.documentElement.classList.add('cs-lock');
   return el;
@@ -233,29 +160,18 @@ function tick(st, el) {
 function talk(st, el, text) {
   clearTimeout(st.talkTimer);
   el.classList.add('talking');
-  stopWatch(st);
-  st.gap = null;
-  phase(st, el, 'buyer', '바이어가 말하는 중');
-  paint(el, 0);
-  if (st.mic) st.watch = setInterval(() => st.mic?.level(), 40);
-  const est = Math.min(24000, 600 + text.split(/\s+/).length * 330);
+  const est = Math.min(9000, 1200 + text.split(/s+/).length * 330);
   const t0 = Date.now();
-  let over = false;
-  const id = (st.talkId = (st.talkId || 0) + 1);
   const done = () => {
     clearTimeout(st.talkTimer);
-    if (over || st.talkId !== id) return;
-    over = true;
     el.classList.remove('talking');
-    hushStart(st, el);
   };
-  const mute = () => {
-    if (over || st.talkId !== id) return;
+  const early = () => {
     clearTimeout(st.talkTimer);
     st.talkTimer = setTimeout(done, Math.max(0, est - (Date.now() - t0)));
   };
-  const spoke = speak(text, st, done, mute);
-  st.talkTimer = setTimeout(done, spoke ? est * 2 + 4000 : est);
+  const spoke = speak(text, st, early);
+  st.talkTimer = setTimeout(done, spoke ? 60000 : est);
 }
 
 function focusFirst(el) {
@@ -281,7 +197,6 @@ function renderTurn(root, st) {
       <blockquote class="cs-quote" lang="en">${esc(a.quote)}</blockquote>
       <p class="cs-q" lang="en">${esc(tail)}</p>
       <p class="cs-src">원문 발췌 · ${esc(a.ai)} · 질문 「${esc(a.q)}」 · 측정 ${esc(a.at)}<br><a href="${esc(a.link)}" target="_blank" rel="noopener">GenRank.com 원문</a><br>맞는지 틀린지는 우리가 정하지 않습니다. 회사가 직접 고릅니다.</p>
-      <p class="cs-first" data-cs-first hidden>먼저 입부터 떼세요 <b lang="en">${esc(FIRST_WORDS[st.pos % FIRST_WORDS.length])}</b></p>
       <button type="button" class="cs-replay" data-call-replay>다시 듣기</button>
       <ul class="cs-opts"><li><button type="button" class="cs-opt" data-call-yes><span class="cs-lab">${a.mode === 'named' ? 'A · 맞다' : 'A · 알겠다'}</span><span>${a.mode === 'named' ? '이 소개는 맞습니다' : '들었습니다. 이 답은 메일에 넣지 않습니다'}</span></button></li>
       <li><button type="button" class="cs-opt" data-call-fixopen><span class="cs-lab">B · 이렇게 고쳐 달라</span><span>짧게 직접 적어 후속 메일에 넣습니다</span></button></li></ul>
@@ -291,12 +206,12 @@ function renderTurn(root, st) {
     focusFirst(el);
     return;
   }
-  const turn = callTurn(st.f, st.retry ? st.picks.slice(0, tIndex(st, st.pos)) : st.picks);
+  const turn = callTurn(st.f, st.picks);
   st.lastSpeech = turn.buyer.en;
   main.innerHTML = `${pastHtml(st.log)}<p class="cs-step">질문 ${st.pos + 1}/${total}</p>
     <p class="cs-q" lang="en" data-call-q>${esc(turn.buyer.en)}</p><p class="cs-qko">${esc(turn.buyer.ko)}</p>
-    <p class="cs-first" data-cs-first hidden>먼저 입부터 떼세요 <b lang="en">${esc(FIRST_WORDS[st.pos % FIRST_WORDS.length])}</b></p>
-    <p class="cs-ask">하나를 소리 내어 말하고, 말한 답을 누르세요 <button type="button" class="cs-replay" data-call-replay>다시 듣기</button></p>
+    <button type="button" class="cs-replay" data-call-replay>다시 듣기</button>
+    <p class="cs-ask">어떻게 답할까요?</p>
     <ul class="cs-opts">${turn.options.map((o, i) => `<li><button type="button" class="cs-opt" data-call-pick="${esc(o.id)}"><span class="cs-lab">${'ABCD'[i]} · ${esc(o.label)}</span><span lang="en">${esc(o.en)}</span><small>${esc(o.ko)}</small></button></li>`).join('')}</ul>`;
   memoList.innerHTML = turn.options.map((o, i) => `<li><b>${'ABCD'[i]} · ${esc(o.label)}</b> ${esc(o.card)}</li>`).join('');
   talk(st, el, turn.buyer.en);
@@ -307,14 +222,6 @@ function renderEnd(root, st) {
   stopSpeech();
   clearInterval(st.timer);
   clearTimeout(st.talkTimer);
-  stopWatch(st);
-  st.talkId += 1;
-  const redo = st.retry;
-  st.retry = false;
-  if (st.mic) {
-    st.mic.close();
-    st.mic = null;
-  }
   const el = overlayOf(root);
   el.classList.remove('talking');
   el.classList.add('cs-end');
@@ -330,16 +237,7 @@ function renderEnd(root, st) {
   const main = el.querySelector('[data-cs-main]');
   main.removeAttribute('aria-live');
   const lines = st.log.map((l) => `<li class="${l.who}"><b>${l.who === 'buyer' ? '바이어' : '나'}</b><span lang="en">${esc(l.en)}</span><small>${esc(l.ko)}</small></li>`).join('');
-  const top = longest(st.gaps);
-  const again = top?.again;
-  main.innerHTML = `<section class="cs-tape" aria-label="침묵 띠">
-      <h2 class="cs-tape-h">${top ? `가장 긴 침묵 <b>${sec(top.ms)}초</b>` : '침묵을 재지 못했습니다'}${again != null ? ` <span>다시 ${sec(again)}초</span>` : ''}</h2>
-      <p class="cs-tape-p">${esc(gapLine(top))}</p>
-      ${tapeSvg(st.gaps)}
-      <p class="cs-tape-n">바이어 질문이 끝난 때부터 ${measured(st.gaps).some((g) => g.via === 'voice') ? '마이크에 목소리가 잡힌 때' : '「말 시작」이나 답을 누른 때'}까지입니다. 소리는 녹음하지도 보내지도 않았습니다.</p>
-      <p class="cs-tape-a">${top && top.ms > LINE_MS ? `<button type="button" class="cs-redo" data-call-redo="${top.n - 1}">질문 ${top.n}만 다시 받기</button>` : ''}<button type="button" class="cs-save" data-call-save>침묵 띠 그림 저장</button></p>
-    </section>
-    <p class="call-thought"><b>바이어 속마음 한 줄</b> <span>${esc(thoughtLine(st.f, e))}</span> <small>모의 메모: 고른 답에서 규칙으로 만든 문장이며 실제 바이어의 말이 아닙니다</small></p>
+  main.innerHTML = `<p class="call-thought"><b>바이어 속마음 한 줄</b> <span>${esc(thoughtLine(st.f, e))}</span> <small>모의 메모: 고른 답에서 규칙으로 만든 문장이며 실제 바이어의 말이 아닙니다</small></p>
     <h3 class="call-h">짚은 것·빠뜨린 것 <small>고른 말에 붙은 규칙 3개로 판정</small></h3>
     <ul class="call-check">${e.result.map((r) => `<li class="${r.ok ? 'ok' : 'no'}"><b>${r.ok ? '짚음' : '빠뜨림'}</b> ${esc(r.label)}${r.ok ? '' : `<small>${esc(r.miss)}</small>`}</li>`).join('')}</ul>
     ${e.coaching.length ? `<h3 class="call-h">흔한 실수 코칭 <small>고른 말 중 바이어가 차갑게 받은 것</small></h3>
@@ -350,35 +248,20 @@ function renderEnd(root, st) {
     <pre class="call-mail" lang="en" id="call-mail-out">${esc(e.mail)}</pre>
     <details class="call-script"><summary>통화 기록 보기 <small>내가 고른 말 그대로</small></summary><ol class="call-log">${lines}</ol></details>`;
   main.scrollTop = 0;
-  if (!redo) {
-    record(st.f, e, st.gaps);
-    listHistory();
-  }
-  el.querySelector('[data-call-redo], [data-call-copy]').focus({ preventScroll: true });
+  record(st.f, e);
+  listHistory();
+  el.querySelector('[data-call-copy]').focus({ preventScroll: true });
 }
 
 function nextStep(root, st) {
-  if (st.retry) {
-    renderEnd(root, st);
-    return;
-  }
   st.pos += 1;
   if (st.pos >= seqOf(st).length) renderEnd(root, st);
   else renderTurn(root, st);
 }
 
-function unlockVoice() {
-  try {
-    window.speechSynthesis?.speak(new SpeechSynthesisUtterance(' '));
-  } catch {
-    return;
-  }
-}
-
 async function start(root) {
-  unlockVoice();
   const btn = root.querySelector('[data-call-start]');
-  if (overlayOf(root) || btn.disabled) return;
+  if (overlayOf(root)) return;
   let st = state.get(root);
   if (!st) {
     let facts;
@@ -404,12 +287,6 @@ async function start(root) {
   root.classList.add('on');
   btn.textContent = '통화 중';
   btn.disabled = true;
-  st.gaps = [];
-  st.retry = false;
-  btn.textContent = '연결 중';
-  st.mic = await openMic();
-  st.useMic = !!st.mic;
-  btn.textContent = '통화 중';
   const el = buildOverlay(root, st);
   tick(st, el);
   renderTurn(root, st);
@@ -421,10 +298,6 @@ function hang(root) {
   if (st) {
     clearInterval(st.timer);
     clearTimeout(st.talkTimer);
-    stopWatch(st);
-    st.talkId = (st.talkId || 0) + 1;
-    st.mic?.close();
-    st.mic = null;
     st.picks = [];
   }
   overlayOf(root)?.remove();
@@ -437,50 +310,6 @@ function hang(root) {
   btn.textContent = '받기';
   btn.disabled = false;
   if (st?.opener) st.opener.focus({ preventScroll: true });
-}
-
-async function redo(root, st, pos) {
-  const el = overlayOf(root);
-  st.pos = pos;
-  st.retry = true;
-  el.classList.remove('cs-end');
-  el.setAttribute('aria-label', '바이어 통화 중');
-  el.querySelector('[data-cs-bottom]').innerHTML = liveBottom(st);
-  st.mic = st.useMic ? await openMic() : null;
-  st.useMic = !!st.mic;
-  tick(st, el);
-  renderTurn(root, st);
-}
-
-async function saveTape(st, btn) {
-  const css = getComputedStyle(document.documentElement);
-  const c = (n) => css.getPropertyValue(n).trim();
-  const inner = tapeSvg(st.gaps);
-  const [, w, h] = inner.match(/viewBox="0 0 (\d+) (\d+)"/).map(Number);
-  const top = longest(st.gaps);
-  const style = `text{font-family:Pretendard,"Malgun Gothic",sans-serif;fill:${c('--ink')};font-size:13px}.t-h{font-size:11px}.t-s.max{font-weight:800;fill:${c('--hush-ink')}}.t-gap{opacity:.5}.t-gap.max{opacity:1}.t-buyer{fill:#9a9488}.t-gap,.t-again{fill:${c('--hush')}}.t-again{fill:${c('--pick')}}.t-line{stroke:${c('--ink')};stroke-dasharray:3 3}`;
-  const svg = `<svg xmlns="http://www.w3.org/2000/svg" width="1080" height="${Math.round(((h + 152) / (w + 40)) * 1080)}" viewBox="0 0 ${w + 40} ${h + 152}"><style>${style}</style><rect width="100%" height="100%" fill="${c('--paper')}"/><text x="20" y="34" style="font-size:14px">${esc(shareLine(st.f.brand, top)[0])}</text><text x="20" y="62" style="font-size:21px;font-weight:800">${esc(shareLine(st.f.brand, top)[1])}</text><g transform="translate(20 88)">${inner.replace(/^<svg[^>]*>|<\/svg>$/g, '')}</g><text x="20" y="${h + 128}" style="font-size:11px">내일 만날 바이어가 오늘 밤 전화합니다 · 질문 출처: GenRank.com</text></svg>`;
-  const img = new Image();
-  const url = URL.createObjectURL(new Blob([svg], { type: 'image/svg+xml' }));
-  try {
-    img.src = url;
-    await img.decode();
-    const cv = document.createElement('canvas');
-    cv.width = img.naturalWidth;
-    cv.height = img.naturalHeight;
-    cv.getContext('2d').drawImage(img, 0, 0);
-    const blob = await new Promise((ok) => cv.toBlob(ok, 'image/png'));
-    const a = document.createElement('a');
-    a.href = URL.createObjectURL(blob);
-    a.download = 'silence-tape.png';
-    a.click();
-    setTimeout(() => URL.revokeObjectURL(a.href), 5000);
-    btn.textContent = '저장했습니다';
-  } catch {
-    btn.textContent = '이 브라우저에서는 저장이 막혀 있습니다';
-  } finally {
-    URL.revokeObjectURL(url);
-  }
 }
 
 async function copyMail(root, btn) {
@@ -544,7 +373,7 @@ document.addEventListener('click', (e) => {
     const memo = root.querySelector('[data-cs-memo]');
     memo.hidden = !memo.hidden;
     t.setAttribute('aria-expanded', String(!memo.hidden));
-    t.textContent = memo.hidden ? '실측 메모' : '메모 닫기';
+    t.textContent = memo.hidden ? '실측 메모 보기' : '실측 메모 닫기';
   } else if (t.hasAttribute('data-call-voice') && st) {
     st.voice = !st.voice;
     t.setAttribute('aria-pressed', st.voice);
@@ -555,46 +384,20 @@ document.addEventListener('click', (e) => {
     st.voice = true;
     talk(st, overlayOf(root), st.lastSpeech);
     st.voice = saved;
-  } else if (t.hasAttribute('data-call-speak') && st) {
-    hushEnd(st, overlayOf(root), performance.now() - st.hush.t0, 'tap');
-  } else if (t.hasAttribute('data-call-redo') && st) redo(root, st, Number(t.dataset.callRedo));
-  else if (t.hasAttribute('data-call-save') && st) saveTape(st, t);
-  else if (t.hasAttribute('data-call-yes') && st) {
-    takeGap(st, overlayOf(root));
-    if (!st.retry) {
-      st.confirm = { status: 'ok' };
-      pushReadLog(st);
-    }
+  } else if (t.hasAttribute('data-call-yes') && st) {
+    st.confirm = { status: 'ok' };
+    pushReadLog(st);
     nextStep(root, st);
   } else if (t.hasAttribute('data-call-fixopen')) {
     const form = root.querySelector('[data-call-fix]');
     form.hidden = false;
-    if (st.phase === 'hush') hushEnd(st, overlayOf(root), performance.now() - st.hush.t0, 'pick');
     form.querySelector('textarea').focus();
   } else if (t.hasAttribute('data-call-pick') && st) {
-    takeGap(st, overlayOf(root));
-    if (st.retry) {
-      nextStep(root, st);
-      return;
-    }
     const turn = callTurn(st.f, st.picks);
     const o = turn.options.find((x) => x.id === t.dataset.callPick);
     st.log.push({ who: 'buyer', en: turn.buyer.en, ko: turn.buyer.ko }, { who: 'me', en: o.en, ko: o.ko });
     st.picks.push(o.id);
     nextStep(root, st);
-  }
-});
-
-document.addEventListener('click', async (e) => {
-  const b = e.target.closest('[data-ex-copy]');
-  if (!b) return;
-  const pre = document.getElementById(b.dataset.exCopy);
-  try {
-    await navigator.clipboard.writeText(pre.textContent);
-    b.textContent = '복사했습니다';
-  } catch {
-    getSelection().selectAllChildren(pre);
-    b.textContent = '글을 골라 두었습니다. 길게 눌러 복사하세요';
   }
 });
 
@@ -609,9 +412,8 @@ document.addEventListener('submit', (e) => {
     form.querySelector('textarea').focus();
     return;
   }
-  takeGap(st, overlayOf(root));
   st.confirm = { status: 'fix', fix: text };
-  if (!st.retry) pushReadLog(st);
+  pushReadLog(st);
   nextStep(root, st);
 });
 

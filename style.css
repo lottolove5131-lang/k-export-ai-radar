@@ -576,6 +576,63 @@ body { font-family: "Pretendard Variable", "Pretendard", "Apple SD Gothic Neo", 
 .call-actions { display: flex; flex-wrap: wrap; gap: 10px; }
 .call-actions .btn { min-height: 44px; }
 
+.cs-lock, .cs-lock body { overflow: hidden; }
+.cs { position: fixed; inset: 0; z-index: 60; display: flex; flex-direction: column; height: 100vh; height: 100dvh; background: #0a1226; color: #f4f7fd; font-family: inherit; word-break: keep-all; overflow-wrap: break-word; }
+.cs-top { flex: none; display: flex; align-items: center; gap: 12px; padding: 14px 16px 6px; }
+.cs-av { flex: none; width: 48px; height: 48px; border-radius: 50%; background: #1b2d5c; border: 2px solid #5eead4; display: grid; place-items: center; font-weight: 800; font-size: 1.25rem; }
+.cs-name { flex: 1; min-width: 0; margin: 0; display: flex; flex-direction: column; line-height: 1.3; }
+.cs-name b { font-size: 1.05rem; }
+.cs-name small { color: #b8c4de; font-size: .8rem; }
+.cs-time { flex: none; font-family: var(--pp-mono, ui-monospace, monospace); font-weight: 600; font-size: 1.15rem; color: #5eead4; font-variant-numeric: tabular-nums; }
+.cs-wave { flex: none; height: 44px; display: flex; align-items: center; justify-content: center; gap: 5px; padding: 0 16px; }
+.cs-wave i { display: block; width: 6px; height: 14%; border-radius: 3px; background: #3b4f7a; transition: background .2s; }
+.cs.talking .cs-wave i { background: #5eead4; height: var(--h); animation: cswave .9s ease-in-out infinite alternate; animation-delay: var(--d); }
+@keyframes cswave { from { transform: scaleY(.35); } to { transform: scaleY(1); } }
+.cs-main { flex: 1; min-height: 0; overflow-y: auto; padding: 8px 16px 16px; -webkit-overflow-scrolling: touch; }
+.cs-step { margin: 8px 0 4px; font-size: .8rem; color: #b8c4de; letter-spacing: .02em; }
+.cs-q { margin: 4px 0; font-size: 1.28rem; line-height: 1.45; font-weight: 700; color: #fff; }
+.cs-qko { margin: 2px 0 8px; font-size: .92rem; line-height: 1.5; color: #c8d3ea; }
+.cs-quote { margin: 8px 0; padding: 12px 14px; border-left: 4px solid #5eead4; background: #14213d; border-radius: 0 10px 10px 0; font-size: 1.02rem; line-height: 1.55; color: #f4f7fd; }
+.cs-src { margin: 6px 0 8px; font-size: .78rem; line-height: 1.5; color: #b8c4de; }
+.cs-src a { color: #7fe9da; }
+.cs-ask { margin: 10px 0 4px; font-size: .85rem; color: #b8c4de; }
+.cs-replay { min-height: 44px; min-width: 44px; padding: 0 16px; font: inherit; font-size: .85rem; color: #f4f7fd; background: transparent; border: 1px solid #5c6f99; border-radius: 999px; cursor: pointer; }
+.cs-opts { list-style: none; margin: 10px 0 0; padding: 0; display: grid; gap: 10px; }
+.cs-opt { width: 100%; min-height: 56px; text-align: left; font: inherit; color: #f4f7fd; background: #16233f; border: 1.5px solid #4a5f8f; border-radius: 12px; padding: 10px 14px; display: flex; flex-direction: column; gap: 2px; cursor: pointer; }
+.cs-opt:hover, .cs-opt:focus-visible { background: #1d2e55; border-color: #5eead4; }
+.cs-opt small { color: #c8d3ea; font-size: .8rem; }
+.cs-lab { font-size: .74rem; font-weight: 800; color: #5eead4; }
+.cs-fix { margin: 12px 0 0; display: grid; gap: 8px; }
+.cs-fix[hidden] { display: none; }
+.cs-fix label { font-size: .85rem; color: #c8d3ea; }
+.cs-fix textarea { width: 100%; font: inherit; font-size: 1rem; color: #0a1226; background: #f4f7fd; border: 0; border-radius: 10px; padding: 10px 12px; min-height: 88px; }
+.cs-go { align-items: center; justify-content: center; text-align: center; background: #0b7a75; border-color: #0b7a75; font-weight: 800; }
+.cs-past { margin: 4px 0 6px; font-size: .85rem; color: #c8d3ea; }
+.cs-past summary { min-height: 44px; display: flex; align-items: center; cursor: pointer; }
+.cs-log { list-style: none; margin: 0 0 6px; padding: 0; display: grid; gap: 6px; }
+.cs-log li { display: flex; flex-direction: column; padding: 8px 10px; border-radius: 8px; background: #14213d; }
+.cs-log li.me { background: #12303a; }
+.cs-log li b { font-size: .72rem; color: #9fb0d3; }
+.cs-log small { color: #b8c4de; font-size: .78rem; }
+.cs-memo { flex: none; max-height: 38vh; overflow-y: auto; margin: 0 12px 8px; padding: 10px 12px; border-radius: 12px; background: #f4f7fd; color: #14213d; font-size: .85rem; line-height: 1.5; }
+.cs-memo[hidden] { display: none; }
+.cs-memo-h { margin: 0 0 4px; font-weight: 800; }
+.cs-memo-sum { margin: 0 0 6px; }
+.cs-memo-sum a { color: #1d4ed8; }
+.cs-memo-list { margin: 0; padding-left: 1.1em; }
+.cs-memo-list li { margin: 0 0 4px; }
+.cs-bottom { flex: none; display: flex; align-items: center; gap: 8px; padding: 10px 12px calc(12px + env(safe-area-inset-bottom)); background: #060c1b; border-top: 1px solid #22305a; }
+.cs-btn { flex: 1; min-height: 52px; min-width: 44px; font: inherit; font-size: .88rem; font-weight: 700; color: #f4f7fd; background: #16233f; border: 1px solid #4a5f8f; border-radius: 14px; cursor: pointer; padding: 0 8px; }
+.cs-hang { flex: none; min-width: 84px; min-height: 52px; font: inherit; font-weight: 800; color: #fff; background: #d32f2f; border: 0; border-radius: 26px; cursor: pointer; padding: 0 18px; }
+.cs-close { flex: none; min-width: 72px; }
+.cs-end .cs-wave { display: none; }
+.cs-end .cs-main { background: #fffdf8; color: #14213d; border-radius: 18px 18px 0 0; padding-top: 12px; }
+.cs-end .cs-time { color: #f4f7fd; font-size: 1rem; }
+.cs-end .call-script summary small, .cs-end .call-h small { color: #44506a; }
+.call-thought { margin: 4px 0 10px; padding: 10px 12px; border-radius: 10px; background: #fff1b8; color: #14213d; display: flex; flex-direction: column; gap: 2px; line-height: 1.5; }
+.call-thought b { font-size: .78rem; }
+.call-thought span { font-size: 1.05rem; font-weight: 700; }
+.call-thought small { font-size: .74rem; color: #44506a; }
 .call-example { margin-top: 10px; font-size: .88rem; }
 .call-example summary { min-height: 44px; display: flex; align-items: center; flex-wrap: wrap; gap: 4px 8px; cursor: pointer; font-weight: 700; }
 .call-example summary small { font-weight: 400; color: var(--ink-2); }
@@ -583,4 +640,11 @@ body { font-family: "Pretendard Variable", "Pretendard", "Apple SD Gothic Neo", 
 .src-line { margin: 2px 0 8px; font-size: .8rem; color: var(--ink-2); }
 .src-line b { color: var(--ink); }
 .src-line a { color: var(--accent); }
+@media (prefers-reduced-motion: reduce) { .cs.talking .cs-wave i { animation: none; transform: none; } }
+@media print { .cs { display: none; } }
+.cs-src a, .cs-memo-sum a { display: inline-flex; align-items: center; min-height: 44px; padding: 0 2px; }
 
+.cs-end .cs-bottom { flex-wrap: wrap; }
+.cs-end .cs-bottom .cs-btn { flex: 1 1 calc(50% - 8px); }
+.cs-link { display: flex; align-items: center; justify-content: center; text-align: center; text-decoration: none; }
+.call-cut { margin: 8px 0; padding: 8px 10px; font-size: .86rem; border-left: 3px solid #e0a43a; background: rgba(224, 164, 58, .12); }
