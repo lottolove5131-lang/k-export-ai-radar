@@ -9,7 +9,7 @@
 .sc-r { fill: var(--hush); }
 .ear-cap { font-size: .92rem; line-height: 1.5; color: var(--ivory); }
 .ear-cap i { font-style: normal; font-weight: 700; color: var(--hush); white-space: nowrap; }
-.ear[data-step] .ear-cap > * { opacity: .32; }
+.ear[data-step]:not([data-step=""]) .ear-cap > * { opacity: .32; }
 .ear[data-step="q"] [data-ear-q], .ear[data-step="hush"] i, .ear[data-step="a"] [data-ear-a] { opacity: 1 !important; }
 .ear-pick { display: grid; grid-template-columns: 1fr 1fr; border: 1px solid var(--night-3); }
 .ear-pick button { min-height: 46px; border: 0; background: none; color: var(--ivory-2); font: 600 .94rem/1.2 var(--sans); cursor: pointer; }
@@ -37,3 +37,8 @@
 .h-top .ear[data-step]:not([data-step=""]) .ear-cap { display: block; }
 @media (max-width: 599px) and (max-height: 700px) { .h-top > .ear .scene { width: 46%; } .h-top .h-when { margin-bottom: 6px; } .h-top .h-fact { margin: 6px 0 8px; font-size: .86rem; } }
 @media (min-width: 760px) { .h-top > .ear { grid-template-columns: 1fr; } .h-top > .ear .scene { grid-row: auto; } }
+
+.ear-from { padding: 10px 12px; border: 1px solid var(--dawn); font-size: .9rem; line-height: 1.5; color: var(--ivory); }
+.ear-from[hidden], .ear-pick[hidden] { display: none; }
+.h-top .ear-row:has(.ear-pick[hidden]) { grid-template-columns: 1fr; }
+.h-top .ear:has(.ear-from:not([hidden])) .ear-cap { display: block; }

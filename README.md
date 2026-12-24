@@ -1,8 +1,98 @@
 # 내일 만날 바이어가 오늘 밤 전화합니다
 
-미국 바이어의 영어 질문을 받고 **입을 떼기까지 몇 초 조용했는지** 재는 수출 담당자용 전화 연습. 끊으면 영문 후속 메일이 남습니다.
+미국 바이어의 영어 질문을 받고 **입을 떼기까지 몇 초 조용했는지** 재는 수출 담당자용 전화 연습. 그 침묵을 바이어 귀로 다시 듣고, 끊으면 영문 후속 메일이 남습니다.
 
-**열기**: https://lottolove5131-lang.github.io/k-export-ai-radar/ (설치·로그인 없음) · **시연 영상**(2분 39초): https://youtu.be/Mu7vl2a2_DM · **휴대폰 화면 모음**: https://lottolove5131-lang.github.io/k-export-ai-radar/screens.html
+**열기**: https://lottolove5131-lang.github.io/k-export-ai-radar/ (설치·로그인 없음) · **시연 영상**(2분 39초): https://youtu.be/Mu7vl2a2_DM
+
+## 실행 방법
+
+Node 20 이상만 있으면 됩니다. `npm install`과 API 키는 필요 없습니다. 저장해 둔 GenRank.com 응답으로 모두 돌아갑니다.
+
+```bash
+git clone https://github.com/lottolove5131-lang/k-export-ai-radar && cd k-export-ai-radar
+npm start    # 브라우저에서 http://localhost:8080 을 엽니다
+npm test     # 시험 97개
+```
+
+새 측정을 받을 때만 키를 환경변수로 넣습니다: `GENRANK_API_KEY=... npm run fetch && npm run prerender`
+
+## 다른 점
+
+- **재는 것은 브랜드가 아니라 나입니다.** GenRank.com 순위로 바이어가 전화를 걸고, 화면에는 내가 조용했던 초가 남습니다.
+- **내 침묵을 상대 귀로 듣습니다.** 바이어 질문, 내가 조용했던 시간, 첫마디가 실제 길이로 이어집니다. 마이크 없이 첫 화면에서 바로 됩니다.
+- **그 침묵을 링크로 보냅니다.** 받은 동료는 단추 하나로 같은 4.0초를 겪습니다. 녹음 파일은 없고 주소에 브랜드, 질문, 초만 들어갑니다.
+
+## 심사 항목마다 볼 곳
+
+| 항목 | 화면 | 코드 |
+|---|---|---|
+| 독창성 | 첫 화면 「바이어 귀로 듣기」, 끊은 뒤 「이 침묵을 동료에게 들려주기」 | [js/ear.js:80](js/ear.js#L80) `function playEar`, [js/share.js:6](js/share.js#L6) `function hearLink` |
+| 데이터 | 마이크로 잰 초 + GenRank 답변 원문. 「신라면을 틀리게 말한 답 14편 중 3편」, 「54곳 중 32곳」, 「마스크팩 22편, 바디케어·베이스 메이크업 0편」 | [js/silence.js:24](js/silence.js#L24) `function speechAt`, [js/word.js:8](js/word.js#L8) `function countWord` |
+| 사용자와 문제 | 미팅 전날 밤, 혼자 연습할 때. 맨 위의 다음 갱신일, 전날 밤 9시 달력, 지난번 내 초 | [js/plan.js:18](js/plan.js#L18) `function icsFor` |
+| 핵심 기능 | 「내 브랜드」를 바꾸면 측정값, 질문, 메일이 함께 바뀜. 「받기」 → 통화 → 메일 복사 | [js/callui.js:698](js/callui.js#L698) `function swapBrand`, [js/call.js:407](js/call.js#L407) `function callTurn` |
+| 디자인 | 침묵의 길이가 곧 빨간 전화선의 길이. 아래 「휴대폰 배치」 | [js/scene.js:31](js/scene.js#L31) `function sceneSvg`, [css/tokens.css](css/tokens.css) |
+| 검색 노출 | 품목 36쪽(`c/`), 브랜드 86쪽(`prep/`)마다 주소, 제목, 설명, 공유 그림 | [scripts/prerender.mjs:18](scripts/prerender.mjs#L18) `const meta =` |
+| GenRank 연결 | 숫자와 인용 바로 옆의 「GenRank 원문」 링크, 측정 주 | [js/labels.js:54](js/labels.js#L54) `const srcLink` |
+| 안정성 | 아래 표 | [js/states.js](js/states.js) |
+
+## 안정성: 느리거나, 비었거나, 오류일 때
+
+| 상황 | 화면에 뜨는 말 | 코드 | 시험 |
+|---|---|---|---|
+| 응답이 2.5초를 넘음 | 「자료를 받는 중입니다. 연결이 느리면 15초까지 걸립니다.」 | [js/callui.js:405](js/callui.js#L405) `SAY.slow` | 느린 응답 |
+| 15초 동안 응답 없음 | 「15초 동안 응답이 없어 멈췄습니다. 인터넷 연결을 보고 「받기」를 다시 눌러 주세요.」 | [js/callui.js:411](js/callui.js#L411) `failText(e, again)` | 응답 없음 |
+| 오류 응답, 끊긴 연결 | 「자료를 받지 못했습니다. 인터넷 연결을 보고 「받기」를 다시 눌러 주세요.」 | [js/states.js:14](js/states.js#L14) `const failText` | 오류 |
+| 빈 결과(측정값 없는 브랜드) | 「이 브랜드는 저장된 GenRank.com 측정값이 없습니다. 다른 브랜드를 골라 주세요.」 | [js/callui.js:429](js/callui.js#L429) `SAY.empty` | 빈 결과 |
+| 답변 원문만 못 받음 | 「AI 답변 원문을 받지 못해, 원문을 읽어 주는 질문은 빼고 전화합니다.」 | [js/callui.js:454](js/callui.js#L454) `SAY.noAnswer` | 빈 결과 |
+| GenRank API 갱신 실패 | 「새 측정을 아직 받지 못했습니다. 지난 측정을 그대로 보여 줍니다.」 | [js/callui.js:762](js/callui.js#L762) `function markStale` | 늦은 측정 |
+
+같은 문구가 첫 HTML의 「늦거나 안 되면 이렇게 알립니다」에도 있습니다. 시험은 [test/states.test.mjs](test/states.test.mjs), 실제로 늦추고 끊어 찍은 화면은 [docs/states.md](docs/states.md). API 키는 GitHub Actions의 비밀 값에서만 읽고 브라우저로 보내지 않습니다.
+
+## 휴대폰 배치 (390px)
+
+```
+위에서 높이  자리 (px, 390x844에서 잰 값)
+   16    21  측정일과 다음 갱신일
+   51    83  제목
+  146    56  무엇을 하는 서비스인지 한 줄
+  212   146  두 도시 그림
+  366    50  바이어 귀로 듣기
+  430    52  내 브랜드 고르기
+  492    51  고른 브랜드의 측정값 한 줄
+  557    77  그래서 바이어가 묻는 말
+  650    92  받기
+  755  1014  측정값이 질문, 초, 메일이 되는 네 칸
+  844     -  여기까지가 첫 화면
+ 1622    77  메일에 남는 줄
+ 1783   415  첫 질문, 마이크(접음)
+ 2313  1126  끊고 남는 종이
+ 3323    54  메일 복사
+ 3439   750  틀리게 말한 AI 답
+ 4200   392  미팅 날짜, 달력
+ 4592  1053  품목 비교
+ 5646  1047  「Korean」 유무
+ 6757   535  54곳 가운데 32곳
+ 7292   984  브랜드 셋 비교
+```
+
+폭별 규칙: [css/home.css:231](css/home.css#L231) `@media (max-width: 599px) and (max-height: 700px)` 짧은 화면은 그림을 줄임, [css/home.css:219](css/home.css#L219) `@media (min-width: 960px)` 넓은 화면은 두 칸. 폭 7가지에서 가로 넘침 0px, 44px보다 낮은 단추 없음([측정표](docs/phone-check.md)).
+
+## 쓴 GenRank.com API (v2)
+
+바이어의 질문은 모두 측정값에서 나옵니다. 데이터가 없으면 그 질문은 건너뜁니다.
+
+| 통화에서 | API(v2) | 저장 |
+|---|---|---|
+| 「한국 3위인데 왜 이 AI에는 없나」 | `categories/{key}/rankings` `matrix` | `data/call.json` |
+| 읽어 주는 답변 원문과 질문별 링크 | `questions` `questions/results` | `data/answers.json` |
+| 「Korean」이 든 질문과 없는 질문의 답 차이 | `questions/results` | `data/korean_word.json` |
+| 고른 브랜드의 측정값 한 줄, 품목 비교 | `rankings` `questions/results` | `data/korean_names.json` `data/answers_index.csv` |
+| 답에 쓴 매체 이야기 | `categories/{key}/citations` | `data/categories/` |
+| 측정 주 | `runs` | 화면의 측정 표시 |
+
+응답은 `data/`에 저장해 쓰고, 측정 주가 바뀌면 [refresh.yml](.github/workflows/refresh.yml)이 다시 받습니다.
+
+## 화면
 
 <p><img src="docs/phone-1-first.png" width="200" alt="첫 화면: 측정일, 두 도시와 4.0초의 빨간 전화선, 내 브랜드 고르기, 받기"> <img src="docs/phone-2-ear.png" width="200" alt="바이어 귀로 듣기: 1.9초째 조용합니다"> <img src="docs/phone-2-call.png" width="200" alt="통화 중: 침묵 초시계가 0.7초 선을 넘은 순간"> <img src="docs/phone-7-wrong.png" width="200" alt="미국 AI가 신라면을 틀리게 말한 답 3건: 원문, 확인한 사실, 전화에서 할 말"> <img src="docs/phone-8-names.png" width="200" alt="품목 비교: 마스크팩 답 24편 중 22편에 한국 브랜드, 바디케어와 베이스 메이크업 답 96편 중 0편"> <img src="docs/phone-5-word.png" width="200" alt="「Korean」이 든 질문의 답 6편 중 4편, 없는 질문의 답 42편 중 0편을 네모로 그린 화면"> <img src="docs/phone-6-plan.png" width="200" alt="미팅 날짜를 넣으면 전날 밤 9시 알림을 달력에 넣는 노란 구역"> <img src="docs/phone-3-mail.png" width="200" alt="끊은 뒤: 질문별 침묵 띠와 가장 긴 침묵"> <img src="docs/phone-4-mine.png" width="200" alt="끊은 뒤: 내 침묵 띠와 바이어 귀로 듣기"></p>
 
@@ -12,17 +102,6 @@
 |---|---|---|---|
 | 한국 AI 3위. 구글 AI 개요 0/8편, MS Copilot 0/8편, 나머지 네 AI 1/8편씩 | If you're number 3 in Korea, why do Google AI Overviews and Microsoft Copilot miss you? | 4.0초, 다시 받고 1.2초([합성 음성으로 잰 기록](docs/tape.md)) | Not yet mentioned by Google AI Overviews (0/8, 28% weight) and Microsoft Copilot (0/8, 8% weight). |
 
-## 어디를 보면 되나
-
-| 볼 것 | 화면 | 코드 |
-|---|---|---|
-| 핵심 기능 | 첫 화면의 네 칸: GenRank.com 측정값과 AI 답변 원문 → 바이어 질문 → 내가 조용했던 초 → 메일에 남는 줄. 「내 브랜드」를 바꾸면 네 칸과 메일 전문이 함께 바뀌고(1번 칸의 「GenRank API로 받은 값」은 응답을 담은 JSON), 「받기」를 누르면 그대로 전화가 옴 | `js/flow.js` `js/callui.js` `js/call.js` |
-| 데이터에서 찾은 것 | 첫 화면 아래 「틀리게 말한 답 14편 중 3편」, 「마스크팩 22편, 바디케어·베이스 메이크업 0편」, 「Korean」 유무, 54곳 중 32곳 | `js/wrong.js` `js/names.js` `js/word.js` `js/brandcheck.js` |
-| 다시 여는 때 | 첫 화면 맨 위의 다음 갱신일, 미팅 전날 밤 9시 달력, 지난번 내 초 | `js/plan.js` |
-| 디자인 | 아래 「디자인」의 화면 순서와 폭별 규칙 | `css/` [docs/phone-check.md](docs/phone-check.md) |
-| 끝까지 이어지는지 | 브랜드를 바꿔 통화하고, 가장 긴 질문을 다시 받고, 메일을 복사하기까지 한 번에 돌린 기록 [docs/session.md](docs/session.md) | `scripts/session.mjs` |
-| 숫자 다시 세기 | 답 1,162편의 집계표 [data/answers_index.csv](data/answers_index.csv) | `scripts/recount.mjs` [docs/NUMBERS.md](docs/NUMBERS.md) |
-
 ## 한 번 써 보면
 
 마이크를 켜기 전에도 됩니다. 첫 화면의 **「바이어 귀로 듣기」**를 누르면 4.0초 침묵과 1.2초 침묵을 견줘 들을 수 있습니다.
@@ -30,8 +109,9 @@
 1. 첫 화면에서 **내 브랜드**를 고릅니다. 바로 아래 한 줄이 그 브랜드의 측정값으로 바뀝니다(예: 「한국 AI 3위, 북미 25위. 미국 AI의 스킨케어 답 48편 중 4편에 이름이 나옵니다」). **받기**를 누릅니다. 바이어가 GenRank.com 측정값으로 묻습니다. 가운데 질문에서는 미국 AI의 **답변 원문**을 그대로 읽어 줍니다.
 2. 바이어 말이 끝난 순간부터 초가 올라갑니다. 내가 소리를 내면 멈춥니다. 0.7초를 넘기면 먼저 뗄 수 있는 짧은 첫마디가 뜹니다.
 3. 끊으면 **침묵 띠**가 나옵니다. **「바이어 귀로 듣기」**를 누르면 바이어 질문, 내가 조용했던 초, 첫마디가 실제 길이로 이어져 들립니다. 가장 오래 조용했던 질문 하나만 다시 받아 초를 줄입니다.
-4. 고른 말로 쓴 영문 메일을 복사하거나 메일 앱으로 엽니다.
-5. **미팅 날짜**를 넣으면 전날 밤 9시 알림을 달력 파일(.ics)로 받습니다. 다시 열면 며칠 남았는지와 지난번 내 초가 보입니다.
+4. **「이 침묵을 동료에게 들려주기」**로 링크를 보내면, 받은 사람도 같은 질문 뒤의 그 침묵을 듣습니다.
+5. 고른 말로 쓴 영문 메일을 복사하거나 메일 앱으로 엽니다.
+6. **미팅 날짜**를 넣으면 전날 밤 9시 알림을 달력 파일(.ics)로 받습니다. 다시 열면 며칠 남았는지와 지난번 내 초가 보입니다.
 
 ## 왜 침묵인가 (원문을 열어 확인한 자료)
 
@@ -45,18 +125,7 @@
 
 **한계**: 실험들은 요청·제안에 대한 짧은 답을 다뤘고 독일어·네덜란드어가 섞여 있습니다. 숫자를 묻는 질문은 원래 더 오래 걸립니다. 그래서 0.7초는 합격선이 아니라 눈금이고, 실제 바이어의 판단을 예측하지 않습니다.
 
-## GenRank.com 데이터가 하는 일
-
-바이어의 질문은 모두 측정값에서 나옵니다. 데이터가 없으면 그 질문은 건너뜁니다.
-
-| 통화에서 | API(v2) | 저장 |
-|---|---|---|
-| 「한국 3위인데 왜 이 AI에는 없나」 | `categories/{key}/rankings` `matrix` | `data/call.json` |
-| 읽어 주는 답변 원문과 질문별 링크 | `questions` `questions/results` | `data/answers.json` |
-| 「Korean」이 든 질문과 없는 질문의 답 차이 | `questions/results` | `data/korean_word.json` |
-| 고른 브랜드의 측정값 한 줄, 품목 비교 | `rankings` `questions/results` | `data/korean_names.json` `data/answers_index.csv` |
-| 답에 쓴 매체 이야기 | `categories/{key}/citations` | `data/categories/` |
-| 측정 주 | `runs` | 화면의 측정 표시 |
+## 데이터에서 찾은 것
 
 **품목끼리 견주어 찾은 것**: 미국 AI의 답 1,162편에서 한국 브랜드 131곳의 이름을 찾았습니다. 마스크팩 답은 24편 중 **22편**에 한국 브랜드가 나오는데, 바디케어와 베이스 메이크업 답은 96편 중 **0편**입니다. 24개 품목 중 8개 품목의 답 402편에는 한 번도 나오지 않습니다. 이름 목록은 `js/names.js`, 답마다의 결과는 `data/answers_index.csv`(질문, AI, 측정일, 나온 브랜드)에 있어 누구나 다시 셀 수 있습니다. 목록에 없는 브랜드는 놓칠 수 있고, 이름이 나왔다고 추천했다는 뜻은 아닙니다.
 
@@ -70,7 +139,7 @@
 
 **숫자 확인**: 화면의 숫자를 원자료에서 따로 다시 센 표가 [docs/NUMBERS.md](docs/NUMBERS.md), 저장값과 API의 대조가 [docs/VERIFY.md](docs/VERIFY.md)입니다. 한국 순위는 매주, 북미 답변은 매달 자동으로 다시 받습니다.
 
-## 잘 안 될 때 화면이 하는 말
+## 통화 중에 막힐 때
 
 | 상황 | 화면 |
 |---|---|
@@ -78,7 +147,6 @@
 | 마이크 허용 창에 12초 동안 답이 없음 | 버튼 방식으로 전화를 시작합니다 |
 | 소리가 안 나오는 브라우저 | 읽는 데 걸리는 시간만큼 기다린 뒤 초를 셉니다 |
 | 질문이 끝나기 전에 답을 누름 | 그 질문은 「끝나기 전에 답함」으로 적고 가장 긴 침묵에서 뺍니다 |
-| 자료 받기가 2.5초를 넘김 | 「자료를 받는 중입니다」라고 알리고 15초에 멈춘 뒤 다시 누르게 합니다 |
 | 20초 동안 조용함 | 20초에서 멈추고 답을 고르게 합니다 |
 | 복사나 그림 저장이 막힘 | 메일 글을 골라 두거나, 저장이 막혔다고 버튼에 적습니다 |
 
@@ -98,32 +166,7 @@
 - **여백**: 그림자와 카드를 쓰지 않고 바탕색, 간격, 가는 선으로 나눕니다. 좌우 22px, 구역 사이 56px.
 - **첫 화면에서 고르는 칸은 하나, 큰 단추도 하나**: 「내 브랜드」와 「받기」. 바이어 귀로 듣기는 테두리만 있는 작은 단추로 둡니다.
 - **엄지**: 통화 버튼은 모두 화면 맨 아래, 높이 52px 이상. 폭 7가지 측정표는 [docs/phone-check.md](docs/phone-check.md).
-
-390×844 화면을 열어 잰 첫 화면 순서(`scripts/phone-check.mjs`, y는 위에서 px):
-
-```
-y   16  높이  21  측정일과 다음 갱신일
-y   51  높이  83  제목
-y  146  높이  56  무엇을 하는 서비스인지 한 줄
-y  212  높이 146  두 도시 그림
-y  366  높이  50  바이어 귀로 듣기
-y  430  높이  52  내 브랜드 고르기
-y  492  높이  50  고른 브랜드의 측정값 한 줄
-y  556  높이  77  그래서 바이어가 묻는 말
-y  648  높이  92  받기
-y  753  높이 979  측정값이 질문, 초, 메일이 되는 네 칸
-------  y 844 첫 화면 끝
-y 1612  높이  77  메일에 남는 줄
-y 1746  높이  96  첫 질문, 마이크(접음)
-y 1957  높이 991  끊고 남는 종이
-y 2832  높이  54  메일 복사
-y 2948  높이 717  틀리게 말한 AI 답
-y 3677  높이 392  미팅 날짜, 달력
-y 4069  높이 971  품목 비교
-y 5040  높이 984  「Korean」 유무
-y 6088  높이 478  54곳 가운데 32곳
-y 6567  높이 970  브랜드 셋 비교
-```
+- **390px에서 재는 법**: `scripts/phone-check.mjs`가 위 배치표의 y와 높이를 px로 잽니다.
 
 폭이 바뀌면 이렇게 달라집니다.
 
@@ -149,15 +192,13 @@ y 6567  높이 970  브랜드 셋 비교
 | `js/plan.js` | 미팅 날짜, 달력 파일 |
 | `js/flow.js` | 측정값, 질문, 초, 메일 줄을 잇는 첫 화면의 네 칸 |
 | `js/callui.js` | 통화 화면, 다시 받기, 그림 저장 |
+| `js/states.js` | 늦음, 멈춤, 오류, 빈 결과 때의 말 |
+| `js/share.js` | 침묵을 링크에 담고 읽기 |
 | `js/call.js` `js/answer.js` | 측정값에서 질문·답·메일 만들기 |
 | `js/home.js` `css/home.css` `css/call.css` | 첫 화면, 통화 화면 |
 | `scripts/prerender.mjs` | 첫 화면과 자료실을 HTML로 미리 그리기 |
 
-```bash
-npm test          # 시험 88개
-npm start         # http://localhost:8080
-npm run prerender # 저장 데이터로 화면 다시 그리기
-```
+`npm run prerender`는 저장 데이터로 화면을 다시 그립니다.
 
 ## 쓴 AI 도구
 

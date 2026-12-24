@@ -5,7 +5,8 @@ import { wordSection } from './word.js';
 import { wrongSection } from './wrong.js';
 import { namesSection } from './names.js';
 import { askHtml, flowHtml, mainQuestion, nextItems, sampleMail } from './flow.js';
-import { genrankCategory, genrankQuestion } from './labels.js';
+import { genrankCategory, genrankQuestion, srcLink } from './labels.js';
+import { stateHtml } from './states.js';
 
 export const DEMO_URL = 'https://youtu.be/Mu7vl2a2_DM';
 
@@ -35,6 +36,7 @@ function phone(f, answer, brands) {
     <details class="more"><summary>전화를 받자마자 듣는 첫 질문</summary><div class="h-first" data-call-open>${openingLine(f)}</div></details>
     <details class="more h-meas"><summary>마이크를 안 켜면, 브랜드를 바꾸면</summary><p class="h-change">마이크는 조용한 시간을 재는 데만 씁니다. 허용하지 않으면 「말 시작」 버튼으로 잽니다. 브랜드를 바꾸면 첫 질문, 읽어 주는 AI 답변, 끊고 받는 메일이 모두 바뀝니다. 지금 고른 브랜드의 측정값은 이렇습니다.</p>
     <p class="h-sum" data-call-sum>${summaryLine(f)}</p></details>
+    ${stateHtml()}
   </div>`;
 }
 
@@ -56,7 +58,7 @@ function result(f, answer) {
 const folded = (n) => `<details class="more"><summary>${n}</summary>`;
 
 function heard(f, answer, orion) {
-  const card = (g, a) => `<figure class="h-quote"><figcaption>${esc(a.ai)}에 물은 질문 「<a href="${esc(genrankQuestion('en', a.slug))}" target="_blank" rel="noopener">${esc(a.q)}</a>」 · 측정 ${esc(a.at)}</figcaption><blockquote lang="en">${esc(a.quote)}</blockquote><p lang="en"><b>${a.mode === 'named' ? 'Is that right?' : 'Your name is not in it.'}</b></p><p class="h-to">${esc(g.brand)} 담당자가 듣는 말</p></figure>`;
+  const card = (g, a) => `<figure class="h-quote"><figcaption>${esc(a.ai)}에 물은 질문 「<a href="${esc(genrankQuestion('en', a.slug))}" target="_blank" rel="noopener">${esc(a.q)}</a>」 · 측정 ${esc(a.at)} · ${srcLink(genrankQuestion('en', a.slug), a.q)}</figcaption><blockquote lang="en">${esc(a.quote)}</blockquote><p lang="en"><b>${a.mode === 'named' ? 'Is that right?' : 'Your name is not in it.'}</b></p><p class="h-to">${esc(g.brand)} 담당자가 듣는 말</p></figure>`;
   return `<section class="h-heard" aria-labelledby="hd-h"><h2 id="hd-h">바이어는 AI가 실제로 한 답을 읽어 줍니다</h2>
     <p>지어낸 대사가 아니라 GenRank.com이 기록한 미국 AI의 답변 원문입니다. 이름이 있으면 맞느냐고, 없으면 없다고 말합니다.</p>
     ${folded('읽어 주는 답변 원문 보기')}<div class="h-quotes">${card(f, answer)}${orion ? card(orion.f, orion.a) : ''}</div></details></section>`;
@@ -66,7 +68,7 @@ const mailLine = (g) => callEnd(g).mail.split('\n').find((x) => x.startsWith('- 
 
 const others = (list, answers) => (list.length < 2 ? '' : `<section class="h-three" aria-labelledby="th-h"><h2 id="th-h">같은 전화, 다른 첫 질문</h2>
     <p>세 브랜드를 나란히 놓으면 질문, 읽어 주는 답, 메일이 어떻게 갈리는지 보입니다.</p>
-    <ul>${list.map((g) => `<li><p class="h-to">한국 AI ${g.kr_rank}위, 북미 ${g.na_rank != null ? `${g.na_rank}위` : '목록에 없음'}</p><p class="h-q" lang="en">${esc(callTurn(g, []).buyer.en)}</p><button type="button" class="h-swap" data-swap="${esc(g.key)}|${esc(g.brand)}">${esc(g.brand)} 전화 받기</button><details class="more"><summary>읽어 주는 답, 메일 줄, 측정값</summary><dl>${answers[`${g.key}|${g.brand}`] ? ((a) => `<dt>읽어 주는 ${esc(a.ai)} 답</dt><dd lang="en">${esc(a.quote)} <b>${a.mode === 'named' ? 'Is that right?' : 'Your name is not in it.'}</b></dd>`)(answers[`${g.key}|${g.brand}`]) : ''}<dt>메일에 적히는 줄</dt><dd lang="en">${esc(mailLine(g))}</dd></dl><p class="h-to">${summaryLine(g)}</p></details></li>`).join('')}</ul></section>`);
+    <ul>${list.map((g) => `<li><p class="h-to">한국 AI ${g.kr_rank}위, 북미 ${g.na_rank != null ? `${g.na_rank}위` : '목록에 없음'} ${srcLink(genrankCategory('en', g.key), `북미 ${g.name_ko}`)}</p><p class="h-q" lang="en">${esc(callTurn(g, []).buyer.en)}</p><button type="button" class="h-swap" data-swap="${esc(g.key)}|${esc(g.brand)}">${esc(g.brand)} 전화 받기</button><details class="more"><summary>읽어 주는 답, 메일 줄, 측정값</summary><dl>${answers[`${g.key}|${g.brand}`] ? ((a) => `<dt>읽어 주는 ${esc(a.ai)} 답</dt><dd lang="en">${esc(a.quote)} <b>${a.mode === 'named' ? 'Is that right?' : 'Your name is not in it.'}</b></dd>`)(answers[`${g.key}|${g.brand}`]) : ''}<dt>메일에 적히는 줄</dt><dd lang="en">${esc(mailLine(g))}</dd></dl><p class="h-to">${summaryLine(g)}</p></details></li>`).join('')}</ul></section>`);
 
 const refLi = (r) => `<li><p>${esc(r.ko)}</p><p class="h-ref"><b>${esc(r.use)}</b> ${esc(r.who)} (${r.year}), <a href="${esc(r.url)}" target="_blank" rel="noopener">${esc(r.title)}</a>, ${esc(r.where)}</p></li>`;
 
@@ -83,10 +85,10 @@ const again = (next) => `<section class="h-again" data-again aria-labelledby="ag
     <details class="more"><summary>바이어 질문은 언제 바뀌나</summary><p>월요일마다 한국 순위가, 달마다 북미 답변이 새로 들어와 바이어 질문이 바뀝니다. 바뀐 질문에 지난번보다 빨리 입을 떼면 됩니다.</p>
     <p>다음 측정: 한국 순위 매주 월요일, 북미 답변 매달.${next ? ` ${esc(next)}` : ''}</p></details></section>`;
 
-export function homePage({ f, answer, orion, brands, uniq, findHtml, weeks, word = null, names = null, next = '', three = [], wrong = null, answers = {} }) {
+export function homePage({ f, answer, orion, brands, uniq, findHtml, weeks, word = null, names = null, next = '', nextDay = '', three = [], wrong = null, answers = {} }) {
   return `<section class="call h-top" data-call data-key="${esc(f.key)}" data-brand="${esc(f.brand)}" data-base="" aria-label="바이어 모의 전화">
     <div class="h-head">
-      <p class="h-when"><span>GenRank 한국 순위 ${esc((weeks.match(/한국 \d+년 (\d+월 \d+일)/) || [])[1] || weeks)}</span>${next ? ` <span>다음 갱신 ${esc(next)}</span>` : ''}</p>
+      <p class="h-when"><span><a href="${genrankCategory('ko', f.key)}" target="_blank" rel="noopener">GenRank 한국 순위</a> ${esc((weeks.match(/한국 \d+년 (\d+월 \d+일)/) || [])[1] || weeks)}</span>${next ? ` <span data-next="${esc(nextDay)}">다음 갱신 ${esc(next)}</span>` : ''}</p>
       <h1>내일 만날 바이어가 오늘 밤 전화합니다</h1>
       <p class="svc">영어 질문 뒤 <b>몇 초 조용한지</b> 재는 수출 담당자용 전화 연습입니다. 끊으면 영문 메일이 남습니다.</p>
     </div>
@@ -99,7 +101,7 @@ export function homePage({ f, answer, orion, brands, uniq, findHtml, weeks, word
   ${namesSection(names, weeks)}
   ${word ? wordSection(word, f, Object.fromEntries(brands.map((b) => [b.key, b.name_ko]))) : ''}
   <section class="h-find"><p class="h-54" role="img" aria-label="브랜드 ${uniq.total}곳 가운데 미국 AI 목록에서 이름을 찾은 곳 ${uniq.listed}, 판정 불가 ${uniq.unsure}, 찾지 못한 곳 ${uniq.unlisted}">${'<i class="on"></i>'.repeat(uniq.listed)}${'<i class="un"></i>'.repeat(uniq.unsure)}${'<i></i>'.repeat(uniq.unlisted)}</p>
-    <p class="h-key"><span><i class="on"></i>있음 ${uniq.listed}</span>${uniq.unsure ? `<span><i class="un"></i>판정 불가 ${uniq.unsure}</span>` : ''}<span><i></i>찾지 못함 ${uniq.unlisted}</span></p>${findHtml}<p class="h-find-n">그래서 이 ${uniq.unlisted}곳의 담당자는 전화에서 「왜 미국 AI에는 안 나오느냐」는 질문을 받을 수 있습니다. 순위표에서는 이 질문을 연습할 수 없습니다.</p></section>
+    <p class="h-key"><span><i class="on"></i>있음 ${uniq.listed}</span>${uniq.unsure ? `<span><i class="un"></i>판정 불가 ${uniq.unsure}</span>` : ''}<span><i></i>찾지 못함 ${uniq.unlisted}</span></p>${findHtml}<p class="h-find-n">그래서 이 ${uniq.unlisted}곳의 담당자는 전화에서 「왜 미국 AI에는 안 나오느냐」는 질문을 받을 수 있습니다. 순위표에서는 이 질문을 연습할 수 없습니다. 예: ${three.map((g) => `${esc(g.brand)} ${srcLink(genrankCategory('en', g.key), `북미 ${g.name_ko}`)}`).join(', ')}</p></section>
   ${others(three, answers)}
   ${heard(f, answer, orion)}
   ${why()}

@@ -270,3 +270,21 @@ h2 { font-size: 1.56rem; line-height: 1.3; }
   .h-flow .fl-sec span { display: block; margin: 4px 0 0; }
   .h-flow ol > li::after { left: 22px; right: -18px; top: 12px; bottom: auto; width: auto; height: 2px; }
 }
+
+.gr { display: inline-block; padding: 3px 0; font-size: .8rem; line-height: 1.5; font-weight: 500; white-space: nowrap; }
+.n-table .gr { font-size: .78rem; color: var(--ink-2); }
+.n-table td:nth-child(2) { padding: 7px 0 3px; }
+.h-when a { color: inherit; }
+.h-state { margin-top: 26px; padding-top: 18px; border-top: 1px solid var(--night-3); }
+.h-state h2 { font-size: 1.04rem; line-height: 1.4; }
+.h-state dl { display: grid; gap: 0; margin: 10px 0 0; font-size: .86rem; line-height: 1.55; }
+.h-state dt { color: var(--dawn); font-weight: 600; }
+.h-state dd { margin: 0 0 10px; color: var(--ivory-2); }
+.h-next a { display: inline-block; padding: 4px 0; font-weight: 700; }
+@media (min-width: 760px) { .h-state dl { grid-template-columns: 200px 1fr; } }
+.h-state { margin-top: 6px; }
+.h-state .more { margin-top: 0; }
+.h-phone > [data-call-live] { grid-column: 1 / -1; }
+.h-phone > [data-call-live] .state { padding: 10px 12px; margin-top: 12px; border: 1px solid var(--dawn); font-size: .94rem; line-height: 1.5; }
+.h-phone > [data-call-live] .error { border-color: var(--hush); }
+@media (max-width: 340px) { .h-fact .gr { display: none; } }

@@ -103,6 +103,25 @@ export async function playEar(box) {
   if (alive()) reset(box);
 }
 
+export function setEar(box, { ms, again = null, q, from = '' }) {
+  stopEar();
+  box.dataset.ms = ms;
+  if (q) box.querySelector('[data-ear-q]').textContent = q;
+  const opts = box.querySelector('[data-ear-opts]');
+  opts.hidden = again == null;
+  const [one, two] = opts.children;
+  one.dataset.earMs = ms;
+  one.textContent = `첫 통화 ${sec(ms)}초`;
+  one.setAttribute('aria-pressed', 'true');
+  two.dataset.earMs = again ?? ms;
+  two.textContent = `다시 받고 ${sec(again ?? ms)}초`;
+  two.setAttribute('aria-pressed', 'false');
+  const line = box.querySelector('[data-ear-from]');
+  line.hidden = !from;
+  line.textContent = from;
+  reset(box);
+}
+
 document.addEventListener('click', (e) => {
   const box = e.target.closest?.('[data-ear]');
   if (!box) return;

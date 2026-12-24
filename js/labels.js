@@ -51,6 +51,9 @@ export const genrankCategory = (lang, key) =>
 
 export const genrankQuestion = (lang, slug) => `https://www.genrank.com/${lang === 'ko' ? 'ko-kr' : 'en-us'}/q/${encodeURIComponent(slug)}`;
 
+export const srcLink = (url, what) =>
+  `<a class="gr" href="${url}" target="_blank" rel="noopener" aria-label="GenRank 원문: ${String(what).replace(/&/g, '&amp;').replace(/"/g, '&quot;').replace(/</g, '&lt;')}">GenRank 원문</a>`;
+
 export const genrankEntity = (lang, slug) =>
   `https://www.genrank.com/${lang === 'en' ? 'en-us' : 'ko-kr'}/e/${encodeURIComponent(slug)}`;
 

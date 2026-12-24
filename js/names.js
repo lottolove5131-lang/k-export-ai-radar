@@ -1,3 +1,5 @@
+import { genrankCategory, srcLink } from './labels.js';
+
 const NAMES = [
   'Atopalm', 'Illiyoon', 'Spectra', 'Jung Saem Mool', 'Hera', 'Clio', 'Kundal', 'Derma:B', 'Beplain', 'Banila Co', 'Round Lab', 'Dashu', 'Mise en Scene|Mise-en-scene',
   'Tonymoly|Tony Moly', 'Peripera', 'Etude', 'Romand|rom&nd', 'Laneige', 'Innisfree', 'Mediheal', 'Torriden', 'Aestura', 'S.Nature', 'Labo-H', 'Ryo', 'Dr.ForHair|Dr. ForHair',
@@ -23,7 +25,7 @@ export function groupZero(rows) {
   return { cats: z.length, answers: z.reduce((a, r) => a + r.answers, 0) };
 }
 
-const row = (r) => `<tr${r.named ? '' : ' class="zero"'}><th scope="row"><a href="c/${esc(r.key)}.html">${esc(r.name_ko)}</a></th><td><span class="n-bar" style="--w:${((r.named / r.answers) * 100).toFixed(1)}%"></span></td><td><b>${r.named}</b>/${r.answers}편</td></tr>`;
+const row = (r) => `<tr${r.named ? '' : ' class="zero"'}><th scope="row"><a href="c/${esc(r.key)}.html">${esc(r.name_ko)}</a></th><td><span class="n-bar" style="--w:${((r.named / r.answers) * 100).toFixed(1)}%"></span>${srcLink(genrankCategory('en', r.key), `북미 ${r.name_ko}`)}</td><td><b>${r.named}</b>/${r.answers}편</td></tr>`;
 const table = (rows, cap) => `<table class="n-table"><caption>${cap}</caption><tbody>${rows.map(row).join('')}</tbody></table>`;
 
 export function namesSection(w, weeks = '') {

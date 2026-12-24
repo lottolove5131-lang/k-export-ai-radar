@@ -46,7 +46,7 @@ add('첫 화면: 「Korean」이 든 질문 수', see(home, /든 질문은 (\d+)
 const AIS = [['구글 AI 개요', /ai-overview/], ['MS Copilot', /copilot/], ['ChatGPT', /openai|gpt/], ['Claude', /claude/i], ['Gemini', /gemini/i], ['구글 AI 모드', /ai-mode/]];
 for (const [n, re] of AIS) {
   const t = raw[sk].questions.flatMap((q) => q.responses).filter((r) => re.test(r.model_id) && r.response_text).map((r) => r.response_text);
-  add(`첫 화면 1번: Round Lab, ${n} 답`, see(home, new RegExp(`나온 편수입니다\\..*?${n} (\\d+)/(\\d+)편`)), `${count(t, RL)} / ${t.length}`, R);
+  add(`첫 화면 1번: Round Lab, ${n} 답`, see(home, new RegExp(`나온 편수입니다 .*?${n} (\\d+)/(\\d+)편`)), `${count(t, RL)} / ${t.length}`, R);
 }
 const inst = texts('products-food-instant', () => true);
 add('첫 화면: Hetbahn, 라면·간편식 답', see(home, /이 품목 답 (60)편 중 (\d+)편/), `${inst.length} / ${count(inst, /hetbahn|hetban|haetbahn/i)}`, R);
@@ -65,7 +65,7 @@ const hasName = (t) => NAME_LIST.some((n) => { for (let i = t.indexOf(n); i >= 0
 const byCat = Object.fromEntries(Object.keys(raw).map((k) => { const t = texts(k, () => true).map(plainText); return [k, [t.length, t.filter(hasName).length]]; }));
 for (const [k, [t, n]] of Object.entries(byCat)) {
   const nm = cats[k].name_ko.replace(/[()]/g, '\\$&');
-  add(`첫 화면 표: ${cats[k].name_ko} 답 가운데 한국 브랜드가 나온 답`, see(home, new RegExp(`(?:편|답) ${nm} (\\d+) /(\\d+)편`)), `${n} / ${t}`, N);
+  add(`첫 화면 표: ${cats[k].name_ko} 답 가운데 한국 브랜드가 나온 답`, see(home, new RegExp(`(?:편|답) ${nm} GenRank 원문 (\\d+) /(\\d+)편`)), `${n} / ${t}`, N);
 }
 const beautyZero = Object.entries(byCat).filter(([k, v]) => k.includes('-beauty-') && v[1] === 0);
 add('첫 화면 제목: 마스크팩 / 한국 브랜드가 0편인 화장품 품목의 답', see(home, /마스크팩 답은 (\d+)편 중 (\d+)편에 한국 브랜드가 나오는데, .*? 답은 (\d+)편 중 0편/), [...byCat['products-beauty-masks'], beautyZero.reduce((a, [, v]) => a + v[0], 0)].join(' / '), N);
@@ -151,6 +151,9 @@ add('자료실: 도장 수, Gemini / 구글 AI 모드 / Claude', [/Gemini 비중
 const sizes = [...new Set(P.map((p) => p.key))].map((k) => passport[k].total);
 add('자료실: 품목당 측정 목록 크기', see(room, /품목당 (\d+)~(\d+)개/), `${Math.min(...sizes)} / ${Math.max(...sizes)}`, M);
 add('자료실: 품목 카드 / HS가 대응하는 품목', `36 / ${see(room, /(\d+)\/36개 품목만/)}`, `${Object.keys(cats).length} / ${Object.values(hs).filter((x) => x.hs.length).length}`, uc);
+
+const codeNum = (f, n) => Number(readFileSync(f, 'utf8').match(new RegExp(`const ${n} = (\\d+)`))[1]) / 1000;
+add('첫 화면: 늦다고 알리는 초 / 멈추는 초', see(home, /응답이 ([\d.]+)초를 넘으면.*? (\d+)초가 지나면/), `${codeNum('js/states.js', 'SLOW_MS')} / ${codeNum('js/states.js', 'STOP_MS')}`, '기다리는 시간 설정(js/states.js)');
 
 const bad = rows.filter((r) => !r.ok);
 writeFileSync('docs/NUMBERS.md', `# 화면의 숫자를 원자료에서 다시 센 표
