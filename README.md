@@ -36,11 +36,11 @@
 |---|---|---|
 | 「한국 3위인데 왜 이 AI에는 없나」 | `categories/{key}/rankings` `matrix` | `data/call.json` |
 | 읽어 주는 답변 원문과 질문별 링크 | `questions` `questions/results` | `data/answers.json` |
-| 「Korean」을 넣고 뺀 답의 차이 | `questions/results` | `data/korean_word.json` |
+| 「Korean」이 든 질문과 없는 질문의 답 차이 | `questions/results` | `data/korean_word.json` |
 | 답에 쓴 매체 이야기 | `categories/{key}/citations` | `data/categories/` |
 | 측정 주 | `runs` | 화면의 측정 표시 |
 
-**답변 원문을 세어 찾은 것**: 미국 AI의 스킨케어 답 48편에서 Round Lab은 「Which **Korean** skincare brands are the best?」라는 질문 하나에서만 나왔습니다(6편 중 4편). 「Korean」을 뺀 질문 7개의 답 42편에는 0번입니다. 순위표의 「북미 25위」만 봐서는 알 수 없습니다. 세는 코드는 `js/word.js`, 결과는 `data/korean_word.json`(24개 품목, 질문 194개, 답 1,162편)입니다. 「Korean」이 든 질문은 1개뿐이라 원인까지 증명한 것은 아닙니다.
+**답변 원문을 세어 찾은 것**: 미국 AI의 스킨케어 답 48편에서 Round Lab은 「Which **Korean** skincare brands are the best?」라는 질문 하나에서만 나왔습니다(6편 중 4편). 「Korean」이 없는 질문 7개의 답 42편에는 0번입니다. 순위표의 「북미 25위」만 봐서는 알 수 없습니다. 세는 코드는 `js/word.js`, 결과는 `data/korean_word.json`(24개 품목, 질문 194개, 답 1,162편)입니다. 「Korean」이 든 질문은 1개뿐이고 나머지는 묻는 내용도 달라, 그 단어 때문이라고 증명한 것은 아닙니다.
 
 **엮어서 찾은 것**: 한국 AI가 꼽은 54곳 중 **40곳은 미국 AI 목록 어디에도 없습니다**. UN Comtrade 2024년 수출액과 겹치면, 대미 수출 13.1억 달러인 기초 화장품에서도 13곳 중 6곳이 없습니다. 계산은 [근거 자료실](https://lottolove5131-lang.github.io/k-export-ai-radar/room.html), 저장값과 API의 대조는 [docs/VERIFY.md](docs/VERIFY.md)에 있습니다. 한국 순위는 매주, 북미 답변은 매달 자동으로 다시 받습니다.
 

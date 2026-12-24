@@ -38,7 +38,7 @@ export function wordFact(w, key, brand) {
 
 export function wordLine(x) {
   if (!x) return '';
-  if (x.q) return `「Korean」을 넣어 물으면 답 ${x.asked[1]}편 중 ${x.asked[0]}편, 빼고 물으면 ${x.plain[1]}편 중 ${x.plain[0]}편에 이름이 나옵니다.`;
+  if (x.q) return `「Korean」이 든 질문에서는 답 ${x.asked[1]}편 중 ${x.asked[0]}편, 없는 질문에서는 ${x.plain[1]}편 중 ${x.plain[0]}편에 이름이 나옵니다.`;
   return `미국 AI의 이 품목 답 ${x.plain[1]}편 중 ${x.plain[0]}편에 이름이 나옵니다(질문 ${x.nq}개).`;
 }
 
@@ -51,11 +51,11 @@ export function wordSection(w, f, names = {}) {
   const elsewhere = Object.entries(w.by).filter(([k, x]) => k !== f.key && x.brands[f.brand]?.plain).map(([k, x]) => [names[k] || k, [x.brands[f.brand].plain, x.plain.answers]]);
   const bar = (n, t, cls) => `<span class="w-bar ${cls}" style="--w:${((n / t) * 100).toFixed(1)}%"><b>${n}</b>/${t}편</span>`;
   return `<section class="h-word" aria-labelledby="wd-h">
-    <h2 id="wd-h">미국 AI의 ${esc(f.name_ko)} 답에서 ${esc(f.brand)} 이름은 「Korean」을 넣어 물을 때${b.plain ? ' 주로' : '만'} 나왔습니다</h2>
-    <p>그 말을 넣으면 AI 6곳 중 ${b.asked}곳이 이름을 댑니다. 빼고 물은 ${esc(f.name_ko)} 질문 ${c.plain.questions}개, 답 ${c.plain.answers}편에는 <b>${b.plain}번</b>입니다. 순위표에는 북미 ${f.na_rank}위로만 보입니다.${elsewhere.length ? ` 같은 ${esc(f.brand)}이 ${elsewhere.map(([n, x]) => `${esc(n)} 답에서는 ${x[1]}편 중 ${x[0]}편`).join(', ')}에 그 말 없이도 나옵니다. 어느 품목으로 말을 꺼낼지가 여기서 갈립니다.` : ''}</p>
-    <table class="w-table"><caption>한국 AI 10위 안 브랜드가 미국 AI의 ${esc(f.name_ko)} 답에 나온 편수</caption><thead><tr><th scope="col">브랜드</th><th scope="col">「Korean」 넣음</th><th scope="col">뺌</th></tr></thead><tbody>${rows.map(([n, x]) => `<tr><th scope="row">${esc(n)}</th><td>${bar(x.asked, c.asked.answers, 'in')}</td><td>${bar(x.plain, c.plain.answers, 'out')}</td></tr>`).join('')}</tbody></table>${none.length ? `
+    <h2 id="wd-h">미국 AI의 ${esc(f.name_ko)} 답에서 ${esc(f.brand)} 이름은 「Korean」이 든 질문에서${b.plain ? ' 주로' : '만'} 나왔습니다</h2>
+    <p>그 질문에는 AI 6곳 중 ${b.asked}곳이 이름을 댔습니다. 그 말이 없는 ${esc(f.name_ko)} 질문 ${c.plain.questions}개, 답 ${c.plain.answers}편에는 <b>${b.plain}번</b>입니다. 순위표에는 북미 ${f.na_rank}위로만 보입니다.${elsewhere.length ? ` 같은 ${esc(f.brand)}이 ${elsewhere.map(([n, x]) => `${esc(n)} 답에서는 ${x[1]}편 중 ${x[0]}편`).join(', ')}에 그 말 없이도 나옵니다. 어느 품목으로 말을 꺼낼지가 여기서 갈립니다.` : ''}</p>
+    <table class="w-table"><caption>한국 AI 10위 안 브랜드가 미국 AI의 ${esc(f.name_ko)} 답에 나온 편수</caption><thead><tr><th scope="col">브랜드</th><th scope="col">「Korean」 든 질문</th><th scope="col">없는 질문</th></tr></thead><tbody>${rows.map(([n, x]) => `<tr><th scope="row">${esc(n)}</th><td>${bar(x.asked, c.asked.answers, 'in')}</td><td>${bar(x.plain, c.plain.answers, 'out')}</td></tr>`).join('')}</tbody></table>${none.length ? `
     <p class="finding-src">${esc(none.join(', '))}은 양쪽 모두 0편입니다.</p>` : ''}
     <p class="h-say"><b>그래서 바이어에게 이렇게 말합니다</b> <span lang="en">Ask your AI for <em>Korean</em> ${esc(f.name_en.toLowerCase())} brands. ${b.asked} of 6 services name ${esc(f.brand)}.</span> <small>이 한 줄은 끊고 받는 메일에도 들어갑니다.</small></p>
-    <p class="finding-src">센 방법: GenRank.com이 기록한 미국 AI 답변 원문 ${w.all.answers.toLocaleString('en-US')}편(24개 품목, 질문 ${w.all.questions}개)에서 브랜드 이름을 찾았습니다. 「Korean」이 든 질문은 ${w.asked.questions}개뿐이라 원인까지 증명한 것은 아닙니다 · <a href="${esc(genrankQuestion('en', c.question.slug))}" target="_blank" rel="noopener">GenRank 질문 「${esc(c.question.text)}」</a> · <a href="${esc(genrankCategory('en', f.key))}" target="_blank" rel="noopener">${esc(f.name_ko)} 북미 순위</a> · 북미 ${esc(formatMonthEdition(c.week))}</p>
+    <p class="finding-src">센 방법: GenRank.com이 기록한 미국 AI 답변 원문 ${w.all.answers.toLocaleString('en-US')}편(24개 품목, 질문 ${w.all.questions}개)에서 브랜드 이름을 찾았습니다. 「Korean」이 든 질문은 ${w.asked.questions}개뿐이고 나머지 질문은 묻는 내용도 달라, 그 단어 때문이라고 증명한 것은 아닙니다 · <a href="${esc(genrankQuestion('en', c.question.slug))}" target="_blank" rel="noopener">GenRank 질문 「${esc(c.question.text)}」</a> · <a href="${esc(genrankCategory('en', f.key))}" target="_blank" rel="noopener">${esc(f.name_ko)} 북미 순위</a> · 북미 ${esc(formatMonthEdition(c.week))}</p>
   </section>`;
 }
