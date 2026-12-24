@@ -6,7 +6,7 @@ import { wrongSection } from './wrong.js';
 import { namesSection } from './names.js';
 import { genrankCategory, genrankQuestion } from './labels.js';
 
-export const DEMO_URL = 'https://youtu.be/rbyTSNZ5cnA';
+export const DEMO_URL = 'https://youtu.be/Mu7vl2a2_DM';
 
 export const EXAMPLE_GAPS = [
   { n: 1, ms: 1700, via: 'voice' },
