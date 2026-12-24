@@ -559,14 +559,14 @@ export function mailtoOf(mail, max = MAIL_URL_MAX) {
 export function summaryLine(f) {
   const prod = rankedAs(f);
   const na = f.na_rank != null ? `북미 ${f.na_rank}위/${f.na_total}` : `북미 목록 ${f.na_total}개에 이름 없음${f.other ? `(${f.other.name_ko} 목록에는 ${f.other.rank}위 ${esc(f.other.name)})` : ''}`;
-  return `<b>${esc(f.brand)}</b> ${esc(f.name_ko)} · 한국 AI ${f.kr_rank}위${prod ? `(${esc(prod)})` : ''} · ${na} · 입국 도장 ${f.stamps}/6 · 가중치 ${f.weight}% · 측정 ${esc(formatMonthEdition(f.na_week))}·${esc(formatWeek(f.kr_week))} · <a href="${genrankCategory('en', f.key)}" target="_blank" rel="noopener">GenRank 원문</a>${f.word ? `<br>${esc(wordLine(f.word))}` : ''}`;
+  return `<b>${esc(f.brand)}</b> ${esc(f.name_ko)} · 한국 AI ${f.kr_rank}위${prod ? `(${esc(prod)})` : ''} · ${na} · 입국 도장 ${f.stamps}/6 · 가중치 ${f.weight}% · 측정 ${esc(formatMonthEdition(f.na_week))}·${esc(formatWeek(f.kr_week))} · <a href="${genrankCategory('en', f.key)}" target="_blank" rel="noopener">GenRank 원문</a>${f.word ? `<br>${esc(wordLine(f.word))} ${srcLink(genrankCategory('en', f.key), `북미 ${f.name_ko} 답변`)}` : ''}`;
 }
 
 export function factLine(f) {
   const w = f.word;
   const t = w ? w.asked[1] + w.plain[1] : 0;
   const na = f.na_rank != null ? `북미 ${f.na_rank}위` : '북미 목록에 없음';
-  return `한국 AI <b>${f.kr_rank}위</b> ${srcLink(genrankCategory('ko', f.key), `한국 ${f.name_ko} 순위`)}, ${na} ${srcLink(genrankCategory('en', f.key), `북미 ${f.name_ko} 순위`)}.${t ? ` 미국 AI의 ${esc(f.name_ko)} 답 ${t}편 중 <b>${w.asked[0] + w.plain[0]}편</b>에 이름이 나옵니다.` : ` 미국 AI 6곳 중 ${f.stamps}곳이 이름을 댑니다.`}`;
+  return `한국 AI <b>${f.kr_rank}위</b> ${srcLink(genrankCategory('ko', f.key), `한국 ${f.name_ko} 순위`)}, ${na} ${srcLink(genrankCategory('en', f.key), `북미 ${f.name_ko} 순위`)}.${t ? ` 미국 AI 답 ${t}편 중 <b>${w.asked[0] + w.plain[0]}편</b>에 나옵니다 ${srcLink(genrankCategory('en', f.key), `북미 ${f.name_ko} 답변`)}.` : ` 미국 AI 6곳 중 ${f.stamps}곳이 이름을 댑니다.`}`;
 }
 
 export function readLog(f, a, c) {

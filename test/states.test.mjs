@@ -81,3 +81,16 @@ test('첫 HTML: 숫자와 인용이 있는 자리마다 GenRank 원문 링크가
   const rows = part('class="h-names"', '</section>').match(/<tr/g).length;
   assert.equal(part('class="h-names"', '</section>').match(/class="gr"/g).length, rows);
 });
+
+test('이번 주 한국 순위가 바뀐 브랜드: 지난주 순위와 실제로 다르고 고르기 칸에 있다', () => {
+  const cats = new Map(JSON.parse(readFileSync('data/index.json', 'utf8')).categories.map((c) => [c.key, c]));
+  const part = HOME.slice(HOME.indexOf('class="h-moves"'), HOME.indexOf('</ul>', HOME.indexOf('class="h-moves"')));
+  const picks = [...part.matchAll(/<br>(?:(\d+)위|10위 밖)에서 <b>(\d+)위<\/b>[\s\S]*?data-swap="([^"|]+)\|([^"]+)"/g)];
+  assert.ok(picks.length > 0);
+  for (const [, was, now, key, brand] of picks) {
+    const f = FACTS.find((x) => x.key === key && x.brand === brand.replace(/&amp;/g, '&'));
+    assert.equal(String(f.kr_rank), now);
+    assert.equal(cats.get(key).brands_kr_prev[now - 1] ?? null, was ? Number(was) : null);
+    assert.ok(HOME.includes(`<option value="${key}|${brand}"`), brand);
+  }
+});

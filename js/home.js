@@ -51,7 +51,7 @@ function result(f, answer) {
       ${nextItems(f, answer)}
     </ol>
     <p class="h-mailto"><button type="button" class="h-btn" data-ex-copy="ex-mail">메일 복사</button><a class="h-btn line" data-ex-mailto href="${esc(mt.href)}">메일 앱으로 열기</a></p>
-    <details class="more"><summary>메일 전문 보기</summary><pre class="call-mail" lang="en" id="ex-mail" aria-label="영문 후속 메일">${esc(mt.mail)}</pre></details>
+    <details class="more"><summary>메일 전문 보기</summary><p class="h-msrc">메일 속 숫자: 한국 순위 ${srcLink(genrankCategory('ko', f.key), `한국 ${f.name_ko} 순위`)} · 북미 순위와 앞선 브랜드 ${srcLink(genrankCategory('en', f.key), `북미 ${f.name_ko} 순위`)}</p><pre class="call-mail" lang="en" id="ex-mail" aria-label="영문 후속 메일">${esc(mt.mail)}</pre></details>
   </section>`;
 }
 
@@ -78,14 +78,20 @@ const why = () => `<section class="h-why" id="why" aria-labelledby="why-h"><h2 i
     <details class="more"><summary>나머지 자료 ${REFS.length - 1}건</summary><ol class="h-refs" start="2">${REFS.slice(1).map(refLi).join('')}</ol></details>
     <details class="more"><summary>이 자료의 한계</summary><p class="h-limit">한계도 적습니다. 위 실험은 요청·제안에 대한 짧은 답을 다뤘고 독일어·네덜란드어 자료가 섞여 있습니다. 숫자를 묻는 바이어 질문은 더 오래 걸리는 것이 보통이라, 0.7초는 합격선이 아니라 눈금입니다. 지난번 내 초와 견주세요.</p></details></section>`;
 
-const again = (next) => `<section class="h-again" data-again aria-labelledby="ag-h"><h2 id="ag-h">지난번 내 초를 줄이러 다시 옵니다</h2>
+const moveText = (m) => (m.prev == null ? `10위 밖에서 <b>${m.f.kr_rank}위</b>` : `${m.prev}위에서 <b>${m.f.kr_rank}위</b>`);
+const movesHtml = (moves, total) => (moves.length ? `<div class="h-moves"><h3>이번 주 한국 순위가 바뀐 브랜드 ${moves.length}곳</h3>
+    <p>지난주와 순위가 달라져 통화 뒤 메일에 적히는 숫자도 바뀌었습니다. 연습할 수 있는 ${total}곳 가운데 셌습니다.</p>
+    <ul>${moves.slice(0, 4).map((m) => `<li><span><b>${esc(m.f.brand)}</b> <small>${esc(m.f.name_ko)}</small><br>${moveText(m)} ${srcLink(genrankCategory('ko', m.f.key), `한국 ${m.f.name_ko} 순위`)}</span><button type="button" class="h-btn line" data-swap="${esc(`${m.f.key}|${m.f.brand}`)}">이 브랜드로 받기</button></li>`).join('')}</ul></div>` : '');
+
+const again = (next, moves, total) => `<section class="h-again" data-again aria-labelledby="ag-h"><h2 id="ag-h">지난번 내 초를 줄이러 다시 옵니다</h2>
     <div class="h-plan" data-plan><label>바이어 미팅 날짜 <input type="date"></label><button type="button" class="h-btn" data-plan-ics disabled>전날 밤 9시, 달력에 넣기</button><p data-plan-line>날짜를 넣으면 전날 밤 9시 알림이 달력에 들어가고, 다시 열 때 며칠 남았는지 보입니다.</p></div>
     <ol data-again-list><li class="none">첫 통화를 끊으면 날짜와 가장 긴 침묵이 이 기기에 남고, 다음 통화 때 견줄 수 있습니다.</li></ol>
     <p data-again-diff></p>
+    ${movesHtml(moves, total)}
     <details class="more"><summary>바이어 질문은 언제 바뀌나</summary><p>월요일마다 한국 순위가, 달마다 북미 답변이 새로 들어와 바이어 질문이 바뀝니다. 바뀐 질문에 지난번보다 빨리 입을 떼면 됩니다.</p>
     <p>다음 측정: 한국 순위 매주 월요일, 북미 답변 매달.${next ? ` ${esc(next)}` : ''}</p></details></section>`;
 
-export function homePage({ f, answer, orion, brands, uniq, findHtml, weeks, word = null, names = null, next = '', nextDay = '', three = [], wrong = null, answers = {} }) {
+export function homePage({ f, answer, orion, brands, uniq, findHtml, weeks, word = null, names = null, next = '', nextDay = '', moves = [], total = 0, three = [], wrong = null, answers = {} }) {
   return `<section class="call h-top" data-call data-key="${esc(f.key)}" data-brand="${esc(f.brand)}" data-base="" aria-label="바이어 모의 전화">
     <div class="h-head">
       <p class="h-when"><span><a href="${genrankCategory('ko', f.key)}" target="_blank" rel="noopener">GenRank 한국 순위</a> ${esc((weeks.match(/한국 \d+년 (\d+월 \d+일)/) || [])[1] || weeks)}</span>${next ? ` <span data-next="${esc(nextDay)}">다음 갱신 ${esc(next)}</span>` : ''}</p>
@@ -97,7 +103,7 @@ export function homePage({ f, answer, orion, brands, uniq, findHtml, weeks, word
   <p class="h-src"><b>출처: GenRank.com</b> <a href="${genrankCategory('en', f.key)}" target="_blank" rel="noopener">북미 순위</a> <a href="${genrankCategory('ko', f.key)}" target="_blank" rel="noopener">한국 순위</a> <span>${esc(weeks)}</span></p>
   ${result(f, answer)}
   ${wrongSection(wrong)}
-  ${again()}
+  ${again(next, moves, total)}
   ${namesSection(names, weeks)}
   ${word ? wordSection(word, f, Object.fromEntries(brands.map((b) => [b.key, b.name_ko]))) : ''}
   <section class="h-find"><p class="h-54" role="img" aria-label="브랜드 ${uniq.total}곳 가운데 미국 AI 목록에서 이름을 찾은 곳 ${uniq.listed}, 판정 불가 ${uniq.unsure}, 찾지 못한 곳 ${uniq.unlisted}">${'<i class="on"></i>'.repeat(uniq.listed)}${'<i class="un"></i>'.repeat(uniq.unsure)}${'<i></i>'.repeat(uniq.unlisted)}</p>

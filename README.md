@@ -11,7 +11,7 @@ Node 20 이상만 있으면 됩니다. `npm install`과 API 키는 필요 없습
 ```bash
 git clone https://github.com/lottolove5131-lang/k-export-ai-radar && cd k-export-ai-radar
 npm start    # 브라우저에서 http://localhost:8080 을 엽니다
-npm test     # 시험 97개
+npm test     # 시험 98개
 ```
 
 새 측정을 받을 때만 키를 환경변수로 넣습니다: `GENRANK_API_KEY=... npm run fetch && npm run prerender`
@@ -28,8 +28,8 @@ npm test     # 시험 97개
 |---|---|---|
 | 독창성 | 첫 화면 「바이어 귀로 듣기」, 끊은 뒤 「이 침묵을 동료에게 들려주기」 | [js/ear.js:80](js/ear.js#L80) `function playEar`, [js/share.js:6](js/share.js#L6) `function hearLink` |
 | 데이터 | 마이크로 잰 초 + GenRank 답변 원문. 「신라면을 틀리게 말한 답 14편 중 3편」, 「54곳 중 32곳」, 「마스크팩 22편, 바디케어·베이스 메이크업 0편」 | [js/silence.js:24](js/silence.js#L24) `function speechAt`, [js/word.js:8](js/word.js#L8) `function countWord` |
-| 사용자와 문제 | 미팅 전날 밤, 혼자 연습할 때. 맨 위의 다음 갱신일, 전날 밤 9시 달력, 지난번 내 초 | [js/plan.js:18](js/plan.js#L18) `function icsFor` |
-| 핵심 기능 | 「내 브랜드」를 바꾸면 측정값, 질문, 메일이 함께 바뀜. 「받기」 → 통화 → 메일 복사 | [js/callui.js:698](js/callui.js#L698) `function swapBrand`, [js/call.js:407](js/call.js#L407) `function callTurn` |
+| 사용자와 문제 | 미팅 전날 밤, 혼자 연습할 때. 맨 위의 다음 갱신일, 전날 밤 9시 달력, 지난번보다 줄어든 초, 이번 주 한국 순위가 바뀐 브랜드 목록 | [js/plan.js:18](js/plan.js#L18) `function icsFor` |
+| 핵심 기능 | 「내 브랜드」를 바꾸면 측정값, 질문, 메일이 함께 바뀜. 「받기」 → 통화 → 메일 복사 | [js/callui.js:704](js/callui.js#L704) `function swapBrand`, [js/call.js:407](js/call.js#L407) `function callTurn` |
 | 디자인 | 침묵의 길이가 곧 빨간 전화선의 길이. 아래 「휴대폰 배치」 | [js/scene.js:31](js/scene.js#L31) `function sceneSvg`, [css/tokens.css](css/tokens.css) |
 | 검색 노출 | 품목 36쪽(`c/`), 브랜드 86쪽(`prep/`)마다 주소, 제목, 설명, 공유 그림 | [scripts/prerender.mjs:18](scripts/prerender.mjs#L18) `const meta =` |
 | GenRank 연결 | 숫자와 인용 바로 옆의 「GenRank 원문」 링크, 측정 주 | [js/labels.js:54](js/labels.js#L54) `const srcLink` |
@@ -39,12 +39,12 @@ npm test     # 시험 97개
 
 | 상황 | 화면에 뜨는 말 | 코드 | 시험 |
 |---|---|---|---|
-| 응답이 2.5초를 넘음 | 「자료를 받는 중입니다. 연결이 느리면 15초까지 걸립니다.」 | [js/callui.js:405](js/callui.js#L405) `SAY.slow` | 느린 응답 |
-| 15초 동안 응답 없음 | 「15초 동안 응답이 없어 멈췄습니다. 인터넷 연결을 보고 「받기」를 다시 눌러 주세요.」 | [js/callui.js:411](js/callui.js#L411) `failText(e, again)` | 응답 없음 |
+| 응답이 2.5초를 넘음 | 「자료를 받는 중입니다. 연결이 느리면 15초까지 걸립니다.」 | [js/callui.js:411](js/callui.js#L411) `SAY.slow` | 느린 응답 |
+| 15초 동안 응답 없음 | 「15초 동안 응답이 없어 멈췄습니다. 인터넷 연결을 보고 「받기」를 다시 눌러 주세요.」 | [js/callui.js:417](js/callui.js#L417) `failText(e, again)` | 응답 없음 |
 | 오류 응답, 끊긴 연결 | 「자료를 받지 못했습니다. 인터넷 연결을 보고 「받기」를 다시 눌러 주세요.」 | [js/states.js:14](js/states.js#L14) `const failText` | 오류 |
-| 빈 결과(측정값 없는 브랜드) | 「이 브랜드는 저장된 GenRank.com 측정값이 없습니다. 다른 브랜드를 골라 주세요.」 | [js/callui.js:429](js/callui.js#L429) `SAY.empty` | 빈 결과 |
-| 답변 원문만 못 받음 | 「AI 답변 원문을 받지 못해, 원문을 읽어 주는 질문은 빼고 전화합니다.」 | [js/callui.js:454](js/callui.js#L454) `SAY.noAnswer` | 빈 결과 |
-| GenRank API 갱신 실패 | 「새 측정을 아직 받지 못했습니다. 지난 측정을 그대로 보여 줍니다.」 | [js/callui.js:762](js/callui.js#L762) `function markStale` | 늦은 측정 |
+| 빈 결과(측정값 없는 브랜드) | 「이 브랜드는 저장된 GenRank.com 측정값이 없습니다. 다른 브랜드를 골라 주세요.」 | [js/callui.js:435](js/callui.js#L435) `SAY.empty` | 빈 결과 |
+| 답변 원문만 못 받음 | 「AI 답변 원문을 받지 못해, 원문을 읽어 주는 질문은 빼고 전화합니다.」 | [js/callui.js:460](js/callui.js#L460) `SAY.noAnswer` | 빈 결과 |
+| GenRank API 갱신 실패 | 「새 측정을 아직 받지 못했습니다. 지난 측정을 그대로 보여 줍니다.」 | [js/callui.js:768](js/callui.js#L768) `function markStale` | 늦은 측정 |
 
 같은 문구가 첫 HTML의 「늦거나 안 되면 이렇게 알립니다」에도 있습니다. 시험은 [test/states.test.mjs](test/states.test.mjs), 실제로 늦추고 끊어 찍은 화면은 [docs/states.md](docs/states.md). API 키는 GitHub Actions의 비밀 값에서만 읽고 브라우저로 보내지 않습니다.
 

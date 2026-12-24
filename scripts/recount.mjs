@@ -75,7 +75,7 @@ add('첫 화면: 찾은 한국 브랜드 수', see(home, /한국 브랜드 (\d+)
 add('내려받는 집계표: 줄 수', readFileSync('data/answers_index.csv', 'utf8').trim().split(/\r?\n/).length - 1, Object.values(byCat).reduce((a, v) => a + v[0], 0), N);
 add('첫 화면: 신라면 답 / 틀린 답', see(home, /틀리게 말한 답이 (\d+)편 중 (\d+)편/), `${count(inst, /shin (ramyun|ramen|black)|nongshim/i)} / ${j('data/wrong_answers.json').items.length}`, '답변 원문과 data/wrong_answers.json');
 {
-  const [, t, n] = home.match(/미국 AI의 스킨케어 답 (\d+)편 중 (\d+)편 ?에 이름이/) || [];
+  const [, t, n] = home.match(/미국 AI 답 (\d+)편 중 (\d+)편 ?에 나옵니다/) || [];
   add('첫 화면 고르기 아래: Round Lab, 스킨케어 답 전체', `${t} / ${n}`, `${A.length + B.length} / ${count([...A, ...B], RL)}`, R);
 }
 
@@ -152,6 +152,12 @@ const sizes = [...new Set(P.map((p) => p.key))].map((k) => passport[k].total);
 add('자료실: 품목당 측정 목록 크기', see(room, /품목당 (\d+)~(\d+)개/), `${Math.min(...sizes)} / ${Math.max(...sizes)}`, M);
 add('자료실: 품목 카드 / HS가 대응하는 품목', `36 / ${see(room, /(\d+)\/36개 품목만/)}`, `${Object.keys(cats).length} / ${Object.values(hs).filter((x) => x.hs.length).length}`, uc);
 
+{
+  const cats = new Map(j('data/index.json').categories.map((c) => [c.key, c]));
+  const F = j('data/call.json');
+  const moved = F.filter((f) => { const p = cats.get(f.key).brands_kr_prev?.[f.kr_rank - 1]; return p !== undefined && p !== f.kr_rank; }).length;
+  add('첫 화면: 이번 주 한국 순위가 바뀐 브랜드 / 연습할 수 있는 곳', see(home, /순위가 바뀐 브랜드 (\d+)곳.*?연습할 수 있는 (\d+)곳/), `${moved} / ${F.length}`, '지난주와 이번 주 한국 순위(data/index.json)');
+}
 const codeNum = (f, n) => Number(readFileSync(f, 'utf8').match(new RegExp(`const ${n} = (\\d+)`))[1]) / 1000;
 add('첫 화면: 늦다고 알리는 초 / 멈추는 초', see(home, /응답이 ([\d.]+)초를 넘으면.*? (\d+)초가 지나면/), `${codeNum('js/states.js', 'SLOW_MS')} / ${codeNum('js/states.js', 'STOP_MS')}`, '기다리는 시간 설정(js/states.js)');
 

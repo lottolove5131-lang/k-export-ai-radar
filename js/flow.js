@@ -32,7 +32,7 @@ function cells(f) {
     const boxes = x.t ? `<i class="fl-box" aria-hidden="true">${'<i class="on"></i>'.repeat(x.m)}${'<i></i>'.repeat(x.t - x.m)}</i>` : '';
     return `<li${x.m ? '' : ' class="no"'}><span>${esc(x.ko)}</span> <b>${x.t ? `${x.m}/${x.t}편` : '이름 없음'}</b>${boxes}</li>`;
   };
-  return `<ul class="fl-ai">${[...f.ai].sort((a, b) => (a.m ? 1 : 0) - (b.m ? 1 : 0) || b.share - a.share).map(cell).join('')}</ul>`;
+  return `<ul class="fl-ai">${[...f.ai].sort((a, b) => (a.m ? 1 : 0) - (b.m ? 1 : 0) || b.share - a.share).map(cell).join('')}</ul><p class="fl-src">위 여섯 AI의 편수: ${srcLink(genrankCategory('en', f.key), `북미 ${f.name_ko} AI별 답변`)}</p>`;
 }
 
 export const askHtml = (f) => `<span>통화 중에 이렇게 묻습니다</span> “${marked(mainQuestion(f).en, f)}”`;
@@ -50,7 +50,7 @@ export function flowHtml(f, a, gap) {
   return `<h2 id="fl-h">측정값이 질문이 되고 메일로 끝납니다</h2>
     <ol>
     <li><h3>GenRank.com이 잰 것</h3><p>${esc(f.brand)}, 한국 AI ${f.kr_rank}위 ${srcLink(genrankCategory('ko', f.key), `한국 ${f.name_ko} 순위`)}. 미국 AI의 ${esc(f.name_ko)} 답${t.length === 1 && t[0] ? ` ${t[0]}편씩` : ''}에서 이름이 나온 편수입니다 ${srcLink(genrankCategory('en', f.key), `북미 ${f.name_ko} 순위`)}. <a href="data/categories/${esc(f.key)}.json">GenRank API로 받은 값</a></p>${cells(f)}${quote}</li>
-    <li><h3>그래서 바이어가 묻는 말</h3><p class="fl-q" lang="en">${marked(q.en, f)}</p><p class="fl-ko">${esc(q.ko)}</p><p class="fl-ko">첫 질문에 순위로 답하면 이어지는 질문입니다.</p></li>
+    <li><h3>그래서 바이어가 묻는 말</h3><p class="fl-q" lang="en">${marked(q.en, f)}</p><p class="fl-ko">${esc(q.ko)}</p><p class="fl-ko">첫 질문에 순위로 답하면 이어지는 질문입니다.</p><p class="fl-src">질문 속 숫자: 한국 ${srcLink(genrankCategory('ko', f.key), `한국 ${f.name_ko} 순위`)}, 북미 ${srcLink(genrankCategory('en', f.key), `북미 ${f.name_ko} 순위`)}</p></li>
     <li><h3>내가 조용했던 시간</h3><div data-flow-hush>${hushHtml(f, gap)}</div></li>
     <li><h3>끊으면 메일에 남는 줄</h3><p class="fl-mail" lang="en">${marked(mailProof(f), f)}</p><p class="fl-src">이 줄의 숫자: ${srcLink(genrankCategory('en', f.key), `북미 ${f.name_ko} 순위`)}, 북미 ${formatMonthEdition(f.na_week)}</p><p class="fl-go"><a href="#ex-h">메일 전문과 침묵 띠 보기</a></p></li>
     </ol>`;

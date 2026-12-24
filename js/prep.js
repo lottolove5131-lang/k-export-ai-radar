@@ -32,6 +32,15 @@ export function weeklyRisers(list) {
     .sort((a, b) => (b.jump ?? 99) - (a.jump ?? 99) || a.kr_rank - b.kr_rank);
 }
 
+export function weeklyMoves(index, facts) {
+  const cats = new Map(index.categories.map((c) => [c.key, c]));
+  return facts
+    .map((f) => ({ f, prev: cats.get(f.key)?.brands_kr_prev?.[f.kr_rank - 1] }))
+    .filter((m) => m.prev !== undefined && m.prev !== m.f.kr_rank)
+    .map((m) => ({ ...m, jump: m.prev == null ? null : m.prev - m.f.kr_rank }))
+    .sort((a, b) => Math.abs(b.jump ?? 99) - Math.abs(a.jump ?? 99) || a.f.kr_rank - b.f.kr_rank);
+}
+
 export function prepRows(c) {
   return bridgeRows(c.kr.top, c.na.top).filter((r) => r.na_rank == null);
 }

@@ -91,7 +91,13 @@ function listHistory() {
   if (!box) return;
   const list = readStore(CALLS_KEY, []);
   if (!list.length) return;
-  box.innerHTML = list.slice(0, 3).map((c) => `<li><b>${esc(c.d)}</b> ${esc(c.brand)} <small>${esc(c.cat)}</small> · ${c.gap != null ? `가장 긴 침묵 ${sec(c.gap)}초 · ` : ''}짚은 것 ${c.ok}/${c.total}</li>`).join('');
+  const less = (c, i) => {
+    const o = list.slice(i + 1).find((x) => x.brand === c.brand && x.cat === c.cat && x.gap != null);
+    if (!o || c.gap == null) return '';
+    const d = Number(sec(o.gap)) - Number(sec(c.gap));
+    return d ? ` (지난번보다 ${Math.abs(d).toFixed(1)}초 ${d > 0 ? '짧음' : '김'})` : ' (지난번과 같음)';
+  };
+  box.innerHTML = list.slice(0, 5).map((c, i) => `<li><b>${esc(c.d)}</b> ${esc(c.brand)} <small>${esc(c.cat)}</small> · ${c.gap != null ? `가장 긴 침묵 ${sec(c.gap)}초${less(c, i)} · ` : ''}짚은 것 ${c.ok}/${c.total}</li>`).join('');
 }
 
 async function showDiff() {
