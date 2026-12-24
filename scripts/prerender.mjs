@@ -13,10 +13,12 @@ const NO_PICTO = /\p{Extended_Pictographic}\uFE0F?\s?/gu;
 const SITE = 'https://lottolove5131-lang.github.io/k-export-ai-radar/';
 const refresh = nextRefresh();
 const escA = (v) => String(v).replace(/&/g, '&amp;').replace(/"/g, '&quot;').replace(/</g, '&lt;');
+const pngSize = (f) => { const b = readFileSync(f); return [b.readUInt32BE(16), b.readUInt32BE(20)]; };
 const meta = (html, { title, desc, path, image = 'og.png' }) => {
   let out = html.replace(/<title>[\s\S]*?<\/title>/, () => `<title>${escA(title)}</title>`);
   out = out.replace(/<meta name="description"[^>]*>/, () => `<meta name="description" content="${escA(desc)}">`);
   out = out.replace(/\s*<meta property="og:[^>]*>|\s*<meta name="twitter:[^>]*>|\s*<link rel="canonical"[^>]*>/g, '');
+  const [iw, ih] = pngSize(existsSync(image) ? image : 'og.png');
   const tags = [
     `<link rel="canonical" href="${SITE}${path}">`,
     `<meta property="og:type" content="website">`,
@@ -24,8 +26,8 @@ const meta = (html, { title, desc, path, image = 'og.png' }) => {
     `<meta property="og:description" content="${escA(desc)}">`,
     `<meta property="og:url" content="${SITE}${path}">`,
     `<meta property="og:image" content="${SITE}${image}">`,
-    `<meta property="og:image:width" content="1200">`,
-    `<meta property="og:image:height" content="630">`,
+    `<meta property="og:image:width" content="${iw}">`,
+    `<meta property="og:image:height" content="${ih}">`,
     `<meta name="twitter:card" content="summary_large_image">`,
   ].map((t) => `
   ${t}`).join('');
@@ -115,7 +117,7 @@ for (const f of readdirSync('data/categories')) {
     .replace(/<title>[\s\S]*?<\/title>/, `<title>${c.name_ko} — AI 입국심사</title>`)
     .replace(/<a class="brand" href="index\.html">/, '<a class="brand" href="../index.html">')
     .replace(/\s*<script type="module" src="js\/app\.js"><\/script>\s*<script type="module" src="js\/callui\.js"><\/script>/, '');
-  page = meta(page, { title: `${c.name_ko} — 북미 AI 추천 속 한국 브랜드 · AI 입국심사`, desc: `${c.name_ko}(${c.name_en}): 북미 AI 추천 15위와 한국 AI 추천 10위, 한국 브랜드 판정, AI별 언급, 북미 AI 인용 사이트. 출처 GenRank.com`, path: `c/${key}.html` });
+  page = meta(page, { title: `${c.name_ko} — 북미 AI 추천 속 한국 브랜드 · AI 입국심사`, desc: `${c.name_ko}(${c.name_en}): 북미 AI 추천 15위와 한국 AI 추천 10위, 한국 브랜드 판정, AI별 언급, 북미 AI 인용 사이트. 출처 GenRank.com`, path: `c/${key}.html`, image: existsSync(`og/${key}.png`) ? `og/${key}.png` : 'og.png' });
   const tl = tradeOf(key, HSMAP, TRADE);
   const tradeP = `<p class="trade-line">${tl ? `대미 수출(UN Comtrade): ${tradeLine(tl)} — 브랜드 수출액이 아니라 품목 전체입니다. <a href="${tl.url}" target="_blank" rel="noopener">원자료</a>` : `대미 수출: 이 품목은 HS 코드가 하나로 대응하지 않아 엮지 않았습니다(${HSMAP.categories[key]?.why || "대응표 없음"}).`}</p>`;
   page = fill(page, PRE_APP, `$1${tradeP}${body}$2`);

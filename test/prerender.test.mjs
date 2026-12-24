@@ -90,3 +90,15 @@ test('대미 수출액(UN Comtrade)은 받은 값 그대로, 대응 없는 품�
   assert.match(snack, /엮지 않았습니다/);
   assert.doesNotMatch(snack, /대미 수출 [\d.]+억 달러/);
 });
+
+test('품목 쪽마다 공유 그림이 따로 있고 적힌 크기가 파일과 같다', async () => {
+  const { existsSync } = await import('node:fs');
+  for (const f of readdirSync('data/categories').filter((x) => x.endsWith('.json'))) {
+    const k = f.slice(0, -5);
+    const page = readFileSync(`c/${k}.html`, 'utf8');
+    assert.ok(existsSync(`og/${k}.png`), k);
+    assert.ok(page.includes(`property="og:image" content="https://lottolove5131-lang.github.io/k-export-ai-radar/og/${k}.png"`), k);
+    const b = readFileSync(`og/${k}.png`);
+    assert.ok(page.includes(`og:image:width" content="${b.readUInt32BE(16)}"`), k);
+  }
+});
