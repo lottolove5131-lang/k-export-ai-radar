@@ -2,9 +2,9 @@
 
 미국 바이어의 영어 질문을 받고 **입을 떼기까지 몇 초 조용했는지** 재는 수출 담당자용 전화 연습. 끊으면 영문 후속 메일이 남습니다.
 
-**열기**: https://lottolove5131-lang.github.io/k-export-ai-radar/ (설치·로그인 없음)
+**열기**: https://lottolove5131-lang.github.io/k-export-ai-radar/ (설치·로그인 없음) · **시연 영상**(2분 24초): https://youtu.be/Wj7S1KZyVoU
 
-<p><img src="docs/phone-1-first.png" width="200" alt="첫 화면: 뉴욕 아침의 바이어와 서울 밤의 나, 4.0초의 빨간 전화선"> <img src="docs/phone-2-ear.png" width="200" alt="바이어 귀로 듣기: 1.9초째 조용합니다"> <img src="docs/phone-2-call.png" width="200" alt="통화 중: 침묵 초시계가 0.7초 선을 넘은 순간"> <img src="docs/phone-3-mail.png" width="200" alt="끊은 뒤: 질문별 침묵 띠와 가장 긴 침묵"> <img src="docs/phone-4-mine.png" width="200" alt="끊은 뒤: 내 침묵 띠와 바이어 귀로 듣기"></p>
+<p><img src="docs/phone-1-first.png" width="200" alt="첫 화면: 뉴욕 아침의 바이어와 서울 밤의 나, 4.0초의 빨간 전화선"> <img src="docs/phone-2-ear.png" width="200" alt="바이어 귀로 듣기: 1.9초째 조용합니다"> <img src="docs/phone-2-call.png" width="200" alt="통화 중: 침묵 초시계가 0.7초 선을 넘은 순간"> <img src="docs/phone-5-word.png" width="200" alt="「Korean」이 든 질문의 답 6편 중 4편, 없는 질문의 답 42편 중 0편을 네모로 그린 화면"> <img src="docs/phone-6-plan.png" width="200" alt="미팅 날짜를 넣으면 전날 밤 9시 알림을 달력에 넣는 노란 구역"> <img src="docs/phone-3-mail.png" width="200" alt="끊은 뒤: 질문별 침묵 띠와 가장 긴 침묵"> <img src="docs/phone-4-mine.png" width="200" alt="끊은 뒤: 내 침묵 띠와 바이어 귀로 듣기"></p>
 
 ## 한 번 써 보면
 
@@ -63,9 +63,11 @@
 장면은 둘입니다. 밤에 걸려 온 전화(**어두운 통화 화면**)와 끊고 남는 종이. 종이에 옮겨 적듯 띠와 메일만 남깁니다.
 
 - **그림**: 뉴욕 아침 9시의 바이어와 서울 밤 11시의 나를 전화선 하나가 잇습니다. 직접 그린 SVG(`js/scene.js`)이고, 빨간 줄의 길이가 곧 조용했던 초입니다.
-- **색**: 빨강은 침묵, 초록은 입을 뗀 순간, 노랑은 바이어 쪽. 다른 뜻으로 쓰지 않습니다. 전부 `css/tokens.css`에 있습니다.
+- **색**: 빨강은 침묵, 초록은 입을 뗀 순간, 노랑은 바이어 쪽(바이어를 만나는 날, 미국 AI 목록에 있는 브랜드). 다른 뜻으로 쓰지 않습니다. 전부 `css/tokens.css`에 있습니다.
 - **글꼴**: 문장은 Pretendard, 초와 시각은 IBM Plex Mono.
-- **여백**: 상자와 그림자를 쓰지 않고 간격과 가는 선으로만 나눕니다. 좌우 22px.
+- **숫자를 그림으로**: AI 답 한 편을 네모 한 칸으로 그립니다. 6칸 중 4칸, 42칸 중 0칸이 세지 않아도 보입니다. 54곳 중 40곳도 같은 방식입니다.
+- **순서**: 한 구역에 할 말은 하나. 센 방법, 한계, 측정값은 제목 있는 접기 안에 두어 첫 HTML에는 모두 있고 화면은 비웁니다.
+- **여백**: 그림자와 카드를 쓰지 않고 바탕색, 간격, 가는 선으로 나눕니다. 좌우 22px, 구역 사이 56px.
 - **엄지**: 통화 버튼은 모두 화면 맨 아래, 높이 52px 이상. 폭 7가지 측정표는 [docs/phone-check.md](docs/phone-check.md).
 
 ## 코드
