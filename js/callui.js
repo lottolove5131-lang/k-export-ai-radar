@@ -1,4 +1,4 @@
-import { callTurn, callEnd, summaryLine, transcriptHtml, openingLine, thoughtLine, readLog, mailtoOf, esc, BUYER } from './call.js';
+import { callTurn, callEnd, summaryLine, factLine, transcriptHtml, openingLine, thoughtLine, readLog, mailtoOf, esc, BUYER } from './call.js';
 import { buyerSpeech } from './answer.js';
 import { openMic, onsetAt, longest, gapLine, tapeSvg, shareLine, sec, measured, LINE_MS, CAP_MS, FIRST_WORDS } from './silence.js';
 
@@ -673,6 +673,8 @@ document.addEventListener('change', async (e) => {
   root.dataset.key = key;
   root.dataset.brand = brand;
   root.querySelector('[data-call-sum]').innerHTML = summaryLine(f);
+  const fact = root.querySelector('[data-call-fact]');
+  if (fact) fact.innerHTML = factLine(f);
   (root.querySelector('[data-call-script]') || document.querySelector('[data-call-script]')).innerHTML = transcriptHtml(f);
   const open = root.querySelector('[data-call-open]');
   if (open) open.innerHTML = openingLine(f);

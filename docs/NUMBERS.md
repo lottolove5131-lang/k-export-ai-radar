@@ -1,6 +1,6 @@
 # 화면의 숫자를 원자료에서 다시 센 표
 
-`node scripts/recount.mjs`가 그려진 화면(`index.html`, `room.html`)에서 숫자를 읽고, 화면을 만드는 코드와 따로 원자료에서 다시 세어 견줍니다. **36줄 가운데 36줄 일치.** 북미 2026-11-29 판, 출처 GenRank.com과 UN Comtrade.
+`node scripts/recount.mjs`가 그려진 화면(`index.html`, `room.html`)에서 숫자를 읽고, 화면을 만드는 코드와 따로 원자료에서 다시 세어 견줍니다. **66줄 가운데 66줄 일치.** 북미 2026-11-29 판, 출처 GenRank.com과 UN Comtrade.
 
 답변 원문 전체는 저장소에 넣지 않았습니다. `scripts/fetch-answers.mjs`로 받으면 같은 표를 다시 만들 수 있습니다. 근거 문헌의 숫자(0.7초, 0.21초, 28명 등)는 논문 원문을 인용한 것이라 여기서 세지 않습니다. 침묵 띠의 초(1.7, 1.4, 4.0, 1.7, 다시 1.2)는 통화 영상에서 잰 값입니다.
 
@@ -22,6 +22,36 @@
 | 첫 화면: Cuckoo, 소형 주방가전 답 | 72 / 6 | 72 / 6 | 답변 원문(questions/results) | 일치 |
 | 첫 화면: 신라면·농심이 나온 답 | 14 | 14 | 답변 원문(questions/results) | 일치 |
 | 통화: 읽어 주는 AI 답변이 원문과 같은 것 | 75 | 75 | 답변 원문(questions/results) | 일치 |
+| 첫 화면 표: 베이비 스킨케어 및 목욕용품 답 가운데 한국 브랜드가 나온 답 | 0 / 48 | 0 / 48 | 답변 원문(questions/results), 이름 목록은 js/names.js | 일치 |
+| 첫 화면 표: 베이스 메이크업 답 가운데 한국 브랜드가 나온 답 | 0 / 42 | 0 / 42 | 답변 원문(questions/results), 이름 목록은 js/names.js | 일치 |
+| 첫 화면 표: 배스 및 바디케어 답 가운데 한국 브랜드가 나온 답 | 0 / 54 | 0 / 54 | 답변 원문(questions/results), 이름 목록은 js/names.js | 일치 |
+| 첫 화면 표: 클렌징 답 가운데 한국 브랜드가 나온 답 | 10 / 36 | 10 / 36 | 답변 원문(questions/results), 이름 목록은 js/names.js | 일치 |
+| 첫 화면 표: 헤어케어 답 가운데 한국 브랜드가 나온 답 | 7 / 60 | 7 / 60 | 답변 원문(questions/results), 이름 목록은 js/names.js | 일치 |
+| 첫 화면 표: 립 메이크업 답 가운데 한국 브랜드가 나온 답 | 6 / 30 | 6 / 30 | 답변 원문(questions/results), 이름 목록은 js/names.js | 일치 |
+| 첫 화면 표: 마스크팩 답 가운데 한국 브랜드가 나온 답 | 22 / 24 | 22 / 24 | 답변 원문(questions/results), 이름 목록은 js/names.js | 일치 |
+| 첫 화면 표: 크림 및 로션 답 가운데 한국 브랜드가 나온 답 | 4 / 36 | 4 / 36 | 답변 원문(questions/results), 이름 목록은 js/names.js | 일치 |
+| 첫 화면 표: 두피 및 탈모 케어 답 가운데 한국 브랜드가 나온 답 | 2 / 36 | 2 / 36 | 답변 원문(questions/results), 이름 목록은 js/names.js | 일치 |
+| 첫 화면 표: 세럼 및 앰플 답 가운데 한국 브랜드가 나온 답 | 15 / 36 | 15 / 36 | 답변 원문(questions/results), 이름 목록은 js/names.js | 일치 |
+| 첫 화면 표: 스킨케어 답 가운데 한국 브랜드가 나온 답 | 15 / 48 | 15 / 48 | 답변 원문(questions/results), 이름 목록은 js/names.js | 일치 |
+| 첫 화면 표: 선케어 및 자외선 차단제 답 가운데 한국 브랜드가 나온 답 | 14 / 54 | 14 / 54 | 답변 원문(questions/results), 이름 목록은 js/names.js | 일치 |
+| 첫 화면 표: 토너 및 패드 답 가운데 한국 브랜드가 나온 답 | 17 / 24 | 17 / 24 | 답변 원문(questions/results), 이름 목록은 js/names.js | 일치 |
+| 첫 화면 표: 소스 및 조미료 답 가운데 한국 브랜드가 나온 답 | 1 / 59 | 1 / 59 | 답변 원문(questions/results), 이름 목록은 js/names.js | 일치 |
+| 첫 화면 표: 에너지 및 스포츠 음료 답 가운데 한국 브랜드가 나온 답 | 0 / 54 | 0 / 54 | 답변 원문(questions/results), 이름 목록은 js/names.js | 일치 |
+| 첫 화면 표: 아이스크림 및 빙과 답 가운데 한국 브랜드가 나온 답 | 0 / 48 | 0 / 48 | 답변 원문(questions/results), 이름 목록은 js/names.js | 일치 |
+| 첫 화면 표: 라면 및 간편식 답 가운데 한국 브랜드가 나온 답 | 17 / 60 | 17 / 60 | 답변 원문(questions/results), 이름 목록은 js/names.js | 일치 |
+| 첫 화면 표: 스낵 및 과자 답 가운데 한국 브랜드가 나온 답 | 1 / 60 | 1 / 60 | 답변 원문(questions/results), 이름 목록은 js/names.js | 일치 |
+| 첫 화면 표: 차(티) 답 가운데 한국 브랜드가 나온 답 | 0 / 54 | 0 / 54 | 답변 원문(questions/results), 이름 목록은 js/names.js | 일치 |
+| 첫 화면 표: 공기청정기 및 냉난방 가전 답 가운데 한국 브랜드가 나온 답 | 24 / 59 | 24 / 59 | 답변 원문(questions/results), 이름 목록은 js/names.js | 일치 |
+| 첫 화면 표: 소형 주방가전 답 가운데 한국 브랜드가 나온 답 | 10 / 72 | 10 / 72 | 답변 원문(questions/results), 이름 목록은 js/names.js | 일치 |
+| 첫 화면 표: 조리도구 및 베이킹용품 답 가운데 한국 브랜드가 나온 답 | 0 / 66 | 0 / 66 | 답변 원문(questions/results), 이름 목록은 js/names.js | 일치 |
+| 첫 화면 표: 청소기 및 로봇청소기 답 가운데 한국 브랜드가 나온 답 | 5 / 66 | 5 / 66 | 답변 원문(questions/results), 이름 목록은 js/names.js | 일치 |
+| 첫 화면 표: 정수기 답 가운데 한국 브랜드가 나온 답 | 0 / 36 | 0 / 36 | 답변 원문(questions/results), 이름 목록은 js/names.js | 일치 |
+| 첫 화면 제목: 마스크팩 / 한국 브랜드가 0편인 화장품 품목의 답 | 24 / 22 / 96 | 24 / 22 / 96 | 답변 원문(questions/results), 이름 목록은 js/names.js | 일치 |
+| 첫 화면: 한국 브랜드가 0편인 품목 / 그 답 수 | 8 / 402 | 8 / 402 | 답변 원문(questions/results), 이름 목록은 js/names.js | 일치 |
+| 첫 화면: 찾은 한국 브랜드 수 | 131 | 131 | 답변 원문(questions/results), 이름 목록은 js/names.js | 일치 |
+| 내려받는 집계표: 줄 수 | 1162 | 1162 | 답변 원문(questions/results), 이름 목록은 js/names.js | 일치 |
+| 첫 화면: 신라면 답 / 틀린 답 | 14 / 3 | 14 / 3 | 답변 원문과 data/wrong_answers.json | 일치 |
+| 첫 화면 고르기 아래: Round Lab, 스킨케어 답 전체 | 48 / 4 | 48 / 4 | 답변 원문(questions/results) | 일치 |
 | 첫 화면: Round Lab 한국 순위 / 북미 순위 / 북미 목록 수 | 3 / 25 / 245 | 3 / 25 / 245 | 순위(rankings), AI별 언급(matrix) | 일치 |
 | 첫 화면: Round Lab 도장(이름을 댄 AI 수) | 4 | 4 | 순위(rankings), AI별 언급(matrix) | 일치 |
 | 첫 화면: Hetbahn 한국 순위 / 북미 목록 수 | 4 / 358 | 4 / 358 | 순위(rankings), AI별 언급(matrix) | 일치 |

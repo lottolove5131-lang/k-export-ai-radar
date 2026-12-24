@@ -1,0 +1,179 @@
+{
+ "source": "GenRank.com API v2 /questions/results",
+ "language": "en",
+ "week": "2026-11-29",
+ "names": 131,
+ "questions": 194,
+ "answers": 1162,
+ "named": 170,
+ "cats": [
+  {
+   "key": "products-baby-care",
+   "name_ko": "베이비 스킨케어 및 목욕용품",
+   "week": "2026-11-29",
+   "answers": 48,
+   "named": 0
+  },
+  {
+   "key": "products-beauty-base-makeup",
+   "name_ko": "베이스 메이크업",
+   "week": "2026-11-29",
+   "answers": 42,
+   "named": 0
+  },
+  {
+   "key": "products-beauty-bath",
+   "name_ko": "배스 및 바디케어",
+   "week": "2026-11-29",
+   "answers": 54,
+   "named": 0
+  },
+  {
+   "key": "products-beauty-cleansing",
+   "name_ko": "클렌징",
+   "week": "2026-11-29",
+   "answers": 36,
+   "named": 10
+  },
+  {
+   "key": "products-beauty-haircare",
+   "name_ko": "헤어케어",
+   "week": "2026-11-29",
+   "answers": 60,
+   "named": 7
+  },
+  {
+   "key": "products-beauty-lip",
+   "name_ko": "립 메이크업",
+   "week": "2026-11-29",
+   "answers": 30,
+   "named": 6
+  },
+  {
+   "key": "products-beauty-masks",
+   "name_ko": "마스크팩",
+   "week": "2026-11-29",
+   "answers": 24,
+   "named": 22
+  },
+  {
+   "key": "products-beauty-moisturizer",
+   "name_ko": "크림 및 로션",
+   "week": "2026-11-29",
+   "answers": 36,
+   "named": 4
+  },
+  {
+   "key": "products-beauty-scalp",
+   "name_ko": "두피 및 탈모 케어",
+   "week": "2026-11-29",
+   "answers": 36,
+   "named": 2
+  },
+  {
+   "key": "products-beauty-serum",
+   "name_ko": "세럼 및 앰플",
+   "week": "2026-11-29",
+   "answers": 36,
+   "named": 15
+  },
+  {
+   "key": "products-beauty-skincare",
+   "name_ko": "스킨케어",
+   "week": "2026-11-29",
+   "answers": 48,
+   "named": 15
+  },
+  {
+   "key": "products-beauty-suncare",
+   "name_ko": "선케어 및 자외선 차단제",
+   "week": "2026-11-29",
+   "answers": 54,
+   "named": 14
+  },
+  {
+   "key": "products-beauty-toner",
+   "name_ko": "토너 및 패드",
+   "week": "2026-11-29",
+   "answers": 24,
+   "named": 17
+  },
+  {
+   "key": "products-food-condiments",
+   "name_ko": "소스 및 조미료",
+   "week": "2026-11-29",
+   "answers": 59,
+   "named": 1
+  },
+  {
+   "key": "products-food-energy-drinks",
+   "name_ko": "에너지 및 스포츠 음료",
+   "week": "2026-11-29",
+   "answers": 54,
+   "named": 0
+  },
+  {
+   "key": "products-food-frozen",
+   "name_ko": "아이스크림 및 빙과",
+   "week": "2026-11-29",
+   "answers": 48,
+   "named": 0
+  },
+  {
+   "key": "products-food-instant",
+   "name_ko": "라면 및 간편식",
+   "week": "2026-11-29",
+   "answers": 60,
+   "named": 17
+  },
+  {
+   "key": "products-food-snacks",
+   "name_ko": "스낵 및 과자",
+   "week": "2026-11-29",
+   "answers": 60,
+   "named": 1
+  },
+  {
+   "key": "products-food-tea",
+   "name_ko": "차(티)",
+   "week": "2026-11-29",
+   "answers": 54,
+   "named": 0
+  },
+  {
+   "key": "products-home-air",
+   "name_ko": "공기청정기 및 냉난방 가전",
+   "week": "2026-11-29",
+   "answers": 59,
+   "named": 24
+  },
+  {
+   "key": "products-home-appliances-small",
+   "name_ko": "소형 주방가전",
+   "week": "2026-11-29",
+   "answers": 72,
+   "named": 10
+  },
+  {
+   "key": "products-home-cookware",
+   "name_ko": "조리도구 및 베이킹용품",
+   "week": "2026-11-29",
+   "answers": 66,
+   "named": 0
+  },
+  {
+   "key": "products-home-vacuums",
+   "name_ko": "청소기 및 로봇청소기",
+   "week": "2026-11-29",
+   "answers": 66,
+   "named": 5
+  },
+  {
+   "key": "products-home-water-purifiers",
+   "name_ko": "정수기",
+   "week": "2026-11-29",
+   "answers": 36,
+   "named": 0
+  }
+ ]
+}

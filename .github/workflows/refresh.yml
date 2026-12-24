@@ -55,7 +55,7 @@ jobs:
           if node -e "const f=require('fs'),a=JSON.parse(f.readFileSync('data/korean_word.json')),c=JSON.parse(f.readFileSync('data/call.json'));process.exit(c.every(x=>a.by[x.key]?.week===x.na_week)?0:1)"; then
             echo "북미 판 그대로"
           else
-            node scripts/fetch-answers.mjs && node scripts/build-word.mjs && node scripts/prerender.mjs
+            node scripts/fetch-answers.mjs && node scripts/build-word.mjs && node scripts/build-names.mjs && node scripts/prerender.mjs
           fi
       - name: 품목별 공유 그림 다시 그리기
         continue-on-error: true

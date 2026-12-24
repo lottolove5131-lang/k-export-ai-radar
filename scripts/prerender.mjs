@@ -68,6 +68,8 @@ const TROWS = tradeRows(passports, CATS, HSMAP, TRADE);
 const TRADE_BY_KEY = tradeForCall(TROWS);
 const UNIQ = { ...uniqueBrands(passports), passports: passports.length, lists: CHECK.lists, names: CHECK.names };
 const WORD = existsSync('data/korean_word.json') ? JSON.parse(readFileSync('data/korean_word.json', 'utf8')) : null;
+const NAMES = existsSync('data/korean_names.json') ? JSON.parse(readFileSync('data/korean_names.json', 'utf8')) : null;
+const nextWeek = (() => { const d = new Date(`${index.kr_week}T00:00:00Z`); d.setUTCDate(d.getUTCDate() + 7); return `${d.getUTCMonth() + 1}월 ${d.getUTCDate()}일`; })();
 const wordOf = (f) => (WORD?.by?.[f.key]?.week === f.na_week ? wordFact(WORD, f.key, f.brand) : null);
 const FACTS = passports.map((p) => ({ ...callFacts(CATS[p.s.key], p), found: p.found, other: p.other, uniq: UNIQ, trade: TRADE_BY_KEY.get(p.s.key) || null })).map((f) => ({ ...f, word: wordOf(f) }));
 const factBy = new Map(FACTS.map((f) => [`${f.key}|${f.brand}`, f]));
@@ -102,18 +104,19 @@ let first = readFileSync('scripts/home.template.html', 'utf8');
 first = first.replace('<!--home-->', () => homePage({
   f: homeF, answer: ANSWERS[`${homeF.key}|${homeF.brand}`] || null,
   orion: orionF ? { f: orionF, a: ANSWERS[`${orionF.key}|${orionF.brand}`] } : null,
-  brands: BRANDS, uniq: UNIQ, word: homeF.word ? WORD : null, three: ['Round Lab|products-beauty-skincare', 'Hetbahn|products-food-instant', 'Cuckoo|products-home-appliances-small'].map((x) => factBy.get(x.split('|').reverse().join('|'))).filter(Boolean), wrong: JSON.parse(readFileSync('data/wrong_answers.json', 'utf8')), answers: ANSWERS, findHtml: FIND.replace('href="#trade-h"', 'href="room.html#trade-h"'), picks: examplePicks(homeF), weeks,
+  brands: BRANDS, uniq: UNIQ, word: homeF.word ? WORD : null, names: NAMES, next: nextWeek, three: ['Round Lab|products-beauty-skincare', 'Hetbahn|products-food-instant', 'Cuckoo|products-home-appliances-small'].map((x) => factBy.get(x.split('|').reverse().join('|'))).filter(Boolean), wrong: JSON.parse(readFileSync('data/wrong_answers.json', 'utf8')), answers: ANSWERS, findHtml: FIND.replace('href="#trade-h"', 'href="room.html#trade-h"'), picks: examplePicks(homeF), weeks,
 }));
 first = meta(first, { title: '내일 만날 바이어가 오늘 밤 전화합니다 · 침묵을 재는 수출 상담 전화 연습', desc: `북미 바이어 미팅 전날 밤, 전화를 받고 영어 질문에 답하세요. 입을 떼기까지 몇 초 조용했는지 재고, 끊으면 영문 후속 메일이 나옵니다. 한국 소비재 브랜드 ${UNIQ.total}곳, 질문과 숫자의 출처 GenRank.com`, path: '', image: 'og.png' });
 writeFileSync('index.html', first);
 
 const SHOTS = [
-  ['phone-1-first.png', '첫 화면', '뉴욕 아침의 바이어와 서울 밤의 나. 빨간 줄의 길이가 조용했던 초입니다.'],
+  ['phone-1-first.png', '첫 화면', '뉴욕 아침의 바이어와 서울 밤의 나. 브랜드를 고르면 그 브랜드의 측정값이 바로 아래에서 바뀝니다.'],
   ['phone-2-ear.png', '바이어 귀로 듣기', '마이크 없이도 4.0초가 얼마나 긴지 먼저 들어 봅니다.'],
   ['phone-2-call.png', '통화 중', '바이어 말이 끝난 순간부터 초가 오르고, 0.7초를 넘기면 첫마디가 뜹니다.'],
   ['phone-3-mail.png', '끊은 뒤 남는 종이', '질문마다 조용했던 초, 짚은 말과 빠뜨린 말, 후속 메일.'],
   ['phone-4-mine.png', '내 침묵 띠', '가장 길었던 질문만 다시 받아 줄어든 초를 봅니다.'],
   ['phone-7-wrong.png', '틀린 AI 답', '미국 AI의 답변 원문, 공식 쪽에서 확인한 사실, 전화에서 고쳐 말할 한 줄.'],
+  ['phone-8-names.png', '품목 비교', '같은 한국 화장품이라도 AI 답에 나오는 정도가 품목마다 다릅니다.'],
   ['phone-5-word.png', '답변 원문 집계', 'AI 답 한 편을 네모 한 칸으로 그립니다.'],
   ['phone-6-plan.png', '다시 여는 때', '미팅 전날 밤 9시 알림을 달력에 넣습니다.'],
 ].filter(([f]) => existsSync(`docs/${f}`));

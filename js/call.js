@@ -559,6 +559,13 @@ export function summaryLine(f) {
   return `<b>${esc(f.brand)}</b> ${esc(f.name_ko)} · 한국 AI ${f.kr_rank}위${prod ? `(${esc(prod)})` : ''} · ${na} · 입국 도장 ${f.stamps}/6 · 가중치 ${f.weight}% · 측정 ${esc(formatMonthEdition(f.na_week))}·${esc(formatWeek(f.kr_week))} · <a href="${genrankCategory('en', f.key)}" target="_blank" rel="noopener">GenRank 원문</a>${f.word ? `<br>${esc(wordLine(f.word))}` : ''}`;
 }
 
+export function factLine(f) {
+  const w = f.word;
+  const t = w ? w.asked[1] + w.plain[1] : 0;
+  const na = f.na_rank != null ? `북미 ${f.na_rank}위` : '북미 목록에 없음';
+  return `한국 AI <b>${f.kr_rank}위</b>, ${na}.${t ? ` 미국 AI의 ${esc(f.name_ko)} 답 ${t}편 중 <b>${w.asked[0] + w.plain[0]}편</b>에 이름이 나옵니다.` : ` 미국 AI 6곳 중 ${f.stamps}곳이 이름을 댑니다.`}`;
+}
+
 export function readLog(f, a, c) {
   if (!a) return [];
   const me = c?.status === 'fix' && c.fix ? { en: c.fix, ko: '이렇게 고쳐 달라고 적음' } : a.mode === 'named' ? { en: 'Yes, that is right.', ko: '맞다고 확인' } : { en: 'Right, our name is not in it.', ko: '이름이 없는 게 맞다고 확인' };

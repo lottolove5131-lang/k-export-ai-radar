@@ -52,6 +52,28 @@ const flat = (s) => s.replace(/\[([^\]]*)\]\([^)]*\)/g, '$1').replace(/[\\*_`]/g
 const same = answers.filter((a) => Object.values(raw).some((c) => c.questions.some((q) => q.slug === a.slug && q.responses.some((r) => r.model_id === a.ai_id && flat(r.response_text || '').includes(flat(a.quote))))));
 add('통화: 읽어 주는 AI 답변이 원문과 같은 것', answers.length, same.length, R);
 
+const N = '답변 원문(questions/results), 이름 목록은 js/names.js';
+const plainText = (t) => t.replace(/https?:\/\/\S+/g, ' ').toLowerCase();
+const NAME_LIST = readFileSync('js/names.js', 'utf8').split('const NAMES = [')[1].split('];')[0].match(/'(?:\\'|[^'])*'/g).flatMap((x) => x.slice(1, -1).replace(/\\'/g, "'").toLowerCase().split('|'));
+const isWord = (ch) => ch !== undefined && /[a-z0-9]/i.test(ch);
+const hasName = (t) => NAME_LIST.some((n) => { for (let i = t.indexOf(n); i >= 0; i = t.indexOf(n, i + 1)) if (!isWord(t[i - 1]) && t[i - 1] !== '-' && !isWord(t[i + n.length])) return true; return false; });
+const byCat = Object.fromEntries(Object.keys(raw).map((k) => { const t = texts(k, () => true).map(plainText); return [k, [t.length, t.filter(hasName).length]]; }));
+for (const [k, [t, n]] of Object.entries(byCat)) {
+  const nm = cats[k].name_ko.replace(/[()]/g, '\\$&');
+  add(`첫 화면 표: ${cats[k].name_ko} 답 가운데 한국 브랜드가 나온 답`, see(home, new RegExp(`(?:편|답) ${nm} (\\d+) /(\\d+)편`)), `${n} / ${t}`, N);
+}
+const beautyZero = Object.entries(byCat).filter(([k, v]) => k.includes('-beauty-') && v[1] === 0);
+add('첫 화면 제목: 마스크팩 / 한국 브랜드가 0편인 화장품 품목의 답', see(home, /마스크팩 답은 (\d+)편 중 (\d+)편에 한국 브랜드가 나오는데, .*? 답은 (\d+)편 중 0편/), [...byCat['products-beauty-masks'], beautyZero.reduce((a, [, v]) => a + v[0], 0)].join(' / '), N);
+const allZero = Object.values(byCat).filter((v) => v[1] === 0);
+add('첫 화면: 한국 브랜드가 0편인 품목 / 그 답 수', see(home, /모두 보면 (\d+)개 품목의 답 (\d+)편/), `${allZero.length} / ${allZero.reduce((a, v) => a + v[0], 0)}`, N);
+add('첫 화면: 찾은 한국 브랜드 수', see(home, /한국 브랜드 (\d+)곳의 이름을/), readFileSync('js/names.js', 'utf8').split('const NAMES = [')[1].split('];')[0].match(/'(?:\\'|[^'])*'/g).length, N);
+add('내려받는 집계표: 줄 수', readFileSync('data/answers_index.csv', 'utf8').trim().split('\r\n').length - 1, Object.values(byCat).reduce((a, v) => a + v[0], 0), N);
+add('첫 화면: 신라면 답 / 틀린 답', see(home, /틀리게 말한 답이 (\d+)편 중 (\d+)편/), `${count(inst, /shin (ramyun|ramen|black)|nongshim/i)} / ${j('data/wrong_answers.json').items.length}`, '답변 원문과 data/wrong_answers.json');
+{
+  const [, t, n] = home.match(/미국 AI의 스킨케어 답 (\d+)편 중 (\d+)편 ?에 이름이/) || [];
+  add('첫 화면 고르기 아래: Round Lab, 스킨케어 답 전체', `${t} / ${n}`, `${A.length + B.length} / ${count([...A, ...B], RL)}`, R);
+}
+
 const S = '순위(rankings), AI별 언급(matrix)';
 const na = (k, b) => passport[k].brands[b];
 const kr = (k, re) => cats[k].kr.top.find((x) => re.test(x.name))?.rank;

@@ -52,8 +52,8 @@ export function earHtml({ q, a, ms, again = null, src = '' }) {
   const opts = again == null ? '' : `<div class="ear-pick" role="group" aria-label="들어 볼 침묵"><button type="button" data-ear-ms="${ms}" aria-pressed="true">첫 통화 ${sec(ms)}초</button><button type="button" data-ear-ms="${again}" aria-pressed="false">다시 받고 ${sec(again)}초</button></div>`;
   return `<div class="ear" data-ear data-ms="${ms}">
     ${sceneSvg(ms, '초 조용했습니다')}
-    <p class="ear-cap" data-ear-cap aria-live="polite"><span lang="en" data-ear-q>${q}</span> <i>${sec(ms)}초 침묵</i> <span lang="en" data-ear-a>${a}</span></p>
-    ${opts}
-    <button type="button" class="ear-play" data-ear-play>바이어 귀로 듣기</button>${src}
+    <div class="ear-row">${opts}
+    <button type="button" class="ear-play" data-ear-play>바이어 귀로 듣기</button></div>
+    <p class="ear-cap" data-ear-cap aria-live="polite"><span lang="en" data-ear-q>${q}</span> <i>${sec(ms)}초 침묵</i> <span lang="en" data-ear-a>${a}</span></p>${src}
   </div>`;
 }

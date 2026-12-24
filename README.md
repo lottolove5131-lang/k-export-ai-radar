@@ -4,13 +4,23 @@
 
 **열기**: https://lottolove5131-lang.github.io/k-export-ai-radar/ (설치·로그인 없음) · **시연 영상**(2분 35초): https://youtu.be/rbyTSNZ5cnA · **휴대폰 화면 모음**: https://lottolove5131-lang.github.io/k-export-ai-radar/screens.html
 
-<p><img src="docs/phone-1-first.png" width="200" alt="첫 화면: 뉴욕 아침의 바이어와 서울 밤의 나, 4.0초의 빨간 전화선"> <img src="docs/phone-2-ear.png" width="200" alt="바이어 귀로 듣기: 1.9초째 조용합니다"> <img src="docs/phone-2-call.png" width="200" alt="통화 중: 침묵 초시계가 0.7초 선을 넘은 순간"> <img src="docs/phone-7-wrong.png" width="200" alt="미국 AI가 신라면을 틀리게 말한 답 3건: 원문, 확인한 사실, 전화에서 할 말"> <img src="docs/phone-5-word.png" width="200" alt="「Korean」이 든 질문의 답 6편 중 4편, 없는 질문의 답 42편 중 0편을 네모로 그린 화면"> <img src="docs/phone-6-plan.png" width="200" alt="미팅 날짜를 넣으면 전날 밤 9시 알림을 달력에 넣는 노란 구역"> <img src="docs/phone-3-mail.png" width="200" alt="끊은 뒤: 질문별 침묵 띠와 가장 긴 침묵"> <img src="docs/phone-4-mine.png" width="200" alt="끊은 뒤: 내 침묵 띠와 바이어 귀로 듣기"></p>
+<p><img src="docs/phone-1-first.png" width="200" alt="첫 화면: 측정일, 두 도시와 4.0초의 빨간 전화선, 내 브랜드 고르기, 받기"> <img src="docs/phone-2-ear.png" width="200" alt="바이어 귀로 듣기: 1.9초째 조용합니다"> <img src="docs/phone-2-call.png" width="200" alt="통화 중: 침묵 초시계가 0.7초 선을 넘은 순간"> <img src="docs/phone-7-wrong.png" width="200" alt="미국 AI가 신라면을 틀리게 말한 답 3건: 원문, 확인한 사실, 전화에서 할 말"> <img src="docs/phone-8-names.png" width="200" alt="품목 비교: 마스크팩 답 24편 중 22편에 한국 브랜드, 바디케어와 베이스 메이크업 답 96편 중 0편"> <img src="docs/phone-5-word.png" width="200" alt="「Korean」이 든 질문의 답 6편 중 4편, 없는 질문의 답 42편 중 0편을 네모로 그린 화면"> <img src="docs/phone-6-plan.png" width="200" alt="미팅 날짜를 넣으면 전날 밤 9시 알림을 달력에 넣는 노란 구역"> <img src="docs/phone-3-mail.png" width="200" alt="끊은 뒤: 질문별 침묵 띠와 가장 긴 침묵"> <img src="docs/phone-4-mine.png" width="200" alt="끊은 뒤: 내 침묵 띠와 바이어 귀로 듣기"></p>
+
+## 어디를 보면 되나
+
+| 볼 것 | 화면 | 코드 |
+|---|---|---|
+| 핵심 기능 | 첫 화면 「내 브랜드」를 바꾸면 바로 아래 측정값과 첫 질문이 바뀜, 「받기」, 끊고 남는 침묵 띠와 메일 | `js/callui.js` `js/call.js` |
+| 데이터에서 찾은 것 | 첫 화면 아래 「틀리게 말한 답 14편 중 3편」, 「마스크팩 22편, 바디케어·베이스 메이크업 0편」, 「Korean」 유무, 54곳 중 32곳 | `js/wrong.js` `js/names.js` `js/word.js` `js/brandcheck.js` |
+| 다시 여는 때 | 첫 화면 맨 위의 다음 측정일, 미팅 전날 밤 9시 달력, 지난번 내 초 | `js/plan.js` |
+| 디자인 | 아래 「디자인」의 화면 순서와 폭별 규칙 | `css/` [docs/phone-check.md](docs/phone-check.md) |
+| 숫자 다시 세기 | 답 1,162편의 집계표 [data/answers_index.csv](data/answers_index.csv) | `scripts/recount.mjs` [docs/NUMBERS.md](docs/NUMBERS.md) |
 
 ## 한 번 써 보면
 
 마이크를 켜기 전에도 됩니다. 첫 화면의 **「바이어 귀로 듣기」**를 누르면 4.0초 침묵과 1.2초 침묵을 견줘 들을 수 있습니다.
 
-1. 브랜드를 고르고 **받기**를 누릅니다. 바이어가 GenRank.com 측정값으로 묻습니다. 가운데 질문에서는 미국 AI의 **답변 원문**을 그대로 읽어 줍니다.
+1. 첫 화면에서 **내 브랜드**를 고릅니다. 바로 아래 한 줄이 그 브랜드의 측정값으로 바뀝니다(예: 「한국 AI 3위, 북미 25위. 미국 AI의 스킨케어 답 48편 중 4편에 이름이 나옵니다」). **받기**를 누릅니다. 바이어가 GenRank.com 측정값으로 묻습니다. 가운데 질문에서는 미국 AI의 **답변 원문**을 그대로 읽어 줍니다.
 2. 바이어 말이 끝난 순간부터 초가 올라갑니다. 내가 소리를 내면 멈춥니다. 0.7초를 넘기면 먼저 뗄 수 있는 짧은 첫마디가 뜹니다.
 3. 끊으면 **침묵 띠**가 나옵니다. **「바이어 귀로 듣기」**를 누르면 바이어 질문, 내가 조용했던 초, 첫마디가 실제 길이로 이어져 들립니다. 가장 오래 조용했던 질문 하나만 다시 받아 초를 줄입니다.
 4. 고른 말로 쓴 영문 메일을 복사하거나 메일 앱으로 엽니다.
@@ -37,8 +47,11 @@
 | 「한국 3위인데 왜 이 AI에는 없나」 | `categories/{key}/rankings` `matrix` | `data/call.json` |
 | 읽어 주는 답변 원문과 질문별 링크 | `questions` `questions/results` | `data/answers.json` |
 | 「Korean」이 든 질문과 없는 질문의 답 차이 | `questions/results` | `data/korean_word.json` |
+| 고른 브랜드의 측정값 한 줄, 품목 비교 | `rankings` `questions/results` | `data/korean_names.json` `data/answers_index.csv` |
 | 답에 쓴 매체 이야기 | `categories/{key}/citations` | `data/categories/` |
 | 측정 주 | `runs` | 화면의 측정 표시 |
+
+**품목끼리 견주어 찾은 것**: 미국 AI의 답 1,162편에서 한국 브랜드 131곳의 이름을 찾았습니다. 마스크팩 답은 24편 중 **22편**에 한국 브랜드가 나오는데, 바디케어와 베이스 메이크업 답은 96편 중 **0편**입니다. 24개 품목 중 8개 품목의 답 402편에는 한 번도 나오지 않습니다. 이름 목록은 `js/names.js`, 답마다의 결과는 `data/answers_index.csv`(질문, AI, 측정일, 나온 브랜드)에 있어 누구나 다시 셀 수 있습니다. 목록에 없는 브랜드는 놓칠 수 있고, 이름이 나왔다고 추천했다는 뜻은 아닙니다.
 
 **틀린 답 찾기**: 라면·간편식 답 가운데 신라면이나 농심이 나온 14편을 읽고 농심 USA 공식 쪽과 견줘, 사실과 다른 답 3건을 찾았습니다. Gemini는 신라면을 「Ottogi or Nongshim」이라 적었고, Gemini와 Google AI Mode는 소 사골 국물인 미국 판매 신라면 블랙을 돼지 사골이라고 적었습니다. 첫 화면에 원문, 측정일, 공식 쪽 링크, 전화에서 고쳐 말할 영어 한 줄을 함께 둡니다(`data/wrong_answers.json`).
 
@@ -67,12 +80,47 @@
 장면은 둘입니다. 밤에 걸려 온 전화(**어두운 통화 화면**)와 끊고 남는 종이. 종이에 옮겨 적듯 띠와 메일만 남깁니다.
 
 - **그림**: 뉴욕 아침 9시의 바이어와 서울 밤 11시의 나를 전화선 하나가 잇습니다. 직접 그린 SVG(`js/scene.js`)이고, 빨간 줄의 길이가 곧 조용했던 초입니다.
-- **색**: 빨강은 침묵과 틀린 말, 초록은 입을 뗀 순간과 내가 할 말, 노랑은 바이어 쪽(바이어 귀로 듣기, 만나는 날, 미국 AI 목록에 있는 브랜드). 전부 `css/tokens.css`에 있습니다.
+- **색**: 빨강은 침묵과 틀린 말, 초록은 입을 뗀 순간과 내가 할 말, 노랑은 바이어 쪽(바이어 귀로 듣기, 만나는 날, 미국 AI 목록에 있는 브랜드). 전부 `css/tokens.css`에 있습니다. 보라·파랑 그라데이션, 이모지 아이콘, 색 띠를 두른 카드, 숫자 상자 격자는 쓰지 않습니다.
 - **글꼴**: 문장은 Pretendard, 초와 시각은 IBM Plex Mono.
 - **숫자를 그림으로**: AI 답 한 편을 네모 한 칸으로 그립니다. 6칸 중 4칸, 42칸 중 0칸이 세지 않아도 보입니다. 54곳 가운데 있음 21, 판정 불가 1, 찾지 못함 32도 같은 방식입니다.
 - **순서**: 한 구역에 할 말은 하나. 센 방법, 한계, 측정값은 제목 있는 접기 안에 두어 첫 HTML에는 모두 있고 화면은 비웁니다.
 - **여백**: 그림자와 카드를 쓰지 않고 바탕색, 간격, 가는 선으로 나눕니다. 좌우 22px, 구역 사이 56px.
+- **첫 화면에서 고르는 칸은 하나, 큰 단추도 하나**: 「내 브랜드」와 「받기」. 바이어 귀로 듣기는 테두리만 있는 작은 단추로 둡니다.
 - **엄지**: 통화 버튼은 모두 화면 맨 아래, 높이 52px 이상. 폭 7가지 측정표는 [docs/phone-check.md](docs/phone-check.md).
+
+390×844 화면을 열어 잰 첫 화면 순서(`scripts/phone-check.mjs`, y는 위에서 px):
+
+```
+y   16  높이  21  측정일과 다음 측정일
+y   51  높이  83  제목
+y  146  높이  56  무엇을 하는 서비스인지 한 줄
+y  212  높이 222  두 도시 그림
+y  446  높이  50  바이어 귀로 듣기
+y  510  높이  52  내 브랜드 고르기
+y  572  높이  50  고른 브랜드의 측정값 한 줄
+y  635  높이  92  받기
+y  809  높이 296  바이어의 첫 질문
+------  y 844 첫 화면 끝
+y 1283  높이 717  틀리게 말한 AI 답
+y 2012  높이 392  미팅 날짜, 달력
+y 2404  높이 971  품목 비교
+y 3374  높이 984  「Korean」 유무
+y 4359  높이 964  끊고 남는 종이, 메일
+y 5387  높이 478  54곳 가운데 32곳
+y 5865  높이 970  브랜드 셋 비교
+```
+
+폭이 바뀌면 이렇게 달라집니다.
+
+```css
+:root { --night: #12161a; --ivory: #f5f1e8; --paper: #f7f5ef; --hush: #ff6a4d; --pick: #1a7a49; --dawn: #f4c95d; }
+/* 기본은 휴대폰 한 칸: 그림, 내 브랜드, 측정값, 받기가 위에서 아래로 */
+@media (max-width: 599px) and (max-height: 700px) { .h-top > .ear .scene { width: 46%; } } /* 짧은 화면은 그림을 줄여 받기를 첫 화면에 둠 */
+@media (min-width: 960px) { .h-top { display: grid; grid-template-columns: 1.25fr 1fr; } } /* 넓은 화면은 왼쪽 그림, 오른쪽 전화 */
+.h-pick select { min-height: 52px; font-size: 1rem; } /* 손가락 높이, iOS에서 확대되지 않는 16px */
+```
+
+폭 7가지에서 가로 넘침 0px, 44px보다 낮은 단추 없음. 접힌 곳까지 펼친 첫 화면 글자를 하나씩 잰 대비는 모두 WCAG AA 이상입니다.
 
 ## 코드
 
@@ -81,6 +129,7 @@
 | `js/silence.js` | 말 시작 찾기, 침묵 띠 그리기, 근거 문헌 |
 | `js/scene.js` `js/ear.js` | 두 도시 그림, 바이어 귀로 듣기 |
 | `js/word.js` | 답변 원문에서 「Korean」 유무별로 세기 |
+| `js/names.js` `scripts/build-names.mjs` | 품목마다 한국 브랜드가 나온 답 세기, 집계표 만들기 |
 | `js/brandcheck.js` `js/wrong.js` | 브랜드를 모든 품목과 대조하기, 틀린 AI 답 |
 | `js/plan.js` | 미팅 날짜, 달력 파일 |
 | `js/callui.js` | 통화 화면, 다시 받기, 그림 저장 |
@@ -89,7 +138,7 @@
 | `scripts/prerender.mjs` | 첫 화면과 자료실을 HTML로 미리 그리기 |
 
 ```bash
-npm test          # 시험 81개
+npm test          # 시험 85개
 npm start         # http://localhost:8080
 npm run prerender # 저장 데이터로 화면 다시 그리기
 ```

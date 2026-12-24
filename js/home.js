@@ -1,8 +1,9 @@
-import { esc, callEnd, callTurn, thoughtLine, transcriptHtml, summaryLine, openingLine, mailtoOf, BUYER } from './call.js';
+import { esc, callEnd, callTurn, thoughtLine, transcriptHtml, summaryLine, factLine, openingLine, mailtoOf, BUYER } from './call.js';
 import { REFS, FIRST_WORDS, tapeSvg, longest, sec } from './silence.js';
 import { earHtml } from './scene.js';
 import { wordSection } from './word.js';
 import { wrongSection } from './wrong.js';
+import { namesSection } from './names.js';
 import { genrankCategory, genrankQuestion } from './labels.js';
 
 export const DEMO_URL = 'https://youtu.be/rbyTSNZ5cnA';
@@ -14,19 +15,20 @@ export const EXAMPLE_GAPS = [
   { n: 4, ms: 1700, via: 'voice' },
 ];
 
-const brandSelect = (f, brands) => `<label class="h-pick"><span>어느 브랜드로 받을까요</span><select data-call-brand aria-label="전화받을 브랜드">${brands.map((b) => `<option value="${esc(b.key)}|${esc(b.brand)}"${b.key === f.key && b.brand === f.brand ? ' selected' : ''}>${esc(b.brand)} · ${esc(b.name_ko)}</option>`).join('')}</select></label>`;
+const brandSelect = (f, brands) => `<label class="h-pick"><span>내 브랜드</span><select data-call-brand aria-label="전화받을 브랜드">${brands.map((b) => `<option value="${esc(b.key)}|${esc(b.brand)}"${b.key === f.key && b.brand === f.brand ? ' selected' : ''}>${esc(b.brand)} · ${esc(b.name_ko)}</option>`).join('')}</select></label>`;
 
 function phone(f, brands, picks) {
   const top = longest(EXAMPLE_GAPS);
   const q = callTurn(f, (picks || []).slice(0, 1)).buyer.en;
   return `${earHtml({ q: esc(q), a: esc(FIRST_WORDS[2]), ms: top.ms, again: top.again })}
   <div class="h-phone">
+    ${brandSelect(f, brands)}
+    <p class="h-fact" data-call-fact aria-live="polite">${factLine(f)}</p>
     <div class="h-who"><p class="h-ring">전화 옴</p><p class="h-name">${esc(BUYER.name)}</p><p class="h-role">${esc(BUYER.role)} · 모의 통화</p></div>
     <button type="button" class="call-accept" data-call-start>받기</button>
     <noscript><p class="h-mic"><b>자바스크립트가 꺼져 있어 전화는 걸 수 없습니다.</b> 아래 첫 질문, AI 답변 원문, 후속 메일은 그대로 읽을 수 있습니다.</p></noscript>
     <p class="h-mic">마이크는 조용한 시간을 재는 데만 씁니다. 녹음하거나 보내지 않습니다. 허용하지 않으면 「말 시작」 버튼으로 잽니다.</p>
     <div class="h-first" data-call-open>${openingLine(f)}</div>
-    ${brandSelect(f, brands)}
     <details class="more h-meas"><summary>브랜드를 바꾸면 무엇이 바뀌나</summary><p class="h-change">첫 질문, 읽어 주는 AI 답변, 끊고 받는 메일이 모두 바뀝니다. 지금 고른 브랜드의 측정값은 이렇습니다.</p>
     <p class="h-sum" data-call-sum>${summaryLine(f)}</p></details>
     <div data-call-live aria-live="polite" hidden></div>
@@ -51,18 +53,20 @@ function result(f, answer, picks) {
   </section>`;
 }
 
+const folded = (n) => `<details class="more"><summary>${n}</summary>`;
+
 function heard(f, answer, orion) {
   const card = (g, a) => `<figure class="h-quote"><figcaption>${esc(a.ai)}에 물은 질문 「<a href="${esc(genrankQuestion('en', a.slug))}" target="_blank" rel="noopener">${esc(a.q)}</a>」 · 측정 ${esc(a.at)}</figcaption><blockquote lang="en">${esc(a.quote)}</blockquote><p lang="en"><b>${a.mode === 'named' ? 'Is that right?' : 'Your name is not in it.'}</b></p><p class="h-to">${esc(g.brand)} 담당자가 듣는 말</p></figure>`;
   return `<section class="h-heard" aria-labelledby="hd-h"><h2 id="hd-h">바이어는 AI가 실제로 한 답을 읽어 줍니다</h2>
     <p>지어낸 대사가 아니라 GenRank.com이 기록한 미국 AI의 답변 원문입니다. 이름이 있으면 맞느냐고, 없으면 없다고 말합니다.</p>
-    <div class="h-quotes">${card(f, answer)}${orion ? card(orion.f, orion.a) : ''}</div></section>`;
+    ${folded('읽어 주는 답변 원문 보기')}<div class="h-quotes">${card(f, answer)}${orion ? card(orion.f, orion.a) : ''}</div></details></section>`;
 }
 
 const mailLine = (g) => callEnd(g).mail.split('\n').find((x) => x.startsWith('- North America AI Rank')).slice(2);
 
 const others = (list, answers) => (list.length < 2 ? '' : `<section class="h-three" aria-labelledby="th-h"><h2 id="th-h">같은 전화, 다른 첫 질문</h2>
     <p>세 브랜드를 나란히 놓으면 질문, 읽어 주는 답, 메일이 어떻게 갈리는지 보입니다.</p>
-    <ul>${list.map((g) => `<li><p class="h-to">한국 AI ${g.kr_rank}위, 북미 ${g.na_rank != null ? `${g.na_rank}위` : '목록에 없음'}</p><p class="h-q" lang="en">${esc(callTurn(g, []).buyer.en)}</p><dl>${answers[`${g.key}|${g.brand}`] ? ((a) => `<dt>읽어 주는 ${esc(a.ai)} 답</dt><dd lang="en">${esc(a.quote)} <b>${a.mode === 'named' ? 'Is that right?' : 'Your name is not in it.'}</b></dd>`)(answers[`${g.key}|${g.brand}`]) : ''}<dt>메일에 적히는 줄</dt><dd lang="en">${esc(mailLine(g))}</dd></dl><button type="button" class="h-swap" data-swap="${esc(g.key)}|${esc(g.brand)}">${esc(g.brand)} 전화 받기</button><details class="more"><summary>${esc(g.brand)} 측정값</summary><p class="h-to">${summaryLine(g)}</p></details></li>`).join('')}</ul></section>`);
+    <ul>${list.map((g) => `<li><p class="h-to">한국 AI ${g.kr_rank}위, 북미 ${g.na_rank != null ? `${g.na_rank}위` : '목록에 없음'}</p><p class="h-q" lang="en">${esc(callTurn(g, []).buyer.en)}</p><button type="button" class="h-swap" data-swap="${esc(g.key)}|${esc(g.brand)}">${esc(g.brand)} 전화 받기</button><details class="more"><summary>읽어 주는 답, 메일 줄, 측정값</summary><dl>${answers[`${g.key}|${g.brand}`] ? ((a) => `<dt>읽어 주는 ${esc(a.ai)} 답</dt><dd lang="en">${esc(a.quote)} <b>${a.mode === 'named' ? 'Is that right?' : 'Your name is not in it.'}</b></dd>`)(answers[`${g.key}|${g.brand}`]) : ''}<dt>메일에 적히는 줄</dt><dd lang="en">${esc(mailLine(g))}</dd></dl><p class="h-to">${summaryLine(g)}</p></details></li>`).join('')}</ul></section>`);
 
 const refLi = (r) => `<li><p>${esc(r.ko)}</p><p class="h-ref"><b>${esc(r.use)}</b> ${esc(r.who)} (${r.year}), <a href="${esc(r.url)}" target="_blank" rel="noopener">${esc(r.title)}</a>, ${esc(r.where)}</p></li>`;
 
@@ -79,9 +83,10 @@ const again = (next) => `<section class="h-again" data-again aria-labelledby="ag
     <details class="more"><summary>바이어 질문은 언제 바뀌나</summary><p>월요일마다 한국 순위가, 달마다 북미 답변이 새로 들어와 바이어 질문이 바뀝니다. 바뀐 질문에 지난번보다 빨리 입을 떼면 됩니다.</p>
     <p>다음 측정: 한국 순위 매주 월요일, 북미 답변 매달.${next ? ` ${esc(next)}` : ''}</p></details></section>`;
 
-export function homePage({ f, answer, orion, brands, uniq, findHtml, picks, weeks, word = null, three = [], wrong = null, answers = {} }) {
+export function homePage({ f, answer, orion, brands, uniq, findHtml, picks, weeks, word = null, names = null, next = '', three = [], wrong = null, answers = {} }) {
   return `<section class="call h-top" data-call data-key="${esc(f.key)}" data-brand="${esc(f.brand)}" data-base="" aria-label="바이어 모의 전화">
     <div class="h-head">
+      <p class="h-when"><span>GenRank.com 한국 순위 ${esc((weeks.match(/한국 \d+년 (\d+월 \d+일)/) || [])[1] || weeks)}</span>${next ? ` <span>다음 측정 ${esc(next)}</span>` : ''}</p>
       <h1>내일 만날 바이어가 오늘 밤 전화합니다</h1>
       <p class="svc">영어 질문 뒤 <b>몇 초 조용한지</b> 재는 수출 담당자용 전화 연습입니다. 끊으면 영문 메일이 남습니다.</p>
     </div>
@@ -90,6 +95,7 @@ export function homePage({ f, answer, orion, brands, uniq, findHtml, picks, week
   <p class="h-src"><b>출처: GenRank.com</b> <a href="${genrankCategory('en', f.key)}" target="_blank" rel="noopener">북미 순위</a> <a href="${genrankCategory('ko', f.key)}" target="_blank" rel="noopener">한국 순위</a> <span>${esc(weeks)}</span></p>
   ${wrongSection(wrong)}
   ${again()}
+  ${namesSection(names, weeks)}
   ${word ? wordSection(word, f, Object.fromEntries(brands.map((b) => [b.key, b.name_ko]))) : ''}
   ${result(f, answer, picks)}
   <section class="h-find"><p class="h-54" role="img" aria-label="브랜드 ${uniq.total}곳 가운데 미국 AI 목록에서 이름을 찾은 곳 ${uniq.listed}, 판정 불가 ${uniq.unsure}, 찾지 못한 곳 ${uniq.unlisted}">${'<i class="on"></i>'.repeat(uniq.listed)}${'<i class="un"></i>'.repeat(uniq.unsure)}${'<i></i>'.repeat(uniq.unlisted)}</p>
@@ -100,7 +106,7 @@ export function homePage({ f, answer, orion, brands, uniq, findHtml, picks, week
   <section class="h-room"><h2>더 볼 자료</h2><ul>
     <li><a href="prep/index.html">브랜드 ${uniq.total}곳 근거 ${uniq.passports}쪽</a> 품목마다 한 쪽, 바이어가 말한 숫자의 출처와 미팅 전 준비표</li>
     <li><a href="room.html">근거 자료실</a> 36개 품목의 한국·미국 AI 차이, 대미 수출액 표</li>
-    <li><a href="screens.html">휴대폰 화면 모음</a> 첫 화면부터 후속 메일까지 390px 화면 여덟 장</li>
+    <li><a href="screens.html">휴대폰 화면 모음</a> 첫 화면부터 후속 메일까지 390px 화면 아홉 장</li>
     <li><details class="call-script"><summary>통화 대본 글로 보기 <small>${esc(f.brand)} · 선택지를 첫 번째로 고른 한 편</small></summary><div data-call-script>${transcriptHtml(f)}</div></details></li></ul></section>`;
 }
 
