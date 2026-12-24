@@ -249,7 +249,7 @@ test('첫 화면 순서: 서비스 한 줄, 받기, 다시 올 이유, 끊고 �
   assert.ok(i.every((x) => x > 0));
   assert.deepEqual([...i].sort((a, b) => a - b), i);
   assert.match(home, /수출 담당자용 전화 연습입니다/);
-  assert.match(home, /한국 AI가 꼽은 브랜드 <b>54곳 중 40곳<\/b>은 미국 AI 목록 어디에도 없습니다/);
+  assert.match(home, /한국 AI가 꼽은 브랜드 <b>54곳 중 40곳<\/b>은 잰 품목의 미국 AI 목록 어디에도 없습니다/);
   assert.match(home, /<details class="finding-more"><summary>근거 보기/);
   assert.match(home, /2024년 대미 수출 <b>13\.1억 달러<\/b>인 기초 화장품\(6개 품목\)에서도 한국 AI 상위 브랜드 13곳 중 <b>6곳<\/b>/);
   assert.doesNotMatch(home, /상위 31곳|브랜드 86개|86개 브랜드|69곳 \/ 86곳/);

@@ -202,7 +202,7 @@ function t1(f, v) {
           `${cap(numEn(u.unlisted))} of ${numEn(u.total)} brands never show up on US AI lists. ${f.brand} does, but not in ${aiEn(gap.id)}. Why?`,
           `${cap(numEn(u.unlisted))} of ${numEn(u.total)} never show up on US AI lists. ${f.brand} does, but not in ${aiEn(gap.id)}. Why?`,
           `Quick question before tomorrow. I checked ${aiEn(gap.id)} for ${v.cat} — ${f.brand} didn't show up. Why?`),
-          ko: `한국 AI 상위 브랜드 ${u.total}곳 중 ${u.unlisted}곳은 미국 AI 목록 어디에도 없더군요. ${josa(f.kr_name, '은는')} 나오긴 하는데 ${gap.ko}엔 없던데요. 왜죠?` }
+          ko: `한국 AI 상위 브랜드 ${u.total}곳 중 ${u.unlisted}곳은 잰 품목의 미국 AI 목록 어디에도 없더군요. ${josa(f.kr_name, '은는')} 나오긴 하는데 ${gap.ko}엔 없던데요. 왜죠?` }
       : wide && v.mode === 'none'
         ? { en: fit(`${cap(numEn(u.unlisted))} of ${numEn(u.total)} top Korean brands never show up on US AI lists, including ${f.brand}. Why bring you in?`,
             `${cap(numEn(u.unlisted))} of ${numEn(u.total)} Korean brands miss US AI lists, ${f.brand} included. Why bring you in?`,

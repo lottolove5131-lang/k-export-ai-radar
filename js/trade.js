@@ -99,7 +99,7 @@ export function findingHtml(rows, { weeks = '', enUrl = '', uniq = null } = {}) 
   const t = big.t;
   const names = zeroCats.map(shortName);
   const head = uniq
-    ? `한국 AI가 꼽은 브랜드 <b>${uniq.total}곳 중 ${uniq.unlisted}곳</b>은 미국 AI 목록 어디에도 없습니다 <small>(${Math.round((uniq.unlisted / uniq.total) * 100)}%)</small>`
+    ? `한국 AI가 꼽은 브랜드 <b>${uniq.total}곳 중 ${uniq.unlisted}곳</b>은 잰 품목의 미국 AI 목록 어디에도 없습니다 <small>(${Math.round((uniq.unlisted / uniq.total) * 100)}%)</small>`
     : '';
   return `<section class="finding" aria-labelledby="finding-h">
     <h2 class="finding-h" id="finding-h">${head}</h2>

@@ -39,7 +39,7 @@ function result(f, answer, picks) {
     <div class="cs-tape"><p class="cs-tape-h">가장 긴 침묵 <b>${sec(top.ms)}초</b> <span>다시 ${sec(top.again)}초</span></p>${tapeSvg(EXAMPLE_GAPS, { label: '실제로 잰 침묵 띠' })}</div>
     <ol class="h-next">
       <li><b>가장 오래 조용했던 질문만 다시 받습니다.</b> 줄어든 초가 띠 아래에 초록으로 겹쳐집니다.</li>
-      <li><b>빠뜨린 말을 봅니다.</b> ${e.result.map((r) => `${esc(r.label)} ${r.ok ? '짚음' : '<mark>빠뜨림</mark>'}`).join(', ')}. 바이어 속마음(모의): 「${esc(thoughtLine(f, e))}」</li>
+      <li><b>고르지 않은 말을 봅니다.</b> ${e.result.map((r) => `${esc(r.label)} ${r.ok ? '짚음' : '<mark>빠뜨림</mark>'}`).join(', ')}. 바이어 속마음(모의): 「${esc(thoughtLine(f, e))}」</li>
       <li><b>후속 메일을 보냅니다.</b> 고른 말 그대로 쓴 영문 초안입니다. [ ]만 채우세요.</li>
     </ol>
     <p class="h-mailto"><button type="button" class="h-btn" data-ex-copy="ex-mail">메일 복사</button><a class="h-btn line" href="${esc(mt.href)}">메일 앱으로 열기</a></p>
