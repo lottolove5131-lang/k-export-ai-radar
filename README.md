@@ -103,7 +103,7 @@ export async function withSlowNotice(job, show, again) {
 | 신라면을 틀리게 말한 답 | https://www.genrank.com/en-us/q/instant-noodles-ready-meals, https://www.genrank.com/en-us/q/instant-meals-offer-value-money |
 | 「Korean」이 든 질문의 답 6편 중 4편 | https://www.genrank.com/en-us/q/korean-skincare-brands |
 | 품목 비교: 마스크팩 24편 중 22편 | https://www.genrank.com/en-us/c/products-beauty-masks |
-| 바이어가 읽어 주는 답변 원문 | 답마다 https://www.genrank.com/en-us/q/ 아래 그 질문 쪽 |
+| 바이어가 읽어 주는 답변 원문 | 답마다 그 질문 쪽 (예: https://www.genrank.com/en-us/q/instant-noodles-ready-meals) |
 
 ## 휴대폰 배치와 폭별 규칙
 
