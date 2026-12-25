@@ -4,6 +4,8 @@
 
 **열기**: https://lottolove5131-lang.github.io/k-export-ai-radar/ (설치·로그인 없음) · **시연 영상**(3분 1초): https://youtu.be/Y_ufUQFG8Go
 
+> **데이터에서 찾은 사실**: 미국 AI가 [Coway](https://www.genrank.com/en-us/e/coway-airmega-ap-1512hh-mighty)를 말한 답 14편 중 한국 회사라고 밝힌 답은 **0편**입니다. 한국 브랜드가 나온 답 전체로는 164편 중 **122편**에 Korea도, Korean도, K-beauty도 없습니다. 바이어는 내가 한국 회사인 줄 모르고 전화할 수 있습니다. 다시 세기: `npm run facts`(키 필요 없음)
+
 ## 실행 방법
 
 Node 20 이상만 있으면 됩니다. `npm install`과 API 키는 필요 없습니다. 저장해 둔 GenRank.com 응답으로 모두 돌아갑니다.
@@ -11,7 +13,8 @@ Node 20 이상만 있으면 됩니다. `npm install`과 API 키는 필요 없습
 ```bash
 git clone https://github.com/lottolove5131-lang/k-export-ai-radar && cd k-export-ai-radar
 npm start    # 브라우저에서 http://localhost:8080 을 엽니다
-npm test     # 시험 98개
+npm run facts    # 아래 「찾은 사실」의 숫자를 집계표에서 다시 셉니다
+npm test     # 시험 102개
 ```
 
 새 측정을 받을 때만 키를 환경변수로 넣습니다: `GENRANK_API_KEY=... npm run fetch && npm run prerender`
@@ -22,41 +25,99 @@ npm test     # 시험 98개
 - **내 침묵을 상대 귀로 듣습니다.** 바이어 질문, 내가 조용했던 시간, 첫마디가 실제 길이로 이어집니다. 마이크 없이 첫 화면에서 바로 됩니다.
 - **그 침묵을 링크로 보냅니다.** 받은 동료는 단추 하나로 같은 4.0초를 겪습니다. 녹음 파일은 없고 주소에 브랜드, 질문, 초만 들어갑니다.
 
+## 데이터에서 찾은 사실 두 가지
+
+순위표에는 없고, GenRank.com이 기록한 미국 AI 답 1,162편의 원문을 세어야 나오는 사실입니다(북미 2026-11-29 주).
+
+**1. 미국 AI는 한국 브랜드를 말하면서 한국 것이라고 밝히지 않습니다.** 질문에 「Korean」이 없는 답 가운데 한국 브랜드가 나온 164편을 읽었습니다.
+
+| 브랜드 | 이름이 나온 답 | 한국을 밝힌 답 | GenRank.com 쪽 |
+|---|---|---|---|
+| Coway | 14 | **0** | https://www.genrank.com/en-us/e/coway-airmega-ap-1512hh-mighty |
+| Winix | 11 | **0** | https://www.genrank.com/en-us/e/winix-5530 |
+| LG | 10 | **0** | https://www.genrank.com/en-us/e/lg-2 |
+| Laneige | 21 | 5 | https://www.genrank.com/en-us/e/laneige |
+| Cosrx | 26 | 10 | https://www.genrank.com/en-us/e/cosrx |
+
+가전 답은 39편 중 1편뿐이고, 그 1편도 쌀 품종을 말한 문장입니다. 그래서 첫 화면은 전화 첫마디로 "We're a Korean company. Your AI may have left that out."을 권합니다.
+
+**2. 미국 AI가 자주 말하는 한국 화장품이 한국 AI 순위에는 없습니다.** [Biodance](https://www.genrank.com/en-us/e/biodance)(20편)와 [Beauty of Joseon](https://www.genrank.com/en-us/e/beauty-of-joseon)(18편)은 미국 AI의 화장품 답에 세 번째, 네 번째로 자주 나온 한국 브랜드인데, 한국 AI의 화장품 12개 품목 10위 안 이름 120개에는 한 번도 없습니다.
+
+**다시 세기**: `npm run facts`가 [data/answers_index.csv](data/answers_index.csv)(답마다 한 줄, `says_korea` 칸)와 `data/categories/`에서 위 숫자를 그대로 냅니다. **한계**: 링크 주소까지 Korea, K-beauty, Seoul 같은 말이 하나라도 있으면 밝힌 것으로 쳤습니다. 다른 나라 브랜드도 국적은 잘 나오지 않아(La Roche-Posay 110편 중 프랑스 5편) 한국만 숨긴다는 뜻은 아닙니다(이 줄과 쌀 문장은 답변 원문에서 셌고 [docs/NUMBERS.md](docs/NUMBERS.md)에 대조가 있습니다). Coway와 Winix 주소는 그 브랜드의 제품 쪽입니다. 한국 순위는 10위까지만 견주었습니다.
+
 ## 심사 항목마다 볼 곳
 
 | 항목 | 화면 | 코드 |
 |---|---|---|
 | 독창성 | 첫 화면 「바이어 귀로 듣기」, 끊은 뒤 「이 침묵을 동료에게 들려주기」 | [js/ear.js:80](js/ear.js#L80) `function playEar`, [js/share.js:6](js/share.js#L6) `function hearLink` |
-| 데이터 | 마이크로 잰 초 + GenRank 답변 원문. 「신라면을 틀리게 말한 답 14편 중 3편」, 「54곳 중 32곳」, 「마스크팩 22편, 바디케어·베이스 메이크업 0편」 | [js/silence.js:24](js/silence.js#L24) `function speechAt`, [js/word.js:8](js/word.js#L8) `function countWord` |
+| 데이터 | 마이크로 잰 초 + GenRank 답변 원문. 「Coway 14편 중 한국이라고 밝힌 답 0편」, 「신라면을 틀리게 말한 답 14편 중 3편」, 「54곳 중 32곳」, 「마스크팩 22편, 바디케어·베이스 메이크업 0편」 | [js/origin.js:11](js/origin.js#L11) `function countOrigin`, [js/silence.js:24](js/silence.js#L24) `function speechAt`, [js/word.js:8](js/word.js#L8) `function countWord` |
 | 사용자와 문제 | 미팅 전날 밤, 혼자 연습할 때. 맨 위의 다음 갱신일, 전날 밤 9시 달력, 지난번보다 줄어든 초, 이번 주 한국 순위가 바뀐 브랜드 목록 | [js/plan.js:18](js/plan.js#L18) `function icsFor` |
-| 핵심 기능 | 「내 브랜드」를 바꾸면 측정값, 질문, 메일이 함께 바뀜. 「받기」 → 통화 → 메일 복사 | [js/callui.js:704](js/callui.js#L704) `function swapBrand`, [js/call.js:407](js/call.js#L407) `function callTurn` |
+| 핵심 기능 | 「내 브랜드」를 바꾸면 측정값, 질문, 메일이 함께 바뀜. 「받기」 → 통화 → 메일 복사 | [js/callui.js:692](js/callui.js#L692) `function swapBrand`, [js/call.js:407](js/call.js#L407) `function callTurn` |
 | 디자인 | 침묵의 길이가 곧 빨간 전화선의 길이. 아래 「휴대폰 배치」 | [js/scene.js:31](js/scene.js#L31) `function sceneSvg`, [css/tokens.css](css/tokens.css) |
 | 검색 노출 | 품목 36쪽(`c/`), 브랜드 86쪽(`prep/`)마다 주소, 제목, 설명, 공유 그림 | [scripts/prerender.mjs:18](scripts/prerender.mjs#L18) `const meta =` |
-| GenRank 연결 | 숫자와 인용 바로 옆의 「GenRank 원문」 링크, 측정 주 | [js/labels.js:54](js/labels.js#L54) `const srcLink` |
+| GenRank 연결 | 숫자와 인용 바로 옆의 GenRank.com 품목·브랜드·질문 링크(아래 주소 표), 측정 주 | [js/labels.js:56](js/labels.js#L56) `const srcLink` |
 | 안정성 | 아래 표 | [js/states.js](js/states.js) |
 
 ## 안정성: 느리거나, 비었거나, 오류일 때
 
+느린 응답은 [js/states.js:4](js/states.js#L4) `function withSlowNotice`가 알립니다. 통화와 브랜드 바꾸기에 쓰는 자료는 모두 이 함수를 거쳐 받습니다.
+
+```js
+export const SLOW_MS = 2500;
+
+export async function withSlowNotice(job, show, again) {
+  const slow = setTimeout(() => show(SAY.slow), SLOW_MS);
+  try {
+    const result = await job;
+    show('');
+    return result;
+  } catch (error) {
+    show(failText(error, again), true);
+    return null;
+  } finally {
+    clearTimeout(slow);
+  }
+}
+```
+
 | 상황 | 화면에 뜨는 말 | 코드 | 시험 |
 |---|---|---|---|
-| 응답이 2.5초를 넘음 | 「자료를 받는 중입니다. 연결이 느리면 15초까지 걸립니다.」 | [js/callui.js:411](js/callui.js#L411) `SAY.slow` | 느린 응답 |
-| 15초 동안 응답 없음 | 「15초 동안 응답이 없어 멈췄습니다. 인터넷 연결을 보고 「받기」를 다시 눌러 주세요.」 | [js/callui.js:417](js/callui.js#L417) `failText(e, again)` | 응답 없음 |
-| 오류 응답, 끊긴 연결 | 「자료를 받지 못했습니다. 인터넷 연결을 보고 「받기」를 다시 눌러 주세요.」 | [js/states.js:14](js/states.js#L14) `const failText` | 오류 |
-| 빈 결과(측정값 없는 브랜드) | 「이 브랜드는 저장된 GenRank.com 측정값이 없습니다. 다른 브랜드를 골라 주세요.」 | [js/callui.js:435](js/callui.js#L435) `SAY.empty` | 빈 결과 |
-| 답변 원문만 못 받음 | 「AI 답변 원문을 받지 못해, 원문을 읽어 주는 질문은 빼고 전화합니다.」 | [js/callui.js:460](js/callui.js#L460) `SAY.noAnswer` | 빈 결과 |
-| GenRank API 갱신 실패 | 「새 측정을 아직 받지 못했습니다. 지난 측정을 그대로 보여 줍니다.」 | [js/callui.js:768](js/callui.js#L768) `function markStale` | 늦은 측정 |
+| 응답이 2.5초를 넘음 | 「자료를 받는 중입니다. 연결이 느리면 15초까지 걸립니다.」 | [js/states.js:5](js/states.js#L5) `show(SAY.slow)` | 느린 응답 |
+| 15초 동안 응답 없음 | 「15초 동안 응답이 없어 멈췄습니다. 인터넷 연결을 보고 「받기」를 다시 눌러 주세요.」 | [js/states.js:11](js/states.js#L11) `show(failText(error, again), true)` | 응답 없음 |
+| 오류 응답, 끊긴 연결 | 「자료를 받지 못했습니다. 인터넷 연결을 보고 「받기」를 다시 눌러 주세요.」 | [js/states.js:28](js/states.js#L28) `const failText` | 오류 |
+| 빈 결과(측정값 없는 브랜드) | 「이 브랜드는 저장된 GenRank.com 측정값이 없습니다. 다른 브랜드를 골라 주세요.」 | [js/callui.js:423](js/callui.js#L423) `SAY.empty` | 빈 결과 |
+| 답변 원문만 못 받음 | 「AI 답변 원문을 받지 못해, 원문을 읽어 주는 질문은 빼고 전화합니다.」 | [js/callui.js:448](js/callui.js#L448) `SAY.noAnswer` | 빈 결과 |
+| GenRank API 갱신 실패 | 「새 측정을 아직 받지 못했습니다. 지난 측정을 그대로 보여 줍니다.」 | [js/callui.js:756](js/callui.js#L756) `function markStale` | 늦은 측정 |
 
 같은 문구가 첫 HTML의 「늦거나 안 되면 이렇게 알립니다」에도 있습니다. 시험은 [test/states.test.mjs](test/states.test.mjs), 실제로 늦추고 끊어 찍은 화면은 [docs/states.md](docs/states.md). API 키는 GitHub Actions의 비밀 값에서만 읽고 브라우저로 보내지 않습니다.
 
+## 화면의 숫자와 GenRank.com 쪽
+
+숫자와 인용 옆 링크가 가는 주소입니다. 브랜드를 바꾸면 그 브랜드의 품목 쪽으로 바뀝니다.
+
+| 화면 자리 | 데이터가 나온 GenRank.com 쪽 |
+|---|---|
+| 첫 화면: 한국 AI 3위(Round Lab) | https://www.genrank.com/ko-kr/c/products-beauty-skincare |
+| 첫 화면: 북미 25위, 답 48편 중 4편 | https://www.genrank.com/en-us/c/products-beauty-skincare |
+| 한국을 밝히지 않는 답: 브랜드 11곳 | https://www.genrank.com/en-us/e/cosrx 처럼 브랜드마다 한 쪽 |
+| 신라면을 틀리게 말한 답 | https://www.genrank.com/en-us/q/instant-noodles-ready-meals, https://www.genrank.com/en-us/q/instant-meals-offer-value-money |
+| 「Korean」이 든 질문의 답 6편 중 4편 | https://www.genrank.com/en-us/q/korean-skincare-brands |
+| 품목 비교: 마스크팩 24편 중 22편 | https://www.genrank.com/en-us/c/products-beauty-masks |
+| 바이어가 읽어 주는 답변 원문 | 답마다 https://www.genrank.com/en-us/q/ 아래 그 질문 쪽 |
+
 ## 휴대폰 배치와 폭별 규칙
+
+<p><img src="docs/phone-1-first.png" width="240" alt="390x844 휴대폰 첫 화면: 제목, 두 도시 그림, 바이어 귀로 듣기, 내 브랜드, 바이어 질문, 받기 단추가 한 화면에 들어온 모습"> <img src="docs/phone-2-call.png" width="240" alt="390x844 통화 화면: 침묵 초시계가 0.7초 선을 넘은 순간"> <img src="docs/phone-10-origin.png" width="240" alt="390x844 화면: 미국 AI가 Coway를 14편에서 말하면서 한국 회사라고 밝힌 답은 0편, 브랜드별 막대"></p>
+
+390×844 크기의 크롬 휴대폰 모드에서 찍은 화면입니다. 실제 기기에서 찍은 것은 아닙니다.
 
 | 화면 폭 | 배치 규칙 | CSS |
 |---|---|---|
-| 599px까지(휴대폰 390px 포함) | 한 줄기. 그림은 폭의 66%, 그 아래 듣기 단추, 브랜드, 질문, 「받기」 | [css/home.css:257](css/home.css#L257) `@media (max-width: 599px) { .h-top > .ear .scene { width: 66%` |
+| 599px까지(휴대폰 390px 포함) | 한 줄기. 그림은 폭의 66%, 그 아래 듣기 단추, 브랜드, 질문, 「받기」 | [css/home.css:262](css/home.css#L262) `@media (max-width: 599px) { .h-top > .ear .scene { width: 66%` |
 | 599px까지, 높이 700px 이하 | 그림을 46%로 줄이고 질문 미리보기를 숨겨 「받기」를 첫 화면에 둠 | [css/scene.css:38](css/scene.css#L38) `.h-top > .ear .scene { width: 46%; }` |
 | 350px까지 | 메일 단추를 한 칸으로, 「받기」를 80px로 | [css/home.css:85](css/home.css#L85) `@media (max-width: 350px)` |
-| 760px부터 | 표와 글의 폭을 764px로 묶음 | [css/home.css:218](css/home.css#L218) `.h-names { max-width: 764px; }` |
-| 960px부터 | 첫 화면 두 칸, 네 칸 흐름을 가로로 | [css/home.css:265](css/home.css#L265) `grid-template-columns: 1fr 1.12fr` |
+| 760px부터 | 표와 글의 폭을 764px로 묶음 | [css/home.css:223](css/home.css#L223) `.h-names { max-width: 764px; }` |
+| 960px부터 | 첫 화면 두 칸, 네 칸 흐름을 가로로 | [css/home.css:270](css/home.css#L270) `grid-template-columns: 1fr 1.12fr` |
 
 한글은 어절에서만 줄을 바꿉니다(`word-break: keep-all`). 320, 360, 375, 390, 412, 768, 1440px에서 첫 화면부터 첫 침묵까지 눌러 보니 가로 넘침 0px, 44px보다 낮은 단추 없음([측정표](docs/phone-check.md)). 390×844에서 잰 순서:
 
@@ -71,18 +132,20 @@ npm test     # 시험 98개
   492    53  고른 브랜드의 측정값 한 줄
   559    77  그래서 바이어가 묻는 말
   651    92  받기
-  757  1067  측정값이 질문, 초, 메일이 되는 네 칸
+  757    47  데이터에서 찾은 사실 한 줄
+  813  1118  측정값이 질문, 초, 메일이 되는 네 칸
   844     -  여기까지가 첫 화면
- 1677    77  메일에 남는 줄
- 1838   415  첫 질문, 마이크(접음)
- 2368  1126  끊고 남는 종이
- 3377    54  메일 복사
- 3493   750  틀리게 말한 AI 답
- 4255   844  미팅 날짜, 달력
- 5099  1053  품목 비교
- 6152  1047  「Korean」 유무
- 7263   535  54곳 가운데 32곳
- 7798   984  브랜드 셋 비교
+ 1784    77  메일에 남는 줄
+ 1945   415  첫 질문, 마이크(접음)
+ 2475  1126  끊고 남는 종이
+ 3485    54  메일 복사
+ 3601  1427  한국 회사라고 밝히지 않는 AI 답
+ 5028   750  틀리게 말한 AI 답
+ 5790   937  미팅 날짜, 달력
+ 6727  1053  품목 비교
+ 7780  1047  「Korean」 유무
+ 8891   535  54곳 가운데 32곳
+ 9426   984  브랜드 셋 비교
 ```
 
 ## 쓴 GenRank.com API (v2)
@@ -133,7 +196,7 @@ npm test     # 시험 98개
 
 **한계**: 실험들은 요청·제안에 대한 짧은 답을 다뤘고 독일어·네덜란드어가 섞여 있습니다. 숫자를 묻는 질문은 원래 더 오래 걸립니다. 그래서 0.7초는 합격선이 아니라 눈금이고, 실제 바이어의 판단을 예측하지 않습니다.
 
-## 데이터에서 찾은 것
+## 데이터에서 찾은 것 더 보기
 
 **품목끼리 견주어 찾은 것**: 미국 AI의 답 1,162편에서 한국 브랜드 131곳의 이름을 찾았습니다. 마스크팩 답은 24편 중 **22편**에 한국 브랜드가 나오는데, 바디케어와 베이스 메이크업 답은 96편 중 **0편**입니다. 24개 품목 중 8개 품목의 답 402편에는 한 번도 나오지 않습니다. 이름 목록은 `js/names.js`, 답마다의 결과는 `data/answers_index.csv`(질문, AI, 측정일, 나온 브랜드)에 있어 누구나 다시 셀 수 있습니다. 목록에 없는 브랜드는 놓칠 수 있고, 이름이 나왔다고 추천했다는 뜻은 아닙니다.
 
@@ -194,6 +257,7 @@ npm test     # 시험 98개
 |---|---|
 | `js/silence.js` | 말 시작 찾기, 침묵 띠 그리기, 근거 문헌 |
 | `js/scene.js` `js/ear.js` | 두 도시 그림, 바이어 귀로 듣기 |
+| `js/origin.js` `scripts/facts.mjs` | 한국을 밝힌 답 세기, 찾은 사실 다시 세기 |
 | `js/word.js` | 답변 원문에서 「Korean」 유무별로 세기 |
 | `js/names.js` `scripts/build-names.mjs` | 품목마다 한국 브랜드가 나온 답 세기, 집계표 만들기 |
 | `js/brandcheck.js` `js/wrong.js` | 브랜드를 모든 품목과 대조하기, 틀린 AI 답 |

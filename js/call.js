@@ -566,7 +566,7 @@ export function factLine(f) {
   const w = f.word;
   const t = w ? w.asked[1] + w.plain[1] : 0;
   const na = f.na_rank != null ? `북미 ${f.na_rank}위` : '북미 목록에 없음';
-  return `한국 AI <b>${f.kr_rank}위</b> ${srcLink(genrankCategory('ko', f.key), `한국 ${f.name_ko} 순위`)}, ${na} ${srcLink(genrankCategory('en', f.key), `북미 ${f.name_ko} 순위`)}.${t ? ` 미국 AI 답 ${t}편 중 <b>${w.asked[0] + w.plain[0]}편</b>에 나옵니다 ${srcLink(genrankCategory('en', f.key), `북미 ${f.name_ko} 답변`)}.` : ` 미국 AI 6곳 중 ${f.stamps}곳이 이름을 댑니다.`}`;
+  return `한국 AI <b>${f.kr_rank}위</b> ${srcLink(genrankCategory('ko', f.key), `한국 ${f.name_ko} 순위`, 'GenRank 원문')}, ${na} ${srcLink(genrankCategory('en', f.key), `북미 ${f.name_ko} 순위`, 'GenRank 원문')}.${t ? ` 미국 AI 답 ${t}편 중 <b>${w.asked[0] + w.plain[0]}편</b>에 나옵니다 ${srcLink(genrankCategory('en', f.key), `북미 ${f.name_ko} 답변`, 'GenRank 원문')}.` : ` 미국 AI 6곳 중 ${f.stamps}곳이 이름을 댑니다.`}`;
 }
 
 export function readLog(f, a, c) {

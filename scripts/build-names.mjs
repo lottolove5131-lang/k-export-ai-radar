@@ -1,11 +1,12 @@
 import { readFileSync, writeFileSync, readdirSync, existsSync } from 'node:fs';
 import { KOREAN_NAMES, koreanIn } from '../js/names.js';
 import { asksKorean } from '../js/word.js';
+import { saysKorea } from '../js/origin.js';
 
 const RAW = '.cache/answers';
 if (!existsSync(RAW)) throw new Error('답변 원문이 없습니다. scripts/fetch-answers.mjs를 먼저 돌리세요.');
 const cats = [];
-const lines = [['category', 'question_slug', 'question', 'korean_in_question', 'ai_model', 'measured_at', 'korean_brands', 'genrank_url']];
+const lines = [['category', 'question_slug', 'question', 'korean_in_question', 'ai_model', 'measured_at', 'korean_brands', 'genrank_url', 'says_korea']];
 const slugs = new Set();
 let week = null;
 for (const f of readdirSync(RAW).filter((x) => x.endsWith('.json')).sort()) {
@@ -20,7 +21,7 @@ for (const f of readdirSync(RAW).filter((x) => x.endsWith('.json')).sort()) {
       const names = koreanIn(r.response_text);
       row.answers += 1;
       if (names.length) row.named += 1;
-      lines.push([key, q.slug, q.text, asksKorean(q.text) ? 'yes' : 'no', r.model_id, String(r.measured_at).slice(0, 10), names.join('; '), `https://www.genrank.com/en-us/q/${q.slug}`]);
+      lines.push([key, q.slug, q.text, asksKorean(q.text) ? 'yes' : 'no', r.model_id, String(r.measured_at).slice(0, 10), names.join('; '), `https://www.genrank.com/en-us/q/${q.slug}`, names.length ? (saysKorea(r.response_text) ? 'yes' : 'no') : '']);
     }
   }
   cats.push(row);

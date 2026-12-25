@@ -35,7 +35,7 @@ const contrast = () => {
   }
   return { n, bad };
 };
-const PARTS = [['.h-when', '측정일과 다음 갱신일'], ['.h-head h1', '제목'], ['.svc', '무엇을 하는 서비스인지 한 줄'], ['.scene', '두 도시 그림'], ['.ear-row', '바이어 귀로 듣기'], ['.h-pick', '내 브랜드 고르기'], ['.h-fact', '고른 브랜드의 측정값 한 줄'], ['.h-ask', '그래서 바이어가 묻는 말'], ['[data-call-start]', '받기'], ['.h-flow', '측정값이 질문, 초, 메일이 되는 네 칸'], ['.fl-mail', '메일에 남는 줄'], ['.h-more', '첫 질문, 마이크(접음)'], ['.h-sheet', '끊고 남는 종이'], ['[data-ex-copy]', '메일 복사'], ['.h-wrong', '틀리게 말한 AI 답'], ['.h-again', '미팅 날짜, 달력'], ['.h-names', '품목 비교'], ['.h-word', '「Korean」 유무'], ['.h-find', '54곳 가운데 32곳'], ['.h-three', '브랜드 셋 비교']];
+const PARTS = [['.h-when', '측정일과 다음 갱신일'], ['.h-head h1', '제목'], ['.svc', '무엇을 하는 서비스인지 한 줄'], ['.scene', '두 도시 그림'], ['.ear-row', '바이어 귀로 듣기'], ['.h-pick', '내 브랜드 고르기'], ['.h-fact', '고른 브랜드의 측정값 한 줄'], ['.h-ask', '그래서 바이어가 묻는 말'], ['[data-call-start]', '받기'], ['.h-lead', '데이터에서 찾은 사실 한 줄'], ['.h-flow', '측정값이 질문, 초, 메일이 되는 네 칸'], ['.fl-mail', '메일에 남는 줄'], ['.h-more', '첫 질문, 마이크(접음)'], ['.h-sheet', '끊고 남는 종이'], ['[data-ex-copy]', '메일 복사'], ['.h-origin', '한국 회사라고 밝히지 않는 AI 답'], ['.h-wrong', '틀리게 말한 AI 답'], ['.h-again', '미팅 날짜, 달력'], ['.h-names', '품목 비교'], ['.h-word', '「Korean」 유무'], ['.h-find', '54곳 가운데 32곳'], ['.h-three', '브랜드 셋 비교']];
 const b = await chromium.launch();
 let map = null;
 let aa = null;

@@ -12,6 +12,7 @@
     "build-index": "node scripts/build-index.mjs",
     "test": "node --test test/*.test.mjs",
     "start": "npx --yes serve -l 8080 .",
+    "facts": "node scripts/facts.mjs",
     "prerender": "node scripts/prerender.mjs"
   },
   "license": "MIT"

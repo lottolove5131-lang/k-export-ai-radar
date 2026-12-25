@@ -5,7 +5,7 @@ import { openMic, speechAt, longest, gapLine, tapeSvg, shareLine, sec, measured,
 import { earHtml } from './scene.js';
 import { setEar, stopEar } from './ear.js';
 import { askHtml, flowHtml, hushHtml, mainQuestion, nextItems, sampleMail } from './flow.js';
-import { SAY, SLOW_MS, STOP_MS, AGAIN, failText, isStale } from './states.js';
+import { SAY, STOP_MS, AGAIN, withSlowNotice, isStale } from './states.js';
 import { hearLink, readHear, askedText } from './share.js';
 import { genrankCategory, srcLink } from './labels.js';
 import './plan.js';
@@ -407,19 +407,7 @@ function say(root, text, bad) {
   live.innerHTML = text ? `<p class="state${bad ? ' error' : ''}" role="${bad ? 'alert' : 'status'}">${esc(text)}</p>` : '';
 }
 
-async function patient(root, job, again) {
-  const t = setTimeout(() => say(root, SAY.slow), SLOW_MS);
-  try {
-    const r = await job;
-    say(root, '');
-    return r;
-  } catch (e) {
-    say(root, failText(e, again), true);
-    return null;
-  } finally {
-    clearTimeout(t);
-  }
-}
+const patient = (root, job, again) => withSlowNotice(job, (text, bad) => say(root, text, bad), again);
 
 async function start(root) {
   stopEar();

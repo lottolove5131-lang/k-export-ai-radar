@@ -1,6 +1,6 @@
 # 화면의 숫자를 원자료에서 다시 센 표
 
-`node scripts/recount.mjs`가 그려진 화면(`index.html`, `room.html`)에서 숫자를 읽고, 화면을 만드는 코드와 따로 원자료에서 다시 세어 견줍니다. **78줄 가운데 78줄 일치.** 북미 2026-11-29 판, 출처 GenRank.com과 UN Comtrade.
+`node scripts/recount.mjs`가 그려진 화면(`index.html`, `room.html`)에서 숫자를 읽고, 화면을 만드는 코드와 따로 원자료에서 다시 세어 견줍니다. **88줄 가운데 88줄 일치.** 북미 2026-11-29 판, 출처 GenRank.com과 UN Comtrade.
 
 답변 원문 전체는 저장소에 넣지 않았습니다. `scripts/fetch-answers.mjs`로 받으면 같은 표를 다시 만들 수 있습니다. 근거 문헌의 숫자(0.7초, 0.21초, 28명 등)는 논문 원문을 인용한 것이라 여기서 세지 않습니다. 침묵 띠의 초(1.7, 1.4, 4.0, 1.7, 다시 1.2)는 통화 녹화에서 잰 값입니다(docs/tape.md).
 
@@ -83,4 +83,14 @@
 | 자료실: 품목당 측정 목록 크기 | 102 / 422 | 102 / 422 | 브랜드별 측정(data/passport.json) | 일치 |
 | 자료실: 품목 카드 / HS가 대응하는 품목 | 36 / 25 | 36 / 25 | UN Comtrade 2024(data/trade_us.json) | 일치 |
 | 첫 화면: 이번 주 한국 순위가 바뀐 브랜드 / 연습할 수 있는 곳 | 43 / 86 | 43 / 86 | 지난주와 이번 주 한국 순위(data/index.json) | 일치 |
+| 첫 화면: Coway가 나온 답 / 한국을 밝힌 답 | 14 / 0 | 14 / 0 | 답변 원문(questions/results) | 일치 |
+| 한국을 밝힌 답: Winix | 0 / 11 | 0 / 11 | 답변 원문(questions/results) | 일치 |
+| 한국을 밝힌 답: LG | 0 / 10 | 0 / 10 | 답변 원문(questions/results) | 일치 |
+| 한국을 밝힌 답: Cosrx | 10 / 26 | 10 / 26 | 답변 원문(questions/results) | 일치 |
+| 한국을 밝힌 답: Laneige | 5 / 21 | 5 / 21 | 답변 원문(questions/results) | 일치 |
+| 첫 화면: 한국 브랜드가 나온 답 / 한국을 밝히지 않은 답 | 164 / 122 | 164 / 122 | 집계표(data/answers_index.csv) | 일치 |
+| 첫 화면: 한국 브랜드가 나온 가전 답 / 한국을 밝힌 답 | 39 / 1 | 39 / 1 | 답변 원문(questions/results) | 일치 |
+| 첫 화면: 그 가전 답 가운데 쌀 품종(Korean short-grain)을 말한 문장 | 1 | 1 | 답변 원문(questions/results) | 일치 |
+| 첫 화면: La Roche-Posay 답 / 프랑스를 밝힌 답 | 110 / 5 | 110 / 5 | 답변 원문(questions/results) | 일치 |
+| 첫 화면: 화장품 답 편수 Biodance / Beauty of Joseon / 한국 10위 안 | 20 / 18 / 0 | 20 / 18 / 0 | 답변 원문과 저장된 순위(data/categories) | 일치 |
 | 첫 화면: 늦다고 알리는 초 / 멈추는 초 | 2.5 / 15 | 2.5 / 15 | 기다리는 시간 설정(js/states.js) | 일치 |

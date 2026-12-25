@@ -1,7 +1,7 @@
 import test from 'node:test';
 import assert from 'node:assert/strict';
 import { existsSync, readFileSync } from 'node:fs';
-import { SAY, AGAIN, SLOW_MS, STOP_MS, failText, isStale } from '../js/states.js';
+import { SAY, AGAIN, SLOW_MS, STOP_MS, failText, withSlowNotice, isStale } from '../js/states.js';
 import { hearLink, readHear, askedText } from '../js/share.js';
 import { callTurn } from '../js/call.js';
 
@@ -11,8 +11,24 @@ const FACTS = JSON.parse(readFileSync('data/call.json', 'utf8'));
 
 test('느린 응답: 2.5초에 알리고 그 말이 첫 HTML에도 있다', () => {
   assert.equal(SLOW_MS, 2500);
-  assert.match(UI, /setTimeout\(\(\) => say\(root, SAY\.slow\), SLOW_MS\)/);
+  assert.match(UI, /withSlowNotice\(job/);
   assert.ok(HOME.includes(SAY.slow));
+});
+
+test('느린 응답: 기다리는 동안 말이 뜨고, 답이 오면 지워지고, 실패하면 이유가 남는다', async (t) => {
+  t.mock.timers.enable({ apis: ['setTimeout'] });
+  const seen = [];
+  let done;
+  const p = withSlowNotice(new Promise((ok) => { done = ok; }), (m) => seen.push(m));
+  t.mock.timers.tick(2499);
+  assert.deepEqual(seen, []);
+  t.mock.timers.tick(1);
+  assert.deepEqual(seen, [SAY.slow]);
+  done(7);
+  assert.equal(await p, 7);
+  assert.deepEqual(seen, [SAY.slow, '']);
+  assert.equal(await withSlowNotice(Promise.reject(new Error('500')), (m) => seen.push(m)), null);
+  assert.equal(seen.at(-1), failText(new Error('500')));
 });
 
 test('응답 없음: 15초에 멈추고 오류와 다른 말을 한다', () => {

@@ -1,0 +1,402 @@
+{
+ "source": "GenRank.com API v2 /questions/results",
+ "week": "2026-11-29",
+ "answers": 164,
+ "said": 42,
+ "home": {
+  "answers": 39,
+  "said": 1
+ },
+ "ai": [
+  {
+   "name": "anthropic/claude-haiku-5.5",
+   "answers": 37,
+   "said": 8,
+   "key": "products-beauty-masks"
+  },
+  {
+   "name": "serpapi/google-ai-mode",
+   "answers": 32,
+   "said": 6,
+   "key": "products-beauty-masks"
+  },
+  {
+   "name": "serpapi/bing-copilot",
+   "answers": 27,
+   "said": 4,
+   "key": "products-beauty-masks"
+  },
+  {
+   "name": "serpapi/google-ai-overview",
+   "answers": 26,
+   "said": 5,
+   "key": "products-home-air"
+  },
+  {
+   "name": "google/gemini-3.5-flash-lite",
+   "answers": 25,
+   "said": 17,
+   "key": "products-beauty-masks"
+  },
+  {
+   "name": "openai/gpt-6-luna",
+   "answers": 17,
+   "said": 2,
+   "key": "products-home-air"
+  }
+ ],
+ "brands": [
+  {
+   "name": "Cosrx",
+   "answers": 26,
+   "said": 10,
+   "key": "products-beauty-serum"
+  },
+  {
+   "name": "Laneige",
+   "answers": 21,
+   "said": 5,
+   "key": "products-beauty-masks"
+  },
+  {
+   "name": "Biodance",
+   "answers": 19,
+   "said": 10,
+   "key": "products-beauty-masks"
+  },
+  {
+   "name": "Coway",
+   "answers": 14,
+   "said": 0,
+   "key": "products-home-air"
+  },
+  {
+   "name": "Nongshim",
+   "answers": 14,
+   "said": 6,
+   "key": "products-food-instant"
+  },
+  {
+   "name": "Medicube",
+   "answers": 13,
+   "said": 4,
+   "key": "products-beauty-toner"
+  },
+  {
+   "name": "Innisfree",
+   "answers": 13,
+   "said": 8,
+   "key": "products-beauty-masks"
+  },
+  {
+   "name": "Beauty of Joseon",
+   "answers": 12,
+   "said": 5,
+   "key": "products-beauty-suncare"
+  },
+  {
+   "name": "Samyang",
+   "answers": 12,
+   "said": 5,
+   "key": "products-food-instant"
+  },
+  {
+   "name": "Anua",
+   "answers": 12,
+   "said": 6,
+   "key": "products-beauty-toner"
+  },
+  {
+   "name": "Winix",
+   "answers": 11,
+   "said": 0,
+   "key": "products-home-air"
+  },
+  {
+   "name": "Mediheal",
+   "answers": 11,
+   "said": 8,
+   "key": "products-beauty-masks"
+  },
+  {
+   "name": "LG",
+   "answers": 10,
+   "said": 0,
+   "key": "products-home-air"
+  },
+  {
+   "name": "Dr.Jart",
+   "answers": 8,
+   "said": 4,
+   "key": "products-beauty-masks"
+  },
+  {
+   "name": "Cuckoo",
+   "answers": 6,
+   "said": 1,
+   "key": "products-home-appliances-small"
+  },
+  {
+   "name": "Round Lab",
+   "answers": 6,
+   "said": 5,
+   "key": "products-beauty-suncare"
+  },
+  {
+   "name": "Samsung",
+   "answers": 5,
+   "said": 0,
+   "key": "products-home-vacuums"
+  },
+  {
+   "name": "Skin1004",
+   "answers": 5,
+   "said": 1,
+   "key": "products-beauty-masks"
+  },
+  {
+   "name": "Dr.Groot",
+   "answers": 5,
+   "said": 2,
+   "key": "products-beauty-haircare"
+  },
+  {
+   "name": "Aestura",
+   "answers": 4,
+   "said": 0,
+   "key": "products-beauty-skincare"
+  },
+  {
+   "name": "Banila Co",
+   "answers": 4,
+   "said": 0,
+   "key": "products-beauty-cleansing"
+  },
+  {
+   "name": "Numbuzin",
+   "answers": 4,
+   "said": 1,
+   "key": "products-beauty-toner"
+  },
+  {
+   "name": "Ottogi",
+   "answers": 4,
+   "said": 2,
+   "key": "products-food-instant"
+  },
+  {
+   "name": "Sulwhasoo",
+   "answers": 4,
+   "said": 4,
+   "key": "products-beauty-masks"
+  },
+  {
+   "name": "Elizavecca",
+   "answers": 3,
+   "said": 0,
+   "key": "products-beauty-haircare"
+  },
+  {
+   "name": "Haruharu",
+   "answers": 3,
+   "said": 1,
+   "key": "products-beauty-cleansing"
+  },
+  {
+   "name": "Dr.Althea",
+   "answers": 3,
+   "said": 2,
+   "key": "products-beauty-toner"
+  },
+  {
+   "name": "Belif",
+   "answers": 2,
+   "said": 0,
+   "key": "products-beauty-moisturizer"
+  },
+  {
+   "name": "Bibigo",
+   "answers": 2,
+   "said": 0,
+   "key": "products-food-instant"
+  },
+  {
+   "name": "Tirtir",
+   "answers": 2,
+   "said": 0,
+   "key": "products-beauty-serum"
+  },
+  {
+   "name": "Unove",
+   "answers": 2,
+   "said": 0,
+   "key": "products-beauty-haircare"
+  },
+  {
+   "name": "Hanyul",
+   "answers": 2,
+   "said": 1,
+   "key": "products-beauty-toner"
+  },
+  {
+   "name": "Manyo",
+   "answers": 2,
+   "said": 1,
+   "key": "products-beauty-cleansing"
+  },
+  {
+   "name": "VT Cosmetics",
+   "answers": 2,
+   "said": 2,
+   "key": "products-beauty-masks"
+  },
+  {
+   "name": "Abib",
+   "answers": 1,
+   "said": 0,
+   "key": "products-beauty-toner"
+  },
+  {
+   "name": "Axis-Y",
+   "answers": 1,
+   "said": 0,
+   "key": "products-beauty-serum"
+  },
+  {
+   "name": "Etude",
+   "answers": 1,
+   "said": 0,
+   "key": "products-beauty-skincare"
+  },
+  {
+   "name": "Isntree",
+   "answers": 1,
+   "said": 0,
+   "key": "products-beauty-moisturizer"
+  },
+  {
+   "name": "Missha",
+   "answers": 1,
+   "said": 0,
+   "key": "products-beauty-cleansing"
+  },
+  {
+   "name": "Mixsoon",
+   "answers": 1,
+   "said": 0,
+   "key": "products-beauty-cleansing"
+  },
+  {
+   "name": "Neogen",
+   "answers": 1,
+   "said": 0,
+   "key": "products-beauty-toner"
+  },
+  {
+   "name": "Purito",
+   "answers": 1,
+   "said": 0,
+   "key": "products-beauty-cleansing"
+  },
+  {
+   "name": "Pyunkang Yul",
+   "answers": 1,
+   "said": 0,
+   "key": "products-beauty-toner"
+  },
+  {
+   "name": "Romand",
+   "answers": 1,
+   "said": 0,
+   "key": "products-beauty-lip"
+  },
+  {
+   "name": "Torriden",
+   "answers": 1,
+   "said": 0,
+   "key": "products-beauty-toner"
+  },
+  {
+   "name": "Klairs",
+   "answers": 1,
+   "said": 1,
+   "key": "products-beauty-toner"
+  },
+  {
+   "name": "Sempio",
+   "answers": 1,
+   "said": 1,
+   "key": "products-food-condiments"
+  },
+  {
+   "name": "The Face Shop",
+   "answers": 1,
+   "said": 1,
+   "key": "products-beauty-cleansing"
+  },
+  {
+   "name": "Tonymoly",
+   "answers": 1,
+   "said": 1,
+   "key": "products-beauty-masks"
+  },
+  {
+   "name": "iUNIK",
+   "answers": 1,
+   "said": 1,
+   "key": "products-beauty-cleansing"
+  }
+ ],
+ "missing": {
+  "lists": 12,
+  "top": [
+   {
+    "name": "Cosrx",
+    "answers": 32,
+    "listed": true
+   },
+   {
+    "name": "Laneige",
+    "answers": 27,
+    "listed": true
+   },
+   {
+    "name": "Biodance",
+    "answers": 20,
+    "listed": false
+   },
+   {
+    "name": "Beauty of Joseon",
+    "answers": 18,
+    "listed": false
+   },
+   {
+    "name": "Medicube",
+    "answers": 17,
+    "listed": true
+   },
+   {
+    "name": "Anua",
+    "answers": 16,
+    "listed": true
+   }
+  ],
+  "missing": [
+   {
+    "name": "Biodance",
+    "answers": 20,
+    "listed": false
+   },
+   {
+    "name": "Beauty of Joseon",
+    "answers": 18,
+    "listed": false
+   }
+  ]
+ },
+ "other": {
+  "name": "La Roche-Posay",
+  "answers": 110,
+  "said": 5
+ }
+}

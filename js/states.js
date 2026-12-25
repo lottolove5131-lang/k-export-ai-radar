@@ -1,6 +1,20 @@
 export const SLOW_MS = 2500;
 export const STOP_MS = 15000;
 
+export async function withSlowNotice(job, show, again) {
+  const slow = setTimeout(() => show(SAY.slow), SLOW_MS);
+  try {
+    const result = await job;
+    show('');
+    return result;
+  } catch (error) {
+    show(failText(error, again), true);
+    return null;
+  } finally {
+    clearTimeout(slow);
+  }
+}
+
 export const SAY = {
   slow: '자료를 받는 중입니다. 연결이 느리면 15초까지 걸립니다.',
   stopped: '15초 동안 응답이 없어 멈췄습니다. 인터넷 연결을 보고',

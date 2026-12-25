@@ -1,3 +1,4 @@
+import { koreanIn } from '../js/names.js';
 import { readFileSync, writeFileSync, readdirSync, existsSync } from 'node:fs';
 
 const j = (f) => JSON.parse(readFileSync(f, 'utf8'));
@@ -65,7 +66,7 @@ const hasName = (t) => NAME_LIST.some((n) => { for (let i = t.indexOf(n); i >= 0
 const byCat = Object.fromEntries(Object.keys(raw).map((k) => { const t = texts(k, () => true).map(plainText); return [k, [t.length, t.filter(hasName).length]]; }));
 for (const [k, [t, n]] of Object.entries(byCat)) {
   const nm = cats[k].name_ko.replace(/[()]/g, '\\$&');
-  add(`첫 화면 표: ${cats[k].name_ko} 답 가운데 한국 브랜드가 나온 답`, see(home, new RegExp(`(?:편|답) ${nm} GenRank 원문 (\\d+) /(\\d+)편`)), `${n} / ${t}`, N);
+  add(`첫 화면 표: ${cats[k].name_ko} 답 가운데 한국 브랜드가 나온 답`, see(home, new RegExp(`(?:편|답) ${nm} GenRank 북미 순위 (\\d+) /(\\d+)편`)), `${n} / ${t}`, N);
 }
 const beautyZero = Object.entries(byCat).filter(([k, v]) => k.includes('-beauty-') && v[1] === 0);
 add('첫 화면 제목: 마스크팩 / 한국 브랜드가 0편인 화장품 품목의 답', see(home, /마스크팩 답은 (\d+)편 중 (\d+)편에 한국 브랜드가 나오는데, .*? 답은 (\d+)편 중 0편/), [...byCat['products-beauty-masks'], beautyZero.reduce((a, [, v]) => a + v[0], 0)].join(' / '), N);
@@ -159,6 +160,29 @@ add('자료실: 품목 카드 / HS가 대응하는 품목', `36 / ${see(room, /(
   add('첫 화면: 이번 주 한국 순위가 바뀐 브랜드 / 연습할 수 있는 곳', see(home, /순위가 바뀐 브랜드 (\d+)곳.*?연습할 수 있는 (\d+)곳/), `${moved} / ${F.length}`, '지난주와 이번 주 한국 순위(data/index.json)');
 }
 const codeNum = (f, n) => Number(readFileSync(f, 'utf8').match(new RegExp(`const ${n} = (\\d+)`))[1]) / 1000;
+{
+  const said = /korea|k-?beauty|k-?food|seoul|jeju/i;
+  const T = Object.entries(raw).flatMap(([key, c]) => c.questions.filter((q) => !withK(q)).flatMap((q) => q.responses.map((r) => ({ key, t: r.response_text || '' }))));
+  const n = (re, home) => { const l = T.filter((x) => re.test(x.t.replace(/https?:\/\/\S+/g, ' ')) && (!home || x.key.includes('-home-'))); return `${l.length} / ${l.filter((x) => said.test(x.t)).length}`; };
+  const O = j('data/origin.json');
+  add('첫 화면: Coway가 나온 답 / 한국을 밝힌 답', see(home, /Coway 이름을 말한 답 (\d+)편 중 한국 회사라고 밝힌 답은 (\d+) ?편/), n(/\bcoway\b/i), R);
+  for (const [b, re] of [['Winix', /\bwinix\b/i], ['LG', /(?<![A-Za-z0-9-])LG(?![A-Za-z0-9])/i], ['Cosrx', /\bcosrx\b/i], ['Laneige', /\blaneige\b/i]]) {
+    const [a, s] = n(re).split(' / ');
+    const x = O.brands.find((y) => y.name === b);
+    add(`한국을 밝힌 답: ${b}`, `${x.said} / ${x.answers}`, `${s} / ${a}`, R);
+  }
+  const csv = readFileSync('data/answers_index.csv', 'utf8').trim().split(/\r?\n/).slice(1).filter((l) => /,no,[^,]+,\d{4}-/.test(l));
+  add('첫 화면: 한국 브랜드가 나온 답 / 한국을 밝히지 않은 답', see(home, /한국 브랜드가 나온 미국 AI 답 (\d+)편 중 (\d+) ?편/), `${csv.filter((l) => /,(yes|no)$/.test(l)).length} / ${csv.filter((l) => /,no$/.test(l)).length}`, '집계표(data/answers_index.csv)');
+  const appliance = T.filter((x) => x.key.includes('-home-') && said.test(x.t) && O.brands.some((b) => koreanIn(x.t).includes(b.name)));
+  add('첫 화면: 한국 브랜드가 나온 가전 답 / 한국을 밝힌 답', see(home, /가전 답은 (\d+)편 중 (\d+) ?편뿐/), `${T.filter((x) => x.key.includes('-home-') && koreanIn(x.t).length).length} / ${appliance.length}`, R);
+  add('첫 화면: 그 가전 답 가운데 쌀 품종(Korean short-grain)을 말한 문장', `${O.home.said}`, `${appliance.filter((x) => /korean short-grain/i.test(x.t) && (x.t.match(/korea|k-?beauty|k-?food|seoul|jeju/gi) || []).length === 1).length}`, R);
+  const lrp = T.concat(Object.entries(raw).flatMap(([key, c]) => c.questions.filter(withK).flatMap((q) => q.responses.map((r) => ({ key, t: r.response_text || '' }))))).filter((x) => /la roche-posay/i.test(x.t));
+  add('첫 화면: La Roche-Posay 답 / 프랑스를 밝힌 답', see(home, /La Roche-Posay가 나온 답 (\d+)편 중 프랑스를 밝힌 답은 (\d+)편/), `${lrp.length} / ${lrp.filter((x) => /france|french/i.test(x.t)).length}`, R);
+  const beauty = Object.keys(cats).filter((k) => k.includes('-beauty-'));
+  const kr = beauty.flatMap((k) => cats[k].kr.top.map((x) => x.name)).join('|');
+  const bt = (re) => beauty.flatMap((k) => texts(k, () => true)).filter((t) => re.test(t.replace(/https?:\/\/\S+/g, ' '))).length;
+  add('첫 화면: 화장품 답 편수 Biodance / Beauty of Joseon / 한국 10위 안', `${O.missing.missing.map((x) => x.answers).join(' / ')} / 0`, `${bt(/\bbiodance\b/i)} / ${bt(/beauty of joseon/i)} / ${(kr.match(/biodance|바이오던스|beauty of joseon|조선미녀/gi) || []).length}`, '답변 원문과 저장된 순위(data/categories)');
+}
 add('첫 화면: 늦다고 알리는 초 / 멈추는 초', see(home, /응답이 ([\d.]+)초를 넘으면.*? (\d+)초가 지나면/), `${codeNum('js/states.js', 'SLOW_MS')} / ${codeNum('js/states.js', 'STOP_MS')}`, '기다리는 시간 설정(js/states.js)');
 
 const bad = rows.filter((r) => !r.ok);

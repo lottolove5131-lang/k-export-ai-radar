@@ -4,6 +4,7 @@ import { earHtml } from './scene.js';
 import { wordSection } from './word.js';
 import { wrongSection } from './wrong.js';
 import { namesSection } from './names.js';
+import { originLead, originSection } from './origin.js';
 import { askHtml, flowHtml, mainQuestion, nextItems, sampleMail } from './flow.js';
 import { genrankCategory, genrankQuestion, srcLink } from './labels.js';
 import { stateHtml } from './states.js';
@@ -19,7 +20,7 @@ export const EXAMPLE_GAPS = [
 
 const brandSelect = (f, brands) => `<label class="h-pick"><span>내 브랜드</span><select data-call-brand aria-label="전화받을 브랜드">${brands.map((b) => `<option value="${esc(b.key)}|${esc(b.brand)}"${b.key === f.key && b.brand === f.brand ? ' selected' : ''}>${esc(b.brand)} · ${esc(b.name_ko)}</option>`).join('')}</select></label>`;
 
-function phone(f, answer, brands) {
+function phone(f, answer, brands, origin) {
   const top = longest(EXAMPLE_GAPS);
   return `${earHtml({ q: esc(mainQuestion(f).en), a: esc(FIRST_WORDS[2]), ms: top.ms, again: top.again })}
   <div class="h-phone">
@@ -28,6 +29,7 @@ function phone(f, answer, brands) {
     <p class="h-ask" data-call-ask lang="en">${askHtml(f)}</p>
     <div class="h-who"><p class="h-ring">전화 옴</p><p class="h-name">${esc(BUYER.name)}</p><p class="h-role">${esc(BUYER.role)} · 모의 통화</p><p class="h-mic">초만 재고 녹음하지 않습니다.</p></div>
     <button type="button" class="call-accept" data-call-start>받기</button>
+    ${originLead(origin)}
     <noscript><p class="h-mic"><b>자바스크립트가 꺼져 있어 전화는 걸 수 없습니다.</b> 아래 질문, AI 답변 원문, 후속 메일은 그대로 읽을 수 있습니다.</p></noscript>
     <div data-call-live aria-live="polite" hidden></div>
   </div>
@@ -91,17 +93,18 @@ const again = (next, moves, total) => `<section class="h-again" data-again aria-
     <details class="more"><summary>바이어 질문은 언제 바뀌나</summary><p>월요일마다 한국 순위가, 달마다 북미 답변이 새로 들어와 바이어 질문이 바뀝니다. 바뀐 질문에 지난번보다 빨리 입을 떼면 됩니다.</p>
     <p>다음 측정: 한국 순위 매주 월요일, 북미 답변 매달.${next ? ` ${esc(next)}` : ''}</p></details></section>`;
 
-export function homePage({ f, answer, orion, brands, uniq, findHtml, weeks, word = null, names = null, next = '', nextDay = '', moves = [], total = 0, three = [], wrong = null, answers = {} }) {
+export function homePage({ f, answer, orion, brands, uniq, findHtml, weeks, word = null, names = null, next = '', nextDay = '', moves = [], total = 0, three = [], wrong = null, origin = null, answers = {} }) {
   return `<section class="call h-top" data-call data-key="${esc(f.key)}" data-brand="${esc(f.brand)}" data-base="" aria-label="바이어 모의 전화">
     <div class="h-head">
       <p class="h-when"><span><a href="${genrankCategory('ko', f.key)}" target="_blank" rel="noopener">GenRank 한국 순위</a> ${esc((weeks.match(/한국 \d+년 (\d+월 \d+일)/) || [])[1] || weeks)}</span>${next ? ` <span data-next="${esc(nextDay)}">다음 갱신 ${esc(next)}</span>` : ''}</p>
       <h1>내일 만날 바이어가 오늘 밤 전화합니다</h1>
       <p class="svc">영어 질문 뒤 <b>몇 초 조용한지</b> 재는 수출 담당자용 전화 연습입니다. 끊으면 영문 메일이 남습니다.</p>
     </div>
-    ${phone(f, answer, brands)}
+    ${phone(f, answer, brands, origin)}
   </section>
   <p class="h-src"><b>출처: GenRank.com</b> <a href="${genrankCategory('en', f.key)}" target="_blank" rel="noopener">북미 순위</a> <a href="${genrankCategory('ko', f.key)}" target="_blank" rel="noopener">한국 순위</a> <span>${esc(weeks)}</span></p>
   ${result(f, answer)}
+  ${originSection(origin)}
   ${wrongSection(wrong)}
   ${again(next, moves, total)}
   ${namesSection(names, weeks)}
