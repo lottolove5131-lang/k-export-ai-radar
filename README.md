@@ -1,10 +1,31 @@
 # 내일 만날 바이어가 오늘 밤 전화합니다
 
-미국 바이어의 영어 질문을 받고 **입을 떼기까지 몇 초 조용했는지** 재는 수출 담당자용 전화 연습. 그 침묵을 바이어 귀로 다시 듣고, 끊으면 영문 후속 메일이 남습니다.
+미국 바이어의 영어 질문을 받고 **입을 떼기까지 몇 초 조용했는지** 재는 수출 담당자용 전화 연습입니다. 끊으면 영문 후속 메일이 남습니다.
 
-**열기**: https://lottolove5131-lang.github.io/k-export-ai-radar/ (설치·로그인 없음) · **시연 영상**(3분 1초): https://youtu.be/Y_ufUQFG8Go
+**열기**: https://lottolove5131-lang.github.io/k-export-ai-radar/ · [시연 영상 3분 1초](https://youtu.be/Y_ufUQFG8Go) · **출처: GenRank.com** ([한국 순위](https://www.genrank.com/ko-kr/c/products-beauty-skincare), [북미 순위](https://www.genrank.com/en-us/c/products-beauty-skincare))
 
-> **데이터에서 찾은 사실**: 미국 AI가 [Coway](https://www.genrank.com/en-us/e/coway-airmega-ap-1512hh-mighty)를 말한 답 14편 중 한국 회사라고 밝힌 답은 **0편**입니다. 한국 브랜드가 나온 답 전체로는 164편 중 **122편**에 Korea도, Korean도, K-beauty도 없습니다. 바이어는 내가 한국 회사인 줄 모르고 전화할 수 있습니다. 다시 세기: `npm run facts`(키 필요 없음)
+> **데이터에서 찾은 사실**: 미국 AI가 [Coway](https://www.genrank.com/en-us/e/coway-airmega-ap-1512hh-mighty)를 말한 답 14편 중 한국 회사라고 밝힌 답은 **0편**, 한국 브랜드가 나온 164편 중 **122편**에 Korea, Korean, K-beauty가 없습니다.
+
+## 쓴 GenRank.com API 경로 (v2)
+
+| API 경로 | 화면에서 쓰는 곳 | 저장 |
+|---|---|---|
+| `GET /api/v2/categories/{key}/rankings` | 순위, 고른 브랜드 측정값 | `data/call.json` |
+| `GET /api/v2/categories/{key}/matrix` | AI별 언급, 바이어 질문 | `data/call.json` |
+| `GET /api/v2/categories/{key}/citations` | 답에 쓴 매체 | `data/categories/` |
+| `GET /api/v2/categories/{key}/questions` | 질문 목록과 링크 | `data/answers.json` |
+| `GET /api/v2/questions/results` | 읽어 주는 답변 원문 | `data/answers.json` |
+| `GET /api/v2/entities/{slug}` | 브랜드 정보 | `data/categories/` |
+| `GET /api/v2/entities/{slug}/graph` | 함께 언급된 이름 | `data/categories/` |
+| `GET /api/v2/runs` | 측정 주 | 화면의 측정 표시 |
+
+## 휴대폰 화면
+
+<p><img src="docs/phone-1-first.png" width="240" alt="휴대폰 첫 화면: 출처 GenRank.com, 바이어 귀로 듣기, 받기"> <img src="docs/phone-2-call.png" width="240" alt="통화 화면: 침묵 초시계"> <img src="docs/phone-10-origin.png" width="240" alt="한국을 밝힌 답 0편 막대"></p>
+
+390px에서 「받기」까지 첫 화면에 들어오고, 320~1440px 7가지 폭에서 가로 넘침 0px, 44px보다 낮은 단추 없음([측정표](docs/phone-check.md), 크롬 휴대폰 모드이며 실제 기기는 아님).
+
+바이어의 질문은 모두 측정값에서 나오고, 데이터가 없으면 그 질문은 건너뜁니다. 호출 코드는 [scripts/fetch.mjs](scripts/fetch.mjs)와 [scripts/fetch-answers.mjs](scripts/fetch-answers.mjs), 응답은 `data/`에 저장해 쓰고 측정 주가 바뀌면 [refresh.yml](.github/workflows/refresh.yml)이 다시 받습니다.
 
 ## 실행 방법
 
@@ -18,45 +39,6 @@ npm test     # 시험 102개
 ```
 
 새 측정을 받을 때만 키를 환경변수로 넣습니다: `GENRANK_API_KEY=... npm run fetch && npm run prerender`
-
-## 다른 점
-
-- **재는 것은 브랜드가 아니라 나입니다.** GenRank.com 순위로 바이어가 전화를 걸고, 화면에는 내가 조용했던 초가 남습니다.
-- **내 침묵을 상대 귀로 듣습니다.** 바이어 질문, 내가 조용했던 시간, 첫마디가 실제 길이로 이어집니다. 마이크 없이 첫 화면에서 바로 됩니다.
-- **그 침묵을 링크로 보냅니다.** 받은 동료는 단추 하나로 같은 4.0초를 겪습니다. 녹음 파일은 없고 주소에 브랜드, 질문, 초만 들어갑니다.
-
-## 데이터에서 찾은 사실 두 가지
-
-순위표에는 없고, GenRank.com이 기록한 미국 AI 답 1,162편의 원문을 세어야 나오는 사실입니다(북미 2026-11-29 주).
-
-**1. 미국 AI는 한국 브랜드를 말하면서 한국 것이라고 밝히지 않습니다.** 질문에 「Korean」이 없는 답 가운데 한국 브랜드가 나온 164편을 읽었습니다.
-
-| 브랜드 | 이름이 나온 답 | 한국을 밝힌 답 | GenRank.com 쪽 |
-|---|---|---|---|
-| Coway | 14 | **0** | https://www.genrank.com/en-us/e/coway-airmega-ap-1512hh-mighty |
-| Winix | 11 | **0** | https://www.genrank.com/en-us/e/winix-5530 |
-| LG | 10 | **0** | https://www.genrank.com/en-us/e/lg-2 |
-| Laneige | 21 | 5 | https://www.genrank.com/en-us/e/laneige |
-| Cosrx | 26 | 10 | https://www.genrank.com/en-us/e/cosrx |
-
-가전 답은 39편 중 1편뿐이고, 그 1편도 쌀 품종을 말한 문장입니다. 그래서 첫 화면은 전화 첫마디로 "We're a Korean company. Your AI may have left that out."을 권합니다.
-
-**2. 미국 AI가 자주 말하는 한국 화장품이 한국 AI 순위에는 없습니다.** [Biodance](https://www.genrank.com/en-us/e/biodance)(20편)와 [Beauty of Joseon](https://www.genrank.com/en-us/e/beauty-of-joseon)(18편)은 미국 AI의 화장품 답에 세 번째, 네 번째로 자주 나온 한국 브랜드인데, 한국 AI의 화장품 12개 품목 10위 안 이름 120개에는 한 번도 없습니다.
-
-**다시 세기**: `npm run facts`가 [data/answers_index.csv](data/answers_index.csv)(답마다 한 줄, `says_korea` 칸)와 `data/categories/`에서 위 숫자를 그대로 냅니다. **한계**: 링크 주소까지 Korea, K-beauty, Seoul 같은 말이 하나라도 있으면 밝힌 것으로 쳤습니다. 다른 나라 브랜드도 국적은 잘 나오지 않아(La Roche-Posay 110편 중 프랑스 5편) 한국만 숨긴다는 뜻은 아닙니다(이 줄과 쌀 문장은 답변 원문에서 셌고 [docs/NUMBERS.md](docs/NUMBERS.md)에 대조가 있습니다). Coway와 Winix 주소는 그 브랜드의 제품 쪽입니다. 한국 순위는 10위까지만 견주었습니다.
-
-## 심사 항목마다 볼 곳
-
-| 항목 | 화면 | 코드 |
-|---|---|---|
-| 독창성 | 첫 화면 「바이어 귀로 듣기」, 끊은 뒤 「이 침묵을 동료에게 들려주기」 | [js/ear.js:80](js/ear.js#L80) `function playEar`, [js/share.js:6](js/share.js#L6) `function hearLink` |
-| 데이터 | 마이크로 잰 초 + GenRank 답변 원문. 「Coway 14편 중 한국이라고 밝힌 답 0편」, 「신라면을 틀리게 말한 답 14편 중 3편」, 「54곳 중 32곳」, 「마스크팩 22편, 바디케어·베이스 메이크업 0편」 | [js/origin.js:11](js/origin.js#L11) `function countOrigin`, [js/silence.js:24](js/silence.js#L24) `function speechAt`, [js/word.js:8](js/word.js#L8) `function countWord` |
-| 사용자와 문제 | 미팅 전날 밤, 혼자 연습할 때. 맨 위의 다음 갱신일, 전날 밤 9시 달력, 지난번보다 줄어든 초, 이번 주 한국 순위가 바뀐 브랜드 목록 | [js/plan.js:18](js/plan.js#L18) `function icsFor` |
-| 핵심 기능 | 「내 브랜드」를 바꾸면 측정값, 질문, 메일이 함께 바뀜. 「받기」 → 통화 → 메일 복사 | [js/callui.js:692](js/callui.js#L692) `function swapBrand`, [js/call.js:407](js/call.js#L407) `function callTurn` |
-| 디자인 | 침묵의 길이가 곧 빨간 전화선의 길이. 아래 「휴대폰 배치」 | [js/scene.js:31](js/scene.js#L31) `function sceneSvg`, [css/tokens.css](css/tokens.css) |
-| 검색 노출 | 품목 36쪽(`c/`), 브랜드 86쪽(`prep/`)마다 주소, 제목, 설명, 공유 그림 | [scripts/prerender.mjs:18](scripts/prerender.mjs#L18) `const meta =` |
-| GenRank 연결 | 숫자와 인용 바로 옆의 GenRank.com 품목·브랜드·질문 링크(아래 주소 표), 측정 주 | [js/labels.js:56](js/labels.js#L56) `const srcLink` |
-| 안정성 | 아래 표 | [js/states.js](js/states.js) |
 
 ## 안정성: 느리거나, 비었거나, 오류일 때
 
@@ -91,23 +73,27 @@ export async function withSlowNotice(job, show, again) {
 
 같은 문구가 첫 HTML의 「늦거나 안 되면 이렇게 알립니다」에도 있습니다. 시험은 [test/states.test.mjs](test/states.test.mjs), 실제로 늦추고 끊어 찍은 화면은 [docs/states.md](docs/states.md). API 키는 GitHub Actions의 비밀 값에서만 읽고 브라우저로 보내지 않습니다.
 
-## 화면의 숫자와 GenRank.com 쪽
+## 데이터에서 찾은 사실 두 가지
 
-숫자와 인용 옆 링크가 가는 주소입니다. 브랜드를 바꾸면 그 브랜드의 품목 쪽으로 바뀝니다.
+순위표에는 없고, GenRank.com이 기록한 미국 AI 답 1,162편의 원문을 세어야 나오는 사실입니다(북미 2026-11-29 주).
 
-| 화면 자리 | 데이터가 나온 GenRank.com 쪽 |
-|---|---|
-| 첫 화면: 한국 AI 3위(Round Lab) | https://www.genrank.com/ko-kr/c/products-beauty-skincare |
-| 첫 화면: 북미 25위, 답 48편 중 4편 | https://www.genrank.com/en-us/c/products-beauty-skincare |
-| 한국을 밝히지 않는 답: 브랜드 11곳 | https://www.genrank.com/en-us/e/cosrx 처럼 브랜드마다 한 쪽 |
-| 신라면을 틀리게 말한 답 | https://www.genrank.com/en-us/q/instant-noodles-ready-meals, https://www.genrank.com/en-us/q/instant-meals-offer-value-money |
-| 「Korean」이 든 질문의 답 6편 중 4편 | https://www.genrank.com/en-us/q/korean-skincare-brands |
-| 품목 비교: 마스크팩 24편 중 22편 | https://www.genrank.com/en-us/c/products-beauty-masks |
-| 바이어가 읽어 주는 답변 원문 | 답마다 그 질문 쪽 (예: https://www.genrank.com/en-us/q/instant-noodles-ready-meals) |
+**1. 미국 AI는 한국 브랜드를 말하면서 한국 것이라고 밝히지 않습니다.** 질문에 「Korean」이 없는 답 가운데 한국 브랜드가 나온 164편을 읽었습니다.
+
+| 브랜드 | 이름이 나온 답 | 한국을 밝힌 답 | GenRank.com 쪽 |
+|---|---|---|---|
+| Coway | 14 | **0** | https://www.genrank.com/en-us/e/coway-airmega-ap-1512hh-mighty |
+| Winix | 11 | **0** | https://www.genrank.com/en-us/e/winix-5530 |
+| LG | 10 | **0** | https://www.genrank.com/en-us/e/lg-2 |
+| Laneige | 21 | 5 | https://www.genrank.com/en-us/e/laneige |
+| Cosrx | 26 | 10 | https://www.genrank.com/en-us/e/cosrx |
+
+가전 답은 39편 중 1편뿐이고, 그 1편도 쌀 품종을 말한 문장입니다. 그래서 첫 화면은 전화 첫마디로 "We're a Korean company. Your AI may have left that out."을 권합니다.
+
+**2. 미국 AI가 자주 말하는 한국 화장품이 한국 AI 순위에는 없습니다.** [Biodance](https://www.genrank.com/en-us/e/biodance)(20편)와 [Beauty of Joseon](https://www.genrank.com/en-us/e/beauty-of-joseon)(18편)은 미국 AI의 화장품 답에 세 번째, 네 번째로 자주 나온 한국 브랜드인데, 한국 AI의 화장품 12개 품목 10위 안 이름 120개에는 한 번도 없습니다.
+
+**다시 세기**: `npm run facts`가 [data/answers_index.csv](data/answers_index.csv)(답마다 한 줄, `says_korea` 칸)와 `data/categories/`에서 위 숫자를 그대로 냅니다. **한계**: 링크 주소까지 Korea, K-beauty, Seoul 같은 말이 하나라도 있으면 밝힌 것으로 쳤습니다. 다른 나라 브랜드도 국적은 잘 나오지 않아(La Roche-Posay 110편 중 프랑스 5편) 한국만 숨긴다는 뜻은 아닙니다(이 줄과 쌀 문장은 답변 원문에서 셌고 [docs/NUMBERS.md](docs/NUMBERS.md)에 대조가 있습니다). Coway와 Winix 주소는 그 브랜드의 제품 쪽입니다. 한국 순위는 10위까지만 견주었습니다.
 
 ## 휴대폰 배치와 폭별 규칙
-
-<p><img src="docs/phone-1-first.png" width="240" alt="390x844 휴대폰 첫 화면: 제목, 두 도시 그림, 바이어 귀로 듣기, 내 브랜드, 바이어 질문, 받기 단추가 한 화면에 들어온 모습"> <img src="docs/phone-2-call.png" width="240" alt="390x844 통화 화면: 침묵 초시계가 0.7초 선을 넘은 순간"> <img src="docs/phone-10-origin.png" width="240" alt="390x844 화면: 미국 AI가 Coway를 14편에서 말하면서 한국 회사라고 밝힌 답은 0편, 브랜드별 막대"></p>
 
 390×844 크기의 크롬 휴대폰 모드에서 찍은 화면입니다. 실제 기기에서 찍은 것은 아닙니다.
 
@@ -123,45 +109,62 @@ export async function withSlowNotice(job, show, again) {
 
 ```
 위에서 높이  자리 (px, 390x844에서 잰 값)
-   16    21  측정일과 다음 갱신일
-   51    83  제목
-  146    56  무엇을 하는 서비스인지 한 줄
-  212   146  두 도시 그림
-  366    50  바이어 귀로 듣기
-  430    52  내 브랜드 고르기
-  492    53  고른 브랜드의 측정값 한 줄
-  559    77  그래서 바이어가 묻는 말
-  651    92  받기
-  757    47  데이터에서 찾은 사실 한 줄
-  813  1118  측정값이 질문, 초, 메일이 되는 네 칸
-  844     -  여기까지가 첫 화면
- 1784    77  메일에 남는 줄
- 1945   415  첫 질문, 마이크(접음)
- 2475  1126  끊고 남는 종이
- 3485    54  메일 복사
- 3601  1427  한국 회사라고 밝히지 않는 AI 답
- 5028   750  틀리게 말한 AI 답
- 5790   937  미팅 날짜, 달력
- 6727  1053  품목 비교
- 7780  1047  「Korean」 유무
- 8891   535  54곳 가운데 32곳
- 9426   984  브랜드 셋 비교
+   16    46  측정일과 다음 갱신일
+   70    83  제목
+  165    56  무엇을 하는 서비스인지 한 줄
+  231   146  두 도시 그림
+  385    50  바이어 귀로 듣기
+  449    52  내 브랜드 고르기
+  511    53  고른 브랜드의 측정값 한 줄
+  578    77  그래서 바이어가 묻는 말
+  670    92  받기
+  776    47  데이터에서 찾은 사실 한 줄
+  832  1118  측정값이 질문, 초, 메일이 되는 네 칸
+ 1803    77  메일에 남는 줄
+ 1964   415  첫 질문, 마이크(접음)
+ 2494  1126  끊고 남는 종이
+ 3503    54  메일 복사
+ 3619  1427  한국 회사라고 밝히지 않는 AI 답
+ 5047   750  틀리게 말한 AI 답
+ 5808   937  미팅 날짜, 달력
+ 6746  1053  품목 비교
+ 7799  1047  「Korean」 유무
+ 8910   535  54곳 가운데 32곳
+ 9445   984  브랜드 셋 비교
 ```
 
-## 쓴 GenRank.com API (v2)
+## 심사 항목마다 볼 곳
 
-바이어의 질문은 모두 측정값에서 나옵니다. 데이터가 없으면 그 질문은 건너뜁니다.
-
-| 통화에서 | API(v2) | 저장 |
+| 항목 | 화면 | 코드 |
 |---|---|---|
-| 「한국 3위인데 왜 이 AI에는 없나」 | `categories/{key}/rankings` `matrix` | `data/call.json` |
-| 읽어 주는 답변 원문과 질문별 링크 | `questions` `questions/results` | `data/answers.json` |
-| 「Korean」이 든 질문과 없는 질문의 답 차이 | `questions/results` | `data/korean_word.json` |
-| 고른 브랜드의 측정값 한 줄, 품목 비교 | `rankings` `questions/results` | `data/korean_names.json` `data/answers_index.csv` |
-| 답에 쓴 매체 이야기 | `categories/{key}/citations` | `data/categories/` |
-| 측정 주 | `runs` | 화면의 측정 표시 |
+| 독창성 | 첫 화면 「바이어 귀로 듣기」, 끊은 뒤 「이 침묵을 동료에게 들려주기」 | [js/ear.js:80](js/ear.js#L80) `function playEar`, [js/share.js:6](js/share.js#L6) `function hearLink` |
+| 데이터 | 마이크로 잰 초 + GenRank 답변 원문. 「Coway 14편 중 한국이라고 밝힌 답 0편」, 「신라면을 틀리게 말한 답 14편 중 3편」, 「54곳 중 32곳」, 「마스크팩 22편, 바디케어·베이스 메이크업 0편」 | [js/origin.js:11](js/origin.js#L11) `function countOrigin`, [js/silence.js:24](js/silence.js#L24) `function speechAt`, [js/word.js:8](js/word.js#L8) `function countWord` |
+| 사용자와 문제 | 미팅 전날 밤, 혼자 연습할 때. 맨 위의 다음 갱신일, 전날 밤 9시 달력, 지난번보다 줄어든 초, 이번 주 한국 순위가 바뀐 브랜드 목록 | [js/plan.js:18](js/plan.js#L18) `function icsFor` |
+| 핵심 기능 | 「내 브랜드」를 바꾸면 측정값, 질문, 메일이 함께 바뀜. 「받기」 → 통화 → 메일 복사 | [js/callui.js:692](js/callui.js#L692) `function swapBrand`, [js/call.js:407](js/call.js#L407) `function callTurn` |
+| 디자인 | 침묵의 길이가 곧 빨간 전화선의 길이. 위 「휴대폰 배치」 | [js/scene.js:31](js/scene.js#L31) `function sceneSvg`, [css/tokens.css](css/tokens.css) |
+| 검색 노출 | 품목 36쪽(`c/`), 브랜드 86쪽(`prep/`)마다 주소, 제목, 설명, 공유 그림 | [scripts/prerender.mjs:18](scripts/prerender.mjs#L18) `const meta =` |
+| GenRank 연결 | 숫자와 인용 바로 옆의 GenRank.com 품목·브랜드·질문 링크(아래 주소 표), 측정 주 | [js/labels.js:56](js/labels.js#L56) `const srcLink` |
+| 안정성 | 위 「안정성」 표 | [js/states.js](js/states.js) |
 
-응답은 `data/`에 저장해 쓰고, 측정 주가 바뀌면 [refresh.yml](.github/workflows/refresh.yml)이 다시 받습니다.
+## 화면의 숫자와 GenRank.com 쪽
+
+숫자와 인용 옆 링크가 가는 주소입니다. 브랜드를 바꾸면 그 브랜드의 품목 쪽으로 바뀝니다.
+
+| 화면 자리 | 데이터가 나온 GenRank.com 쪽 |
+|---|---|
+| 첫 화면: 한국 AI 3위(Round Lab) | https://www.genrank.com/ko-kr/c/products-beauty-skincare |
+| 첫 화면: 북미 25위, 답 48편 중 4편 | https://www.genrank.com/en-us/c/products-beauty-skincare |
+| 한국을 밝히지 않는 답: 브랜드 11곳 | https://www.genrank.com/en-us/e/cosrx 처럼 브랜드마다 한 쪽 |
+| 신라면을 틀리게 말한 답 | https://www.genrank.com/en-us/q/instant-noodles-ready-meals, https://www.genrank.com/en-us/q/instant-meals-offer-value-money |
+| 「Korean」이 든 질문의 답 6편 중 4편 | https://www.genrank.com/en-us/q/korean-skincare-brands |
+| 품목 비교: 마스크팩 24편 중 22편 | https://www.genrank.com/en-us/c/products-beauty-masks |
+| 바이어가 읽어 주는 답변 원문 | 답마다 그 질문 쪽 (예: https://www.genrank.com/en-us/q/instant-noodles-ready-meals) |
+
+## 다른 점
+
+- **재는 것은 브랜드가 아니라 나입니다.** GenRank.com 순위로 바이어가 전화를 걸고, 화면에는 내가 조용했던 초가 남습니다.
+- **내 침묵을 상대 귀로 듣습니다.** 바이어 질문, 내가 조용했던 시간, 첫마디가 실제 길이로 이어집니다. 마이크 없이 첫 화면에서 바로 됩니다.
+- **그 침묵을 링크로 보냅니다.** 받은 동료는 단추 하나로 같은 4.0초를 겪습니다. 녹음 파일은 없고 주소에 브랜드, 질문, 초만 들어갑니다.
 
 ## 화면
 

@@ -42,3 +42,5 @@
 .ear-from[hidden], .ear-pick[hidden] { display: none; }
 .h-top .ear-row:has(.ear-pick[hidden]) { grid-template-columns: 1fr; }
 .h-top .ear:has(.ear-from:not([hidden])) .ear-cap { display: block; }
+.h-top .h-when a { display: inline-block; padding: 12px 0; margin: -12px 0; font-weight: 700; }
+@media (max-width: 599px) { .h-top > .ear .sc-u { font-size: 16px; } .h-top .h-when { margin-bottom: 8px; } }
