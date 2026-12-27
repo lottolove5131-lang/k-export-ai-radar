@@ -93,6 +93,30 @@ export async function withSlowNotice(job, show, again) {
 
 **다시 세기**: `npm run facts`가 [data/answers_index.csv](data/answers_index.csv)(답마다 한 줄, `says_korea` 칸)와 `data/categories/`에서 위 숫자를 그대로 냅니다. **한계**: 링크 주소까지 Korea, K-beauty, Seoul 같은 말이 하나라도 있으면 밝힌 것으로 쳤습니다. 다른 나라 브랜드도 국적은 잘 나오지 않아(La Roche-Posay 110편 중 프랑스 5편) 한국만 숨긴다는 뜻은 아닙니다(이 줄과 쌀 문장은 답변 원문에서 셌고 [docs/NUMBERS.md](docs/NUMBERS.md)에 대조가 있습니다). Coway와 Winix 주소는 그 브랜드의 제품 쪽입니다. 한국 순위는 10위까지만 견주었습니다.
 
+## 화면의 숫자와 GenRank.com 쪽
+
+숫자와 인용 옆 링크가 가는 주소입니다. 브랜드를 바꾸면 그 브랜드의 품목 쪽으로 바뀝니다.
+
+| 화면 자리 | 데이터가 나온 GenRank.com 쪽 |
+|---|---|
+| 첫 화면: 한국 AI 3위(Round Lab) | https://www.genrank.com/ko-kr/c/products-beauty-skincare |
+| 첫 화면: 북미 25위, 답 48편 중 4편 | https://www.genrank.com/en-us/c/products-beauty-skincare |
+| 한국을 밝히지 않는 답: 브랜드 11곳 | https://www.genrank.com/en-us/e/cosrx 처럼 브랜드마다 한 쪽 |
+| 신라면을 틀리게 말한 답 | https://www.genrank.com/en-us/q/instant-noodles-ready-meals, https://www.genrank.com/en-us/q/instant-meals-offer-value-money |
+| 「Korean」이 든 질문의 답 6편 중 4편 | https://www.genrank.com/en-us/q/korean-skincare-brands |
+| 품목 비교: 마스크팩 24편 중 22편 | https://www.genrank.com/en-us/c/products-beauty-masks |
+| 바이어가 읽어 주는 답변 원문 | 답마다 그 질문 쪽 (예: https://www.genrank.com/en-us/q/instant-noodles-ready-meals) |
+
+## 품목·브랜드마다 따로 열리는 주소
+
+품목 36쪽과 브랜드 86쪽은 쪽마다 주소, 제목, 설명(meta description), 공유 그림(og:image)이 서로 다르고 첫 HTML에 들어 있습니다.
+
+| 쪽 | 주소 | 제목 |
+|---|---|---|
+| 품목(스킨케어) | [c/products-beauty-skincare.html](https://lottolove5131-lang.github.io/k-export-ai-radar/c/products-beauty-skincare.html) | 스킨케어 — 북미 AI 추천 속 한국 브랜드 · 바이어 전화 근거 자료 |
+| 품목(차) | [c/products-food-tea.html](https://lottolove5131-lang.github.io/k-export-ai-radar/c/products-food-tea.html) | 차(티) — 북미 AI 추천 속 한국 브랜드 · 바이어 전화 근거 자료 |
+| 브랜드(Round Lab) | [prep/products-beauty-skincare--round-lab.html](https://lottolove5131-lang.github.io/k-export-ai-radar/prep/products-beauty-skincare--round-lab.html) | Round Lab의 미국 AI 여권 — 입국 도장 4/6 · 가중치 기준 64% · 스킨케어 · 바이어 전화 근거 자료 |
+
 ## 휴대폰 배치와 폭별 규칙
 
 390×844 크기의 크롬 휴대폰 모드에서 찍은 화면입니다. 실제 기기에서 찍은 것은 아닙니다.
@@ -145,20 +169,6 @@ export async function withSlowNotice(job, show, again) {
 | 검색 노출 | 품목 36쪽(`c/`), 브랜드 86쪽(`prep/`)마다 주소, 제목, 설명, 공유 그림 | [scripts/prerender.mjs:18](scripts/prerender.mjs#L18) `const meta =` |
 | GenRank 연결 | 숫자와 인용 바로 옆의 GenRank.com 품목·브랜드·질문 링크(아래 주소 표), 측정 주 | [js/labels.js:56](js/labels.js#L56) `const srcLink` |
 | 안정성 | 위 「안정성」 표 | [js/states.js](js/states.js) |
-
-## 화면의 숫자와 GenRank.com 쪽
-
-숫자와 인용 옆 링크가 가는 주소입니다. 브랜드를 바꾸면 그 브랜드의 품목 쪽으로 바뀝니다.
-
-| 화면 자리 | 데이터가 나온 GenRank.com 쪽 |
-|---|---|
-| 첫 화면: 한국 AI 3위(Round Lab) | https://www.genrank.com/ko-kr/c/products-beauty-skincare |
-| 첫 화면: 북미 25위, 답 48편 중 4편 | https://www.genrank.com/en-us/c/products-beauty-skincare |
-| 한국을 밝히지 않는 답: 브랜드 11곳 | https://www.genrank.com/en-us/e/cosrx 처럼 브랜드마다 한 쪽 |
-| 신라면을 틀리게 말한 답 | https://www.genrank.com/en-us/q/instant-noodles-ready-meals, https://www.genrank.com/en-us/q/instant-meals-offer-value-money |
-| 「Korean」이 든 질문의 답 6편 중 4편 | https://www.genrank.com/en-us/q/korean-skincare-brands |
-| 품목 비교: 마스크팩 24편 중 22편 | https://www.genrank.com/en-us/c/products-beauty-masks |
-| 바이어가 읽어 주는 답변 원문 | 답마다 그 질문 쪽 (예: https://www.genrank.com/en-us/q/instant-noodles-ready-meals) |
 
 ## 다른 점
 
