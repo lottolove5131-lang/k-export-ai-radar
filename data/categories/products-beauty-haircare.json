@@ -522,150 +522,150 @@
  },
  "kr": {
   "edition": {
-   "week_start": "2026-12-20",
-   "previous_week": "2026-12-13",
-   "methodology_version": "7.2",
-   "total": 538
+   "week_start": "2026-12-27",
+   "previous_week": "2026-12-20",
+   "methodology_version": "7.3",
+   "total": 518
   },
   "top": [
    {
     "rank": 1,
-    "previous_rank": 2,
+    "previous_rank": 1,
     "name": "모로칸오일 트리트먼트 오리지널",
     "slug": "모로칸오일-트리트먼트-오리지널"
    },
    {
     "rank": 2,
-    "previous_rank": 1,
+    "previous_rank": 2,
     "name": "다슈 포맨 오리지널 슈퍼 매트 헤어왁스",
     "slug": "다슈-포맨-오리지널-슈퍼-매트-헤어왁스"
    },
    {
     "rank": 3,
     "previous_rank": 5,
-    "name": "헤어플러스 단백질 본드 앰플 에센스",
-    "slug": "헤어플러스-단백질-본드-앰플-에센스"
-   },
-   {
-    "rank": 4,
-    "previous_rank": 3,
-    "name": "피노 프리미엄 터치 헤어 오일 (윤기코팅 프리즘오일)",
-    "slug": "피노-프리미엄-터치-헤어-오일-윤기코팅-프리즘오일"
-   },
-   {
-    "rank": 5,
-    "previous_rank": 8,
     "name": "미쟝센 퍼펙트 오리지널 세럼",
     "slug": "미쟝센-퍼펙트-오리지널-세럼"
    },
    {
-    "rank": 6,
+    "rank": 4,
     "previous_rank": 11,
+    "name": "어노브 딥 데미지 리페어 마스크",
+    "slug": "어노브-딥-데미지-리페어-마스크"
+   },
+   {
+    "rank": 5,
+    "previous_rank": 17,
+    "name": "오디드 밀크프로틴 인텐시브 퍼퓸 샴푸 (플로리스트가든)",
+    "slug": "오디드-밀크프로틴-인텐시브-퍼퓸-샴푸-플로리스트가든"
+   },
+   {
+    "rank": 6,
+    "previous_rank": 6,
     "name": "어노브 히팅 가드 노워시 열보호 헤어 트리트먼트 더블세트",
     "slug": "어노브-히팅-가드-노워시-열보호-헤어-트리트먼트-더블세트"
    },
    {
     "rank": 7,
-    "previous_rank": 6,
+    "previous_rank": 7,
     "name": "어노브 딥 데미지 트리트먼트 Ex",
     "slug": "어노브-딥-데미지-트리트먼트-ex"
    },
    {
     "rank": 8,
-    "previous_rank": 13,
-    "name": "케라스타즈 레지스턴스 시몽 테르미크",
-    "slug": "케라스타즈-레지스턴스-시몽-테르미크"
+    "previous_rank": 12,
+    "name": "쿤달 네이처 샴푸",
+    "slug": "쿤달-네이처-샴푸"
    },
    {
     "rank": 9,
-    "previous_rank": 7,
-    "name": "케라시스 러블리 앤 로맨틱 퍼퓸샴푸",
-    "slug": "케라시스-러블리-앤-로맨틱-퍼퓸샴푸"
+    "previous_rank": 3,
+    "name": "헤어플러스 단백질 본드 앰플 에센스",
+    "slug": "헤어플러스-단백질-본드-앰플-에센스"
    },
    {
     "rank": 10,
-    "previous_rank": 9,
-    "name": "츠바키 프리미엄 트리트먼트 워터",
-    "slug": "츠바키-프리미엄-트리트먼트-워터"
+    "previous_rank": 4,
+    "name": "피노 프리미엄 터치 헤어 오일 (윤기코팅 프리즘오일)",
+    "slug": "피노-프리미엄-터치-헤어-오일-윤기코팅-프리즘오일"
    }
   ],
   "citations": {
-   "week_start": "2026-12-20",
+   "week_start": "2026-12-27",
    "types": [
     {
-     "type": "shopping",
-     "responses": 23,
-     "answers": 48
+     "type": "other",
+     "responses": 31,
+     "answers": 60
     },
     {
-     "type": "other",
-     "responses": 22,
-     "answers": 48
+     "type": "shopping",
+     "responses": 27,
+     "answers": 60
     },
     {
      "type": "portal",
-     "responses": 21,
-     "answers": 48
-    },
-    {
-     "type": "directory",
-     "responses": 13,
-     "answers": 48
+     "responses": 19,
+     "answers": 60
     },
     {
      "type": "social",
-     "responses": 9,
-     "answers": 48
+     "responses": 18,
+     "answers": 60
+    },
+    {
+     "type": "directory",
+     "responses": 15,
+     "answers": 60
     },
     {
      "type": "media",
-     "responses": 7,
-     "answers": 48
+     "responses": 12,
+     "answers": 60
     },
     {
      "type": "community",
-     "responses": 6,
-     "answers": 48
+     "responses": 4,
+     "answers": 60
     },
     {
      "type": "public",
      "responses": 2,
-     "answers": 48
+     "answers": 60
     }
    ],
    "domains": [
     {
+     "domain": "youtube.com",
+     "type": "social",
+     "responses": 18
+    },
+    {
      "domain": "blog.naver.com",
      "type": "portal",
-     "responses": 15
+     "responses": 14
     },
     {
      "domain": "glowpick.com",
      "type": "directory",
-     "responses": 10
-    },
-    {
-     "domain": "youtube.com",
-     "type": "social",
-     "responses": 9
-    },
-    {
-     "domain": "oliveyoung.co.kr",
-     "type": "shopping",
-     "responses": 9
+     "responses": 14
     },
     {
      "domain": "product.shopping.naver.com",
+     "type": "shopping",
+     "responses": 10
+    },
+    {
+     "domain": "oliveyoung.co.kr",
      "type": "shopping",
      "responses": 8
     },
     {
      "domain": "hwahae.co.kr",
      "type": "directory",
-     "responses": 6
+     "responses": 7
     }
    ]
   }
  },
- "fetched_at": "2026-12-20T21:55:52.234Z"
+ "fetched_at": "2026-12-28T10:33:14.159Z"
 }

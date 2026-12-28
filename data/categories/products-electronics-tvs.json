@@ -803,10 +803,10 @@
  },
  "kr": {
   "edition": {
-   "week_start": "2026-12-20",
-   "previous_week": "2026-12-13",
-   "methodology_version": "7.2",
-   "total": 479
+   "week_start": "2026-12-27",
+   "previous_week": "2026-12-20",
+   "methodology_version": "7.3",
+   "total": 480
   },
   "top": [
    {
@@ -829,68 +829,68 @@
    },
    {
     "rank": 4,
-    "previous_rank": 6,
-    "name": "LG OLED evo G6 (2026년형)",
-    "slug": "lg-oled-evo-g6-2026년형"
-   },
-   {
-    "rank": 5,
-    "previous_rank": 7,
+    "previous_rank": 5,
     "name": "LG 스탠바이미 2 Max 32형",
     "slug": "lg-스탠바이미-2-max-32형"
    },
    {
-    "rank": 6,
-    "previous_rank": 16,
+    "rank": 5,
+    "previous_rank": 6,
     "name": "Hisense U8QG",
     "slug": "hisense-u8qg-2"
    },
    {
-    "rank": 7,
-    "previous_rank": 32,
+    "rank": 6,
+    "previous_rank": 7,
     "name": "Dell UltraSharp U2725QE",
     "slug": "dell-ultrasharp-u2725qe"
    },
    {
+    "rank": 7,
+    "previous_rank": 4,
+    "name": "LG OLED evo G6 (2026년형)",
+    "slug": "lg-oled-evo-g6-2026년형"
+   },
+   {
     "rank": 8,
-    "previous_rank": 12,
-    "name": "삼성 75인치 미니 LED KU75MH75AFXKR",
-    "slug": "삼성-75인치-미니-led-ku75mh75afxkr"
+    "previous_rank": 10,
+    "name": "Sony BRAVIA 8 II",
+    "slug": "sony-bravia-8-ii"
    },
    {
     "rank": 9,
-    "previous_rank": 5,
+    "previous_rank": 9,
     "name": "Dell UltraSharp",
     "slug": "dell-ultrasharp"
    },
    {
     "rank": 10,
-    "previous_rank": 30,
-    "name": "Sony BRAVIA 8 II",
-    "slug": "sony-bravia-8-ii"
+    "previous_rank": 8,
+    "name": "삼성 75인치 미니 LED KU75MH75AFXKR",
+    "slug": "삼성-75인치-미니-led-ku75mh75afxkr"
    }
   ],
   "citations": {
-   "week_start": "2026-12-20",
+   "week_start": "2026-12-27",
    "types": [
     {
      "type": "other",
-     "responses": 26,
+     "responses": 27,
      "answers": 36
     },
     {
      "type": "shopping",
-     "responses": 12,
+     "responses": 14,
      "answers": 36
     },
     {
      "type": "portal",
-     "responses": 11,
+     "responses": 12,
      "answers": 36
     },
     {
      "type": "social",
-     "responses": 10,
+     "responses": 9,
      "answers": 36
     },
     {
@@ -905,20 +905,20 @@
     },
     {
      "type": "reference",
-     "responses": 2,
+     "responses": 1,
      "answers": 36
     }
    ],
    "domains": [
     {
-     "domain": "blog.naver.com",
-     "type": "portal",
-     "responses": 10
-    },
-    {
      "domain": "youtube.com",
      "type": "social",
-     "responses": 10
+     "responses": 9
+    },
+    {
+     "domain": "blog.naver.com",
+     "type": "portal",
+     "responses": 8
     },
     {
      "domain": "product.shopping.naver.com",
@@ -931,17 +931,17 @@
      "responses": 6
     },
     {
-     "domain": "samsung.com",
-     "type": "other",
-     "responses": 5
+     "domain": "news.jkn.co.kr",
+     "type": "media",
+     "responses": 4
     },
     {
-     "domain": "lge.co.kr",
+     "domain": "ganow.co.kr",
      "type": "other",
-     "responses": 4
+     "responses": 3
     }
    ]
   }
  },
- "fetched_at": "2026-12-20T22:15:45.691Z"
+ "fetched_at": "2026-12-28T10:34:09.073Z"
 }

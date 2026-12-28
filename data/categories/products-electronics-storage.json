@@ -683,23 +683,23 @@
  },
  "kr": {
   "edition": {
-   "week_start": "2026-12-20",
-   "previous_week": "2026-12-13",
-   "methodology_version": "7.2",
-   "total": 234
+   "week_start": "2026-12-27",
+   "previous_week": "2026-12-20",
+   "methodology_version": "7.3",
+   "total": 247
   },
   "top": [
    {
     "rank": 1,
-    "previous_rank": 1,
-    "name": "Synology DS225+",
-    "slug": "synology-ds225"
-   },
-   {
-    "rank": 2,
     "previous_rank": 2,
     "name": "삼성 T9",
     "slug": "삼성-t9"
+   },
+   {
+    "rank": 2,
+    "previous_rank": 1,
+    "name": "Synology DS225+",
+    "slug": "synology-ds225"
    },
    {
     "rank": 3,
@@ -709,73 +709,73 @@
    },
    {
     "rank": 4,
-    "previous_rank": 6,
+    "previous_rank": 4,
     "name": "샌디스크 익스트림 프로 SD카드",
     "slug": "샌디스크-익스트림-프로-sd카드"
    },
    {
     "rank": 5,
-    "previous_rank": 7,
+    "previous_rank": 5,
     "name": "Synology DS223j",
     "slug": "synology-ds223j-2"
    },
    {
     "rank": 6,
-    "previous_rank": 5,
-    "name": "삼성전자 T7 시리즈",
-    "slug": "삼성전자-t7-시리즈"
+    "previous_rank": 11,
+    "name": "WD (웨스턴디지털) My Passport HDD",
+    "slug": "wd-웨스턴디지털-my-passport-hdd"
    },
    {
     "rank": 7,
-    "previous_rank": 4,
-    "name": "Samsung 990 EVO Plus",
-    "slug": "samsung-990-evo-plus"
+    "previous_rank": 10,
+    "name": "WD Black SN850X",
+    "slug": "wd-black-sn850x"
    },
    {
     "rank": 8,
     "previous_rank": 9,
-    "name": "Lexar Silver Plus",
-    "slug": "lexar-silver-plus"
-   },
-   {
-    "rank": 9,
-    "previous_rank": 8,
     "name": "Synology DS925+",
     "slug": "synology-ds925"
    },
    {
-    "rank": 10,
+    "rank": 9,
     "previous_rank": 12,
-    "name": "WD Black SN850X",
-    "slug": "wd-black-sn850x"
+    "name": "Synology DS224+",
+    "slug": "synology-ds224"
+   },
+   {
+    "rank": 10,
+    "previous_rank": 13,
+    "name": "WD Blue SN580",
+    "slug": "wd-blue-sn580"
    }
   ],
   "citations": {
-   "week_start": "2026-12-20",
+   "week_start": "2026-12-27",
    "types": [
     {
      "type": "other",
-     "responses": 18,
+     "responses": 14,
      "answers": 24
     },
     {
      "type": "portal",
-     "responses": 9,
-     "answers": 24
-    },
-    {
-     "type": "social",
-     "responses": 5,
-     "answers": 24
-    },
-    {
-     "type": "community",
-     "responses": 5,
+     "responses": 10,
      "answers": 24
     },
     {
      "type": "shopping",
-     "responses": 5,
+     "responses": 8,
+     "answers": 24
+    },
+    {
+     "type": "social",
+     "responses": 7,
+     "answers": 24
+    },
+    {
+     "type": "community",
+     "responses": 6,
      "answers": 24
     },
     {
@@ -785,7 +785,7 @@
     },
     {
      "type": "reference",
-     "responses": 2,
+     "responses": 1,
      "answers": 24
     }
    ],
@@ -793,12 +793,12 @@
     {
      "domain": "blog.naver.com",
      "type": "portal",
-     "responses": 6
+     "responses": 8
     },
     {
      "domain": "youtube.com",
      "type": "social",
-     "responses": 5
+     "responses": 7
     },
     {
      "domain": "product.shopping.naver.com",
@@ -808,20 +808,20 @@
     {
      "domain": "reddit.com",
      "type": "community",
+     "responses": 4
+    },
+    {
+     "domain": "note.com",
+     "type": "portal",
      "responses": 3
     },
     {
-     "domain": "storagereview.com",
+     "domain": "dognotebook.com",
      "type": "other",
-     "responses": 3
-    },
-    {
-     "domain": "wisegetter.com",
-     "type": "other",
-     "responses": 3
+     "responses": 2
     }
    ]
   }
  },
- "fetched_at": "2026-12-20T21:58:15.295Z"
+ "fetched_at": "2026-12-28T10:34:26.654Z"
 }

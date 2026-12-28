@@ -652,75 +652,75 @@
  },
  "kr": {
   "edition": {
-   "week_start": "2026-12-20",
-   "previous_week": "2026-12-13",
-   "methodology_version": "7.2",
-   "total": 441
+   "week_start": "2026-12-27",
+   "previous_week": "2026-12-20",
+   "methodology_version": "7.3",
+   "total": 408
   },
   "top": [
    {
     "rank": 1,
-    "previous_rank": 2,
+    "previous_rank": 1,
     "name": "농심 신라면",
     "slug": "농심-신라면"
    },
    {
     "rank": 2,
-    "previous_rank": 1,
+    "previous_rank": 2,
     "name": "불닭볶음면",
     "slug": "불닭볶음면"
    },
    {
     "rank": 3,
+    "previous_rank": 4,
+    "name": "햇반",
+    "slug": "햇반"
+   },
+   {
+    "rank": 4,
+    "previous_rank": 5,
+    "name": "오뚜기밥",
+    "slug": "오뚜기밥"
+   },
+   {
+    "rank": 5,
+    "previous_rank": 6,
+    "name": "CJ제일제당",
+    "slug": "cj제일제당"
+   },
+   {
+    "rank": 6,
+    "previous_rank": 7,
+    "name": "GS25",
+    "slug": "gs25"
+   },
+   {
+    "rank": 7,
     "previous_rank": 3,
     "name": "노브랜드",
     "slug": "노브랜드"
    },
    {
-    "rank": 4,
-    "previous_rank": 5,
-    "name": "햇반",
-    "slug": "햇반"
-   },
-   {
-    "rank": 5,
-    "previous_rank": 4,
-    "name": "오뚜기밥",
-    "slug": "오뚜기밥"
-   },
-   {
-    "rank": 6,
-    "previous_rank": 7,
-    "name": "CJ제일제당",
-    "slug": "cj제일제당"
-   },
-   {
-    "rank": 7,
-    "previous_rank": 9,
-    "name": "GS25",
-    "slug": "gs25"
-   },
-   {
     "rank": 8,
-    "previous_rank": 6,
-    "name": "팔도 틈새라면 빨계떡",
-    "slug": "팔도-틈새라면-빨계떡"
+    "previous_rank": 12,
+    "name": "CU",
+    "slug": "cu"
    },
    {
     "rank": 9,
-    "previous_rank": 8,
+    "previous_rank": 9,
     "name": "신라면 더 레드",
     "slug": "신라면-더-레드"
    },
    {
     "rank": 10,
-    "previous_rank": 14,
-    "name": "짜파게티",
-    "slug": "짜파게티"
+    "previous_rank": 8,
+    "name": "팔도 틈새라면 빨계떡",
+    "slug": "팔도-틈새라면-빨계떡"
    }
   ],
   "citations": {
-   "week_start": "2026-12-20",
+   "week_start": "2026-12-27",
    "types": [
     {
      "type": "other",
@@ -733,23 +733,28 @@
      "answers": 48
     },
     {
-     "type": "media",
-     "responses": 13,
+     "type": "shopping",
+     "responses": 14,
      "answers": 48
     },
     {
-     "type": "shopping",
-     "responses": 12,
+     "type": "media",
+     "responses": 14,
      "answers": 48
     },
     {
      "type": "social",
-     "responses": 10,
+     "responses": 13,
      "answers": 48
     },
     {
      "type": "community",
-     "responses": 6,
+     "responses": 7,
+     "answers": 48
+    },
+    {
+     "type": "reference",
+     "responses": 3,
      "answers": 48
     },
     {
@@ -767,7 +772,7 @@
     {
      "domain": "youtube.com",
      "type": "social",
-     "responses": 8
+     "responses": 11
     },
     {
      "domain": "product.shopping.naver.com",
@@ -775,22 +780,22 @@
      "responses": 7
     },
     {
-     "domain": "news.jkn.co.kr",
+     "domain": "v.daum.net",
+     "type": "portal",
+     "responses": 7
+    },
+    {
+     "domain": "mk.co.kr",
      "type": "media",
-     "responses": 6
+     "responses": 4
     },
     {
      "domain": "ddolmang.com",
      "type": "other",
      "responses": 4
-    },
-    {
-     "domain": "v.daum.net",
-     "type": "portal",
-     "responses": 3
     }
    ]
   }
  },
- "fetched_at": "2026-12-20T21:56:25.224Z"
+ "fetched_at": "2026-12-28T10:33:29.425Z"
 }

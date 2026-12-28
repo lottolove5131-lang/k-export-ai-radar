@@ -523,10 +523,10 @@
  },
  "kr": {
   "edition": {
-   "week_start": "2026-12-20",
-   "previous_week": "2026-12-13",
-   "methodology_version": "7.2",
-   "total": 427
+   "week_start": "2026-12-27",
+   "previous_week": "2026-12-20",
+   "methodology_version": "7.3",
+   "total": 431
   },
   "top": [
    {
@@ -543,33 +543,33 @@
    },
    {
     "rank": 3,
-    "previous_rank": 4,
+    "previous_rank": 3,
     "name": "Dyson",
     "slug": "dyson-2"
    },
    {
     "rank": 4,
-    "previous_rank": 5,
-    "name": "Samsung Electronics",
-    "slug": "samsung-electronics-2"
+    "previous_rank": 6,
+    "name": "삼성 비스포크 AI 스팀 울트라",
+    "slug": "삼성-비스포크-ai-스팀-울트라"
    },
    {
     "rank": 5,
-    "previous_rank": 3,
+    "previous_rank": 5,
     "name": "LG전자 코드제로 A5",
     "slug": "lg전자-코드제로-a5"
    },
    {
     "rank": 6,
-    "previous_rank": 11,
-    "name": "삼성 비스포크 AI 스팀 울트라",
-    "slug": "삼성-비스포크-ai-스팀-울트라"
+    "previous_rank": 7,
+    "name": "파나소닉 MC-DC10W",
+    "slug": "파나소닉-mc-dc10w"
    },
    {
     "rank": 7,
-    "previous_rank": 6,
-    "name": "파나소닉 MC-DC10W",
-    "slug": "파나소닉-mc-dc10w"
+    "previous_rank": 4,
+    "name": "Samsung Electronics",
+    "slug": "samsung-electronics-2"
    },
    {
     "rank": 8,
@@ -579,53 +579,48 @@
    },
    {
     "rank": 9,
-    "previous_rank": 7,
-    "name": "샤오미 미지아 무선 핸디 청소기",
-    "slug": "샤오미-미지아-무선-핸디-청소기"
+    "previous_rank": 23,
+    "name": "삼성",
+    "slug": "삼성"
    },
    {
     "rank": 10,
-    "previous_rank": 9,
-    "name": "로보락 F25 Ultra",
-    "slug": "로보락-f25-ultra"
+    "previous_rank": 16,
+    "name": "한경희 UV 침구청소기",
+    "slug": "한경희-uv-침구청소기"
    }
   ],
   "citations": {
-   "week_start": "2026-12-20",
+   "week_start": "2026-12-27",
    "types": [
     {
      "type": "other",
-     "responses": 29,
+     "responses": 32,
      "answers": 48
     },
     {
      "type": "shopping",
-     "responses": 20,
+     "responses": 19,
      "answers": 48
     },
     {
      "type": "portal",
-     "responses": 16,
+     "responses": 14,
      "answers": 48
     },
     {
      "type": "social",
-     "responses": 10,
+     "responses": 11,
      "answers": 48
     },
     {
      "type": "media",
-     "responses": 7,
+     "responses": 8,
      "answers": 48
     },
     {
      "type": "community",
-     "responses": 3,
-     "answers": 48
-    },
-    {
-     "type": "public",
-     "responses": 1,
+     "responses": 6,
      "answers": 48
     }
    ],
@@ -633,17 +628,17 @@
     {
      "domain": "nosearch.com",
      "type": "other",
-     "responses": 13
+     "responses": 16
     },
     {
      "domain": "blog.naver.com",
      "type": "portal",
-     "responses": 11
+     "responses": 12
     },
     {
      "domain": "youtube.com",
      "type": "social",
-     "responses": 10
+     "responses": 11
     },
     {
      "domain": "product.shopping.naver.com",
@@ -656,12 +651,12 @@
      "responses": 6
     },
     {
-     "domain": "ajd.co.kr",
+     "domain": "samsung.com",
      "type": "other",
-     "responses": 3
+     "responses": 4
     }
    ]
   }
  },
- "fetched_at": "2026-12-20T21:58:50.412Z"
+ "fetched_at": "2026-12-28T10:34:44.627Z"
 }

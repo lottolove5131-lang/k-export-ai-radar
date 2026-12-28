@@ -770,10 +770,10 @@
  },
  "kr": {
   "edition": {
-   "week_start": "2026-12-20",
-   "previous_week": "2026-12-13",
-   "methodology_version": "7.2",
-   "total": 239
+   "week_start": "2026-12-27",
+   "previous_week": "2026-12-20",
+   "methodology_version": "7.3",
+   "total": 231
   },
   "top": [
    {
@@ -785,14 +785,14 @@
    {
     "rank": 2,
     "previous_rank": 3,
-    "name": "녹두모공 클리어링 라하 토너",
-    "slug": "녹두모공-클리어링-라하-토너"
+    "name": "독도 토너 (라운드랩)",
+    "slug": "독도-토너-라운드랩"
    },
    {
     "rank": 3,
     "previous_rank": 2,
-    "name": "독도 토너 (라운드랩)",
-    "slug": "독도-토너-라운드랩"
+    "name": "녹두모공 클리어링 라하 토너",
+    "slug": "녹두모공-클리어링-라하-토너"
    },
    {
     "rank": 4,
@@ -803,42 +803,42 @@
    {
     "rank": 5,
     "previous_rank": 7,
-    "name": "메디힐 마데카소사이드 흔적 패드",
-    "slug": "메디힐-마데카소사이드-흔적-패드"
-   },
-   {
-    "rank": 6,
-    "previous_rank": 5,
-    "name": "스킨푸드 캐롯 카로틴 카밍 워터패드",
-    "slug": "스킨푸드-캐롯-카로틴-카밍-워터패드"
-   },
-   {
-    "rank": 7,
-    "previous_rank": 14,
     "name": "토리든 다이브인 저분자 히알루론산 토너",
     "slug": "토리든-다이브인-저분자-히알루론산-토너"
    },
    {
+    "rank": 6,
+    "previous_rank": 10,
+    "name": "아누아 어성초 77 클리어 패드",
+    "slug": "아누아-어성초-77-클리어-패드"
+   },
+   {
+    "rank": 7,
+    "previous_rank": 5,
+    "name": "메디힐 마데카소사이드 흔적 패드",
+    "slug": "메디힐-마데카소사이드-흔적-패드"
+   },
+   {
     "rank": 8,
-    "previous_rank": 8,
-    "name": "메디큐브 모공 패드 2.0",
-    "slug": "메디큐브-모공-패드-2-0"
+    "previous_rank": 15,
+    "name": "닥터디퍼런트 바하 퓨리파잉 모공 토너",
+    "slug": "닥터디퍼런트-바하-퓨리파잉-모공-토너"
    },
    {
     "rank": 9,
-    "previous_rank": 15,
+    "previous_rank": 9,
     "name": "어성초 바하 지우개 패드",
     "slug": "어성초-바하-지우개-패드"
    },
    {
     "rank": 10,
     "previous_rank": 6,
-    "name": "아누아 어성초 77 클리어 패드",
-    "slug": "아누아-어성초-77-클리어-패드"
+    "name": "스킨푸드 캐롯 카로틴 카밍 워터패드",
+    "slug": "스킨푸드-캐롯-카로틴-카밍-워터패드"
    }
   ],
   "citations": {
-   "week_start": "2026-12-20",
+   "week_start": "2026-12-27",
    "types": [
     {
      "type": "other",
@@ -846,22 +846,22 @@
      "answers": 30
     },
     {
-     "type": "directory",
-     "responses": 13,
-     "answers": 30
-    },
-    {
-     "type": "portal",
-     "responses": 12,
-     "answers": 30
-    },
-    {
      "type": "shopping",
+     "responses": 15,
+     "answers": 30
+    },
+    {
+     "type": "directory",
      "responses": 12,
      "answers": 30
     },
     {
      "type": "social",
+     "responses": 9,
+     "answers": 30
+    },
+    {
+     "type": "portal",
      "responses": 8,
      "answers": 30
     },
@@ -878,14 +878,14 @@
    ],
    "domains": [
     {
-     "domain": "hwahae.co.kr",
-     "type": "directory",
-     "responses": 11
-    },
-    {
      "domain": "glowpick.com",
      "type": "directory",
-     "responses": 10
+     "responses": 9
+    },
+    {
+     "domain": "youtube.com",
+     "type": "social",
+     "responses": 9
     },
     {
      "domain": "blog.naver.com",
@@ -893,22 +893,22 @@
      "responses": 8
     },
     {
-     "domain": "youtube.com",
-     "type": "social",
+     "domain": "hwahae.co.kr",
+     "type": "directory",
+     "responses": 8
+    },
+    {
+     "domain": "oliveyoung.co.kr",
+     "type": "shopping",
      "responses": 7
     },
     {
      "domain": "product.shopping.naver.com",
      "type": "shopping",
      "responses": 5
-    },
-    {
-     "domain": "oliveyoung.co.kr",
-     "type": "shopping",
-     "responses": 5
     }
    ]
   }
  },
- "fetched_at": "2026-12-20T22:15:41.342Z"
+ "fetched_at": "2026-12-28T10:32:41.018Z"
 }

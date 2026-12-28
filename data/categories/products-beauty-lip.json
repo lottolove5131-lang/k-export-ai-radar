@@ -560,10 +560,10 @@
  },
  "kr": {
   "edition": {
-   "week_start": "2026-12-20",
-   "previous_week": "2026-12-13",
-   "methodology_version": "7.2",
-   "total": 299
+   "week_start": "2026-12-27",
+   "previous_week": "2026-12-20",
+   "methodology_version": "7.3",
+   "total": 316
   },
   "top": [
    {
@@ -580,27 +580,27 @@
    },
    {
     "rank": 3,
-    "previous_rank": 4,
-    "name": "페리페라 잉크 무드 글로이 틴트",
-    "slug": "페리페라-잉크-무드-글로이-틴트"
-   },
-   {
-    "rank": 4,
-    "previous_rank": 3,
-    "name": "에뛰드 픽싱 틴트",
-    "slug": "에뛰드-픽싱-틴트"
-   },
-   {
-    "rank": 5,
-    "previous_rank": 6,
+    "previous_rank": 5,
     "name": "Romand",
     "slug": "romand"
    },
    {
-    "rank": 6,
-    "previous_rank": 5,
+    "rank": 4,
+    "previous_rank": 3,
+    "name": "페리페라 잉크 무드 글로이 틴트",
+    "slug": "페리페라-잉크-무드-글로이-틴트"
+   },
+   {
+    "rank": 5,
+    "previous_rank": 6,
     "name": "3CE",
     "slug": "3ce"
+   },
+   {
+    "rank": 6,
+    "previous_rank": 4,
+    "name": "에뛰드 픽싱 틴트",
+    "slug": "에뛰드-픽싱-틴트"
    },
    {
     "rank": 7,
@@ -610,49 +610,44 @@
    },
    {
     "rank": 8,
-    "previous_rank": 10,
+    "previous_rank": 8,
     "name": "헤라",
     "slug": "hera"
    },
    {
     "rank": 9,
-    "previous_rank": 8,
+    "previous_rank": 9,
     "name": "컬러그램 누디 블러 틴트",
     "slug": "컬러그램-누디-블러-틴트"
    },
    {
     "rank": 10,
-    "previous_rank": 9,
-    "name": "토리든 솔리드인 세라마이드 립 에센스",
-    "slug": "토리든-솔리드인-세라마이드-립-에센스"
+    "previous_rank": 11,
+    "name": "라네즈 립슬리핑마스크EX",
+    "slug": "라네즈-립슬리핑마스크ex"
    }
   ],
   "citations": {
-   "week_start": "2026-12-20",
+   "week_start": "2026-12-27",
    "types": [
     {
-     "type": "other",
+     "type": "directory",
      "responses": 13,
      "answers": 30
     },
     {
      "type": "shopping",
+     "responses": 13,
+     "answers": 30
+    },
+    {
+     "type": "other",
      "responses": 12,
      "answers": 30
     },
     {
-     "type": "directory",
-     "responses": 11,
-     "answers": 30
-    },
-    {
      "type": "portal",
-     "responses": 9,
-     "answers": 30
-    },
-    {
-     "type": "social",
-     "responses": 7,
+     "responses": 8,
      "answers": 30
     },
     {
@@ -661,8 +656,13 @@
      "answers": 30
     },
     {
-     "type": "reference",
-     "responses": 1,
+     "type": "social",
+     "responses": 4,
+     "answers": 30
+    },
+    {
+     "type": "community",
+     "responses": 2,
      "answers": 30
     }
    ],
@@ -670,11 +670,16 @@
     {
      "domain": "glowpick.com",
      "type": "directory",
-     "responses": 11
+     "responses": 12
     },
     {
      "domain": "blog.naver.com",
      "type": "portal",
+     "responses": 6
+    },
+    {
+     "domain": "oliveyoung.co.kr",
+     "type": "shopping",
      "responses": 6
     },
     {
@@ -683,22 +688,17 @@
      "responses": 5
     },
     {
+     "domain": "hwahae.co.kr",
+     "type": "directory",
+     "responses": 5
+    },
+    {
      "domain": "youtube.com",
      "type": "social",
-     "responses": 5
-    },
-    {
-     "domain": "harpersbazaar.co.kr",
-     "type": "media",
-     "responses": 5
-    },
-    {
-     "domain": "oliveyoung.co.kr",
-     "type": "shopping",
      "responses": 4
     }
    ]
   }
  },
- "fetched_at": "2026-12-20T21:55:49.998Z"
+ "fetched_at": "2026-12-28T10:33:11.922Z"
 }

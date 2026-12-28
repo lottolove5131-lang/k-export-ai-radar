@@ -66,7 +66,7 @@
 | Hurom | 소형 주방가전 |
 | IOPE | 세럼 및 앰플, 스킨케어 |
 | Jung Saem Mool | 베이스 메이크업 |
-| Kundal | 배스 및 바디케어 |
+| Kundal | 배스 및 바디케어, 헤어케어 |
 | Labo-H | 두피 및 탈모 케어 |
 | Lalasweet | 아이스크림 및 빙과 |
 | Lotte | 스낵 및 과자 |

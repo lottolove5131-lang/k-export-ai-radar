@@ -533,10 +533,10 @@
  },
  "kr": {
   "edition": {
-   "week_start": "2026-12-20",
-   "previous_week": "2026-12-13",
-   "methodology_version": "7.2",
-   "total": 445
+   "week_start": "2026-12-27",
+   "previous_week": "2026-12-20",
+   "methodology_version": "7.3",
+   "total": 439
   },
   "top": [
    {
@@ -547,27 +547,27 @@
    },
    {
     "rank": 2,
-    "previous_rank": 2,
-    "name": "일리윤 세라마이드 아토 로션",
-    "slug": "일리윤-세라마이드-아토-로션"
-   },
-   {
-    "rank": 3,
     "previous_rank": 3,
     "name": "아토팜 MLE 크림",
     "slug": "아토팜-mle-크림"
    },
    {
+    "rank": 3,
+    "previous_rank": 2,
+    "name": "일리윤 세라마이드 아토 로션",
+    "slug": "일리윤-세라마이드-아토-로션"
+   },
+   {
     "rank": 4,
     "previous_rank": 5,
-    "name": "Cetaphil Baby Daily Lotion",
-    "slug": "cetaphil-baby-daily-lotion"
+    "name": "아토팜 수딩 젤 로션",
+    "slug": "아토팜-수딩-젤-로션"
    },
    {
     "rank": 5,
     "previous_rank": 4,
-    "name": "아토팜 수딩 젤 로션",
-    "slug": "아토팜-수딩-젤-로션"
+    "name": "Cetaphil Baby Daily Lotion",
+    "slug": "cetaphil-baby-daily-lotion"
    },
    {
     "rank": 6,
@@ -577,35 +577,35 @@
    },
    {
     "rank": 7,
-    "previous_rank": 9,
-    "name": "그린핑거 야외놀이 워셔블 선크림",
-    "slug": "그린핑거-야외놀이-워셔블-선크림"
-   },
-   {
-    "rank": 8,
-    "previous_rank": 14,
+    "previous_rank": 8,
     "name": "아토팜 탑투토 워시",
     "slug": "아토팜-탑투토-워시"
    },
    {
-    "rank": 9,
-    "previous_rank": 10,
+    "rank": 8,
+    "previous_rank": 9,
     "name": "아토팜 이지워시 선스크린",
     "slug": "아토팜-이지워시-선스크린"
    },
    {
-    "rank": 10,
-    "previous_rank": 7,
+    "rank": 9,
+    "previous_rank": 10,
     "name": "그린핑거 자연보습 로션",
     "slug": "그린핑거-자연보습-로션"
+   },
+   {
+    "rank": 10,
+    "previous_rank": 7,
+    "name": "그린핑거 야외놀이 워셔블 선크림",
+    "slug": "그린핑거-야외놀이-워셔블-선크림"
    }
   ],
   "citations": {
-   "week_start": "2026-12-20",
+   "week_start": "2026-12-27",
    "types": [
     {
      "type": "other",
-     "responses": 27,
+     "responses": 28,
      "answers": 48
     },
     {
@@ -615,17 +615,17 @@
     },
     {
      "type": "portal",
-     "responses": 15,
+     "responses": 12,
      "answers": 48
     },
     {
      "type": "social",
-     "responses": 8,
+     "responses": 10,
      "answers": 48
     },
     {
      "type": "directory",
-     "responses": 7,
+     "responses": 10,
      "answers": 48
     },
     {
@@ -639,8 +639,13 @@
      "answers": 48
     },
     {
+     "type": "reference",
+     "responses": 2,
+     "answers": 48
+    },
+    {
      "type": "public",
-     "responses": 3,
+     "responses": 2,
      "answers": 48
     }
    ],
@@ -648,7 +653,12 @@
     {
      "domain": "blog.naver.com",
      "type": "portal",
-     "responses": 13
+     "responses": 11
+    },
+    {
+     "domain": "youtube.com",
+     "type": "social",
+     "responses": 10
     },
     {
      "domain": "product.shopping.naver.com",
@@ -656,27 +666,22 @@
      "responses": 8
     },
     {
-     "domain": "youtube.com",
-     "type": "social",
-     "responses": 8
+     "domain": "momq.co.kr",
+     "type": "other",
+     "responses": 6
     },
     {
-     "domain": "glowpick.com",
+     "domain": "hwahae.co.kr",
      "type": "directory",
      "responses": 5
     },
     {
-     "domain": "display.cjonstyle.com",
+     "domain": "shopping.google.com",
      "type": "shopping",
-     "responses": 5
-    },
-    {
-     "domain": "news.jkn.co.kr",
-     "type": "media",
      "responses": 4
     }
    ]
   }
  },
- "fetched_at": "2026-12-20T21:59:27.802Z"
+ "fetched_at": "2026-12-28T10:35:04.077Z"
 }

@@ -724,10 +724,10 @@
  },
  "kr": {
   "edition": {
-   "week_start": "2026-12-20",
-   "previous_week": "2026-12-13",
-   "methodology_version": "7.2",
-   "total": 306
+   "week_start": "2026-12-27",
+   "previous_week": "2026-12-20",
+   "methodology_version": "7.3",
+   "total": 309
   },
   "top": [
    {
@@ -738,70 +738,70 @@
    },
    {
     "rank": 2,
+    "previous_rank": 3,
+    "name": "갤럭시탭 S10 FE",
+    "slug": "갤럭시탭-s10-fe"
+   },
+   {
+    "rank": 3,
+    "previous_rank": 4,
+    "name": "삼성 갤럭시 A37",
+    "slug": "삼성-갤럭시-a37"
+   },
+   {
+    "rank": 4,
     "previous_rank": 2,
     "name": "애플 아이폰 18 프로 맥스",
     "slug": "애플-아이폰-18-프로-맥스"
    },
    {
-    "rank": 3,
-    "previous_rank": 4,
-    "name": "갤럭시탭 S10 FE",
-    "slug": "갤럭시탭-s10-fe"
-   },
-   {
-    "rank": 4,
-    "previous_rank": 3,
-    "name": "삼성 갤럭시 A37",
-    "slug": "삼성-갤럭시-a37"
-   },
-   {
     "rank": 5,
+    "previous_rank": 7,
+    "name": "Z 폴드8",
+    "slug": "z-폴드8"
+   },
+   {
+    "rank": 6,
     "previous_rank": 5,
     "name": "삼성 갤럭시 A17",
     "slug": "삼성-갤럭시-a17"
    },
    {
-    "rank": 6,
-    "previous_rank": 9,
+    "rank": 7,
+    "previous_rank": 6,
     "name": "iPhone 18 Pro",
     "slug": "iphone-18-pro"
    },
    {
-    "rank": 7,
-    "previous_rank": 6,
-    "name": "Z 폴드8",
-    "slug": "z-폴드8"
-   },
-   {
     "rank": 8,
-    "previous_rank": 7,
+    "previous_rank": 8,
     "name": "갤럭시 Z플립8",
     "slug": "갤럭시-z플립8"
    },
    {
     "rank": 9,
     "previous_rank": 10,
-    "name": "삼성 갤럭시 Z 폴드 8 울트라",
-    "slug": "삼성-갤럭시-z-폴드-8-울트라"
+    "name": "갤럭시 탭 S10 라이트",
+    "slug": "갤럭시-탭-s10-라이트"
    },
    {
     "rank": 10,
-    "previous_rank": 11,
-    "name": "갤럭시 탭 S10 라이트",
-    "slug": "갤럭시-탭-s10-라이트"
+    "previous_rank": 9,
+    "name": "삼성 갤럭시 Z 폴드 8 울트라",
+    "slug": "삼성-갤럭시-z-폴드-8-울트라"
    }
   ],
   "citations": {
-   "week_start": "2026-12-20",
+   "week_start": "2026-12-27",
    "types": [
     {
      "type": "other",
-     "responses": 32,
+     "responses": 33,
      "answers": 42
     },
     {
      "type": "portal",
-     "responses": 15,
+     "responses": 16,
      "answers": 42
     },
     {
@@ -810,18 +810,18 @@
      "answers": 42
     },
     {
+     "type": "community",
+     "responses": 9,
+     "answers": 42
+    },
+    {
      "type": "shopping",
-     "responses": 10,
+     "responses": 9,
      "answers": 42
     },
     {
      "type": "media",
      "responses": 9,
-     "answers": 42
-    },
-    {
-     "type": "community",
-     "responses": 6,
      "answers": 42
     },
     {
@@ -834,7 +834,7 @@
     {
      "domain": "blog.naver.com",
      "type": "portal",
-     "responses": 11
+     "responses": 12
     },
     {
      "domain": "youtube.com",
@@ -854,15 +854,15 @@
     {
      "domain": "samsung.com",
      "type": "other",
-     "responses": 7
+     "responses": 6
     },
     {
-     "domain": "apple.com",
+     "domain": "nosearch.com",
      "type": "other",
-     "responses": 4
+     "responses": 6
     }
    ]
   }
  },
- "fetched_at": "2026-12-20T21:57:42.282Z"
+ "fetched_at": "2026-12-28T10:34:11.325Z"
 }

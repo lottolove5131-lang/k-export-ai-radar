@@ -520,10 +520,10 @@
  },
  "kr": {
   "edition": {
-   "week_start": "2026-12-20",
-   "previous_week": "2026-12-13",
-   "methodology_version": "7.2",
-   "total": 281
+   "week_start": "2026-12-27",
+   "previous_week": "2026-12-20",
+   "methodology_version": "7.3",
+   "total": 268
   },
   "top": [
    {
@@ -540,79 +540,79 @@
    },
    {
     "rank": 3,
+    "previous_rank": 4,
+    "name": "토리든 다이브인 저분자 히알루론산 수딩 크림",
+    "slug": "토리든-다이브인-저분자-히알루론산-수딩-크림"
+   },
+   {
+    "rank": 4,
+    "previous_rank": 7,
+    "name": "닥터지 레드 블레미쉬 클리어 수딩 크림",
+    "slug": "닥터지-레드-블레미쉬-클리어-수딩-크림"
+   },
+   {
+    "rank": 5,
     "previous_rank": 3,
     "name": "에스네이처 아쿠아 오아시스 수분 젤크림",
     "slug": "에스네이처-아쿠아-오아시스-수분-젤크림"
    },
    {
-    "rank": 4,
-    "previous_rank": 6,
-    "name": "토리든 다이브인 저분자 히알루론산 수딩 크림",
-    "slug": "토리든-다이브인-저분자-히알루론산-수딩-크림"
-   },
-   {
-    "rank": 5,
-    "previous_rank": 8,
-    "name": "라로슈포제 시카플라스트 밤 B5+",
-    "slug": "라로슈포제-시카플라스트-밤-b5"
-   },
-   {
     "rank": 6,
-    "previous_rank": 5,
+    "previous_rank": 11,
+    "name": "에스네이처 아쿠아 스쿠알란 수분크림",
+    "slug": "에스네이처-아쿠아-스쿠알란-수분크림"
+   },
+   {
+    "rank": 7,
+    "previous_rank": 6,
     "name": "바이오힐 보 프로바이오덤 3D 리프팅 크림",
     "slug": "바이오힐-보-프로바이오덤-3d-리프팅-크림"
    },
    {
-    "rank": 7,
-    "previous_rank": 9,
-    "name": "닥터지 레드 블레미쉬 클리어 수딩 크림",
-    "slug": "닥터지-레드-블레미쉬-클리어-수딩-크림"
-   },
-   {
     "rank": 8,
-    "previous_rank": 7,
+    "previous_rank": 8,
     "name": "설화수 탄력크림 EX",
     "slug": "설화수-탄력크림-ex"
    },
    {
     "rank": 9,
-    "previous_rank": 4,
+    "previous_rank": 9,
     "name": "피지오겔 DMT 페이셜 크림",
     "slug": "피지오겔-dmt-페이셜-크림"
    },
    {
     "rank": 10,
-    "previous_rank": 10,
-    "name": "토니모리 원더 아쿠아 수분크림",
-    "slug": "토니모리-원더-아쿠아-수분크림"
+    "previous_rank": 5,
+    "name": "라로슈포제 시카플라스트 밤 B5+",
+    "slug": "라로슈포제-시카플라스트-밤-b5"
    }
   ],
   "citations": {
-   "week_start": "2026-12-20",
+   "week_start": "2026-12-27",
    "types": [
     {
      "type": "other",
-     "responses": 24,
-     "answers": 36
-    },
-    {
-     "type": "directory",
-     "responses": 14,
+     "responses": 19,
      "answers": 36
     },
     {
      "type": "shopping",
-     "responses": 14,
+     "responses": 17,
+     "answers": 36
+    },
+    {
+     "type": "directory",
+     "responses": 15,
      "answers": 36
     },
     {
      "type": "portal",
-     "responses": 13,
+     "responses": 9,
      "answers": 36
     },
     {
      "type": "social",
-     "responses": 6,
+     "responses": 8,
      "answers": 36
     },
     {
@@ -622,7 +622,7 @@
     },
     {
      "type": "media",
-     "responses": 3,
+     "responses": 4,
      "answers": 36
     },
     {
@@ -635,17 +635,17 @@
     {
      "domain": "glowpick.com",
      "type": "directory",
-     "responses": 11
+     "responses": 13
     },
     {
      "domain": "blog.naver.com",
      "type": "portal",
-     "responses": 9
+     "responses": 8
     },
     {
-     "domain": "unpa.me",
-     "type": "other",
-     "responses": 7
+     "domain": "youtube.com",
+     "type": "social",
+     "responses": 8
     },
     {
      "domain": "product.shopping.naver.com",
@@ -653,17 +653,17 @@
      "responses": 6
     },
     {
-     "domain": "youtube.com",
-     "type": "social",
+     "domain": "oliveyoung.co.kr",
+     "type": "shopping",
      "responses": 6
     },
     {
-     "domain": "hwahae.co.kr",
-     "type": "directory",
-     "responses": 5
+     "domain": "unpa.me",
+     "type": "other",
+     "responses": 6
     }
    ]
   }
  },
- "fetched_at": "2026-12-20T21:55:14.807Z"
+ "fetched_at": "2026-12-28T10:32:54.258Z"
 }

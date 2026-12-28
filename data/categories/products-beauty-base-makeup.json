@@ -512,10 +512,10 @@
  },
  "kr": {
   "edition": {
-   "week_start": "2026-12-20",
-   "previous_week": "2026-12-13",
-   "methodology_version": "7.2",
-   "total": 263
+   "week_start": "2026-12-27",
+   "previous_week": "2026-12-20",
+   "methodology_version": "7.3",
+   "total": 272
   },
   "top": [
    {
@@ -550,46 +550,46 @@
    },
    {
     "rank": 6,
-    "previous_rank": 8,
+    "previous_rank": 6,
     "name": "어반디케이 올 나이터 메이크업 세팅 픽서",
     "slug": "어반디케이-올-나이터-메이크업-세팅-픽서"
    },
    {
     "rank": 7,
-    "previous_rank": 6,
+    "previous_rank": 7,
     "name": "스킨푸드 연어 다크서클 컨실러",
     "slug": "스킨푸드-연어-다크서클-컨실러"
    },
    {
     "rank": 8,
-    "previous_rank": 9,
+    "previous_rank": 8,
     "name": "에스쁘아 프로 테일러 비글로우 볼륨 쿠션",
     "slug": "에스쁘아-프로-테일러-비글로우-볼륨-쿠션"
    },
    {
     "rank": 9,
-    "previous_rank": 11,
-    "name": "So Natural All Day Tight Makeup Fixer",
-    "slug": "so-natural-all-day-tight-makeup-fixer"
+    "previous_rank": 12,
+    "name": "So Natural All Day Tight Makeup Setting Fixer",
+    "slug": "so-natural-all-day-tight-makeup-setting-fixer"
    },
    {
     "rank": 10,
-    "previous_rank": 10,
-    "name": "더샘 커버 퍼펙션 트리플 팟 컨실러",
-    "slug": "더샘-커버-퍼펙션-트리플-팟-컨실러"
+    "previous_rank": 11,
+    "name": "쏘내추럴 워터 글로우 타입",
+    "slug": "쏘내추럴-워터-글로우-타입"
    }
   ],
   "citations": {
-   "week_start": "2026-12-20",
+   "week_start": "2026-12-27",
    "types": [
     {
      "type": "other",
-     "responses": 22,
+     "responses": 20,
      "answers": 36
     },
     {
      "type": "shopping",
-     "responses": 16,
+     "responses": 18,
      "answers": 36
     },
     {
@@ -604,17 +604,17 @@
     },
     {
      "type": "social",
-     "responses": 9,
+     "responses": 11,
      "answers": 36
     },
     {
      "type": "community",
-     "responses": 4,
+     "responses": 6,
      "answers": 36
     },
     {
      "type": "media",
-     "responses": 1,
+     "responses": 2,
      "answers": 36
     }
    ],
@@ -627,17 +627,12 @@
     {
      "domain": "blog.naver.com",
      "type": "portal",
-     "responses": 10
-    },
-    {
-     "domain": "unpa.me",
-     "type": "other",
-     "responses": 9
+     "responses": 11
     },
     {
      "domain": "youtube.com",
      "type": "social",
-     "responses": 7
+     "responses": 10
     },
     {
      "domain": "product.shopping.naver.com",
@@ -645,12 +640,17 @@
      "responses": 6
     },
     {
-     "domain": "oliveyoung.co.kr",
-     "type": "shopping",
+     "domain": "hwahae.co.kr",
+     "type": "directory",
+     "responses": 6
+    },
+    {
+     "domain": "reddit.com",
+     "type": "community",
      "responses": 6
     }
    ]
   }
  },
- "fetched_at": "2026-12-20T21:55:21.422Z"
+ "fetched_at": "2026-12-28T10:33:00.843Z"
 }

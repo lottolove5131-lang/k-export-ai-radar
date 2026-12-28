@@ -557,10 +557,10 @@
  },
  "kr": {
   "edition": {
-   "week_start": "2026-12-20",
-   "previous_week": "2026-12-13",
-   "methodology_version": "7.2",
-   "total": 298
+   "week_start": "2026-12-27",
+   "previous_week": "2026-12-20",
+   "methodology_version": "7.3",
+   "total": 302
   },
   "top": [
    {
@@ -578,14 +578,14 @@
    {
     "rank": 3,
     "previous_rank": 4,
-    "name": "소니 WH-1000XM6",
-    "slug": "소니-wh-1000xm6"
+    "name": "Sony WF-1000XM6",
+    "slug": "sony-wf-1000xm6-2"
    },
    {
     "rank": 4,
     "previous_rank": 3,
-    "name": "Sony WF-1000XM6",
-    "slug": "sony-wf-1000xm6-2"
+    "name": "소니 WH-1000XM6",
+    "slug": "소니-wh-1000xm6"
    },
    {
     "rank": 5,
@@ -595,46 +595,56 @@
    },
    {
     "rank": 6,
-    "previous_rank": 7,
+    "previous_rank": 6,
     "name": "샥즈 오픈런 프로 2",
     "slug": "샥즈-오픈런-프로-2"
    },
    {
     "rank": 7,
-    "previous_rank": 6,
+    "previous_rank": 7,
     "name": "Bose QuietComfort Ultra Earbuds (2nd Gen)",
     "slug": "bose-quietcomfort-ultra-earbuds-2nd-gen-2"
    },
    {
     "rank": 8,
+    "previous_rank": 12,
+    "name": "Sony WF-1000XM5",
+    "slug": "sony-wf-1000xm5-2"
+   },
+   {
+    "rank": 9,
     "previous_rank": 8,
     "name": "Sennheiser HD 800 S",
     "slug": "sennheiser-hd-800-s-2"
    },
    {
-    "rank": 9,
-    "previous_rank": 11,
-    "name": "앤커 P31i",
-    "slug": "앤커-p31i"
-   },
-   {
     "rank": 10,
-    "previous_rank": 10,
-    "name": "AirPods Max 2",
-    "slug": "airpods-max-2"
+    "previous_rank": 14,
+    "name": "QCY HT08",
+    "slug": "qcy-ht08"
    }
   ],
   "citations": {
-   "week_start": "2026-12-20",
+   "week_start": "2026-12-27",
    "types": [
     {
      "type": "other",
-     "responses": 22,
+     "responses": 28,
      "answers": 36
     },
     {
      "type": "portal",
-     "responses": 16,
+     "responses": 18,
+     "answers": 36
+    },
+    {
+     "type": "media",
+     "responses": 12,
+     "answers": 36
+    },
+    {
+     "type": "social",
+     "responses": 10,
      "answers": 36
     },
     {
@@ -643,35 +653,30 @@
      "answers": 36
     },
     {
-     "type": "media",
-     "responses": 7,
+     "type": "community",
+     "responses": 8,
      "answers": 36
     },
     {
-     "type": "social",
-     "responses": 6,
+     "type": "reference",
+     "responses": 2,
      "answers": 36
     }
    ],
    "domains": [
+    {
+     "domain": "youtube.com",
+     "type": "social",
+     "responses": 10
+    },
     {
      "domain": "blog.naver.com",
      "type": "portal",
      "responses": 9
     },
     {
-     "domain": "rtings.com",
-     "type": "other",
-     "responses": 7
-    },
-    {
      "domain": "product.shopping.naver.com",
      "type": "shopping",
-     "responses": 6
-    },
-    {
-     "domain": "youtube.com",
-     "type": "social",
      "responses": 6
     },
     {
@@ -680,12 +685,17 @@
      "responses": 6
     },
     {
-     "domain": "whathifi.com",
+     "domain": "nosearch.com",
      "type": "other",
-     "responses": 5
+     "responses": 6
+    },
+    {
+     "domain": "rtings.com",
+     "type": "other",
+     "responses": 6
     }
    ]
   }
  },
- "fetched_at": "2026-12-20T21:58:10.863Z"
+ "fetched_at": "2026-12-28T10:34:22.264Z"
 }

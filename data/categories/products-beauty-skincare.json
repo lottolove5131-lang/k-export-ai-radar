@@ -606,10 +606,10 @@
  },
  "kr": {
   "edition": {
-   "week_start": "2026-12-20",
-   "previous_week": "2026-12-13",
-   "methodology_version": "7.2",
-   "total": 285
+   "week_start": "2026-12-27",
+   "previous_week": "2026-12-20",
+   "methodology_version": "7.3",
+   "total": 267
   },
   "top": [
    {
@@ -632,25 +632,25 @@
    },
    {
     "rank": 4,
-    "previous_rank": 5,
+    "previous_rank": 4,
     "name": "Dr.G",
     "slug": "dr-g"
    },
    {
     "rank": 5,
-    "previous_rank": 4,
+    "previous_rank": 5,
     "name": "설화수",
     "slug": "설화수"
    },
    {
     "rank": 6,
-    "previous_rank": 7,
+    "previous_rank": 6,
     "name": "IOPE",
     "slug": "iope"
    },
    {
     "rank": 7,
-    "previous_rank": 6,
+    "previous_rank": 7,
     "name": "Aestura Atobarrier 365 Cream",
     "slug": "aestura-atobarrier-365-cream-2"
    },
@@ -662,42 +662,42 @@
    },
    {
     "rank": 9,
-    "previous_rank": 12,
-    "name": "La Roche-Posay",
-    "slug": "la-roche-posay-2"
+    "previous_rank": 10,
+    "name": "일리윤 세라마이드 아토 로션",
+    "slug": "일리윤-세라마이드-아토-로션"
    },
    {
     "rank": 10,
-    "previous_rank": 13,
-    "name": "일리윤 세라마이드 아토 로션",
-    "slug": "일리윤-세라마이드-아토-로션"
+    "previous_rank": 11,
+    "name": "일리윤 세라마이드 아토 집중 크림",
+    "slug": "일리윤-세라마이드-아토-집중-크림"
    }
   ],
   "citations": {
-   "week_start": "2026-12-20",
+   "week_start": "2026-12-27",
    "types": [
     {
      "type": "other",
-     "responses": 18,
-     "answers": 30
-    },
-    {
-     "type": "portal",
-     "responses": 14,
-     "answers": 30
-    },
-    {
-     "type": "shopping",
-     "responses": 13,
-     "answers": 30
-    },
-    {
-     "type": "social",
-     "responses": 7,
+     "responses": 16,
      "answers": 30
     },
     {
      "type": "directory",
+     "responses": 12,
+     "answers": 30
+    },
+    {
+     "type": "shopping",
+     "responses": 12,
+     "answers": 30
+    },
+    {
+     "type": "portal",
+     "responses": 11,
+     "answers": 30
+    },
+    {
+     "type": "social",
      "responses": 7,
      "answers": 30
     },
@@ -708,16 +708,16 @@
     },
     {
      "type": "community",
-     "responses": 3,
-     "answers": 30
-    },
-    {
-     "type": "reference",
-     "responses": 1,
+     "responses": 2,
      "answers": 30
     }
    ],
    "domains": [
+    {
+     "domain": "hwahae.co.kr",
+     "type": "directory",
+     "responses": 12
+    },
     {
      "domain": "blog.naver.com",
      "type": "portal",
@@ -726,7 +726,7 @@
     {
      "domain": "oliveyoung.co.kr",
      "type": "shopping",
-     "responses": 8
+     "responses": 7
     },
     {
      "domain": "youtube.com",
@@ -734,7 +734,7 @@
      "responses": 7
     },
     {
-     "domain": "hwahae.co.kr",
+     "domain": "glowpick.com",
      "type": "directory",
      "responses": 6
     },
@@ -742,14 +742,9 @@
      "domain": "product.shopping.naver.com",
      "type": "shopping",
      "responses": 5
-    },
-    {
-     "domain": "glowpick.com",
-     "type": "directory",
-     "responses": 4
     }
    ]
   }
  },
- "fetched_at": "2026-12-20T21:54:41.904Z"
+ "fetched_at": "2026-12-28T10:32:36.745Z"
 }

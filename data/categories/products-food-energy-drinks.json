@@ -525,10 +525,10 @@
  },
  "kr": {
   "edition": {
-   "week_start": "2026-12-20",
-   "previous_week": "2026-12-13",
-   "methodology_version": "7.2",
-   "total": 334
+   "week_start": "2026-12-27",
+   "previous_week": "2026-12-20",
+   "methodology_version": "7.3",
+   "total": 321
   },
   "top": [
    {
@@ -563,46 +563,46 @@
    },
    {
     "rank": 6,
-    "previous_rank": 6,
-    "name": "핫식스",
-    "slug": "핫식스"
-   },
-   {
-    "rank": 7,
-    "previous_rank": 8,
+    "previous_rank": 7,
     "name": "포카리스웨트",
     "slug": "포카리스웨트"
    },
    {
-    "rank": 8,
-    "previous_rank": 7,
+    "rank": 7,
+    "previous_rank": 8,
     "name": "Powerade",
     "slug": "powerade-2"
    },
    {
-    "rank": 9,
+    "rank": 8,
     "previous_rank": 9,
     "name": "몬스터",
     "slug": "몬스터"
    },
    {
-    "rank": 10,
+    "rank": 9,
     "previous_rank": 10,
     "name": "Gatorade",
     "slug": "gatorade-2"
+   },
+   {
+    "rank": 10,
+    "previous_rank": 6,
+    "name": "핫식스",
+    "slug": "핫식스"
    }
   ],
   "citations": {
-   "week_start": "2026-12-20",
+   "week_start": "2026-12-27",
    "types": [
     {
      "type": "other",
-     "responses": 31,
+     "responses": 34,
      "answers": 48
     },
     {
      "type": "portal",
-     "responses": 20,
+     "responses": 18,
      "answers": 48
     },
     {
@@ -612,22 +612,22 @@
     },
     {
      "type": "social",
-     "responses": 11,
+     "responses": 13,
      "answers": 48
     },
     {
      "type": "media",
-     "responses": 11,
-     "answers": 48
-    },
-    {
-     "type": "community",
      "responses": 9,
      "answers": 48
     },
     {
      "type": "reference",
-     "responses": 7,
+     "responses": 9,
+     "answers": 48
+    },
+    {
+     "type": "community",
+     "responses": 8,
      "answers": 48
     },
     {
@@ -637,7 +637,7 @@
     },
     {
      "type": "directory",
-     "responses": 4,
+     "responses": 3,
      "answers": 48
     }
    ],
@@ -650,7 +650,7 @@
     {
      "domain": "youtube.com",
      "type": "social",
-     "responses": 11
+     "responses": 13
     },
     {
      "domain": "product.shopping.naver.com",
@@ -660,20 +660,20 @@
     {
      "domain": "namu.wiki",
      "type": "reference",
-     "responses": 5
+     "responses": 6
     },
     {
-     "domain": "a-ha.io",
-     "type": "community",
+     "domain": "search.11st.co.kr",
+     "type": "shopping",
      "responses": 4
     },
     {
-     "domain": "ckadu.com",
+     "domain": "food.daily.co.kr",
      "type": "other",
      "responses": 4
     }
    ]
   }
  },
- "fetched_at": "2026-12-20T21:57:04.819Z"
+ "fetched_at": "2026-12-28T10:33:51.483Z"
 }

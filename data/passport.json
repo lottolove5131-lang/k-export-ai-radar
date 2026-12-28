@@ -618,7 +618,8 @@
    "listed": 422,
    "brands": {
     "Dashu": null,
-    "Mise en Scene": null
+    "Mise en Scene": null,
+    "Kundal": null
    }
   },
   "products-beauty-scalp": {
@@ -986,5 +987,5 @@
    }
   }
  },
- "fetched_at": "2026-12-21T21:51:00.655Z"
+ "fetched_at": "2026-12-28T10:35:13.534Z"
 }

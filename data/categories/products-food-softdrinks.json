@@ -528,10 +528,10 @@
  },
  "kr": {
   "edition": {
-   "week_start": "2026-12-20",
-   "previous_week": "2026-12-13",
-   "methodology_version": "7.2",
-   "total": 461
+   "week_start": "2026-12-27",
+   "previous_week": "2026-12-20",
+   "methodology_version": "7.3",
+   "total": 435
   },
   "top": [
    {
@@ -542,25 +542,25 @@
    },
    {
     "rank": 2,
-    "previous_rank": 3,
+    "previous_rank": 2,
     "name": "펩시 제로슈거 라임향",
     "slug": "펩시-제로슈거-라임향"
    },
    {
     "rank": 3,
-    "previous_rank": 2,
+    "previous_rank": 3,
     "name": "빅토리아",
     "slug": "빅토리아"
    },
    {
     "rank": 4,
-    "previous_rank": 5,
+    "previous_rank": 4,
     "name": "초정탄산수",
     "slug": "초정탄산수"
    },
    {
     "rank": 5,
-    "previous_rank": 4,
+    "previous_rank": 5,
     "name": "싱하 소다워터",
     "slug": "싱하-소다워터"
    },
@@ -578,59 +578,54 @@
    },
    {
     "rank": 8,
-    "previous_rank": 8,
-    "name": "칠성사이다 제로",
-    "slug": "칠성사이다-제로"
+    "previous_rank": 10,
+    "name": "노브랜드",
+    "slug": "노브랜드"
    },
    {
     "rank": 9,
-    "previous_rank": 17,
+    "previous_rank": 9,
     "name": "닥터페퍼",
     "slug": "닥터페퍼"
    },
    {
     "rank": 10,
-    "previous_rank": 13,
-    "name": "노브랜드",
-    "slug": "노브랜드"
+    "previous_rank": 11,
+    "name": "밀키스 제로",
+    "slug": "밀키스-제로"
    }
   ],
   "citations": {
-   "week_start": "2026-12-20",
+   "week_start": "2026-12-27",
    "types": [
     {
      "type": "other",
-     "responses": 29,
+     "responses": 27,
      "answers": 48
     },
     {
      "type": "shopping",
-     "responses": 20,
+     "responses": 22,
      "answers": 48
     },
     {
      "type": "portal",
-     "responses": 13,
-     "answers": 48
-    },
-    {
-     "type": "community",
-     "responses": 11,
-     "answers": 48
-    },
-    {
-     "type": "media",
-     "responses": 10,
+     "responses": 14,
      "answers": 48
     },
     {
      "type": "social",
+     "responses": 9,
+     "answers": 48
+    },
+    {
+     "type": "community",
      "responses": 7,
      "answers": 48
     },
     {
-     "type": "directory",
-     "responses": 2,
+     "type": "media",
+     "responses": 7,
      "answers": 48
     },
     {
@@ -643,6 +638,11 @@
     {
      "domain": "blog.naver.com",
      "type": "portal",
+     "responses": 9
+    },
+    {
+     "domain": "youtube.com",
+     "type": "social",
      "responses": 8
     },
     {
@@ -651,27 +651,22 @@
      "responses": 7
     },
     {
-     "domain": "youtube.com",
-     "type": "social",
-     "responses": 6
-    },
-    {
      "domain": "genrank.com",
      "type": "other",
-     "responses": 6
-    },
-    {
-     "domain": "a-ha.io",
-     "type": "community",
-     "responses": 6
+     "responses": 7
     },
     {
      "domain": "news.jkn.co.kr",
      "type": "media",
      "responses": 5
+    },
+    {
+     "domain": "a-ha.io",
+     "type": "community",
+     "responses": 4
     }
    ]
   }
  },
- "fetched_at": "2026-12-20T21:57:02.693Z"
+ "fetched_at": "2026-12-28T10:33:49.241Z"
 }

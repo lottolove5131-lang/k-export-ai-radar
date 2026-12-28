@@ -528,10 +528,10 @@
  },
  "kr": {
   "edition": {
-   "week_start": "2026-12-20",
-   "previous_week": "2026-12-13",
-   "methodology_version": "7.2",
-   "total": 721
+   "week_start": "2026-12-27",
+   "previous_week": "2026-12-20",
+   "methodology_version": "7.3",
+   "total": 712
   },
   "top": [
    {
@@ -548,130 +548,130 @@
    },
    {
     "rank": 3,
-    "previous_rank": 7,
-    "name": "포카칩",
-    "slug": "포카칩"
-   },
-   {
-    "rank": 4,
-    "previous_rank": 5,
+    "previous_rank": 4,
     "name": "Orion Pocachip Original",
     "slug": "orion-pocachip-original"
    },
    {
+    "rank": 4,
+    "previous_rank": 3,
+    "name": "포카칩",
+    "slug": "포카칩"
+   },
+   {
     "rank": 5,
-    "previous_rank": 4,
+    "previous_rank": 5,
     "name": "프롬잇 프로틴칩",
     "slug": "프롬잇-프로틴칩"
    },
    {
     "rank": 6,
-    "previous_rank": 3,
+    "previous_rank": 6,
     "name": "초코하임",
     "slug": "초코하임"
    },
    {
     "rank": 7,
-    "previous_rank": 6,
-    "name": "허니버터칩",
-    "slug": "허니버터칩"
-   },
-   {
-    "rank": 8,
-    "previous_rank": 8,
-    "name": "쿠크다스",
-    "slug": "쿠크다스"
-   },
-   {
-    "rank": 9,
-    "previous_rank": 13,
+    "previous_rank": 9,
     "name": "포테이토 크리스프",
     "slug": "포테이토-크리스프"
    },
    {
+    "rank": 8,
+    "previous_rank": 13,
+    "name": "오리온 비쵸비 딸기맛",
+    "slug": "오리온-비쵸비-딸기맛"
+   },
+   {
+    "rank": 9,
+    "previous_rank": 17,
+    "name": "닥터유 (Doctor You) 브랜드",
+    "slug": "닥터유-doctor-you-브랜드"
+   },
+   {
     "rank": 10,
-    "previous_rank": 9,
-    "name": "오징어땅콩",
-    "slug": "오징어땅콩"
+    "previous_rank": 8,
+    "name": "쿠크다스",
+    "slug": "쿠크다스"
    }
   ],
   "citations": {
-   "week_start": "2026-12-20",
+   "week_start": "2026-12-27",
    "types": [
     {
      "type": "other",
      "responses": 30,
-     "answers": 48
+     "answers": 66
     },
     {
      "type": "portal",
-     "responses": 17,
-     "answers": 48
+     "responses": 23,
+     "answers": 66
     },
     {
      "type": "shopping",
-     "responses": 13,
-     "answers": 48
-    },
-    {
-     "type": "community",
-     "responses": 12,
-     "answers": 48
+     "responses": 23,
+     "answers": 66
     },
     {
      "type": "social",
-     "responses": 8,
-     "answers": 48
+     "responses": 16,
+     "answers": 66
     },
     {
      "type": "media",
-     "responses": 7,
-     "answers": 48
+     "responses": 12,
+     "answers": 66
     },
     {
-     "type": "reference",
-     "responses": 2,
-     "answers": 48
+     "type": "community",
+     "responses": 11,
+     "answers": 66
     },
     {
      "type": "directory",
-     "responses": 1,
-     "answers": 48
+     "responses": 3,
+     "answers": 66
+    },
+    {
+     "type": "reference",
+     "responses": 3,
+     "answers": 66
     }
    ],
    "domains": [
     {
      "domain": "blog.naver.com",
      "type": "portal",
-     "responses": 12
-    },
-    {
-     "domain": "a-ha.io",
-     "type": "community",
-     "responses": 10
-    },
-    {
-     "domain": "product.shopping.naver.com",
-     "type": "shopping",
-     "responses": 8
+     "responses": 18
     },
     {
      "domain": "youtube.com",
      "type": "social",
-     "responses": 7
+     "responses": 15
+    },
+    {
+     "domain": "product.shopping.naver.com",
+     "type": "shopping",
+     "responses": 11
+    },
+    {
+     "domain": "a-ha.io",
+     "type": "community",
+     "responses": 8
+    },
+    {
+     "domain": "emart.ssg.com",
+     "type": "shopping",
+     "responses": 5
     },
     {
      "domain": "food.daily.co.kr",
      "type": "other",
      "responses": 5
-    },
-    {
-     "domain": "genrank.com",
-     "type": "other",
-     "responses": 3
     }
    ]
   }
  },
- "fetched_at": "2026-12-20T21:56:27.603Z"
+ "fetched_at": "2026-12-28T10:33:31.669Z"
 }

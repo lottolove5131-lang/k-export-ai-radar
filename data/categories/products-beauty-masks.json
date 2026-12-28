@@ -765,10 +765,10 @@
  },
  "kr": {
   "edition": {
-   "week_start": "2026-12-20",
-   "previous_week": "2026-12-13",
-   "methodology_version": "7.2",
-   "total": 299
+   "week_start": "2026-12-27",
+   "previous_week": "2026-12-20",
+   "methodology_version": "7.3",
+   "total": 278
   },
   "top": [
    {
@@ -779,19 +779,19 @@
    },
    {
     "rank": 2,
-    "previous_rank": 4,
-    "name": "라네즈 워터 슬리핑 마스크",
-    "slug": "라네즈-워터-슬리핑-마스크"
-   },
-   {
-    "rank": 3,
     "previous_rank": 3,
     "name": "이니스프리 수퍼 화산송이 모공 마스크",
     "slug": "이니스프리-수퍼-화산송이-모공-마스크"
    },
    {
-    "rank": 4,
+    "rank": 3,
     "previous_rank": 2,
+    "name": "라네즈 워터 슬리핑 마스크",
+    "slug": "라네즈-워터-슬리핑-마스크"
+   },
+   {
+    "rank": 4,
+    "previous_rank": 4,
     "name": "메디힐 티트리 에센셜 마스크",
     "slug": "메디힐-티트리-에센셜-마스크"
    },
@@ -809,40 +809,40 @@
    },
    {
     "rank": 7,
-    "previous_rank": 11,
-    "name": "아비브 약산성 pH 시트 마스크 어성초 핏",
-    "slug": "아비브-약산성-ph-시트-마스크-어성초-핏"
-   },
-   {
-    "rank": 8,
-    "previous_rank": 7,
+    "previous_rank": 8,
     "name": "달빛유자 수면팩",
     "slug": "달빛유자-수면팩"
    },
    {
+    "rank": 8,
+    "previous_rank": 7,
+    "name": "아비브 약산성 pH 시트 마스크 어성초 핏",
+    "slug": "아비브-약산성-ph-시트-마스크-어성초-핏"
+   },
+   {
     "rank": 9,
-    "previous_rank": 8,
-    "name": "스파 릴리프 비 프로즌 빙하토 모공팩",
-    "slug": "스파-릴리프-비-프로즌-빙하토-모공팩"
+    "previous_rank": 11,
+    "name": "메디힐 에센셜 마스크",
+    "slug": "메디힐-에센셜-마스크"
    },
    {
     "rank": 10,
-    "previous_rank": 41,
+    "previous_rank": 10,
     "name": "메디힐 마데카소사이드 에센셜 마스크",
     "slug": "메디힐-마데카소사이드-에센셜-마스크"
    }
   ],
   "citations": {
-   "week_start": "2026-12-20",
+   "week_start": "2026-12-27",
    "types": [
     {
      "type": "other",
-     "responses": 13,
+     "responses": 17,
      "answers": 30
     },
     {
      "type": "shopping",
-     "responses": 12,
+     "responses": 13,
      "answers": 30
     },
     {
@@ -852,7 +852,7 @@
     },
     {
      "type": "portal",
-     "responses": 10,
+     "responses": 7,
      "answers": 30
     },
     {
@@ -866,12 +866,12 @@
      "answers": 30
     },
     {
-     "type": "public",
-     "responses": 2,
+     "type": "community",
+     "responses": 1,
      "answers": 30
     },
     {
-     "type": "community",
+     "type": "reference",
      "responses": 1,
      "answers": 30
     }
@@ -880,12 +880,17 @@
     {
      "domain": "hwahae.co.kr",
      "type": "directory",
-     "responses": 9
+     "responses": 10
+    },
+    {
+     "domain": "glowpick.com",
+     "type": "directory",
+     "responses": 10
     },
     {
      "domain": "blog.naver.com",
      "type": "portal",
-     "responses": 8
+     "responses": 7
     },
     {
      "domain": "product.shopping.naver.com",
@@ -893,22 +898,17 @@
      "responses": 5
     },
     {
+     "domain": "byuppo.com",
+     "type": "other",
+     "responses": 5
+    },
+    {
      "domain": "youtube.com",
      "type": "social",
      "responses": 5
-    },
-    {
-     "domain": "glowpick.com",
-     "type": "directory",
-     "responses": 5
-    },
-    {
-     "domain": "oliveyoung.co.kr",
-     "type": "shopping",
-     "responses": 4
     }
    ]
   }
  },
- "fetched_at": "2026-12-20T22:15:43.492Z"
+ "fetched_at": "2026-12-28T10:32:56.488Z"
 }

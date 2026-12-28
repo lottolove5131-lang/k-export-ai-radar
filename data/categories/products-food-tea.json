@@ -528,10 +528,10 @@
  },
  "kr": {
   "edition": {
-   "week_start": "2026-12-20",
-   "previous_week": "2026-12-13",
-   "methodology_version": "7.2",
-   "total": 283
+   "week_start": "2026-12-27",
+   "previous_week": "2026-12-20",
+   "methodology_version": "7.3",
+   "total": 270
   },
   "top": [
    {
@@ -548,69 +548,69 @@
    },
    {
     "rank": 3,
-    "previous_rank": 4,
+    "previous_rank": 3,
     "name": "TWG",
     "slug": "twg"
    },
    {
     "rank": 4,
-    "previous_rank": 3,
-    "name": "동서식품 (카누/맥심)",
-    "slug": "동서식품-카누-맥심"
-   },
-   {
-    "rank": 5,
     "previous_rank": 5,
     "name": "티젠",
     "slug": "티젠"
    },
    {
-    "rank": 6,
+    "rank": 5,
     "previous_rank": 6,
     "name": "요기티",
     "slug": "요기티"
    },
    {
+    "rank": 6,
+    "previous_rank": 4,
+    "name": "동서식품 (카누/맥심)",
+    "slug": "동서식품-카누-맥심"
+   },
+   {
     "rank": 7,
+    "previous_rank": 8,
+    "name": "마리아쥬 프레르",
+    "slug": "마리아쥬-프레르"
+   },
+   {
+    "rank": 8,
     "previous_rank": 7,
     "name": "Harney & Sons",
     "slug": "harney-sons-2"
    },
    {
-    "rank": 8,
-    "previous_rank": 12,
-    "name": "마리아쥬 프레르",
-    "slug": "마리아쥬-프레르"
-   },
-   {
     "rank": 9,
-    "previous_rank": 9,
-    "name": "순작",
-    "slug": "순작"
+    "previous_rank": 13,
+    "name": "Fortnum & Mason",
+    "slug": "fortnum-mason-2"
    },
    {
     "rank": 10,
-    "previous_rank": 8,
-    "name": "오설록 프리미엄 티 컬렉션",
-    "slug": "오설록-프리미엄-티-컬렉션"
+    "previous_rank": 12,
+    "name": "담터",
+    "slug": "담터"
    }
   ],
   "citations": {
-   "week_start": "2026-12-20",
+   "week_start": "2026-12-27",
    "types": [
     {
      "type": "other",
-     "responses": 33,
+     "responses": 34,
      "answers": 48
     },
     {
      "type": "shopping",
-     "responses": 20,
+     "responses": 21,
      "answers": 48
     },
     {
      "type": "portal",
-     "responses": 19,
+     "responses": 17,
      "answers": 48
     },
     {
@@ -620,12 +620,12 @@
     },
     {
      "type": "community",
-     "responses": 8,
+     "responses": 6,
      "answers": 48
     },
     {
-     "type": "reference",
-     "responses": 3,
+     "type": "directory",
+     "responses": 5,
      "answers": 48
     },
     {
@@ -634,8 +634,8 @@
      "answers": 48
     },
     {
-     "type": "directory",
-     "responses": 1,
+     "type": "reference",
+     "responses": 2,
      "answers": 48
     },
     {
@@ -648,35 +648,35 @@
     {
      "domain": "blog.naver.com",
      "type": "portal",
-     "responses": 12
-    },
-    {
-     "domain": "product.shopping.naver.com",
-     "type": "shopping",
-     "responses": 8
-    },
-    {
-     "domain": "osulloc.com",
-     "type": "other",
-     "responses": 8
+     "responses": 13
     },
     {
      "domain": "youtube.com",
      "type": "social",
-     "responses": 7
+     "responses": 8
     },
     {
-     "domain": "kurly.com",
+     "domain": "product.shopping.naver.com",
      "type": "shopping",
-     "responses": 6
+     "responses": 7
     },
     {
      "domain": "genrank.com",
      "type": "other",
+     "responses": 5
+    },
+    {
+     "domain": "osulloc.com",
+     "type": "other",
      "responses": 4
+    },
+    {
+     "domain": "kurly.com",
+     "type": "shopping",
+     "responses": 3
     }
    ]
   }
  },
- "fetched_at": "2026-12-20T21:57:00.493Z"
+ "fetched_at": "2026-12-28T10:33:46.999Z"
 }

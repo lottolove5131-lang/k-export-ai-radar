@@ -562,10 +562,10 @@
  },
  "kr": {
   "edition": {
-   "week_start": "2026-12-20",
-   "previous_week": "2026-12-13",
-   "methodology_version": "7.2",
-   "total": 280
+   "week_start": "2026-12-27",
+   "previous_week": "2026-12-20",
+   "methodology_version": "7.3",
+   "total": 293
   },
   "top": [
    {
@@ -588,83 +588,88 @@
    },
    {
     "rank": 4,
+    "previous_rank": 5,
+    "name": "코스알엑스 더 비타민C 13 세럼",
+    "slug": "코스알엑스-더-비타민c-13-세럼"
+   },
+   {
+    "rank": 5,
     "previous_rank": 4,
     "name": "코스알엑스 어드밴스드 더 비타민C 23 세럼 / 잡티 미백세럼",
     "slug": "코스알엑스-어드밴스드-더-비타민c-23-세럼-잡티-미백세럼"
    },
    {
-    "rank": 5,
-    "previous_rank": 7,
-    "name": "코스알엑스 더 비타민C 13 세럼",
-    "slug": "코스알엑스-더-비타민c-13-세럼"
-   },
-   {
     "rank": 6,
-    "previous_rank": 5,
-    "name": "이니스프리 레티놀 시카 모공 흔적 앰플",
-    "slug": "이니스프리-레티놀-시카-모공-흔적-앰플"
+    "previous_rank": 12,
+    "name": "코스알엑스 더 비타민 C 23 세럼",
+    "slug": "코스알엑스-더-비타민-c-23-세럼"
    },
    {
     "rank": 7,
-    "previous_rank": 8,
-    "name": "라운드랩 자작나무 수분 세럼",
-    "slug": "라운드랩-자작나무-수분-세럼"
-   },
-   {
-    "rank": 8,
     "previous_rank": 9,
-    "name": "레이어랩 니오좀 판테놀 5% 세럼",
-    "slug": "레이어랩-니오좀-판테놀-5-세럼"
-   },
-   {
-    "rank": 9,
-    "previous_rank": 10,
     "name": "이니스프리 비타민C 캡슐 세럼",
     "slug": "이니스프리-비타민c-캡슐-세럼"
    },
    {
-    "rank": 10,
-    "previous_rank": 11,
+    "rank": 8,
+    "previous_rank": 6,
+    "name": "이니스프리 레티놀 시카 모공 흔적 앰플",
+    "slug": "이니스프리-레티놀-시카-모공-흔적-앰플"
+   },
+   {
+    "rank": 9,
+    "previous_rank": 10,
     "name": "넘버즈인 5번 글루타치온C 흔적 앰플",
     "slug": "넘버즈인-5번-글루타치온c-흔적-앰플"
+   },
+   {
+    "rank": 10,
+    "previous_rank": 7,
+    "name": "라운드랩 자작나무 수분 세럼",
+    "slug": "라운드랩-자작나무-수분-세럼"
    }
   ],
   "citations": {
-   "week_start": "2026-12-20",
+   "week_start": "2026-12-27",
    "types": [
     {
      "type": "other",
-     "responses": 16,
+     "responses": 19,
      "answers": 36
     },
     {
      "type": "shopping",
-     "responses": 12,
+     "responses": 9,
      "answers": 36
     },
     {
      "type": "portal",
-     "responses": 10,
+     "responses": 8,
      "answers": 36
     },
     {
      "type": "directory",
-     "responses": 7,
+     "responses": 8,
      "answers": 36
     },
     {
      "type": "social",
-     "responses": 6,
-     "answers": 36
-    },
-    {
-     "type": "media",
-     "responses": 4,
+     "responses": 7,
      "answers": 36
     },
     {
      "type": "community",
      "responses": 2,
+     "answers": 36
+    },
+    {
+     "type": "media",
+     "responses": 2,
+     "answers": 36
+    },
+    {
+     "type": "public",
+     "responses": 1,
      "answers": 36
     }
    ],
@@ -672,6 +677,16 @@
     {
      "domain": "blog.naver.com",
      "type": "portal",
+     "responses": 8
+    },
+    {
+     "domain": "glowpick.com",
+     "type": "directory",
+     "responses": 8
+    },
+    {
+     "domain": "youtube.com",
+     "type": "social",
      "responses": 7
     },
     {
@@ -680,27 +695,17 @@
      "responses": 6
     },
     {
-     "domain": "youtube.com",
-     "type": "social",
-     "responses": 6
-    },
-    {
-     "domain": "glowpick.com",
-     "type": "directory",
-     "responses": 6
-    },
-    {
      "domain": "beauticslab.com",
      "type": "other",
      "responses": 5
     },
     {
-     "domain": "aad.org",
-     "type": "other",
+     "domain": "hwahae.co.kr",
+     "type": "directory",
      "responses": 3
     }
    ]
   }
  },
- "fetched_at": "2026-12-20T21:54:46.244Z"
+ "fetched_at": "2026-12-28T10:32:43.266Z"
 }

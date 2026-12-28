@@ -528,29 +528,29 @@
  },
  "kr": {
   "edition": {
-   "week_start": "2026-12-20",
-   "previous_week": "2026-12-13",
-   "methodology_version": "7.2",
-   "total": 325
+   "week_start": "2026-12-27",
+   "previous_week": "2026-12-20",
+   "methodology_version": "7.3",
+   "total": 331
   },
   "top": [
    {
     "rank": 1,
-    "previous_rank": 3,
+    "previous_rank": 1,
     "name": "라운드랩 자작나무 수분 선크림",
     "slug": "라운드랩-자작나무-수분-선크림"
    },
    {
     "rank": 2,
-    "previous_rank": 1,
-    "name": "구달 맑은 어성초 진정 수분 선크림",
-    "slug": "구달-맑은-어성초-진정-수분-선크림"
+    "previous_rank": 3,
+    "name": "닥터지 그린 마일드 업 선 플러스",
+    "slug": "닥터지-그린-마일드-업-선-플러스"
    },
    {
     "rank": 3,
     "previous_rank": 2,
-    "name": "닥터지 그린 마일드 업 선 플러스",
-    "slug": "닥터지-그린-마일드-업-선-플러스"
+    "name": "구달 맑은 어성초 진정 수분 선크림",
+    "slug": "구달-맑은-어성초-진정-수분-선크림"
    },
    {
     "rank": 4,
@@ -572,70 +572,65 @@
    },
    {
     "rank": 7,
-    "previous_rank": 10,
-    "name": "달바 워터풀 톤업 선크림",
-    "slug": "달바-워터풀-톤업-선크림"
-   },
-   {
-    "rank": 8,
-    "previous_rank": 7,
+    "previous_rank": 8,
     "name": "AHC 마스터즈 에어리치 선스틱",
     "slug": "ahc-마스터즈-에어리치-선스틱"
    },
    {
+    "rank": 8,
+    "previous_rank": 7,
+    "name": "달바 워터풀 톤업 선크림",
+    "slug": "달바-워터풀-톤업-선크림"
+   },
+   {
     "rank": 9,
-    "previous_rank": 8,
+    "previous_rank": 9,
     "name": "아떼 비건 릴리프 무기자차 선크림",
     "slug": "아떼-비건-릴리프-무기자차-선크림"
    },
    {
     "rank": 10,
-    "previous_rank": 9,
-    "name": "제로이드 데일리 선크림",
-    "slug": "제로이드-데일리-선크림"
+    "previous_rank": 12,
+    "name": "닥터자르트 에브리 선 데이 워터프루프 선 밀크",
+    "slug": "닥터자르트-에브리-선-데이-워터프루프-선-밀크"
    }
   ],
   "citations": {
-   "week_start": "2026-12-20",
+   "week_start": "2026-12-27",
    "types": [
     {
      "type": "other",
-     "responses": 26,
+     "responses": 29,
      "answers": 48
     },
     {
      "type": "shopping",
-     "responses": 23,
-     "answers": 48
-    },
-    {
-     "type": "portal",
-     "responses": 18,
+     "responses": 25,
      "answers": 48
     },
     {
      "type": "directory",
-     "responses": 16,
+     "responses": 18,
      "answers": 48
     },
     {
-     "type": "community",
-     "responses": 7,
-     "answers": 48
-    },
-    {
-     "type": "social",
-     "responses": 6,
+     "type": "portal",
+     "responses": 13,
      "answers": 48
     },
     {
      "type": "media",
-     "responses": 5,
+     "responses": 12,
      "answers": 48
     },
     {
-     "type": "public",
-     "responses": 1,
+     "type": "social",
+     "responses": 11,
+     "answers": 48
+    },
+    {
+     "type": "community",
+     "responses": 5,
      "answers": 48
     }
    ],
@@ -643,12 +638,7 @@
     {
      "domain": "glowpick.com",
      "type": "directory",
-     "responses": 14
-    },
-    {
-     "domain": "blog.naver.com",
-     "type": "portal",
-     "responses": 13
+     "responses": 15
     },
     {
      "domain": "oliveyoung.co.kr",
@@ -656,22 +646,27 @@
      "responses": 13
     },
     {
+     "domain": "blog.naver.com",
+     "type": "portal",
+     "responses": 12
+    },
+    {
+     "domain": "youtube.com",
+     "type": "social",
+     "responses": 11
+    },
+    {
      "domain": "product.shopping.naver.com",
      "type": "shopping",
      "responses": 8
     },
     {
-     "domain": "youtube.com",
-     "type": "social",
-     "responses": 6
-    },
-    {
      "domain": "hwahae.co.kr",
      "type": "directory",
-     "responses": 5
+     "responses": 8
     }
    ]
   }
  },
- "fetched_at": "2026-12-20T21:55:19.230Z"
+ "fetched_at": "2026-12-28T10:32:58.671Z"
 }

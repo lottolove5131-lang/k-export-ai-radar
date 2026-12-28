@@ -644,10 +644,10 @@
  },
  "kr": {
   "edition": {
-   "week_start": "2026-12-20",
-   "previous_week": "2026-12-13",
-   "methodology_version": "7.2",
-   "total": 459
+   "week_start": "2026-12-27",
+   "previous_week": "2026-12-20",
+   "methodology_version": "7.3",
+   "total": 449
   },
   "top": [
    {
@@ -658,27 +658,27 @@
    },
    {
     "rank": 2,
-    "previous_rank": 2,
-    "name": "LG 스타일러",
-    "slug": "lg-스타일러"
-   },
-   {
-    "rank": 3,
     "previous_rank": 3,
     "name": "Samsung Electronics",
     "slug": "samsung-electronics-2"
    },
    {
-    "rank": 4,
-    "previous_rank": 4,
-    "name": "삼성 비스포크 DW80F71Y1UEW",
-    "slug": "삼성-비스포크-dw80f71y1uew"
+    "rank": 3,
+    "previous_rank": 2,
+    "name": "LG 스타일러",
+    "slug": "lg-스타일러"
    },
    {
-    "rank": 5,
+    "rank": 4,
     "previous_rank": 5,
     "name": "삼성 에어드레서",
     "slug": "삼성-에어드레서"
+   },
+   {
+    "rank": 5,
+    "previous_rank": 4,
+    "name": "삼성 비스포크 DW80F71Y1UEW",
+    "slug": "삼성-비스포크-dw80f71y1uew"
    },
    {
     "rank": 6,
@@ -688,40 +688,35 @@
    },
    {
     "rank": 7,
-    "previous_rank": 13,
+    "previous_rank": 7,
     "name": "삼성 AI 세탁기 + 건조기 세트 (Bespoke AI 콤보)",
     "slug": "삼성-ai-세탁기-건조기-세트-bespoke-ai-콤보"
    },
    {
     "rank": 8,
-    "previous_rank": 7,
-    "name": "삼성 NZ63DG403CFK",
-    "slug": "삼성-nz63dg403cfk"
+    "previous_rank": 12,
+    "name": "삼성 인버터 6평형 (AR06D1150HZ)",
+    "slug": "삼성-인버터-6평형-ar06d1150hz"
    },
    {
     "rank": 9,
     "previous_rank": 11,
-    "name": "Miele",
-    "slug": "miele-2"
+    "name": "LG 트롬 오브제컬렉션 워시콤보",
+    "slug": "lg-트롬-오브제컬렉션-워시콤보"
    },
    {
     "rank": 10,
-    "previous_rank": 9,
-    "name": "삼성 RT20FARL3S9",
-    "slug": "삼성-rt20farl3s9"
+    "previous_rank": 14,
+    "name": "LG 디오스 오브제컬렉션 1등급 스팀 (DUE4BGL1E)",
+    "slug": "lg-디오스-오브제컬렉션-1등급-스팀-due4bgl1e"
    }
   ],
   "citations": {
-   "week_start": "2026-12-20",
+   "week_start": "2026-12-27",
    "types": [
     {
      "type": "other",
-     "responses": 35,
-     "answers": 48
-    },
-    {
-     "type": "portal",
-     "responses": 17,
+     "responses": 36,
      "answers": 48
     },
     {
@@ -730,23 +725,23 @@
      "answers": 48
     },
     {
+     "type": "portal",
+     "responses": 12,
+     "answers": 48
+    },
+    {
+     "type": "media",
+     "responses": 12,
+     "answers": 48
+    },
+    {
      "type": "social",
      "responses": 11,
      "answers": 48
     },
     {
-     "type": "media",
-     "responses": 9,
-     "answers": 48
-    },
-    {
      "type": "community",
-     "responses": 4,
-     "answers": 48
-    },
-    {
-     "type": "reference",
-     "responses": 1,
+     "responses": 2,
      "answers": 48
     },
     {
@@ -759,12 +754,7 @@
     {
      "domain": "nosearch.com",
      "type": "other",
-     "responses": 15
-    },
-    {
-     "domain": "blog.naver.com",
-     "type": "portal",
-     "responses": 13
+     "responses": 16
     },
     {
      "domain": "youtube.com",
@@ -772,22 +762,27 @@
      "responses": 11
     },
     {
+     "domain": "blog.naver.com",
+     "type": "portal",
+     "responses": 9
+    },
+    {
+     "domain": "lge.co.kr",
+     "type": "other",
+     "responses": 8
+    },
+    {
      "domain": "product.shopping.naver.com",
      "type": "shopping",
      "responses": 7
     },
     {
-     "domain": "lge.co.kr",
-     "type": "other",
-     "responses": 7
-    },
-    {
-     "domain": "samsung.com",
-     "type": "other",
-     "responses": 7
+     "domain": "news.jkn.co.kr",
+     "type": "media",
+     "responses": 6
     }
    ]
   }
  },
- "fetched_at": "2026-12-20T21:58:46.017Z"
+ "fetched_at": "2026-12-28T10:34:40.056Z"
 }

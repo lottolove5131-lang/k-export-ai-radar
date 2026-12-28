@@ -598,135 +598,140 @@
  },
  "kr": {
   "edition": {
-   "week_start": "2026-12-20",
-   "previous_week": "2026-12-13",
-   "methodology_version": "7.2",
-   "total": 310
+   "week_start": "2026-12-27",
+   "previous_week": "2026-12-20",
+   "methodology_version": "7.3",
+   "total": 359
   },
   "top": [
    {
     "rank": 1,
-    "previous_rank": 1,
-    "name": "케이스티파이",
-    "slug": "케이스티파이"
-   },
-   {
-    "rank": 2,
-    "previous_rank": 2,
-    "name": "UAG",
-    "slug": "uag"
-   },
-   {
-    "rank": 3,
     "previous_rank": 3,
     "name": "슈피겐",
     "slug": "슈피겐"
    },
    {
+    "rank": 2,
+    "previous_rank": 1,
+    "name": "케이스티파이",
+    "slug": "케이스티파이"
+   },
+   {
+    "rank": 3,
+    "previous_rank": 26,
+    "name": "신지모루",
+    "slug": "신지모루"
+   },
+   {
     "rank": 4,
+    "previous_rank": 2,
+    "name": "UAG",
+    "slug": "uag"
+   },
+   {
+    "rank": 5,
     "previous_rank": 4,
     "name": "아터박스",
     "slug": "아터박스"
    },
    {
-    "rank": 5,
-    "previous_rank": 6,
-    "name": "라이노쉴드 Clear 케이스",
-    "slug": "라이노쉴드-clear-케이스"
-   },
-   {
     "rank": 6,
-    "previous_rank": 5,
+    "previous_rank": 6,
     "name": "슈피겐 글라스tR 이지핏 시리즈",
     "slug": "슈피겐-글라스tr-이지핏-시리즈"
    },
    {
     "rank": 7,
-    "previous_rank": 7,
-    "name": "링케 이지 슬라이드 강화유리 보호필름",
-    "slug": "링케-이지-슬라이드-강화유리-보호필름"
+    "previous_rank": 5,
+    "name": "라이노쉴드 Clear 케이스",
+    "slug": "라이노쉴드-clear-케이스"
    },
    {
     "rank": 8,
-    "previous_rank": 8,
-    "name": "그래그",
-    "slug": "그래그"
+    "previous_rank": null,
+    "name": "아르노 (ARNO)",
+    "slug": "아르노-arno"
    },
    {
     "rank": 9,
-    "previous_rank": 9,
-    "name": "슈피겐 울트라하이브리드 맥핏",
-    "slug": "슈피겐-울트라하이브리드-맥핏"
+    "previous_rank": 10,
+    "name": "어프어프",
+    "slug": "어프어프"
    },
    {
     "rank": 10,
-    "previous_rank": 13,
-    "name": "어프어프",
-    "slug": "어프어프"
+    "previous_rank": 11,
+    "name": "메이드모먼",
+    "slug": "메이드모먼"
    }
   ],
   "citations": {
-   "week_start": "2026-12-20",
+   "week_start": "2026-12-27",
    "types": [
     {
      "type": "other",
-     "responses": 21,
-     "answers": 30
-    },
-    {
-     "type": "portal",
-     "responses": 11,
-     "answers": 30
+     "responses": 32,
+     "answers": 42
     },
     {
      "type": "shopping",
-     "responses": 11,
-     "answers": 30
+     "responses": 15,
+     "answers": 42
+    },
+    {
+     "type": "portal",
+     "responses": 14,
+     "answers": 42
     },
     {
      "type": "social",
-     "responses": 8,
-     "answers": 30
+     "responses": 13,
+     "answers": 42
     },
     {
      "type": "community",
+     "responses": 6,
+     "answers": 42
+    },
+    {
+     "type": "media",
      "responses": 1,
-     "answers": 30
+     "answers": 42
     }
    ],
    "domains": [
     {
      "domain": "youtube.com",
      "type": "social",
-     "responses": 8
+     "responses": 13
+    },
+    {
+     "domain": "semeur.co.kr",
+     "type": "other",
+     "responses": 12
     },
     {
      "domain": "blog.naver.com",
      "type": "portal",
-     "responses": 7
+     "responses": 10
     },
     {
      "domain": "nosearch.com",
      "type": "other",
-     "responses": 7
+     "responses": 8
     },
     {
      "domain": "product.shopping.naver.com",
      "type": "shopping",
+     "responses": 7
+    },
+    {
+     "domain": "reddit.com",
+     "type": "community",
      "responses": 5
-    },
-    {
-     "domain": "genrank.com",
-     "type": "other",
-     "responses": 3
-    },
-    {
-     "domain": "note.com",
-     "type": "portal",
-     "responses": 3
     }
    ]
   }
  },
- "fetched_at": "2026-12-20T21:58:17.414Z"
+ "fetched_at": "2026-12-28T10:34:28.816Z"
 }

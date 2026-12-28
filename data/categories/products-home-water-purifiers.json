@@ -528,29 +528,29 @@
  },
  "kr": {
   "edition": {
-   "week_start": "2026-12-20",
-   "previous_week": "2026-12-13",
-   "methodology_version": "7.2",
+   "week_start": "2026-12-27",
+   "previous_week": "2026-12-20",
+   "methodology_version": "7.3",
    "total": 281
   },
   "top": [
    {
     "rank": 1,
-    "previous_rank": 2,
+    "previous_rank": 1,
     "name": "코웨이",
     "slug": "코웨이"
    },
    {
     "rank": 2,
-    "previous_rank": 1,
-    "name": "코웨이 아이콘 정수기 3",
-    "slug": "코웨이-아이콘-정수기-3"
-   },
-   {
-    "rank": 3,
     "previous_rank": 3,
     "name": "SK매직",
     "slug": "sk매직"
+   },
+   {
+    "rank": 3,
+    "previous_rank": 2,
+    "name": "코웨이 아이콘 정수기 3",
+    "slug": "코웨이-아이콘-정수기-3"
    },
    {
     "rank": 4,
@@ -560,9 +560,9 @@
    },
    {
     "rank": 5,
-    "previous_rank": 5,
-    "name": "브리타",
-    "slug": "브리타"
+    "previous_rank": 9,
+    "name": "쿠쿠 인스퓨어 MINI100 정수기",
+    "slug": "쿠쿠-인스퓨어-mini100-정수기"
    },
    {
     "rank": 6,
@@ -578,38 +578,38 @@
    },
    {
     "rank": 8,
-    "previous_rank": 9,
-    "name": "퓨어발란스 무전원 직수 정수기",
-    "slug": "퓨어발란스-무전원-직수-정수기"
+    "previous_rank": 5,
+    "name": "브리타",
+    "slug": "브리타"
    },
    {
     "rank": 9,
-    "previous_rank": 8,
-    "name": "쿠쿠 인스퓨어 MINI100 정수기",
-    "slug": "쿠쿠-인스퓨어-mini100-정수기"
+    "previous_rank": 11,
+    "name": "코웨이 아이콘 얼음정수기 스탠다드",
+    "slug": "코웨이-아이콘-얼음정수기-스탠다드"
    },
    {
     "rank": 10,
-    "previous_rank": 15,
-    "name": "SK매직 초소형 플러스 직수 정수기",
-    "slug": "sk매직-초소형-플러스-직수-정수기"
+    "previous_rank": 8,
+    "name": "퓨어발란스 무전원 직수 정수기",
+    "slug": "퓨어발란스-무전원-직수-정수기"
    }
   ],
   "citations": {
-   "week_start": "2026-12-20",
+   "week_start": "2026-12-27",
    "types": [
     {
      "type": "other",
-     "responses": 29,
-     "answers": 36
-    },
-    {
-     "type": "portal",
-     "responses": 12,
+     "responses": 25,
      "answers": 36
     },
     {
      "type": "shopping",
+     "responses": 12,
+     "answers": 36
+    },
+    {
+     "type": "portal",
      "responses": 10,
      "answers": 36
     },
@@ -624,35 +624,40 @@
      "answers": 36
     },
     {
+     "type": "community",
+     "responses": 1,
+     "answers": 36
+    },
+    {
      "type": "directory",
-     "responses": 2,
+     "responses": 1,
      "answers": 36
     },
     {
      "type": "public",
-     "responses": 2,
+     "responses": 1,
      "answers": 36
     }
    ],
    "domains": [
     {
-     "domain": "rentre.kr",
-     "type": "other",
-     "responses": 12
-    },
-    {
      "domain": "blog.naver.com",
      "type": "portal",
-     "responses": 8
+     "responses": 10
     },
     {
-     "domain": "nosearch.com",
+     "domain": "rentre.kr",
      "type": "other",
-     "responses": 8
+     "responses": 9
     },
     {
      "domain": "youtube.com",
      "type": "social",
+     "responses": 8
+    },
+    {
+     "domain": "ajd.co.kr",
+     "type": "other",
      "responses": 7
     },
     {
@@ -661,12 +666,12 @@
      "responses": 6
     },
     {
-     "domain": "ajd.co.kr",
+     "domain": "nosearch.com",
      "type": "other",
-     "responses": 6
+     "responses": 5
     }
    ]
   }
  },
- "fetched_at": "2026-12-20T21:59:21.269Z"
+ "fetched_at": "2026-12-28T10:34:57.398Z"
 }

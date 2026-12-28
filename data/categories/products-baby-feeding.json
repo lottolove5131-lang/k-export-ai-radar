@@ -567,10 +567,10 @@
  },
  "kr": {
   "edition": {
-   "week_start": "2026-12-20",
-   "previous_week": "2026-12-13",
-   "methodology_version": "7.2",
-   "total": 354
+   "week_start": "2026-12-27",
+   "previous_week": "2026-12-20",
+   "methodology_version": "7.3",
+   "total": 367
   },
   "top": [
    {
@@ -599,77 +599,77 @@
    },
    {
     "rank": 5,
-    "previous_rank": 5,
-    "name": "퍼기",
-    "slug": "퍼기"
+    "previous_rank": 7,
+    "name": "LocknLock",
+    "slug": "locknlock"
    },
    {
     "rank": 6,
-    "previous_rank": 9,
+    "previous_rank": 6,
     "name": "유팡 시그니처2 플러스",
     "slug": "유팡-시그니처2-플러스"
    },
    {
     "rank": 7,
-    "previous_rank": 6,
-    "name": "LocknLock",
-    "slug": "locknlock"
+    "previous_rank": 9,
+    "name": "닥터브라운",
+    "slug": "닥터브라운"
    },
    {
     "rank": 8,
-    "previous_rank": 10,
+    "previous_rank": 8,
     "name": "필립스 아벤트 스팀 건조 일체형 소독기",
     "slug": "필립스-아벤트-스팀-건조-일체형-소독기"
    },
    {
     "rank": 9,
-    "previous_rank": 8,
-    "name": "닥터브라운",
-    "slug": "닥터브라운"
+    "previous_rank": 17,
+    "name": "스펙트라 UV-LED 젖병소독기",
+    "slug": "스펙트라-uv-led-젖병소독기"
    },
    {
     "rank": 10,
-    "previous_rank": 15,
-    "name": "헤겐",
-    "slug": "헤겐"
+    "previous_rank": 5,
+    "name": "퍼기",
+    "slug": "퍼기"
    }
   ],
   "citations": {
-   "week_start": "2026-12-20",
+   "week_start": "2026-12-27",
    "types": [
     {
      "type": "other",
-     "responses": 27,
+     "responses": 31,
      "answers": 48
     },
     {
      "type": "portal",
-     "responses": 17,
+     "responses": 15,
      "answers": 48
     },
     {
      "type": "shopping",
-     "responses": 17,
+     "responses": 15,
      "answers": 48
     },
     {
      "type": "social",
-     "responses": 9,
+     "responses": 10,
      "answers": 48
     },
     {
      "type": "media",
-     "responses": 5,
-     "answers": 48
-    },
-    {
-     "type": "public",
-     "responses": 3,
+     "responses": 7,
      "answers": 48
     },
     {
      "type": "community",
-     "responses": 2,
+     "responses": 6,
+     "answers": 48
+    },
+    {
+     "type": "public",
+     "responses": 4,
      "answers": 48
     },
     {
@@ -682,7 +682,7 @@
     {
      "domain": "blog.naver.com",
      "type": "portal",
-     "responses": 13
+     "responses": 14
     },
     {
      "domain": "mom-mom.net",
@@ -692,7 +692,7 @@
     {
      "domain": "youtube.com",
      "type": "social",
-     "responses": 9
+     "responses": 10
     },
     {
      "domain": "product.shopping.naver.com",
@@ -702,7 +702,7 @@
     {
      "domain": "nosearch.com",
      "type": "other",
-     "responses": 6
+     "responses": 7
     },
     {
      "domain": "pickreview.co.kr",
@@ -712,5 +712,5 @@
    ]
   }
  },
- "fetched_at": "2026-12-20T22:15:32.532Z"
+ "fetched_at": "2026-12-28T10:35:01.896Z"
 }

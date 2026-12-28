@@ -724,10 +724,10 @@
  },
  "kr": {
   "edition": {
-   "week_start": "2026-12-20",
-   "previous_week": "2026-12-13",
-   "methodology_version": "7.2",
-   "total": 200
+   "week_start": "2026-12-27",
+   "previous_week": "2026-12-20",
+   "methodology_version": "7.3",
+   "total": 192
   },
   "top": [
    {
@@ -768,60 +768,65 @@
    },
    {
     "rank": 7,
-    "previous_rank": 7,
-    "name": "종가 깍두기",
-    "slug": "종가-깍두기"
-   },
-   {
-    "rank": 8,
     "previous_rank": 8,
     "name": "종가 어린이 한입 백김치",
     "slug": "종가-어린이-한입-백김치"
    },
    {
-    "rank": 9,
-    "previous_rank": 9,
-    "name": "노브랜드 총각김치",
-    "slug": "노브랜드-총각김치"
+    "rank": 8,
+    "previous_rank": 7,
+    "name": "종가 깍두기",
+    "slug": "종가-깍두기"
    },
    {
-    "rank": 10,
+    "rank": 9,
     "previous_rank": 10,
     "name": "조선호텔 김치",
     "slug": "조선호텔-김치"
+   },
+   {
+    "rank": 10,
+    "previous_rank": 11,
+    "name": "비비고 깍두기",
+    "slug": "비비고-깍두기"
    }
   ],
   "citations": {
-   "week_start": "2026-12-20",
+   "week_start": "2026-12-27",
    "types": [
     {
      "type": "other",
-     "responses": 18,
+     "responses": 16,
      "answers": 24
     },
     {
      "type": "shopping",
-     "responses": 14,
+     "responses": 15,
      "answers": 24
     },
     {
      "type": "portal",
-     "responses": 12,
+     "responses": 9,
      "answers": 24
     },
     {
      "type": "social",
-     "responses": 8,
+     "responses": 6,
      "answers": 24
     },
     {
      "type": "community",
-     "responses": 2,
+     "responses": 5,
      "answers": 24
     },
     {
      "type": "media",
      "responses": 2,
+     "answers": 24
+    },
+    {
+     "type": "public",
+     "responses": 1,
      "answers": 24
     }
    ],
@@ -829,16 +834,11 @@
     {
      "domain": "blog.naver.com",
      "type": "portal",
-     "responses": 7
+     "responses": 6
     },
     {
      "domain": "youtube.com",
      "type": "social",
-     "responses": 6
-    },
-    {
-     "domain": "kurly.com",
-     "type": "shopping",
      "responses": 6
     },
     {
@@ -852,12 +852,17 @@
      "responses": 4
     },
     {
-     "domain": "shop.pulmuone.co.kr",
+     "domain": "genrank.com",
      "type": "other",
+     "responses": 3
+    },
+    {
+     "domain": "kurly.com",
+     "type": "shopping",
      "responses": 3
     }
    ]
   }
  },
- "fetched_at": "2026-12-20T21:56:29.619Z"
+ "fetched_at": "2026-12-28T10:33:33.895Z"
 }

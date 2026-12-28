@@ -688,145 +688,145 @@
  },
  "kr": {
   "edition": {
-   "week_start": "2026-12-20",
-   "previous_week": "2026-12-13",
-   "methodology_version": "7.2",
-   "total": 338
+   "week_start": "2026-12-27",
+   "previous_week": "2026-12-20",
+   "methodology_version": "7.3",
+   "total": 332
   },
   "top": [
    {
     "rank": 1,
-    "previous_rank": 2,
+    "previous_rank": 1,
     "name": "LG전자",
     "slug": "lg전자"
    },
    {
     "rank": 2,
-    "previous_rank": 1,
-    "name": "Samsung Electronics",
-    "slug": "samsung-electronics-2"
-   },
-   {
-    "rank": 3,
-    "previous_rank": 4,
+    "previous_rank": 3,
     "name": "위닉스",
     "slug": "위닉스"
    },
    {
+    "rank": 3,
+    "previous_rank": 2,
+    "name": "Samsung Electronics",
+    "slug": "samsung-electronics-2"
+   },
+   {
     "rank": 4,
-    "previous_rank": 3,
+    "previous_rank": 4,
     "name": "경동나비엔",
     "slug": "경동나비엔"
    },
    {
     "rank": 5,
-    "previous_rank": 9,
+    "previous_rank": 5,
     "name": "캐리어",
     "slug": "캐리어"
    },
    {
     "rank": 6,
-    "previous_rank": 8,
-    "name": "일월",
-    "slug": "일월"
-   },
-   {
-    "rank": 7,
-    "previous_rank": 5,
+    "previous_rank": 7,
     "name": "파세코",
     "slug": "파세코"
    },
    {
+    "rank": 7,
+    "previous_rank": 6,
+    "name": "일월",
+    "slug": "일월"
+   },
+   {
     "rank": 8,
-    "previous_rank": 7,
+    "previous_rank": 8,
     "name": "스팀보이",
     "slug": "스팀보이"
    },
    {
     "rank": 9,
-    "previous_rank": 6,
-    "name": "코웨이",
-    "slug": "코웨이"
+    "previous_rank": 11,
+    "name": "LG 휘센",
+    "slug": "lg-휘센"
    },
    {
     "rank": 10,
-    "previous_rank": 13,
+    "previous_rank": 10,
     "name": "LG 퓨리케어 360° 플러스 AS305DWWA",
     "slug": "lg-퓨리케어-360-플러스-as305dwwa"
    }
   ],
   "citations": {
-   "week_start": "2026-12-20",
+   "week_start": "2026-12-27",
    "types": [
     {
      "type": "other",
-     "responses": 34,
-     "answers": 48
-    },
-    {
-     "type": "portal",
-     "responses": 19,
+     "responses": 37,
      "answers": 48
     },
     {
      "type": "shopping",
-     "responses": 11,
+     "responses": 12,
+     "answers": 48
+    },
+    {
+     "type": "portal",
+     "responses": 10,
      "answers": 48
     },
     {
      "type": "social",
-     "responses": 9,
-     "answers": 48
-    },
-    {
-     "type": "community",
-     "responses": 6,
+     "responses": 10,
      "answers": 48
     },
     {
      "type": "media",
-     "responses": 5,
+     "responses": 4,
+     "answers": 48
+    },
+    {
+     "type": "community",
+     "responses": 2,
      "answers": 48
     },
     {
      "type": "public",
-     "responses": 3,
+     "responses": 1,
      "answers": 48
     }
    ],
    "domains": [
     {
-     "domain": "blog.naver.com",
-     "type": "portal",
-     "responses": 12
-    },
-    {
      "domain": "nosearch.com",
      "type": "other",
-     "responses": 11
+     "responses": 15
+    },
+    {
+     "domain": "blog.naver.com",
+     "type": "portal",
+     "responses": 10
     },
     {
      "domain": "youtube.com",
      "type": "social",
-     "responses": 9
+     "responses": 10
     },
     {
      "domain": "product.shopping.naver.com",
      "type": "shopping",
-     "responses": 7
+     "responses": 8
     },
     {
      "domain": "ajd.co.kr",
      "type": "other",
-     "responses": 7
+     "responses": 6
     },
     {
-     "domain": "lge.co.kr",
+     "domain": "choicemon.com",
      "type": "other",
-     "responses": 6
+     "responses": 5
     }
    ]
   }
  },
- "fetched_at": "2026-12-20T21:58:52.616Z"
+ "fetched_at": "2026-12-28T10:34:46.487Z"
 }

@@ -528,10 +528,10 @@
  },
  "kr": {
   "edition": {
-   "week_start": "2026-12-20",
-   "previous_week": "2026-12-13",
-   "methodology_version": "7.2",
-   "total": 475
+   "week_start": "2026-12-27",
+   "previous_week": "2026-12-20",
+   "methodology_version": "7.3",
+   "total": 443
   },
   "top": [
    {
@@ -549,88 +549,88 @@
    {
     "rank": 3,
     "previous_rank": 5,
-    "name": "한일스텐레스",
-    "slug": "한일스텐레스"
-   },
-   {
-    "rank": 4,
-    "previous_rank": 3,
-    "name": "스타우브",
-    "slug": "스타우브"
-   },
-   {
-    "rank": 5,
-    "previous_rank": 4,
     "name": "휘슬러(Fissler)",
     "slug": "휘슬러-fissler"
    },
    {
+    "rank": 4,
+    "previous_rank": 11,
+    "name": "즈윌링",
+    "slug": "즈윌링"
+   },
+   {
+    "rank": 5,
+    "previous_rank": 3,
+    "name": "한일스텐레스",
+    "slug": "한일스텐레스"
+   },
+   {
     "rank": 6,
-    "previous_rank": 9,
-    "name": "USA 팬",
-    "slug": "usa-팬"
+    "previous_rank": 4,
+    "name": "스타우브",
+    "slug": "스타우브"
    },
    {
     "rank": 7,
     "previous_rank": 6,
-    "name": "쉐프메이드",
-    "slug": "쉐프메이드"
+    "name": "USA 팬",
+    "slug": "usa-팬"
    },
    {
     "rank": 8,
-    "previous_rank": 10,
+    "previous_rank": 8,
     "name": "Global",
     "slug": "global-kitchen-knife-brand"
    },
    {
     "rank": 9,
-    "previous_rank": 8,
-    "name": "알텐바흐",
-    "slug": "알텐바흐"
+    "previous_rank": 7,
+    "name": "쉐프메이드",
+    "slug": "쉐프메이드"
    },
    {
     "rank": 10,
-    "previous_rank": 11,
-    "name": "Staub Cocotte",
-    "slug": "staub-cocotte"
+    "previous_rank": 9,
+    "name": "알텐바흐",
+    "slug": "알텐바흐"
    }
   ],
   "citations": {
-   "week_start": "2026-12-20",
+   "week_start": "2026-12-27",
    "types": [
     {
      "type": "other",
-     "responses": 25,
-     "answers": 48
-    },
-    {
-     "type": "portal",
-     "responses": 19,
+     "responses": 32,
      "answers": 48
     },
     {
      "type": "shopping",
-     "responses": 16,
+     "responses": 19,
      "answers": 48
     },
     {
-     "type": "social",
-     "responses": 11,
+     "type": "portal",
+     "responses": 17,
      "answers": 48
     },
     {
      "type": "community",
-     "responses": 10,
+     "responses": 14,
+     "answers": 48
+    },
+    {
+     "type": "social",
+     "responses": 12,
      "answers": 48
     },
     {
      "type": "media",
-     "responses": 10,
+     "responses": 6,
      "answers": 48
     },
     {
      "type": "public",
-     "responses": 2,
+     "responses": 1,
      "answers": 48
     }
    ],
@@ -643,30 +643,30 @@
     {
      "domain": "youtube.com",
      "type": "social",
-     "responses": 10
-    },
-    {
-     "domain": "news.jkn.co.kr",
-     "type": "media",
-     "responses": 8
-    },
-    {
-     "domain": "product.shopping.naver.com",
-     "type": "shopping",
-     "responses": 7
+     "responses": 12
     },
     {
      "domain": "reddit.com",
      "type": "community",
-     "responses": 7
+     "responses": 11
     },
     {
-     "domain": "tefalwebzine.co.kr",
-     "type": "other",
-     "responses": 4
+     "domain": "product.shopping.naver.com",
+     "type": "shopping",
+     "responses": 8
+    },
+    {
+     "domain": "news.jkn.co.kr",
+     "type": "media",
+     "responses": 6
+    },
+    {
+     "domain": "shopping.google.com",
+     "type": "shopping",
+     "responses": 5
     }
    ]
   }
  },
- "fetched_at": "2026-12-20T21:59:23.424Z"
+ "fetched_at": "2026-12-28T10:34:59.600Z"
 }
