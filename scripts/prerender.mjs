@@ -101,10 +101,12 @@ let first = readFileSync('scripts/home.template.html', 'utf8');
 first = first.replace('<!--home-->', () => homePage({
   f: homeF, answer: ANSWERS[`${homeF.key}|${homeF.brand}`] || null,
   orion: orionF ? { f: orionF, a: ANSWERS[`${orionF.key}|${orionF.brand}`] } : null,
-  brands: BRANDS, uniq: UNIQ, word: homeF.word ? WORD : null, names: NAMES, next: nextWeek, nextDay, moves: weeklyMoves(index, FACTS), total: FACTS.length, three: ['Round Lab|products-beauty-skincare', 'Hetbahn|products-food-instant', 'Cuckoo|products-home-appliances-small'].map((x) => factBy.get(x.split('|').reverse().join('|'))).filter(Boolean), wrong: JSON.parse(readFileSync('data/wrong_answers.json', 'utf8')), origin: ORIGIN, answers: ANSWERS, findHtml: FIND.replace('href="#trade-h"', 'href="room.html#trade-h"'), weeks,
+  brands: BRANDS, pages: index.categories.map((c) => CATS[c.key]).filter(Boolean), uniq: UNIQ, word: homeF.word ? WORD : null, names: NAMES, next: nextWeek, nextDay, moves: weeklyMoves(index, FACTS), total: FACTS.length, three: ['Round Lab|products-beauty-skincare', 'Hetbahn|products-food-instant', 'Cuckoo|products-home-appliances-small'].map((x) => factBy.get(x.split('|').reverse().join('|'))).filter(Boolean), wrong: JSON.parse(readFileSync('data/wrong_answers.json', 'utf8')), origin: ORIGIN, answers: ANSWERS, findHtml: FIND.replace('href="#trade-h"', 'href="room.html#trade-h"'), weeks,
 }));
 first = meta(first, { title: '내일 만날 바이어가 오늘 밤 전화합니다 · 침묵을 재는 수출 상담 전화 연습', desc: `북미 바이어 미팅 전날 밤, 전화를 받고 영어 질문에 답하세요. 입을 떼기까지 몇 초 조용했는지 재고, 끊으면 영문 후속 메일이 나옵니다. 한국 소비재 브랜드 ${UNIQ.total}곳, 질문과 숫자의 출처 GenRank.com`, path: '', image: 'og.png' });
 writeFileSync('index.html', first);
+const PAGES = ['', 'room.html', 'screens.html', 'prep/index.html', ...Object.keys(CATS).map((k) => `c/${k}.html`), ...passports.map((p) => `prep/${prepFile(p.s.key, p.s.brand)}`)];
+writeFileSync('sitemap.xml', `<?xml version="1.0" encoding="UTF-8"?>\n<urlset xmlns="http://www.sitemaps.org/schemas/sitemap/0.9">\n${PAGES.map((p) => `<url><loc>${SITE}${p}</loc></url>`).join('\n')}\n</urlset>\n`);
 
 const SHOTS = [
   ['phone-1-first.png', '첫 화면', '뉴욕 아침의 바이어와 서울 밤의 나. 브랜드를 고르면 그 브랜드의 측정값이 바로 아래에서 바뀝니다.'],

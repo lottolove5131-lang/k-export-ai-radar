@@ -67,9 +67,11 @@ export async function withSlowNotice(job, show, again) {
 | 응답이 2.5초를 넘음 | 「자료를 받는 중입니다. 연결이 느리면 15초까지 걸립니다.」 | [js/states.js:5](js/states.js#L5) `show(SAY.slow)` | 느린 응답 |
 | 15초 동안 응답 없음 | 「15초 동안 응답이 없어 멈췄습니다. 인터넷 연결을 보고 「받기」를 다시 눌러 주세요.」 | [js/states.js:11](js/states.js#L11) `show(failText(error, again), true)` | 응답 없음 |
 | 오류 응답, 끊긴 연결 | 「자료를 받지 못했습니다. 인터넷 연결을 보고 「받기」를 다시 눌러 주세요.」 | [js/states.js:28](js/states.js#L28) `const failText` | 오류 |
-| 빈 결과(측정값 없는 브랜드) | 「이 브랜드는 저장된 GenRank.com 측정값이 없습니다. 다른 브랜드를 골라 주세요.」 | [js/callui.js:423](js/callui.js#L423) `SAY.empty` | 빈 결과 |
-| 답변 원문만 못 받음 | 「AI 답변 원문을 받지 못해, 원문을 읽어 주는 질문은 빼고 전화합니다.」 | [js/callui.js:448](js/callui.js#L448) `SAY.noAnswer` | 빈 결과 |
-| GenRank API 갱신 실패 | 「새 측정을 아직 받지 못했습니다. 지난 측정을 그대로 보여 줍니다.」 | [js/callui.js:756](js/callui.js#L756) `function markStale` | 늦은 측정 |
+| 빈 결과(측정값 없는 브랜드) | 「이 브랜드는 저장된 GenRank.com 측정값이 없습니다. 다른 브랜드를 골라 주세요.」 | [js/callui.js:428](js/callui.js#L428) `SAY.empty` | 빈 결과 |
+| 답변 원문만 못 받음 | 「AI 답변 원문을 받지 못해, 원문을 읽어 주는 질문은 빼고 전화합니다.」 | [js/callui.js:453](js/callui.js#L453) `SAY.noAnswer` | 빈 결과 |
+| GenRank API 갱신 실패 | 「새 측정을 아직 받지 못했습니다. 지난 측정을 그대로 보여 줍니다.」 | [js/callui.js:761](js/callui.js#L761) `function markStale` | 늦은 측정 |
+
+실패하면 「받기」 아래에 **「다시 시도」** 단추가 뜹니다([js/callui.js:408](js/callui.js#L408) `data-retry-load`). 근거 자료실(room.html)도 2.5초가 넘으면 같은 안내를 띄우고 15초에 멈춥니다([js/app.js:41](js/app.js#L41) `SAY.slow`, [js/data.js:11](js/data.js#L11) `AbortSignal.timeout`).
 
 같은 문구가 첫 HTML의 「늦거나 안 되면 이렇게 알립니다」에도 있습니다. 시험은 [test/states.test.mjs](test/states.test.mjs), 실제로 늦추고 끊어 찍은 화면은 [docs/states.md](docs/states.md). API 키는 GitHub Actions의 비밀 값에서만 읽고 브라우저로 보내지 않습니다.
 
@@ -109,7 +111,13 @@ export async function withSlowNotice(job, show, again) {
 
 ## 품목·브랜드마다 따로 열리는 주소
 
-품목 36쪽과 브랜드 86쪽은 쪽마다 주소, 제목, 설명(meta description), 공유 그림(og:image)이 서로 다르고 첫 HTML에 들어 있습니다.
+품목 36쪽과 브랜드 85쪽은 쪽마다 주소, 제목, 설명(meta description), 공유 그림(og:image)이 서로 다르고 첫 HTML에 들어 있습니다.
+
+쪽마다 다른 제목은 [scripts/prerender.mjs:18](scripts/prerender.mjs#L18) `const meta =` 가 쪽을 그릴 때 넣습니다. 전체 주소는 [sitemap.xml](sitemap.xml), 첫 화면 아래 「품목별 쪽」에서도 열립니다.
+
+```js
+page = meta(page, { title: `${c.name_ko} — 북미 AI 추천 속 한국 브랜드 · 바이어 전화 근거 자료`, desc: ..., path: `c/${key}.html`, image: `og/${key}.png` });
+```
 
 | 쪽 | 주소 | 제목 |
 |---|---|---|
@@ -123,11 +131,11 @@ export async function withSlowNotice(job, show, again) {
 
 | 화면 폭 | 배치 규칙 | CSS |
 |---|---|---|
-| 599px까지(휴대폰 390px 포함) | 한 줄기. 그림은 폭의 66%, 그 아래 듣기 단추, 브랜드, 질문, 「받기」 | [css/home.css:262](css/home.css#L262) `@media (max-width: 599px) { .h-top > .ear .scene { width: 66%` |
+| 599px까지(휴대폰 390px 포함) | 한 줄기. 그림은 폭의 66%, 그 아래 듣기 단추, 브랜드, 질문, 「받기」 | [css/home.css:270](css/home.css#L270) `@media (max-width: 599px) { .h-top > .ear .scene { width: 66%` |
 | 599px까지, 높이 700px 이하 | 그림을 46%로 줄이고 질문 미리보기를 숨겨 「받기」를 첫 화면에 둠 | [css/scene.css:38](css/scene.css#L38) `.h-top > .ear .scene { width: 46%; }` |
 | 350px까지 | 메일 단추를 한 칸으로, 「받기」를 80px로 | [css/home.css:85](css/home.css#L85) `@media (max-width: 350px)` |
-| 760px부터 | 표와 글의 폭을 764px로 묶음 | [css/home.css:223](css/home.css#L223) `.h-names { max-width: 764px; }` |
-| 960px부터 | 첫 화면 두 칸, 네 칸 흐름을 가로로 | [css/home.css:270](css/home.css#L270) `grid-template-columns: 1fr 1.12fr` |
+| 760px부터 | 표와 글의 폭을 764px로 묶음 | [css/home.css:231](css/home.css#L231) `.h-names { max-width: 764px; }` |
+| 960px부터 | 첫 화면 두 칸, 네 칸 흐름을 가로로 | [css/home.css:278](css/home.css#L278) `grid-template-columns: 1fr 1.12fr` |
 
 한글은 어절에서만 줄을 바꿉니다(`word-break: keep-all`). 320, 360, 375, 390, 412, 768, 1440px에서 첫 화면부터 첫 침묵까지 눌러 보니 가로 넘침 0px, 44px보다 낮은 단추 없음([측정표](docs/phone-check.md)). 390×844에서 잰 순서:
 
@@ -143,18 +151,18 @@ export async function withSlowNotice(job, show, again) {
   578    77  그래서 바이어가 묻는 말
   670    92  받기
   776    47  데이터에서 찾은 사실 한 줄
-  832  1118  측정값이 질문, 초, 메일이 되는 네 칸
- 1803    77  메일에 남는 줄
- 1964   415  첫 질문, 마이크(접음)
- 2494  1126  끊고 남는 종이
- 3503    54  메일 복사
- 3619  1427  한국 회사라고 밝히지 않는 AI 답
- 5047   750  틀리게 말한 AI 답
- 5808   937  미팅 날짜, 달력
- 6746  1053  품목 비교
- 7799  1047  「Korean」 유무
- 8910   535  54곳 가운데 32곳
- 9445   984  브랜드 셋 비교
+  917  1118  측정값이 질문, 초, 메일이 되는 네 칸
+ 1888    77  메일에 남는 줄
+ 2049   415  첫 질문, 마이크(접음)
+ 2579  1126  끊고 남는 종이
+ 3588    54  메일 복사
+ 3704  1427  한국 회사라고 밝히지 않는 AI 답
+ 5131   750  틀리게 말한 AI 답
+ 5893   937  미팅 날짜, 달력
+ 6831  1053  품목 비교
+ 7884  1047  「Korean」 유무
+ 8995   535  54곳 가운데 32곳
+ 9530   984  브랜드 셋 비교
 ```
 
 ## 심사 항목마다 볼 곳
@@ -164,9 +172,9 @@ export async function withSlowNotice(job, show, again) {
 | 독창성 | 첫 화면 「바이어 귀로 듣기」, 끊은 뒤 「이 침묵을 동료에게 들려주기」 | [js/ear.js:80](js/ear.js#L80) `function playEar`, [js/share.js:6](js/share.js#L6) `function hearLink` |
 | 데이터 | 마이크로 잰 초 + GenRank 답변 원문. 「Coway 14편 중 한국이라고 밝힌 답 0편」, 「신라면을 틀리게 말한 답 14편 중 3편」, 「54곳 중 32곳」, 「마스크팩 22편, 바디케어·베이스 메이크업 0편」 | [js/origin.js:11](js/origin.js#L11) `function countOrigin`, [js/silence.js:24](js/silence.js#L24) `function speechAt`, [js/word.js:8](js/word.js#L8) `function countWord` |
 | 사용자와 문제 | 미팅 전날 밤, 혼자 연습할 때. 맨 위의 다음 갱신일, 전날 밤 9시 달력, 지난번보다 줄어든 초, 이번 주 한국 순위가 바뀐 브랜드 목록 | [js/plan.js:18](js/plan.js#L18) `function icsFor` |
-| 핵심 기능 | 「내 브랜드」를 바꾸면 측정값, 질문, 메일이 함께 바뀜. 「받기」 → 통화 → 메일 복사 | [js/callui.js:692](js/callui.js#L692) `function swapBrand`, [js/call.js:407](js/call.js#L407) `function callTurn` |
+| 핵심 기능 | 「내 브랜드」를 바꾸면 측정값, 질문, 메일이 함께 바뀜. 「받기」 → 통화 → 메일 복사 | [js/callui.js:697](js/callui.js#L697) `function swapBrand`, [js/call.js:407](js/call.js#L407) `function callTurn` |
 | 디자인 | 침묵의 길이가 곧 빨간 전화선의 길이. 위 「휴대폰 배치」 | [js/scene.js:31](js/scene.js#L31) `function sceneSvg`, [css/tokens.css](css/tokens.css) |
-| 검색 노출 | 품목 36쪽(`c/`), 브랜드 86쪽(`prep/`)마다 주소, 제목, 설명, 공유 그림 | [scripts/prerender.mjs:18](scripts/prerender.mjs#L18) `const meta =` |
+| 검색 노출 | 품목 36쪽(`c/`), 브랜드 85쪽(`prep/`)마다 주소, 제목, 설명, 공유 그림 | [scripts/prerender.mjs:18](scripts/prerender.mjs#L18) `const meta =` |
 | GenRank 연결 | 숫자와 인용 바로 옆의 GenRank.com 품목·브랜드·질문 링크(아래 주소 표), 측정 주 | [js/labels.js:56](js/labels.js#L56) `const srcLink` |
 | 안정성 | 위 「안정성」 표 | [js/states.js](js/states.js) |
 

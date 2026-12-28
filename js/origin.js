@@ -38,7 +38,7 @@ const silent = (o) => o.brands.filter((b) => !b.said && PAGE[b.name])[0];
 
 export function originLead(o) {
   const b = o && silent(o);
-  return b ? `<p class="h-lead"><a href="#origin"><span>미국 AI가 ${esc(b.name)} 이름을 말한 답 ${b.answers}편 중 한국 회사라고 밝힌 답은 <b class="nb">0편</b></span></a></p>` : '';
+  return b ? `<p class="h-lead"><a href="#origin"><span>미국 AI가 ${esc(b.name)} 이름을 말한 답 ${b.answers}편 중 한국 회사라고 밝힌 답은 <b class="nb">0편</b></span></a></p><p class="h-lead-src">${b.answers}편의 출처: ${srcLink(page(b), `${b.name} 북미 측정`, `GenRank ${label(b.name).replace('GenRank ', '')}`)}</p>` : '';
 }
 
 export function originSection(o) {

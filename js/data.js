@@ -1,3 +1,5 @@
+import { STOP_MS } from './states.js';
+
 const cache = new Map();
 
 export class LoadError extends Error {}
@@ -6,9 +8,9 @@ export async function loadJson(path) {
   if (cache.has(path)) return cache.get(path);
   let res;
   try {
-    res = await fetch(path, { cache: 'no-cache' });
-  } catch {
-    throw new LoadError('인터넷 연결을 확인해 주세요. 데이터를 받지 못했습니다.');
+    res = await fetch(path, { cache: 'no-cache', signal: AbortSignal.timeout ? AbortSignal.timeout(STOP_MS) : undefined });
+  } catch (error) {
+    throw new LoadError(error?.name === 'TimeoutError' ? `${STOP_MS / 1000}초 동안 응답이 없어 멈췄습니다. 인터넷 연결을 보고 「다시 불러오기」를 눌러 주세요.` : '인터넷 연결을 확인해 주세요. 데이터를 받지 못했습니다.');
   }
   if (res.status === 404) throw new LoadError('이 카테고리의 측정 데이터가 아직 없습니다.');
   if (!res.ok) throw new LoadError(`데이터를 받지 못했습니다(서버 응답 ${res.status}). 잠시 뒤 다시 시도해 주세요.`);

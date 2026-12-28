@@ -401,13 +401,18 @@ function unlockVoice() {
   }
 }
 
-function say(root, text, bad) {
+function say(root, text, bad, again) {
   const live = root.querySelector('[data-call-live]');
   live.hidden = !text;
-  live.innerHTML = text ? `<p class="state${bad ? ' error' : ''}" role="${bad ? 'alert' : 'status'}">${esc(text)}</p>` : '';
+  live.innerHTML = text ? `<p class="state${bad ? ' error' : ''}" role="${bad ? 'alert' : 'status'}">${esc(text)}</p>${bad && again ? '<button type="button" class="h-retry" data-retry-load>다시 시도</button>' : ''}` : '';
+  live.querySelector('[data-retry-load]')?.addEventListener('click', () => {
+    say(root, '');
+    if (again === AGAIN.brand) swapBrand(root, root.querySelector('[data-call-brand]'));
+    else start(root);
+  });
 }
 
-const patient = (root, job, again) => withSlowNotice(job, (text, bad) => say(root, text, bad), again);
+const patient = (root, job, again = AGAIN.call) => withSlowNotice(job, (text, bad) => say(root, text, bad, again), again);
 
 async function start(root) {
   stopEar();

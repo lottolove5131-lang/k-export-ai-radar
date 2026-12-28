@@ -30,6 +30,7 @@ function phone(f, answer, brands, origin) {
     <div class="h-who"><p class="h-ring">전화 옴</p><p class="h-name">${esc(BUYER.name)}</p><p class="h-role">${esc(BUYER.role)} · 모의 통화</p><p class="h-mic">초만 재고 녹음하지 않습니다.</p></div>
     <button type="button" class="call-accept" data-call-start>받기</button>
     ${originLead(origin)}
+    <p class="h-slow">자료가 2.5초 넘게 안 오면 「자료를 받는 중」을 알리고, 15초면 멈추고 「다시 시도」 단추를 보여 드립니다.</p>
     <noscript><p class="h-mic"><b>자바스크립트가 꺼져 있어 전화는 걸 수 없습니다.</b> 아래 질문, AI 답변 원문, 후속 메일은 그대로 읽을 수 있습니다.</p></noscript>
     <div data-call-live aria-live="polite" hidden></div>
   </div>
@@ -93,7 +94,7 @@ const again = (next, moves, total) => `<section class="h-again" data-again aria-
     <details class="more"><summary>바이어 질문은 언제 바뀌나</summary><p>월요일마다 한국 순위가, 달마다 북미 답변이 새로 들어와 바이어 질문이 바뀝니다. 바뀐 질문에 지난번보다 빨리 입을 떼면 됩니다.</p>
     <p>다음 측정: 한국 순위 매주 월요일, 북미 답변 매달.${next ? ` ${esc(next)}` : ''}</p></details></section>`;
 
-export function homePage({ f, answer, orion, brands, uniq, findHtml, weeks, word = null, names = null, next = '', nextDay = '', moves = [], total = 0, three = [], wrong = null, origin = null, answers = {} }) {
+export function homePage({ f, answer, orion, brands, uniq, findHtml, weeks, word = null, names = null, next = '', nextDay = '', moves = [], total = 0, three = [], wrong = null, origin = null, answers = {}, pages = [] }) {
   return `<section class="call h-top" data-call data-key="${esc(f.key)}" data-brand="${esc(f.brand)}" data-base="" aria-label="바이어 모의 전화">
     <div class="h-head">
       <p class="h-when"><span>출처: <a href="${genrankCategory('ko', f.key)}" target="_blank" rel="noopener">GenRank.com 한국 순위</a> ${esc((weeks.match(/한국 \d+년 (\d+월 \d+일)/) || [])[1] || weeks)}</span>${next ? ` <span data-next="${esc(nextDay)}">다음 갱신 ${esc(next)}</span>` : ''}</p>
@@ -116,6 +117,7 @@ export function homePage({ f, answer, orion, brands, uniq, findHtml, weeks, word
   ${why()}
   <section class="h-room"><h2>더 볼 자료</h2><ul>
     <li><a href="prep/index.html">브랜드 ${uniq.total}곳 근거 ${uniq.passports}쪽</a> 품목마다 한 쪽, 바이어가 말한 숫자의 출처와 미팅 전 준비표</li>
+    ${pages.length ? `<li><details class="more"><summary>품목별 쪽 ${pages.length}개</summary><p>품목마다 주소, 제목, 설명, 공유 그림이 따로 있습니다.</p><ul class="h-pages">${pages.map((c) => `<li><a href="c/${esc(c.key)}.html">${esc(c.name_ko)} — 북미 AI 추천 속 한국 브랜드</a></li>`).join('')}</ul></details></li>` : ''}
     <li><a href="room.html">근거 자료실</a> 36개 품목의 한국·미국 AI 차이, 대미 수출액 표</li>
     <li><a href="screens.html">휴대폰 화면 모음</a> 첫 화면부터 후속 메일까지 390px 화면 아홉 장</li>
     <li><details class="call-script"><summary>통화 대본 글로 보기 <small>${esc(f.brand)} · 선택지를 첫 번째로 고른 한 편</small></summary><div data-call-script>${transcriptHtml(f)}</div></details></li></ul></section>`;

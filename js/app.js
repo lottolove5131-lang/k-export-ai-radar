@@ -1,6 +1,7 @@
 import { loadIndex, loadCategory, newSince, watchList, toggleWatch, LoadError } from './data.js';
 import { homeView, resultsView, detailView, memoText, esc } from './views.js';
 import { formatWeek, formatMonthEdition } from './labels.js';
+import { SAY, SLOW_MS } from './states.js';
 
 const app = document.getElementById('app');
 const weeks = document.getElementById('weeks');
@@ -36,6 +37,9 @@ async function renderDetail(key) {
 }
 
 async function route() {
+  const slow = setTimeout(() => {
+    app.innerHTML = `<p class="state" role="status">${esc(SAY.slow)}</p>`;
+  }, SLOW_MS);
   try {
     if (!index) {
       index = await loadIndex();
@@ -59,6 +63,8 @@ async function route() {
   } catch (e) {
     app.innerHTML = errorView(e instanceof LoadError ? e.message : '화면을 그리다 문제가 생겼습니다. 다시 불러와 주세요.');
     if (!(e instanceof LoadError)) console.error(e);
+  } finally {
+    clearTimeout(slow);
   }
 }
 

@@ -200,6 +200,14 @@ h2 { font-size: 1.56rem; line-height: 1.3; }
 .h-fact { grid-column: 1 / -1; margin: 10px 0 14px; font-size: .94rem; line-height: 1.55; color: var(--ivory-2); }
 .h-fact b { color: var(--dawn); font-weight: 700; }
 .h-top .h-role { line-height: 1.5; }
+.h-slow { grid-column: 1 / -1; margin-top: 10px; font-size: .8rem; line-height: 1.5; color: var(--ivory-2); }
+.h-retry { width: 100%; min-height: 48px; margin-top: 8px; border: 1px solid var(--ivory); border-radius: 4px; background: none; color: var(--ivory); font: 700 1rem/1 var(--sans); cursor: pointer; }
+.h-fact a.num { position: relative; color: inherit; text-underline-offset: 4px; }
+.h-fact a.num::after { content: ""; position: absolute; inset: -12px -10px; }
+.h-lead-src { grid-column: 1 / -1; font-size: .8rem; line-height: 1.5; }
+.h-lead-src a { display: inline-block; min-height: 44px; line-height: 44px; margin-block: -8px; color: inherit; }
+.h-pages { margin: 10px 0 0; padding: 0; list-style: none; }
+.h-pages a { display: block; min-height: 44px; padding: 10px 0; line-height: 1.5; }
 .h-lead { margin-top: 10px; }
 .h-lead a { display: flex; align-items: center; min-height: 44px; color: inherit; font-size: .95rem; line-height: 1.45; text-underline-offset: 4px; }
 .h-origin { width: 100%; max-width: 664px; margin-inline: auto; padding: 56px var(--gutter) 0; }
